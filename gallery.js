@@ -1,41 +1,36 @@
 (() => {
   const examples = window.PLAYGROUND_EXAMPLES;
-  const cards = document.querySelector('#cards');
-  const search = document.querySelector('#search');
-  const filters = document.querySelector('#filters');
-  const count = document.querySelector('#result-count');
-  const empty = document.querySelector('#empty-state');
-  const categories = ['All', ...new Set(examples.map((item) => item.category))];
-  let active = 'All';
-  const scenes = {
-    shop: (x) => `<div class="mini-shop"><span class="mini-brand">${x.name}</span><span class="mini-still">◒</span><span class="mini-card">${x.items[0].title}<b>${x.items[0].detail}</b></span></div>`,
-    saas: (x) => `<div class="mini-saas"><span class="mini-rail">▦<br>◫<br>◎</span><span class="mini-dash"><b>${x.name}</b><strong>${x.items[0].detail}</strong><i></i><small>WEEKLY OVERVIEW · PROJECTS · PEOPLE</small></span></div>`,
-    event: (x) => `<div class="mini-event"><span>✳ &nbsp; ${x.category.toUpperCase()}</span><b>${x.name}</b><small>FRI—SUN · JUL 18—20</small></div>`,
-    food: (x) => `<div class="mini-food"><span>${x.name}</span><b>Today’s table</b><small>01 &nbsp; ${x.items[0].title}<br>02 &nbsp; ${x.items[1].title}</small><i>✳</i></div>`,
-    travel: (x) => `<div class="mini-map"><b>${x.name}</b><span>◉ ━━━ ◉ ━━━ ◉</span><small>STAY · WANDER · ARRIVE</small></div>`,
-    portfolio: (x) => `<div class="mini-folio"><span>${x.name}</span><i>01 &nbsp; 02 &nbsp; 03</i><b></b><b></b><b></b></div>`,
-    education: (x) => `<div class="mini-learn"><span>LESSON 01 / NOTICE</span><b>${x.name}</b><small>01 ━━━━━━━ 02 ━━━━━━━ 03</small><i>QUICK CHECK · 3 MIN</i></div>`,
-    finance: (x) => `<div class="mini-money"><span>${x.name}</span><b>$2,085</b><small>YOUR MONTH · AT A GLANCE</small><i><u></u><u></u><u></u></i></div>`,
-    wellness: (x) => `<div class="mini-well"><span>${x.name}</span><b>soft<br>enough</b><small>CHECK IN · BREATHE · REST</small></div>`,
-    service: (x) => `<div class="mini-service"><span>LOCAL DIRECTORY</span><b>${x.name}</b><i>✳</i><small>NEAR YOU · OPEN THIS WEEK</small></div>`
-  };
-  function scene(item) {
-    if (item.id === 55) return `<div class="mini-event mini-audio"><span>INDEPENDENT FREQUENCY</span><b>${item.name}</b><small>NOW PLAYING · SAVE TRACK ♡</small><i>◖ ▏ ▆ ▃ ▇ ▏</i></div>`;
-    if (item.id === 57) return `<div class="mini-folio mini-collection"><span>${item.name}</span><b></b><b></b><b></b><i>SEARCH · FILTER · OPEN</i></div>`;
-    if (item.id === 60) return `<div class="mini-learn mini-article"><span>8 MIN READ / EDITORIAL</span><b>On keeping a little wonder.</b><small>TYPE SIZE ━━━━━━━</small><i>READING PROGRESS</i></div>`;
-    return scenes[item.kind](item);
+  const cards = document.querySelector('#cards'), search = document.querySelector('#search'), filters = document.querySelector('#filters');
+  const count = document.querySelector('#result-count'), empty = document.querySelector('#empty-state');
+  const categories = ['All', ...new Set(examples.map((item) => item.category))]; let active = 'All';
+  const commerce = [
+    ['◒','ceramic objects','CUP / GLAZED'],['▱','everyday carry','TOTE / CANVAS'],['◫','small-space lights','LIGHT / WARM'],['♧','maker stalls','MARKET / TODAY'],['♨','plant corner','FERN / EASY CARE'],['▤','vintage paper','PRINT / 1978'],['⌘','studio tools','TOOL / BRASS'],['▥','soft furnishings','LINEN / NATURAL'],['✿','botanical gifts','BOUQUET / SEASONAL'],['⬡','one-of-a-kind objects','FOUND / UNIQUE']
+  ];
+  const saas = [
+    ['PIPELINE','New lead','Qualified','Proposal'],['THIS WEEK','Mon','Tue','Wed'],['FOLLOW UP','Mara / reply due','Jon / demo','Ivy / notes'],['HANDOFF','Design → Build','Ready','Review'],['SIGNALS','Active 12','Done 08','At risk 02'],['DECISION','Launch date','July 21','Owner / Lee'],['TODAY','Write brief','Focus 25m','Next task'],['CONTROL','Orders','Queue','Dispatch'],['ROADMAP','Q2 / Ship','Q3 / Learn','Milestone'],['INBOX','Needs reply','Waiting','Done']
+  ];
+  const eventKinds = ['FESTIVAL','LISTENING ROOM','FIELD DAY','OPEN STUDIOS','PICNIC','SUMMIT','CINEMA','SUPPER CLUB','LIVE SET','GATHERING'];
+  const foodKinds = ['SEASONAL MENU','NOODLE BAR','DESSERT CASE','RECIPE CARD','SMALL PLATES','DUMPLING MENU','CITRUS INDEX','SAUCE / SLOW','ROLLS / FRESH','PANTRY / HEAT'];
+  const travelKinds = ['HOTEL / ROOMS','HOST / GUEST ROOM','CABIN / WEEKEND','RAIL / ROUTE','SLOW STAY','COAST / TIDE','LODGE / TRAIL','MOTEL / CHECK IN','ALPINE / RAIL','LOCAL / JOURNAL'];
+  const folioKinds = ['IDENTITY / CASE','PRODUCT / CASE','STUDIO / INDEX','PHOTO / SERIES','RADIO / TRACKS','ILLUSTRATION / SET','COLLECTION / SEARCH','TYPE / SPECIMEN','BOTANICAL / FIELD','JOURNAL / READ'];
+  const dayEvents = [['16','17','18'],['5:30','7:00','8:30'],['10:00','12:30','3:00'],['11:00','1:20','3:40'],['12:00','2:15','5:30'],['9:30','1:00','4:15'],['6:00','7:40','8:30'],['6:15','7:30','9:00'],['5:30','7:15','9:10'],['9:00','10:30','12:00']];
+  function thumb(item) {
+    const i=item.variation, title=item.name;
+    if(item.kind==='shop'){const x=commerce[i];return `<div class="concept-thumb ct-shop shop-${i}"><header><b>${title}</b><span>SHOP / BAG 0</span></header><div class="shop-object object-${i}" aria-hidden="true">${x[0]}</div><div class="shop-label"><small>${x[2]}</small><strong>${x[1]}</strong><b>${item.items[0].detail}</b></div><i class="thumb-stamp">${String(i+1).padStart(2,'0')}</i></div>`;}
+    if(item.kind==='saas'){const x=saas[i];return `<div class="concept-thumb ct-saas saas-${i}"><aside><b>${title.slice(0,1)}</b><small>⌂<br>▤<br>◷<br>◎</small></aside><section><header><b>${x[0]}</b><span>${title}</span></header>${i===0?`<div class="kanban">${x.slice(1).map((v,n)=>`<div><small>${v}</small><b>${['2 cards','4 cards','1 card'][n]}</b><i></i><i></i></div>`).join('')}</div>`:i===1?`<div class="week-grid">${x.slice(1).map((v,n)=>`<b>${v}<i>${n===1?'Focus block':'Task'}</i></b>`).join('')}</div>`:`<div class="saas-rows">${x.slice(1).map((v,n)=>`<p><i>${String(n+1).padStart(2,'0')}</i><b>${v}</b><span>${['Today','In progress','Next'][n]}</span></p>`).join('')}</div>`}</section></div>`;}
+    if(item.kind==='event'){return `<div class="concept-thumb ct-event event-${i}"><div class="event-art"><span>${eventKinds[i]}</span><strong>${title}</strong><small>${item.eventDate||item.items[0].detail}</small><i>${['✳','◉','↗','▧','☼','✦','◒','✷','♫','◎'][i]}</i></div><div class="event-mini-schedule">${dayEvents[i].map((v,n)=>`<b><small>${v}</small>${item.items[n].title}</b>`).join('')}</div></div>`;}
+    if(item.kind==='food'){return `<div class="concept-thumb ct-food food-${i}"><header><b>${title}</b><small>${foodKinds[i]}</small></header>${i===3||i===6?`<div class="recipe-thumb"><b>${item.items[0].title}</b><span>PREP / ${item.items[0].detail}</span><i>01 &nbsp; lemon<br>02 &nbsp; herbs<br>03 &nbsp; rice</i></div>`:`<div class="food-dish dish-${i}" aria-hidden="true"><span>${['◉','●','✿','◒','◌','◉','◍','●','◎','◉'][i]}</span></div><ol>${item.items.map((x,n)=>`<li><b>${x.title}</b><small>${x.detail}</small></li>`).join('')}</ol>`}<footer>MENU &nbsp; · &nbsp; ORDER / 0</footer></div>`;}
+    if(item.kind==='travel'){return `<div class="concept-thumb ct-travel travel-${i}"><header><b>${title}</b><small>${travelKinds[i]}</small></header>${i===0?`<div class="hotel-thumb"><div class="hotel-bed"><i></i></div><b>HARBOR KING</b><span>ARRIVE [  ] &nbsp; LEAVE [  ]</span><button>CHECK ROOMS</button></div>`:i===1?`<div class="host-thumb"><span class="host-initial">A</span><b>Meet Ada</b><small>THE GUEST ROOM</small><p>Tea on. Garden open.<br>Ask about a stay ↗</p></div>`:i===2?`<div class="cabin-thumb">CABIN 08<br><i>▱</i><small>2 NIGHTS / AVAILABLE</small></div>`:i===3||i===8?`<div class="rail-thumb">${i===3?'COAST LINE':'ALPINE LOCAL'}<b>◉━━━━◉━━━━◉</b><small>09:12 &nbsp; 11:40 &nbsp; 14:05</small></div>`:`<div class="map-thumb"><i>◉ ━━━ ◉ ━━━ ◉</i><b>${['','','','', 'SLOW TOWN','TIDE WALK','','DINER STOP','','LOCAL NOTES'][i]}</b><small>STAY / WANDER / ARRIVE</small></div>`}</div>`;}
+    if(item.kind==='portfolio'){return `<div class="concept-thumb ct-folio folio-${i}"><header><b>${title}</b><small>${folioKinds[i]}</small></header>${i===4?`<div class="radio-thumb"><b>ON AIR</b><strong>Slow Motion City</strong><i>▂ ▅ ▇ ▄ ▆ ▂</i><small>LOW TIDE ENSEMBLE · SAVE ♡</small></div>`:i===6?`<div class="collection-thumb"><b>COLLECTION / 01—06</b>${['◍','✦','⌁','◎'].map(x=>`<i>${x}</i>`).join('')}<small>SEARCH · FILTER · OPEN</small></div>`:i===9?`<div class="reader-thumb"><small>8 MIN READ</small><b>On keeping<br>a little wonder.</b><i>— AFTERWORD JOURNAL</i></div>`:`<div class="folio-art art-${i}"><b>${item.items[i%3].title}</b><small>${item.items[i%3].detail}</small></div><div class="folio-foot">01 &nbsp; 02 &nbsp; 03 &nbsp; SELECTED WORK</div>`}</div>`;}
+    if(item.kind==='education'){return `<div class="concept-thumb ct-learn learn-${i}"><aside>LESSON PATH ${String(i+1).padStart(2,'0')}<b>01<br>02<br>03</b></aside><section><small>${item.items[i%3].detail} / FIELD NOTE</small><h3>${title}</h3><p>${item.goal}</p><div class="lesson-thumb">${['NOTICE','CONNECT','TRY IT'][i%3]} <span>→</span></div></section></div>`;}
+    if(item.kind==='finance'){return `<div class="concept-thumb ct-money money-${i}"><header><b>${title}</b><small>${['MONTHLY PLAN','HOUSEHOLD','SPENDING','SAVINGS','GOAL TRACKER','TIMELINE','RAINY DAY','CASH FLOW','DEPOSITS','HABIT'][i]}</small></header><strong>${['$2,085','$4,120','$186','$40/mo','62%','$6,000','$1,400','+$320','$80/mo','12 days'][i]}</strong><div class="money-graphic graphic-${i}">${i%2?'<i></i><i></i><i></i><i></i>':'<b>NEEDS</b><b>SAVE</b><b>FLEX</b>'}</div><small>${item.goal}</small></div>`;}
+    if(item.kind==='wellness'){return `<div class="concept-thumb ct-well well-${i}"><small>${title} / CHECK IN</small><div class="well-art"><span>${['soft pause','grounding','morning','rest','breathe','quiet hour','today','steady','slow day','kind care'][i]}</span></div><div class="well-choices">${['CALM','TENDER','READY'][i%3]} &nbsp; ◯ &nbsp; ◯</div></div>`;}
+    return `<div class="concept-thumb ct-service service-${i}"><div class="service-map">⌖ &nbsp; NEIGHBORHOOD / ${i+1}</div><header><small>LOCAL HELP / OPEN THIS WEEK</small><b>${title}</b></header>${item.items.map((x,n)=>`<p><i>0${n+1}</i><b>${x.title}</b><small>${x.detail}</small></p>`).join('')}<footer>SEARCH &nbsp; · &nbsp; REQUEST ↗</footer></div>`;
   }
-  filters.innerHTML = categories.map((category) => `<button class="filter-button" type="button" data-filter="${category}" aria-pressed="${category === 'All'}">${category === 'All' ? 'Everything' : category}</button>`).join('');
-  function render() {
-    const query = search.value.trim().toLowerCase();
-    const visible = examples.filter((item) => (active === 'All' || item.category === active) && `${item.name} ${item.category} ${item.audience} ${item.goal} ${item.techniques}`.toLowerCase().includes(query));
-    count.textContent = visible.length;
-    empty.hidden = visible.length !== 0;
-    cards.innerHTML = visible.map((item) => `<article class="design-card"><a class="card-link" href="example.html?id=${item.id}" aria-label="${item.name}. For ${item.audience}. Helps you: ${item.goal}"><div class="preview preview-${item.kind} preview-v${item.variation}" style="--tone:${item.surface};--deep:${item.ink};--accent:${item.accent}">${scene(item)}<span class="preview-index">NO. ${String(item.id).padStart(3,'0')}</span></div><div class="preview-meta"><div><h3>${item.name}</h3><p>${item.category} · ${item.focus}</p></div><span class="card-arrow" aria-hidden="true">↗</span></div><p class="card-purpose"><b>For</b> ${item.audience.split(' — ')[0]}. <b>Helps</b> ${item.goal}</p></a></article>`).join('');
-    cards.querySelectorAll('.preview').forEach((preview) => preview.classList.add('mini-scene-motion'));
-  }
-  filters.addEventListener('click', (event) => { const button = event.target.closest('[data-filter]'); if (!button) return; active = button.dataset.filter; filters.querySelectorAll('button').forEach((item) => item.setAttribute('aria-pressed', String(item === button))); render(); });
-  search.addEventListener('input', render);
-  document.querySelector('#shuffle').addEventListener('click', () => { const item = examples[Math.floor(Math.random() * examples.length)]; window.location.href = `example.html?id=${item.id}`; });
+  filters.innerHTML=categories.map(category=>`<button class="filter-button" type="button" data-filter="${category}" aria-pressed="${category==='All'}">${category==='All'?'Everything':category}</button>`).join('');
+  function render(){const query=search.value.trim().toLowerCase();const visible=examples.filter(item=>(active==='All'||item.category===active)&&`${item.name} ${item.category} ${item.audience} ${item.goal} ${item.techniques}`.toLowerCase().includes(query));count.textContent=visible.length;empty.hidden=visible.length!==0;cards.innerHTML=visible.map(item=>`<article class="design-card"><a class="card-link" href="example.html?id=${item.id}" aria-label="${item.name}. For ${item.audience}. Helps you: ${item.goal}"><div class="preview preview-${item.kind} preview-v${item.variation}" style="--tone:${item.surface};--deep:${item.ink};--accent:${item.accent}">${thumb(item)}<span class="preview-index">NO. ${String(item.id).padStart(3,'0')}</span></div><div class="preview-meta"><div><h3>${item.name}</h3><p>${item.category} · ${item.focus}</p></div><span class="card-arrow" aria-hidden="true">↗</span></div><p class="card-purpose"><b>For</b> ${item.audience.split(' — ')[0]}. <b>Helps</b> ${item.goal}</p></a></article>`).join('');cards.querySelectorAll('.preview').forEach(preview=>preview.classList.add('mini-scene-motion'));}
+  filters.addEventListener('click',event=>{const button=event.target.closest('[data-filter]');if(!button)return;active=button.dataset.filter;filters.querySelectorAll('button').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));render();});
+  search.addEventListener('input',render);
+  document.querySelector('#shuffle').addEventListener('click',()=>{const item=examples[Math.floor(Math.random()*examples.length)];window.location.href=`example.html?id=${item.id}`;});
   render();
 })();
