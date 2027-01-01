@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f3efe7">
+  <meta name="description" content="A living atlas of 100 tiny, themed web design experiments. Free, static, and built to remix.">
+  <title>Playground — A gallery of the web, reimagined</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="gallery.js"></script>
+</head>
+<body class="gallery-page">
+  <a class="skip-link" href="#gallery">Skip to gallery</a>
+  <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">✳</span> playground<span class="brand-dot">.</span></a><nav aria-label="Main navigation"><a href="#gallery">Explore</a><a href="#about">About</a><a class="nav-github" href="https://github.com" target="_blank" rel="noreferrer">Open source ↗</a></nav></header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-stamp" aria-hidden="true"><span>100</span><small>ideas<br>inside</small></div>
+      <p class="eyebrow"><span class="live-dot"></span> AN OPEN COLLECTION OF WEB IDEAS</p>
+      <h1 id="hero-title">The web is<br><span class="hero-serif">your</span> playground<span class="hero-star">✳</span></h1>
+      <p class="hero-copy">A tiny universe of interfaces, moods, and useful little details. Pick a world, poke around, take an idea with you.</p>
+      <a class="hero-cta" href="#gallery">Wander around <span aria-hidden="true">↓</span></a>
+      <div class="hero-scribble" aria-hidden="true">Made to<br>remix <span>↘</span></div>
+      <div class="hero-orbit orbit-one" aria-hidden="true"></div><div class="hero-orbit orbit-two" aria-hidden="true"></div>
+    </section>
+    <section id="gallery" class="gallery-section" aria-labelledby="gallery-title">
+      <div class="section-heading"><div><p class="eyebrow">A FIELD GUIDE TO THE UNEXPECTED</p><h2 id="gallery-title">Find your <em>next thing.</em></h2></div><p class="count-label"><strong id="result-count">100</strong> little worlds</p></div>
+      <div class="toolbar"><label class="search-box"><span aria-hidden="true">⌕</span><span class="sr-only">Search examples</span><input id="search" type="search" placeholder="Search the collection..." autocomplete="off"></label><div id="filters" class="filters" role="group" aria-label="Filter by category"></div><button class="shuffle-button" id="shuffle" type="button">Surprise me <span aria-hidden="true">↗</span></button></div>
+      <div id="cards" class="cards" aria-live="polite"></div><p id="empty-state" class="empty-state" hidden>No worlds found. Try a different search.</p>
+    </section>
+    <section id="about" class="about-section"><div class="about-spark" aria-hidden="true">✳</div><p class="eyebrow">A NOTE FROM THE MAKERS</p><h2>Small ideas.<br><em>Big possibilities.</em></h2><p>Every example is a self-contained little study in color, composition, and interaction. No accounts, no tracking, no data leaving your browser. Just browse, play, and borrow what sparks something.</p><div class="about-footer"><span>100 designs · 8 categories · all yours to remix</span><a href="#gallery">Back to the top ↑</a></div></section>
+  </main>
+  <footer class="site-footer"><a class="brand" href="index.html"><span class="brand-mark">✳</span> playground<span class="brand-dot">.</span></a><span>Made for curious minds, everywhere.</span><a href="#gallery">Keep exploring ↑</a></footer>
+</body>
+</html>
