@@ -8,8 +8,8 @@ A free, static gallery of 100 small websites, organized around ten product famil
 | --- | --- |
 | Commerce | Curated shopping, product detail/stock cues, and a local cart counter |
 | SaaS | Team workspaces, meaningful metric states, task updates, focus mode, and navigation tabs |
-| Events | Poster-led promotion, running order, event details, and RSVP state |
-| Food | Restaurant and recipe editorial, menu details, serving adjustment, and ingredient checks |
+| Events | Poster-led promotion, concept-specific running order, event details, and RSVP state |
+| Food | Concept-specific menu and preparation notes, dietary filters, sample order state, serving adjustment, and ingredient checks |
 | Travel | Full-service hotel room/date/guest flow; separate host-led guesthouse room, host, local guide, and inquiry flow; itinerary and route studies |
 | Portfolio and culture | Case studies plus separate listening-station/track discovery, collection browsing, and long-form reading variants |
 | Education | Lesson paths, progress state, notes, and knowledge checks |
