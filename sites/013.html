@@ -134,6 +134,19 @@ height:min(63vw,660px);
 opacity:.92;
 filter:drop-shadow(0 30px 40px #160d0877)
 }
+.editorial-hero{position:absolute;
+z-index:-1;
+right:5vw;
+top:15%;
+width:min(43vw,620px);
+aspect-ratio:16/10;
+overflow:hidden;
+border:1px solid #f8e4ca66;
+border-radius:18px;
+box-shadow:0 28px 55px #160d0877;
+transition:transform .55s var(--ease)}
+.editorial-hero img{width:100%;height:100%;object-fit:cover;display:block}
+.editorial-hero:hover{transform:translateY(-5px)}
 .hero-copy{
 color:#fff7ec;
 max-width:640px
@@ -808,6 +821,9 @@ width:64px
 align-items:start;
 flex-direction:column
 }
+.editorial-hero{top:auto;bottom:52px;right:5vw;width:90vw;border-radius:14px}
+.hero-copy{align-self:flex-start;margin-top:30px}
+.oven-art{display:none}
 
 }
 
@@ -908,6 +924,9 @@ transition-duration:.01ms!important
     </div>
 </section>
 <section class="hero" aria-labelledby="hero-title">
+      <figure class="editorial-hero">
+        <img src="../assets/photos/013-hero.jpg" alt="Macro view of an artisan sourdough bread crumb in warm bakery lighting" loading="eager" decoding="async">
+      </figure>
       <svg class="oven-art" viewBox="0 0 700 700" role="img" aria-label="A glowing brick oven with two loaves">
 <defs>
 <radialGradient id="fire">
