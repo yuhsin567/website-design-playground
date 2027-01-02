@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Luma Dental · care made clear</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --surface: #eaf1f6;
+        --ink: #132232;
+        --muted: #536a7e;
+        --accent: #0f8b8d;
+        --line: #d3e0e8;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          15px Inter,
+          sans-serif;
+      }
+      a {
+        color: inherit;
+      }
+      header {
+        height: 64px;
+        padding: 0 5vw;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--line);
+      }
+      .brand {
+        font: 600 18px "Plus Jakarta Sans";
+        letter-spacing: -0.04em;
+      }
+      .main {
+        padding: 30px 5vw 65px;
+      }
+      .heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        margin-bottom: 20px;
+      }
+      .heading h1 {
+        font: 600 clamp(30px, 4vw, 48px)/1.05 "Plus Jakarta Sans";
+        letter-spacing: -0.05em;
+        margin: 0;
+        max-width: 600px;
+      }
+      .heading p {
+        color: var(--muted);
+        max-width: 240px;
+        line-height: 1.5;
+      }
+      .caregrid {
+        display: grid;
+        grid-template-columns: 1fr 350px;
+        gap: 18px;
+      }
+      .mouth {
+        min-height: 375px;
+        background: linear-gradient(145deg, #eaf4f6, #d8e9ee);
+        border: 1px solid var(--line);
+        display: grid;
+        place-items: center;
+        position: relative;
+      }
+      .mouth svg {
+        width: min(92%, 560px);
+        height: auto;
+      }
+      .tooth {
+        fill: #fff;
+        stroke: #78949f;
+        stroke-width: 2;
+        cursor: pointer;
+        transition: fill 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .tooth:hover,
+      .tooth:focus {
+        fill: #bde7e5;
+        outline: none;
+      }
+      .tooth.selected {
+        fill: #74c9c5;
+      }
+      .mouthnote {
+        position: absolute;
+        bottom: 15px;
+        left: 18px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .panel {
+        padding: 21px;
+        background: white;
+        border: 1px solid var(--line);
+      }
+      .panel h2 {
+        font: 600 22px "Plus Jakarta Sans";
+        letter-spacing: -0.04em;
+        margin: 0 0 16px;
+      }
+      .procedures {
+        display: grid;
+        gap: 8px;
+      }
+      .procedure {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        text-align: left;
+        background: white;
+        border: 1px solid var(--line);
+        padding: 11px;
+        font: inherit;
+        cursor: pointer;
+      }
+      .procedure[aria-pressed="true"] {
+        border-color: var(--accent);
+        background: #effafa;
+      }
+      .procedure strong {
+        font-variant-numeric: tabular-nums;
+      }
+      .coverage {
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+      }
+      .coverage label {
+        display: flex;
+        gap: 9px;
+        align-items: center;
+      }
+      .coverage select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid var(--line);
+        margin-top: 9px;
+        background: white;
+      }
+      .estimate {
+        display: flex;
+        justify-content: space-between;
+        padding-top: 15px;
+        margin-top: 15px;
+        border-top: 1px solid var(--line);
+        font-size: 14px;
+      }
+      .estimate strong {
+        font-size: 25px;
+        font-variant-numeric: tabular-nums;
+      }
+      .book {
+        width: 100%;
+        padding: 13px;
+        border: 0;
+        background: var(--accent);
+        color: white;
+        font-weight: 600;
+        margin-top: 16px;
+      }
+      .details {
+        padding: 48px 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 55px;
+      }
+      .details h2 {
+        font: 600 34px "Plus Jakarta Sans";
+        letter-spacing: -0.05em;
+        margin: 0 0 13px;
+      }
+      .details p {
+        color: var(--muted);
+        line-height: 1.7;
+      }
+      .hours {
+        border-top: 1px solid var(--line);
+        padding-top: 15px;
+      }
+      .hours div {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 14px;
+      }
+      .drawer {
+        position: fixed;
+        inset: 0;
+        background: #0b1a2990;
+        display: none;
+        justify-content: flex-end;
+        z-index: 4;
+      }
+      .drawer.open {
+        display: flex;
+      }
+      .sheet {
+        background: var(--bg);
+        width: min(430px, 100%);
+        height: 100%;
+        padding: 28px;
+        box-shadow: -12px 0 40px #0002;
+      }
+      .sheet button.close {
+        float: right;
+        background: none;
+        border: 0;
+        font-size: 24px;
+      }
+      .sheet h2 {
+        font: 600 30px "Plus Jakarta Sans";
+        letter-spacing: -0.05em;
+      }
+      .slots {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .slots button {
+        padding: 11px;
+        background: white;
+        border: 1px solid var(--line);
+      }
+      .slots button[aria-pressed="true"] {
+        border-color: var(--accent);
+        background: #e7f6f5;
+      }
+      .booking-summary {
+        margin-top: 20px;
+        padding: 16px;
+        background: var(--surface);
+        line-height: 1.7;
+      }
+      details {
+        padding: 20px 0;
+        border-top: 1px solid var(--line);
+      }
+      summary {
+        cursor: pointer;
+      }
+      footer {
+        padding: 18px 5vw;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 13px;
+      }
+      @media (max-width: 760px) {
+        .heading {
+          display: block;
+        }
+        .heading p {
+          margin-bottom: 0;
+        }
+        .caregrid {
+          grid-template-columns: 1fr;
+        }
+        .mouth {
+          min-height: 300px;
+        }
+        .details {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *:before,
+        *:after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="../index.html">Luma Dental</a><span>Neighborhood care, clearly explained</span
+      ><a href="../index.html">← Playground</a>
+    </header>
+    <main class="main">
+      <div class="heading">
+        <h1>A calmer visit starts with a clear plan.</h1>
+        <p>Choose an area to explore care and typical fees.</p>
+      </div>
+      <div class="caregrid">
+        <section class="mouth">
+          <svg viewBox="0 0 600 360" role="img" aria-label="Selectable tooth care diagram">
+            <path
+              d="M90 178Q300 36 510 178Q300 326 90 178Z"
+              fill="#b8667270"
+              stroke="#9a5965"
+              stroke-width="4"
+            />
+            <path
+              d="M120 182Q300 91 480 182Q300 264 120 182Z"
+              fill="#f8dede"
+              stroke="#ad7780"
+              stroke-width="2"
+            />
+            <g id="teeth">
+              <path
+                class="tooth"
+                tabindex="0"
+                data-zone="Upper left molar"
+                d="M165 146q22-25 45 0l-5 41q-5 24-18 5-14 20-19-5z"
+              />
+              <path
+                class="tooth"
+                tabindex="0"
+                data-zone="Upper premolar"
+                d="M218 126q20-19 37 0l-3 51q-8 20-16 3-12 15-16-4z"
+              />
+              <path
+                class="tooth"
+                tabindex="0"
+                data-zone="Upper canine"
+                d="M260 119q18-18 35 0l-4 59q-7 24-15 0-13 17-15-4z"
+              />
+              <path
+                class="tooth"
+                tabindex="0"
+                data-zone="Front tooth"
+                d="M299 115q17-15 32 0v60q-7 17-16 0-9 16-16 0z"
+              />
+              <path
+                class="tooth"
+                tabindex="0"
+                data-zone="Front tooth"
+                d="M337 119q18-18 35 0l-4 59q-7 24-15 0-13 17-15-4z"
+              />
+              <path
+                class="tooth"
+                tabindex="0"
+                data-zone="Upper premolar"
+                d="M379 126q20-19 37 0l-3 51q-8 20-16 3-12 15-16-4z"
+              />
+              <path
+                class="tooth"
+                tabindex="0"
+                data-zone="Upper right molar"
+                d="M430 146q22-25 45 0l-5 41q-5 24-18 5-14 20-19-5z"
+              />
+              <path
+                class="tooth"
+                tabindex="0"
+                data-zone="Lower molar"
+                d="M165 199q22 25 45 0l-5-31q-5-18-18-4-14-18-19 4z"
+              />
+              <path
+                class="tooth"
+                tabindex="0"
+                data-zone="Lower premolar"
+                d="M220 216q19 22 37 0l-3-40q-8-16-16-3-12-15-16 4z"
+              />
+              <path
+                class="tooth"
+                tabindex="0"
+                data-zone="Lower canine"
+                d="M261 221q18 20 35 0l-4-45q-7-19-15 0-13-16-15 4z"
+              />
+              <path
+                class="tooth"
+                tabindex="0"
+                data-zone="Lower front tooth"
+                d="M299 222q17 18 32 0v-44q-7-13-16 0-9-12-16 0z"
+              />
+              <path
+                class="tooth"
+                tabindex="0"
+                data-zone="Lower canine"
+                d="M337 221q18 20 35 0l-4-45q-7-19-15 0-13-16-15 4z"
+              />
+              <path
+                class="tooth"
+                tabindex="0"
+                data-zone="Lower premolar"
+                d="M379 216q19 22 37 0l-3-40q-8-16-16-3-12-15-16 4z"
+              />
+              <path
+                class="tooth"
+                tabindex="0"
+                data-zone="Lower molar"
+                d="M430 199q22 25 45 0l-5-31q-5-18-18-4-14-18-19 4z"
+              />
+            </g></svg
+          ><span class="mouthnote" id="zone" aria-live="polite"
+            >Select a tooth · front teeth checkup $85</span
+          >
+        </section>
+        <aside class="panel">
+          <h2>Transparent estimate</h2>
+          <div class="procedures">
+            <button class="procedure" data-name="Preventive exam" data-price="85" aria-pressed="true">
+              <span>Preventive exam</span><strong>$85</strong></button
+            ><button class="procedure" data-name="Cleaning" data-price="120">
+              <span>Cleaning</span><strong>$120</strong></button
+            ><button class="procedure" data-name="Whitening consult" data-price="60">
+              <span>Whitening consult</span><strong>$60</strong></button
+            ><button class="procedure" data-name="Small filling" data-price="190">
+              <span>Small filling</span><strong>$190</strong>
+            </button>
+          </div>
+          <div class="coverage">
+            <label><input id="insurance" type="checkbox" /> Apply estimated insurance</label
+            ><select id="plan">
+              <option value=".7">Preventive plan · covers 70%</option>
+              <option value=".5">Standard plan · covers 50%</option>
+              <option value=".35">Basic plan · covers 35%</option>
+            </select>
+          </div>
+          <div class="estimate"><span>Estimated out of pocket</span><strong id="estimate">$26</strong></div>
+          <button class="book" id="open">Find a visit time</button>
+          <p id="coverageNote" style="font-size: 12px; color: var(--muted)">
+            Final coverage depends on your plan.
+          </p>
+        </aside>
+      </div>
+      <section class="details">
+        <div>
+          <h2>Thoughtful care,<br />without the guessing.</h2>
+          <p>
+            We explain what we see, show you the options, and agree on a plan together. No rushed appointments
+            and no surprise line items.
+          </p>
+          <p>
+            Our care team works with you at your pace. Tell us what helps you feel at ease and we will make
+            room for it.
+          </p>
+        </div>
+        <div class="hours">
+          <h2>Visit the studio</h2>
+          <div><span>Monday to Thursday</span><span>8:00 to 18:00</span></div>
+          <div><span>Friday</span><span>8:00 to 15:00</span></div>
+          <div><span>Saturday</span><span>By appointment</span></div>
+          <div><span>Sunday</span><span>Closed</span></div>
+        </div>
+      </section>
+      <details>
+        <summary>Craft notes</summary>
+        <p>
+          Selectable tooth map, insurance-adjusted care estimate, and a time-slot booking drawer with visit
+          summary.
+        </p>
+      </details>
+    </main>
+    <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="bookTitle">
+      <section class="sheet">
+        <button class="close" id="close" aria-label="Close booking panel">×</button>
+        <h2 id="bookTitle">Choose a time.</h2>
+        <p>Preventive exam · 45 minutes</p>
+        <div class="slots">
+          <button>Tue · 09:30</button><button>Tue · 14:15</button><button>Wed · 10:45</button
+          ><button>Thu · 16:00</button>
+        </div>
+        <div class="booking-summary" id="bookingSummary">Select a time to see your visit details.</div>
+        <button class="book" id="confirm">Request this visit</button>
+        <p id="bookResult" aria-live="polite"></p>
+      </section>
+    </div>
+    <footer>Luma Dental · Care you can understand</footer>
+    <script>
+      let chosen = 85,
+        zoneName = "Front teeth";
+      function estimation() {
+        let cover = document.querySelector("#insurance").checked ? +document.querySelector("#plan").value : 0;
+        document.querySelector("#estimate").textContent = "$" + Math.round(chosen * (1 - cover));
+        document.querySelector("#coverageNote").textContent = cover
+          ? `${Math.round(cover * 100)}% estimated plan contribution. Final coverage depends on your plan.`
+          : "Final coverage depends on your plan.";
+      }
+      document.querySelectorAll(".procedure").forEach(
+        (b) =>
+          (b.onclick = () => {
+            document.querySelectorAll(".procedure").forEach((x) => x.setAttribute("aria-pressed", x === b));
+            chosen = +b.dataset.price;
+            document.querySelector("#zone").textContent = `${zoneName} · ${b.dataset.name} $${chosen}`;
+            estimation();
+          }),
+      );
+      document.querySelector("#insurance").onchange = estimation;
+      document.querySelector("#plan").onchange = estimation;
+      document.querySelectorAll(".tooth").forEach((t) => {
+        let pick = () => {
+          document.querySelectorAll(".tooth").forEach((x) => x.classList.remove("selected"));
+          t.classList.add("selected");
+          zoneName = t.dataset.zone;
+          document.querySelector("#zone").textContent =
+            `${zoneName} · ${document.querySelector(".procedure[aria-pressed=true]").dataset.name} $${chosen}`;
+        };
+        t.onclick = pick;
+        t.onkeydown = (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            pick();
+          }
+        };
+      });
+      const drawer = document.querySelector("#drawer");
+      document.querySelector("#open").onclick = () => drawer.classList.add("open");
+      document.querySelector("#close").onclick = () => drawer.classList.remove("open");
+      drawer.onclick = (e) => {
+        if (e.target === drawer) drawer.classList.remove("open");
+      };
+      document.querySelectorAll(".slots button").forEach(
+        (b) =>
+          (b.onclick = () => {
+            document
+              .querySelectorAll(".slots button")
+              .forEach((x) => x.setAttribute("aria-pressed", x === b));
+            document.querySelector("#bookingSummary").textContent =
+              `${b.textContent} · ${document.querySelector(".procedure[aria-pressed=true]").dataset.name} · estimated $${document.querySelector("#estimate").textContent.slice(1)}`;
+          }),
+      );
+      document.querySelector("#confirm").onclick = () =>
+        (document.querySelector("#bookResult").textContent =
+          "Visit request prepared. Our coordinator will confirm your time.");
+    </script>
+  </body>
+</html>

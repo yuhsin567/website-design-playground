@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Origami Paper Co. · fold your own light</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #fcfcfa;
+        --surface: #f0efe9;
+        --ink: #1b1b1b;
+        --muted: #63635e;
+        --accent: #e03e2d;
+        --paper: #f4eddf;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          15px "DM Sans",
+          sans-serif;
+      }
+      a {
+        color: inherit;
+      }
+      header {
+        height: 62px;
+        padding: 0 5vw;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid #deddd6;
+      }
+      .logo {
+        font:
+          500 18px "Shippori Mincho",
+          serif;
+      }
+      main {
+        padding: 26px 5vw 64px;
+      }
+      .title {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+      }
+      .title h1 {
+        font:
+          500 clamp(32px, 5vw, 60px)/1 "Shippori Mincho",
+          serif;
+        letter-spacing: -0.035em;
+        margin: 0;
+      }
+      .title p {
+        color: var(--muted);
+        margin: 0;
+      }
+      .foldstage {
+        height: 350px;
+        background: #eeece5;
+        display: grid;
+        place-items: center;
+        perspective: 1100px;
+        margin: 22px 0;
+        overflow: hidden;
+        position: relative;
+      }
+      .foldstage:after {
+        content: "WASHI · KOZO FIBRE · MADE BY HAND";
+        position: absolute;
+        bottom: 17px;
+        letter-spacing: 0.2em;
+        font-size: 11px;
+        color: #76746b;
+      }
+      .origami {
+        width: 190px;
+        height: 190px;
+        position: relative;
+        transform-style: preserve-3d;
+        transform: rotateX(54deg) rotateZ(-25deg);
+        transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .face {
+        position: absolute;
+        inset: 0;
+        background: var(--paper);
+        border: 1px solid #d1c8b6;
+        clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+        box-shadow: 0 16px 20px #4a42321f;
+      }
+      .face.a {
+        transform: translateZ(28px);
+        background: linear-gradient(135deg, #fff9ed, #ded4c0);
+      }
+      .face.b {
+        transform: rotateY(90deg) translateZ(28px);
+        background: #e8dfce;
+      }
+      .face.c {
+        transform: rotateX(90deg) translateZ(28px);
+        background: #d8cbb5;
+      }
+      .face.d {
+        transform: rotateY(-90deg) translateZ(28px);
+        background: #f8f3e8;
+      }
+      .crease {
+        position: absolute;
+        width: 1px;
+        height: 160%;
+        background: #998d78;
+        left: 50%;
+        top: -30%;
+        transform: rotate(45deg);
+        z-index: 5;
+      }
+      .folded {
+        position: absolute;
+        top: 18%;
+        left: 18%;
+        width: 64%;
+        height: 64%;
+        background: var(--accent);
+        clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+        opacity: 0.82;
+        transform: translateZ(40px);
+        transition: clip-path 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .tools {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+      .tool {
+        border-top: 2px solid var(--ink);
+        padding-top: 15px;
+      }
+      .tool h2 {
+        font:
+          500 21px "Shippori Mincho",
+          serif;
+        margin: 0 0 12px;
+      }
+      .tool p {
+        color: var(--muted);
+        line-height: 1.5;
+        font-size: 14px;
+      }
+      .tool input[type="range"] {
+        width: 100%;
+        accent-color: var(--accent);
+      }
+      .tool select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #b9b7af;
+        background: white;
+      }
+      .inktest {
+        height: 75px;
+        background: #faf4e8;
+        border: 1px solid #ded8ca;
+        margin-top: 13px;
+        display: grid;
+        place-items: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .inktest span {
+        font: 500 25px "Shippori Mincho";
+        color: #29241e;
+      }
+      .inktest i {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse at center, #3332, transparent 60%);
+        opacity: 0.4;
+        pointer-events: none;
+      }
+      .bundle {
+        padding: 40px 0;
+        margin-top: 42px;
+        border-top: 1px solid #d8d7cf;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+      .bundle h2 {
+        font: 500 38px/1 "Shippori Mincho";
+        margin: 0;
+      }
+      .bundle p {
+        max-width: 450px;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+      .swatches {
+        display: flex;
+        gap: 10px;
+        margin: 14px 0;
+      }
+      .swatches button {
+        width: 37px;
+        height: 37px;
+        border: 1px solid #9f9c92;
+        border-radius: 50%;
+        background: #e03e2d;
+      }
+      .swatches button:nth-child(2) {
+        background: #3c7383;
+      }
+      .swatches button:nth-child(3) {
+        background: #d3ae45;
+      }
+      .swatches button:nth-child(4) {
+        background: #5a6750;
+      }
+      .swatches button[aria-pressed="true"] {
+        outline: 2px solid var(--ink);
+        outline-offset: 3px;
+      }
+      .total {
+        display: flex;
+        justify-content: space-between;
+        padding: 15px 0;
+        border-top: 1px solid #d8d7cf;
+        font-variant-numeric: tabular-nums;
+      }
+      .total strong {
+        font-size: 23px;
+      }
+      .bundle button.add {
+        background: var(--ink);
+        color: white;
+        border: 0;
+        padding: 12px 18px;
+      }
+      .story {
+        background: var(--surface);
+        padding: 25px;
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 25px;
+      }
+      .story h2 {
+        font: 500 25px "Shippori Mincho";
+        margin: 0;
+      }
+      .story p {
+        line-height: 1.7;
+        color: var(--muted);
+        margin: 0;
+      }
+      details {
+        padding: 20px 0;
+      }
+      summary {
+        cursor: pointer;
+      }
+      footer {
+        padding: 18px 5vw;
+        border-top: 1px solid #deddd6;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      @media (max-width: 700px) {
+        .title {
+          display: block;
+        }
+        .title p {
+          margin-top: 9px;
+        }
+        .foldstage {
+          height: 300px;
+        }
+        .tools {
+          grid-template-columns: 1fr;
+        }
+        .bundle,
+        .story {
+          grid-template-columns: 1fr;
+        }
+        .bundle {
+          gap: 20px;
+        }
+        .origami {
+          width: 160px;
+          height: 160px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *:before,
+        *:after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="logo" href="../index.html">Origami Paper Co.</a
+      ><span>Paper for the patient hand</span
+      ><a href="../index.html">← Playground</a>
+    </header>
+    <main>
+      <div class="title">
+        <h1>Fold a little wonder.</h1>
+        <p>Move the angle to change the sculpture.</p>
+      </div>
+      <section class="foldstage">
+        <div class="origami" id="origami">
+          <div class="face a"></div>
+          <div class="face b"></div>
+          <div class="face c"></div>
+          <div class="face d"></div>
+          <div class="crease"></div>
+          <div class="folded" id="flap"></div>
+        </div>
+      </section>
+      <section class="tools">
+        <div class="tool">
+          <h2>Fold angle</h2>
+          <input id="angle" type="range" min="15" max="78" value="54" />
+          <p><span id="angleout">54</span> degrees · mountain fold</p>
+        </div>
+        <div class="tool">
+          <h2>Paper weight</h2>
+          <select id="gsm">
+            <option value="35">35 gsm · delicate</option>
+            <option value="70" selected>70 gsm · versatile</option>
+            <option value="120">120 gsm · keeps its edge</option>
+          </select>
+          <p id="paperfeel">
+            Thin kozo holds a crisp crease and lets light through.
+          </p>
+        </div>
+        <div class="tool">
+          <h2>Ink test</h2>
+          <select id="pen">
+            <option value="0.25">Fine nib · 0.25 mm</option>
+            <option value="0.5">Medium nib · 0.5 mm</option>
+            <option value="1.0">Broad nib · 1.0 mm</option>
+          </select>
+          <div class="inktest"><span>あ A ink</span><i id="bleed"></i></div>
+        </div>
+      </section>
+      <section class="bundle">
+        <div>
+          <h2>Make it a<br />paper ritual.</h2>
+          <p>
+            Choose a color family, then gather a small stack of sheets and
+            tools. Every pack includes a fold guide illustrated by our studio.
+          </p>
+          <div class="swatches">
+            <button
+              aria-label="Vermilion"
+              aria-pressed="true"
+              data-color="#E03E2D"
+            ></button
+            ><button aria-label="Sea" data-color="#3c7383"></button
+            ><button aria-label="Harvest" data-color="#d3ae45"></button
+            ><button aria-label="Moss" data-color="#5a6750"></button>
+          </div>
+          <div class="total">
+            <span>Bundle of 24 sheets</span><strong id="cost">$18</strong>
+          </div>
+          <button class="add" id="add">Add a bundle</button>
+          <p id="added" aria-live="polite"></p>
+        </div>
+        <div class="story">
+          <h2>Kozo, grown close.</h2>
+          <p>
+            Our washi is made from the inner bark of kozo, lifted into a soft
+            white sheet by skilled hands. Small fibre variations are part of its
+            character, catching light in a way a machine-made page cannot.
+          </p>
+        </div>
+      </section>
+      <details>
+        <summary>Craft notes</summary>
+        <p>
+          The sculpture uses CSS 3D faces controlled by the fold slider. Paper
+          weight and pen width shape the bleed comparison; swatches recolor a
+          stationery set.
+        </p>
+      </details>
+    </main>
+    <footer>Origami Paper Co. · Paper, patiently made</footer>
+    <script>
+      const o = document.querySelector("#origami"),
+        a = document.querySelector("#angle");
+      a.oninput = () => {
+        o.style.transform = `rotateX(${a.value}deg) rotateZ(-25deg)`;
+        document.querySelector("#angleout").textContent = a.value;
+        document.querySelector("#flap").style.clipPath =
+          `polygon(50% 0,100% ${Math.max(25, 100 - a.value)}%,50% 100%,0 50%)`;
+      };
+      const feel = {
+        35: "Thin kozo holds a crisp crease and lets light through.",
+        70: "Balanced weight for folds, notes, and everyday correspondence.",
+        120: "A sturdy sheet with a sculptural edge and a soft tooth.",
+      };
+      document.querySelector("#gsm").onchange = (e) => {
+        document.querySelector("#paperfeel").textContent = feel[e.target.value];
+        document.querySelector("#cost").textContent =
+          "$" + { 35: 14, 70: 18, 120: 24 }[e.target.value];
+      };
+      document.querySelector("#pen").onchange = (e) =>
+        (document.querySelector("#bleed").style.opacity = String(
+          0.12 + +e.target.value * 0.48,
+        ));
+      document.querySelectorAll(".swatches button").forEach(
+        (b) =>
+          (b.onclick = () => {
+            document
+              .querySelectorAll(".swatches button")
+              .forEach((x) => x.setAttribute("aria-pressed", x === b));
+            document.querySelector("#flap").style.background = b.dataset.color;
+          }),
+      );
+      document.querySelector("#add").onclick = () =>
+        (document.querySelector("#added").textContent =
+          "A paper bundle is in your studio basket.");
+    </script>
+  </body>
+</html>

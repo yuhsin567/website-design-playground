@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Kube Modular · a shelf that fits your room</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #eef0f2;
+        --surface: #dfe3e8;
+        --ink: #14181f;
+        --muted: #555f6e;
+        --accent: #2952ff;
+        --wood: #d1b991;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          15px Inter,
+          sans-serif;
+      }
+      header {
+        height: 64px;
+        padding: 0 4vw;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid #c7ccd2;
+      }
+      a {
+        color: inherit;
+      }
+      .logo {
+        font:
+          700 17px "Plus Jakarta Sans",
+          sans-serif;
+        letter-spacing: -0.05em;
+      }
+      main {
+        padding: 24px 4vw 65px;
+      }
+      .head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        margin-bottom: 16px;
+      }
+      .head h1 {
+        font:
+          600 clamp(26px, 3.8vw, 42px)/1 "Plus Jakarta Sans",
+          sans-serif;
+        letter-spacing: -0.05em;
+        margin: 0;
+      }
+      .head p {
+        margin: 0;
+        color: var(--muted);
+      }
+      .workbench {
+        display: grid;
+        grid-template-columns: 1fr 300px;
+        gap: 15px;
+      }
+      .room {
+        min-height: 420px;
+        position: relative;
+        background: linear-gradient(160deg, #e5e2dc, #d1d5d8 48%, #c9cdd1);
+        overflow: hidden;
+        border: 1px solid #bec4cb;
+      }
+      .room:before {
+        content: "";
+        position: absolute;
+        inset: 8% 8% 9%;
+        border: 1px solid #aab1b8;
+        background:
+          linear-gradient(90deg, #ffffff24 1px, transparent 1px) 0 0/44px 44px,
+          linear-gradient(#ffffff24 1px, transparent 1px) 0 0/44px 44px;
+      }
+      .floor {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 25%;
+        background: linear-gradient(175deg, #c4c8cb, #b6bbc0);
+        border-top: 1px solid #9da4ab;
+      }
+      .shelf {
+        position: absolute;
+        left: 15%;
+        bottom: 25%;
+        width: 70%;
+        height: 64%;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: repeat(3, 1fr);
+        gap: 0;
+        filter: drop-shadow(10px 14px 7px #25293229);
+      }
+      .cell {
+        position: relative;
+        border: 5px solid #c9a979;
+        border-top-width: 8px;
+        border-bottom-width: 8px;
+        background: linear-gradient(135deg, #d8c49f, #bea77e);
+        transition: background 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .cell:not(.on) {
+        background: transparent;
+        border-color: transparent;
+      }
+      .cell:after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -6px;
+        height: 8px;
+        background: #9c855e;
+      }
+      .cell button {
+        position: absolute;
+        inset: 0;
+        background: transparent;
+        border: 0;
+        color: transparent;
+      }
+      .cell button:focus-visible {
+        outline: 3px solid var(--accent);
+      }
+      .side {
+        background: white;
+        border: 1px solid #c7ccd2;
+        padding: 19px;
+      }
+      .side h2 {
+        font: 600 20px "Plus Jakarta Sans";
+        letter-spacing: -0.04em;
+        margin: 0 0 14px;
+      }
+      .dimensions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 11px;
+      }
+      .dimensions label {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .dimensions input {
+        display: block;
+        width: 100%;
+        margin-top: 6px;
+        border: 1px solid #aeb5bd;
+        padding: 9px;
+        background: white;
+      }
+      .finishes {
+        display: grid;
+        gap: 8px;
+        margin: 18px 0;
+      }
+      .finishes button {
+        border: 1px solid #c4cad1;
+        text-align: left;
+        background: white;
+        padding: 11px;
+      }
+      .finishes button[aria-pressed="true"] {
+        outline: 2px solid var(--accent);
+        outline-offset: -2px;
+      }
+      .swatch {
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        vertical-align: middle;
+        margin-right: 9px;
+        background: #d1b991;
+      }
+      .swatch.oak {
+        background: #76513a;
+      }
+      .swatch.blue {
+        background: #2952ff;
+      }
+      .price {
+        border-top: 1px solid #dce0e4;
+        margin-top: 17px;
+        padding-top: 15px;
+        display: flex;
+        justify-content: space-between;
+        font-variant-numeric: tabular-nums;
+      }
+      .price strong {
+        font-size: 23px;
+      }
+      .action {
+        width: 100%;
+        padding: 13px;
+        background: var(--accent);
+        border: 0;
+        color: #fff;
+        margin-top: 15px;
+        font-weight: 600;
+      }
+      .hint {
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+      .manifesto {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        padding: 58px 2vw;
+        border-bottom: 1px solid #c7ccd2;
+      }
+      .manifesto h2 {
+        font: 600 clamp(30px, 4vw, 54px)/1 "Plus Jakarta Sans";
+        letter-spacing: -0.055em;
+        margin: 0;
+      }
+      .manifesto p {
+        color: var(--muted);
+        line-height: 1.7;
+        max-width: 480px;
+      }
+      .modules {
+        display: flex;
+        gap: 10px;
+        margin-top: 13px;
+      }
+      .modules button {
+        background: transparent;
+        border: 1px solid #c5cbd2;
+        padding: 9px 11px;
+      }
+      .modules button:hover {
+        border-color: var(--accent);
+      }
+      details {
+        margin-top: 28px;
+      }
+      summary {
+        cursor: pointer;
+      }
+      footer {
+        padding: 18px 4vw;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      @media (max-width: 760px) {
+        .workbench {
+          grid-template-columns: 1fr;
+        }
+        .room {
+          min-height: 330px;
+        }
+        .side {
+          order: 2;
+        }
+        .head {
+          display: block;
+        }
+        .head p {
+          margin-top: 8px;
+        }
+        .manifesto {
+          grid-template-columns: 1fr;
+          padding: 42px 0;
+        }
+        .shelf {
+          left: 9%;
+          width: 82%;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *:before,
+        *:after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="logo" href="../index.html">Kube Modular</a
+      ><span>Objects for considered rooms</span
+      ><a href="../index.html">← Playground</a>
+    </header>
+    <main>
+      <div class="head">
+        <h1>Build the wall you need.</h1>
+        <p>Click any bay to add or remove a shelf.</p>
+      </div>
+      <div class="workbench">
+        <section class="room" aria-label="Interactive shelf room preview">
+          <div class="floor"></div>
+          <div class="shelf" id="shelf"></div>
+        </section>
+        <aside class="side">
+          <h2>Room dimensions</h2>
+          <div class="dimensions">
+            <label
+              >Wall width (cm)<input
+                id="width"
+                type="number"
+                min="80"
+                max="360"
+                value="240" /></label
+            ><label
+              >Wall height (cm)<input
+                id="height"
+                type="number"
+                min="100"
+                max="300"
+                value="210"
+            /></label>
+          </div>
+          <h2 style="margin-top: 20px">Material finish</h2>
+          <div class="finishes">
+            <button aria-pressed="true" data-finish="birch">
+              <span class="swatch"></span>Natural birch</button
+            ><button data-finish="oak">
+              <span class="swatch oak"></span>Smoked oak</button
+            ><button data-finish="blue">
+              <span class="swatch blue"></span>Cobalt steel
+            </button>
+          </div>
+          <div class="price">
+            <span>Made for your wall</span><strong id="cost">$1,480</strong>
+          </div>
+          <p class="hint" id="dimensionsText">240 × 210 cm · 8 bays</p>
+          <button class="action" id="save">Keep this configuration</button>
+          <p class="hint" id="confirm" aria-live="polite"></p>
+        </aside>
+      </div>
+      <section class="manifesto">
+        <h2>One quiet system.<br />Room for everything.</h2>
+        <div>
+          <p>
+            Each bay is built to the same simple geometry. Arrange open shelves,
+            closed boxes, or a generous blank space for the objects you want to
+            see. The preview changes as you compose.
+          </p>
+          <p>
+            Made in certified birch, richly toned oak, or powder-coated steel.
+            Every finish is durable, repairable, and designed to age with the
+            room.
+          </p>
+          <div class="modules">
+            <button data-add="0">Open bay</button
+            ><button data-add="1">Book bay</button
+            ><button data-add="2">Tall bay</button>
+          </div>
+        </div>
+      </section>
+      <details>
+        <summary>Craft notes</summary>
+        <p>
+          This shelf is a live room configurator: bay toggles, room dimensions,
+          finish material, and price all update in place.
+        </p>
+      </details>
+    </main>
+    <footer>Kube Modular · Make room for a little more</footer>
+    <script>
+      const grid = document.querySelector("#shelf");
+      let state = Array(12).fill(true),
+        finish = "birch";
+      function draw() {
+        grid.innerHTML = state
+          .map(
+            (v, i) =>
+              `<div class="cell ${v ? "on" : ""}" data-index="${i}"><button aria-label="${v ? "Remove" : "Add"} shelf bay ${i + 1}" aria-pressed="${v}"></button></div>`,
+          )
+          .join("");
+        grid.querySelectorAll("button").forEach(
+          (b) =>
+            (b.onclick = () => {
+              let i = +b.parentElement.dataset.index;
+              state[i] = !state[i];
+              draw();
+              price();
+            }),
+        );
+      }
+      function price() {
+        let bays = state.filter(Boolean).length,
+          w = Math.max(80, +document.querySelector("#width").value || 80),
+          h = Math.max(100, +document.querySelector("#height").value || 100),
+          factor = { birch: 1, oak: 1.24, blue: 1.13 }[finish],
+          c = Math.round(
+            (320 + bays * 145 + (w - 80) * 1.4 + (h - 100) * 0.7) * factor,
+          );
+        document.querySelector("#cost").textContent = "$" + c.toLocaleString();
+        document.querySelector("#dimensionsText").textContent =
+          `${w} × ${h} cm · ${bays} bays · ${finish === "blue" ? "powder-coated steel" : finish}`;
+        grid.style.width = Math.min(80, 45 + w / 12) + "%";
+        grid.style.height = Math.min(70, 44 + h / 10) + "%";
+        grid
+          .querySelectorAll(".cell.on")
+          .forEach(
+            (x) =>
+              (x.style.background = {
+                birch: "linear-gradient(135deg,#d8c49f,#bea77e)",
+                oak: "linear-gradient(135deg,#8c6549,#543824)",
+                blue: "linear-gradient(135deg,#5574ff,#1e3bd2)",
+              }[finish]),
+          );
+      }
+      draw();
+      document.querySelectorAll(".finishes button").forEach(
+        (b) =>
+          (b.onclick = () => {
+            finish = b.dataset.finish;
+            document
+              .querySelectorAll(".finishes button")
+              .forEach((x) => x.setAttribute("aria-pressed", x === b));
+            price();
+          }),
+      );
+      ["width", "height"].forEach(
+        (id) => (document.querySelector("#" + id).oninput = price),
+      );
+      document.querySelectorAll(".modules button").forEach(
+        (b, i) =>
+          (b.onclick = () => {
+            let j = state.indexOf(false);
+            if (j < 0) j = state.length - 1;
+            state[j] = true;
+            draw();
+            price();
+          }),
+      );
+      document.querySelector("#save").onclick = () =>
+        (document.querySelector("#confirm").textContent =
+          "Configuration saved for this visit.");
+      price();
+    </script>
+  </body>
+</html>

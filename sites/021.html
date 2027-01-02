@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Alpen Express · routes above the ordinary</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f8f9fa;
+        --surface: #e9ecef;
+        --ink: #111418;
+        --muted: #555e68;
+        --accent: #d90429;
+        --line: #cbd0d5;
+        --display: Archivo, Arial, sans-serif;
+        --body: "IBM Plex Sans", Arial, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--body);
+      }
+      a {
+        color: inherit;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      .top {
+        height: 58px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 4vw;
+        font-size: 14px;
+      }
+      .brand {
+        font: 700 16px var(--display);
+        letter-spacing: -0.04em;
+      }
+      .board {
+        padding: 25px 4vw 30px;
+        background: #f0f1f2;
+        border-bottom: 1px solid var(--line);
+      }
+      .board-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        margin-bottom: 16px;
+      }
+      .board h1 {
+        font: 600 clamp(26px, 4vw, 48px)/0.98 var(--display);
+        letter-spacing: -0.045em;
+        margin: 0;
+      }
+      .board small {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .departures {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr 0.8fr 0.8fr;
+        gap: 1px;
+        background: #aeb4ba;
+        border: 1px solid #aeb4ba;
+      }
+      .dep {
+        background: #171a1d;
+        color: #f7f8f9;
+        padding: 15px 17px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        min-height: 70px;
+      }
+      .dep strong {
+        font: 600 22px var(--display);
+        letter-spacing: -0.03em;
+      }
+      .dep span {
+        font-size: 13px;
+        color: #c7cbd0;
+      }
+      .dep i {
+        font-style: normal;
+        color: #ff5269;
+        font-variant-numeric: tabular-nums;
+        font-size: 13px;
+      }
+      .dep .flip {
+        display: inline-block;
+        animation: flap 0.6s ease-out;
+      }
+      @keyframes flap {
+        0% {
+          transform: rotateX(90deg);
+          opacity: 0.4;
+        }
+        100% {
+          transform: none;
+          opacity: 1;
+        }
+      }
+      main {
+        padding: 28px 4vw 70px;
+      }
+      .planner {
+        display: grid;
+        grid-template-columns: minmax(0, 1.65fr) minmax(260px, 0.75fr);
+        gap: 22px;
+      }
+      .map {
+        background: #e5ebee;
+        border: 1px solid var(--line);
+        min-height: 365px;
+        position: relative;
+        overflow: hidden;
+      }
+      .map svg {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        inset: 0;
+      }
+      .map-label {
+        position: absolute;
+        top: 18px;
+        left: 20px;
+        background: var(--bg);
+        padding: 8px 12px;
+        font-size: 13px;
+      }
+      .controls {
+        background: white;
+        border: 1px solid var(--line);
+        padding: 22px;
+      }
+      .controls h2 {
+        font: 600 24px var(--display);
+        letter-spacing: -0.035em;
+        margin: 0 0 20px;
+      }
+      .field {
+        display: grid;
+        gap: 7px;
+        margin: 14px 0;
+      }
+      .field label {
+        font-size: 14px;
+      }
+      .field select,
+      .field input {
+        width: 100%;
+        height: 42px;
+        background: #fff;
+        border: 1px solid #aab0b6;
+        padding: 0 10px;
+        border-radius: 0;
+      }
+      .summary {
+        border-top: 1px solid var(--line);
+        margin-top: 20px;
+        padding-top: 16px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 8px;
+        font-size: 14px;
+      }
+      .summary b {
+        font-variant-numeric: tabular-nums;
+      }
+      .cta {
+        background: var(--accent);
+        border: 0;
+        color: white;
+        padding: 13px 16px;
+        margin-top: 16px;
+        width: 100%;
+        font-weight: 600;
+      }
+      .profile {
+        padding: 46px 0 20px;
+      }
+      .sectionhead {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        margin-bottom: 15px;
+      }
+      .sectionhead h2 {
+        font: 600 clamp(24px, 3vw, 36px) var(--display);
+        letter-spacing: -0.04em;
+        margin: 0;
+      }
+      .sectionhead p {
+        color: var(--muted);
+        margin: 0;
+        font-size: 14px;
+      }
+      .chart {
+        border: 1px solid var(--line);
+        background: #fff;
+        padding: 16px;
+      }
+      .chart svg {
+        width: 100%;
+        height: 190px;
+        display: block;
+      }
+      .scrub {
+        width: 100%;
+        accent-color: var(--accent);
+      }
+      .stations {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+      }
+      .stations button {
+        background: transparent;
+        border: 1px solid var(--line);
+        padding: 8px 11px;
+        font-size: 13px;
+      }
+      .stations button[aria-pressed="true"] {
+        background: var(--ink);
+        color: white;
+      }
+      .below {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        padding: 52px 0;
+        border-top: 1px solid var(--line);
+      }
+      h3 {
+        font: 600 24px var(--display);
+        letter-spacing: -0.03em;
+        margin: 0 0 12px;
+      }
+      p {
+        line-height: 1.6;
+      }
+      .note {
+        max-width: 500px;
+        color: var(--muted);
+      }
+      details {
+        margin-top: 25px;
+        font-size: 14px;
+      }
+      details summary {
+        cursor: pointer;
+        color: var(--ink);
+      }
+      footer {
+        padding: 22px 4vw;
+        border-top: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      @media (max-width: 720px) {
+        .departures {
+          grid-template-columns: 1fr 1fr;
+        }
+        .planner {
+          grid-template-columns: 1fr;
+        }
+        .map {
+          min-height: 270px;
+        }
+        .below {
+          grid-template-columns: 1fr;
+        }
+        .top {
+          padding: 0 5vw;
+        }
+        .board {
+          padding: 22px 5vw;
+        }
+        main {
+          padding: 24px 5vw 55px;
+        }
+        .sectionhead {
+          align-items: start;
+          gap: 10px;
+          flex-direction: column;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="../index.html">Alpen Express</a
+      ><span>Swiss rail, opened up</span
+      ><a href="../index.html">← Playground</a>
+    </header>
+    <section class="board" aria-label="Departures">
+      <div class="board-head">
+        <h1>Choose your<br />mountain line.</h1>
+        <small>Departures from Zürich HB · today</small>
+      </div>
+      <div class="departures">
+        <div class="dep">
+          <strong>08:42 · Bernina</strong><span>Chur · St. Moritz</span
+          ><i class="flip">On time</i>
+        </div>
+        <div class="dep">
+          <strong>09:16 · Glacier</strong><span>Andermatt · Zermatt</span
+          ><i>Platform 7</i>
+        </div>
+        <div class="dep">
+          <strong>09:40 · GoldenPass</strong><span>Interlaken · Montreux</span
+          ><i>On time</i>
+        </div>
+        <div class="dep">
+          <strong>10:05 · Gotthard</strong><span>Lugano direct</span
+          ><i>Platform 4</i>
+        </div>
+      </div>
+    </section>
+    <main>
+      <div class="planner">
+        <section class="map">
+          <span class="map-label"
+            >The high route · 1,204 km of connected rail</span
+          ><svg
+            viewBox="0 0 900 430"
+            role="img"
+            aria-label="Alpine rail route crossing a mountain profile"
+          >
+            <path
+              d="M0 335 76 307 136 326 210 253 255 282 337 139 385 178 456 77 500 124 555 203 611 135 650 183 717 105 766 157 824 94 900 134V430H0Z"
+              fill="#d5e0e4"
+            />
+            <path
+              d="M0 350 100 332 195 278 286 300 365 207 447 230 534 167 624 229 704 162 778 201 900 150"
+              fill="none"
+              stroke="#a9bcc4"
+              stroke-width="2"
+            />
+            <path
+              d="M50 326 C170 310 198 271 276 281 S387 177 469 189 565 221 640 174 759 194 850 117"
+              fill="none"
+              stroke="#D90429"
+              stroke-width="5"
+              stroke-linecap="round"
+            />
+            <g fill="#fff" stroke="#D90429" stroke-width="4">
+              <circle cx="50" cy="326" r="8" />
+              <circle cx="276" cy="281" r="8" />
+              <circle cx="469" cy="189" r="8" />
+              <circle cx="640" cy="174" r="8" />
+              <circle cx="850" cy="117" r="8" />
+            </g>
+            <g fill="#111418" font-family="IBM Plex Sans" font-size="13">
+              <text x="35" y="354">Zürich</text>
+              <text x="255" y="309">Chur</text>
+              <text x="445" y="218">Albula</text>
+              <text x="615" y="202">Tirano</text>
+              <text x="825" y="105">Milano</text>
+            </g>
+          </svg>
+        </section>
+        <aside class="controls">
+          <h2>Build a pass</h2>
+          <div class="field">
+            <label for="from">Start at</label
+            ><select id="from">
+              <option>Zürich</option>
+              <option>Basel</option>
+              <option>Geneva</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="to">End at</label
+            ><select id="to">
+              <option>St. Moritz</option>
+              <option>Zermatt</option>
+              <option>Lugano</option>
+              <option>Montreux</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="stops">Mountain stops</label
+            ><input id="stops" type="range" min="0" max="5" value="2" />
+          </div>
+          <div class="summary">
+            <span>Estimated journey</span><b id="time">5 h 20 min</b
+            ><span>Pass fare</span><b id="fare">CHF 86</b
+            ><span>Scenic sections</span><b id="scenic">2 included</b>
+          </div>
+          <button class="cta" id="reserve">Save this route</button>
+          <p id="saved" aria-live="polite"></p>
+        </aside>
+      </div>
+      <section class="profile">
+        <div class="sectionhead">
+          <h2>From lake to high pass</h2>
+          <p>Drag the marker to read the climb</p>
+        </div>
+        <div class="chart">
+          <svg viewBox="0 0 900 190" aria-label="Interactive elevation profile">
+            <path
+              d="M0 165 L60 154 130 145 190 151 250 121 305 135 370 80 430 98 485 38 545 59 605 91 670 48 735 74 800 28 900 42V190H0Z"
+              fill="#f6d9de"
+            />
+            <path
+              d="M0 165 L60 154 130 145 190 151 250 121 305 135 370 80 430 98 485 38 545 59 605 91 670 48 735 74 800 28 900 42"
+              fill="none"
+              stroke="#D90429"
+              stroke-width="3"
+            />
+            <line
+              id="cursor"
+              x1="300"
+              y1="0"
+              x2="300"
+              y2="180"
+              stroke="#111418"
+              stroke-dasharray="4 5"
+            />
+            <circle id="dot" cx="300" cy="126" r="6" fill="#D90429" /></svg
+          ><input
+            class="scrub"
+            id="scrub"
+            aria-label="Route distance"
+            type="range"
+            min="0"
+            max="100"
+            value="33"
+          />
+          <div class="stations">
+            <button aria-pressed="true" data-name="Zürich lake · 408 m">
+              Zürich</button
+            ><button data-name="Chur valley · 593 m">Chur</button
+            ><button data-name="Albula pass · 1,789 m">Albula</button
+            ><button data-name="Bernina summit · 2,253 m">Bernina</button
+            ><button data-name="Tirano · 429 m">Tirano</button>
+          </div>
+          <p id="elevation" aria-live="polite">Zürich lake · 408 m</p>
+        </div>
+      </section>
+      <section class="below">
+        <div>
+          <h3>One pass, many horizons</h3>
+          <p class="note">
+            Connect the fast lines with the slow ones. Your route can follow the
+            lakes, climb through pine forests, and cross the high passes without
+            changing the way you plan.
+          </p>
+        </div>
+        <div>
+          <h3>Designed around the view</h3>
+          <p class="note">
+            Every stop is editable. Add a night in the valley, skip a transfer,
+            or take the long curve through the mountains. Fares update as your
+            itinerary changes.
+          </p>
+        </div>
+      </section>
+      <details>
+        <summary>Craft notes</summary>
+        <p>
+          Swiss departure board, route elevation scrubber, and stop-aware fare
+          calculator.
+        </p>
+      </details>
+    </main>
+    <footer>
+      <span>Alpen Express · Rail for the long way round</span
+      ><span>Routes shown for planning</span>
+    </footer>
+    <script>
+      const stops = document.querySelector("#stops"),
+        to = document.querySelector("#to");
+      function calculate() {
+        let n = +stops.value,
+          base = to.selectedIndex;
+        document.querySelector("#time").textContent =
+          `${3 + base + n} h ${20 + n * 7} min`;
+        document.querySelector("#fare").textContent =
+          `CHF ${58 + base * 11 + n * 8}`;
+        document.querySelector("#scenic").textContent = `${n} included`;
+      }
+      stops.oninput = calculate;
+      to.onchange = calculate;
+      document.querySelector("#reserve").onclick = () =>
+        (document.querySelector("#saved").textContent =
+          "Route saved to this browser session.");
+      const range = document.querySelector("#scrub"),
+        line = document.querySelector("#cursor"),
+        dot = document.querySelector("#dot"),
+        stations = [...document.querySelectorAll(".stations button")];
+      range.oninput = () => {
+        let x = +range.value * 9;
+        line.setAttribute("x1", x);
+        line.setAttribute("x2", x);
+        dot.setAttribute("cx", x);
+        let i = Math.min(4, Math.floor(+range.value / 20));
+        document.querySelector("#elevation").textContent =
+          stations[i].dataset.name;
+        stations.forEach((b, j) => b.setAttribute("aria-pressed", j === i));
+      };
+      stations.forEach(
+        (b, i) =>
+          (b.onclick = () => {
+            range.value = i * 25;
+            range.dispatchEvent(new Event("input"));
+          }),
+      );
+    </script>
+  </body>
+</html>

@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Tenuta Luce · olive oil under the Sicilian sun</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400,30,1;9..144,500,20,1&family=Work+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f4f1e1;
+        --surface: #e6e0c5;
+        --ink: #1e2216;
+        --muted: #5d634b;
+        --accent: #7a8b1e;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          15px "Work Sans",
+          sans-serif;
+      }
+      a {
+        color: inherit;
+      }
+      header {
+        height: 62px;
+        padding: 0 5vw;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #c9c4aa;
+      }
+      .mark {
+        font:
+          500 19px Fraunces,
+          serif;
+      }
+      .poster {
+        min-height: 580px;
+        position: relative;
+        overflow: hidden;
+        padding: 40px 8vw 30px;
+        background: linear-gradient(120deg, #e9e3c9, #f5f2e5 48%, #dcd8bb);
+      }
+      .poster:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(
+          115deg,
+          transparent 0 34px,
+          #56613a0b 35px 36px
+        );
+      }
+      .olive-branch {
+        position: absolute;
+        right: 6%;
+        top: 6%;
+        width: 44%;
+        height: 90%;
+        opacity: 0.84;
+      }
+      .copy {
+        position: relative;
+        z-index: 1;
+        max-width: 680px;
+      }
+      .copy .place {
+        font-size: 14px;
+        color: var(--muted);
+        margin-bottom: 30px;
+      }
+      .copy h1 {
+        font:
+          400 clamp(58px, 10vw, 132px)/0.8 Fraunces,
+          serif;
+        letter-spacing: -0.06em;
+        margin: 0;
+        max-width: 600px;
+      }
+      .copy p {
+        font:
+          500 19px/1.4 Fraunces,
+          serif;
+        max-width: 370px;
+        margin: 28px 0;
+      }
+      .seal {
+        position: absolute;
+        width: 150px;
+        height: 150px;
+        right: 11%;
+        bottom: 10%;
+        border: 1px solid var(--accent);
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: var(--accent);
+        transform: rotate(-12deg);
+      }
+      .seal svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        animation: turn 18s linear infinite;
+      }
+      @keyframes turn {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .seal span {
+        font: 500 13px "Work Sans";
+        text-align: center;
+        max-width: 80px;
+      }
+      .heroaction {
+        background: var(--accent);
+        border: 0;
+        color: white;
+        padding: 13px 18px;
+      }
+      .harvest {
+        padding: 56px 7vw;
+        display: grid;
+        grid-template-columns: 0.85fr 1.15fr;
+        gap: 8vw;
+        background: #1e2216;
+        color: #f6f2df;
+      }
+      .harvest h2,
+      .buy h2 {
+        font:
+          400 clamp(36px, 5vw, 62px)/0.95 Fraunces,
+          serif;
+        letter-spacing: -0.04em;
+        margin: 0;
+      }
+      .harvest p {
+        color: #c7c9b7;
+        line-height: 1.65;
+      }
+      .year {
+        font-variant-numeric: tabular-nums;
+        font-size: 40px;
+        color: #c9d279;
+      }
+      .chart {
+        margin-top: 28px;
+        position: relative;
+      }
+      .chart svg {
+        width: 100%;
+        height: 210px;
+      }
+      .months {
+        display: flex;
+        justify-content: space-between;
+        color: #c7c9b7;
+        font-size: 12px;
+      }
+      .months input {
+        width: 100%;
+        accent-color: #c9d279;
+      }
+      .taste {
+        min-height: 40px;
+        color: #e1d995;
+      }
+      .buy {
+        padding: 58px 7vw;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7vw;
+      }
+      .buy p {
+        color: var(--muted);
+        line-height: 1.7;
+      }
+      .chooser {
+        padding: 25px;
+        background: var(--surface);
+      }
+      .chooser label {
+        display: block;
+        margin: 14px 0 6px;
+      }
+      .chooser select,
+      .chooser input {
+        width: 100%;
+        padding: 11px;
+        background: var(--bg);
+        border: 1px solid #b8b49e;
+      }
+      .totals {
+        border-top: 1px solid #bbb79f;
+        padding-top: 14px;
+        margin-top: 18px;
+        display: flex;
+        justify-content: space-between;
+      }
+      .totals strong {
+        font-variant-numeric: tabular-nums;
+        font-size: 24px;
+      }
+      .chooser button {
+        margin-top: 16px;
+        padding: 13px;
+        background: var(--accent);
+        border: 0;
+        color: #fff;
+        width: 100%;
+      }
+      .story {
+        padding: 50px 7vw;
+        border-top: 1px solid #c9c4aa;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5vw;
+      }
+      .story h2 {
+        font:
+          400 34px Fraunces,
+          serif;
+        margin: 0;
+      }
+      .story p {
+        line-height: 1.7;
+        color: var(--muted);
+      }
+      details {
+        padding: 22px 7vw;
+      }
+      summary {
+        cursor: pointer;
+      }
+      footer {
+        padding: 18px 5vw;
+        background: var(--surface);
+        font-size: 13px;
+        color: var(--muted);
+      }
+      @media (max-width: 700px) {
+        .poster {
+          min-height: 540px;
+          padding: 34px 6vw;
+        }
+        .olive-branch {
+          width: 70%;
+          right: -10%;
+          top: 20%;
+          opacity: 0.55;
+        }
+        .seal {
+          width: 110px;
+          height: 110px;
+          right: 7%;
+          bottom: 7%;
+        }
+        .harvest,
+        .buy,
+        .story {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+        .harvest,
+        .buy {
+          padding: 42px 6vw;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *:before,
+        *:after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="mark" href="../index.html">Tenuta Luce</a
+      ><span>Olio nuovo · harvest 2026</span
+      ><a href="../index.html">← Playground</a>
+    </header>
+    <section class="poster">
+      <svg
+        class="olive-branch"
+        viewBox="0 0 460 520"
+        role="img"
+        aria-label="Illustrated olive branch with leaves and fruit"
+      >
+        <path
+          d="M100 500Q230 330 372 30"
+          fill="none"
+          stroke="#53613a"
+          stroke-width="5"
+        />
+        <g fill="#7A8B1E" stroke="#58643a" stroke-width="2">
+          <ellipse
+            cx="169"
+            cy="390"
+            rx="18"
+            ry="57"
+            transform="rotate(-48 169 390)"
+          />
+          <ellipse
+            cx="207"
+            cy="345"
+            rx="17"
+            ry="54"
+            transform="rotate(43 207 345)"
+          />
+          <ellipse
+            cx="226"
+            cy="286"
+            rx="17"
+            ry="56"
+            transform="rotate(-48 226 286)"
+          />
+          <ellipse
+            cx="267"
+            cy="241"
+            rx="16"
+            ry="52"
+            transform="rotate(43 267 241)"
+          />
+          <ellipse
+            cx="286"
+            cy="182"
+            rx="16"
+            ry="51"
+            transform="rotate(-48 286 182)"
+          />
+          <ellipse
+            cx="325"
+            cy="136"
+            rx="15"
+            ry="48"
+            transform="rotate(44 325 136)"
+          />
+          <ellipse
+            cx="344"
+            cy="86"
+            rx="14"
+            ry="43"
+            transform="rotate(-45 344 86)"
+          />
+        </g>
+        <g fill="#7d803b">
+          <circle cx="144" cy="433" r="11" />
+          <circle cx="244" cy="307" r="10" />
+          <circle cx="304" cy="200" r="9" />
+        </g>
+      </svg>
+      <div class="copy">
+        <div class="place">Contrada Luce · Noto, Sicilia</div>
+        <h1>Harvest<br />in the<br />sun.</h1>
+        <p>
+          Early olives, cool stone, and a green oil that tastes like the grove.
+        </p>
+        <button
+          class="heroaction"
+          onclick="
+            document
+              .querySelector('#bottles')
+              .scrollIntoView({ behavior: 'smooth' })
+          "
+        >
+          Choose your oil
+        </button>
+      </div>
+      <div class="seal">
+        <svg viewBox="0 0 150 150" aria-hidden="true">
+          <defs>
+            <path
+              id="circletext"
+              d="M75,75m-57,0a57,57 0 1,1 114,0a57,57 0 1,1 -114,0"
+            />
+          </defs>
+          <text font-size="9" letter-spacing="3" fill="#7A8B1E">
+            <textPath href="#circletext">
+              FIRST COLD PRESS · NOTO · FIRST COLD PRESS ·
+            </textPath>
+          </text></svg
+        ><span>picked by hand<br />pressed today</span>
+      </div>
+    </section>
+    <section class="harvest">
+      <div>
+        <span class="year" id="year">October</span>
+        <h2>When the fruit<br />turns green.</h2>
+        <p>
+          Our olives are milled within hours of picking. Move through the season
+          to see how the oil changes from lively pepper to round, mellow fruit.
+        </p>
+      </div>
+      <div class="chart">
+        <svg viewBox="0 0 650 210" aria-label="Harvest quality curve">
+          <path
+            d="M20 170 C110 145 155 55 270 48 S430 70 630 144L630 190H20Z"
+            fill="#77883855"
+          />
+          <path
+            d="M20 170 C110 145 155 55 270 48 S430 70 630 144"
+            fill="none"
+            stroke="#dce79a"
+            stroke-width="4"
+          />
+          <line
+            x1="300"
+            y1="20"
+            x2="300"
+            y2="185"
+            stroke="#f4f1e1"
+            stroke-dasharray="5 7"
+          />
+        </svg>
+        <div class="months">
+          <span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span>
+        </div>
+        <input id="month" type="range" min="0" max="3" value="1" />
+        <p class="taste" id="tasting">
+          Green almond · artichoke · lively finish
+        </p>
+      </div>
+    </section>
+    <section class="buy" id="bottles">
+      <div>
+        <h2>From our trees<br />to your table.</h2>
+        <p>
+          Choose glass for the table or a refill tin for everyday cooking.
+          Subscribe to keep the pantry stocked and save on each refill.
+        </p>
+        <p>
+          Every bottle carries a harvest date, cultivar, and the grove block
+          where the fruit was picked.
+        </p>
+      </div>
+      <form class="chooser" id="order">
+        <h2>Build your pantry</h2>
+        <label for="size">Bottle size</label
+        ><select id="size">
+          <option value="250">250 ml glass · $18</option>
+          <option value="500">500 ml glass · $30</option>
+          <option value="1000">1 L refill tin · $46</option></select
+        ><label for="qty">Bottles per delivery</label
+        ><input id="qty" type="range" min="1" max="8" value="2" /><label
+          ><input type="checkbox" id="sub" /> Repeat every eight weeks and save
+          12%</label
+        >
+        <div class="totals">
+          <span id="summary">2 bottles · 250 ml</span
+          ><strong id="price">$36</strong>
+        </div>
+        <button type="submit">Save my selection</button>
+        <p id="result" aria-live="polite"></p>
+      </form>
+    </section>
+    <section class="story">
+      <h2>A little land,<br />a very particular oil.</h2>
+      <p>
+        Tenuta Luce sits above the coast where limestone holds the warmth long
+        after sunset. We grow Nocellara and Biancolilla without irrigation, then
+        press each harvest separately so its character stays intact.
+      </p>
+    </section>
+    <details>
+      <summary>Craft notes</summary>
+      <p>
+        Harvest seal type follows the month selector, tasting notes track the
+        polyphenol curve, and the bottle configurator calculates subscription
+        savings live.
+      </p>
+    </details>
+    <footer>
+      Tenuta Luce · Contrada Luce, Noto · Grown, picked, pressed here
+    </footer>
+    <script>
+      const months = ["September", "October", "November", "December"],
+        notes = [
+          "Green tomato · nettle · bright finish",
+          "Green almond · artichoke · lively finish",
+          "Fresh grass · chicory · peppery finish",
+          "Golden apple · herbs · rounded finish",
+        ],
+        poly = [410, 365, 290, 225],
+        month = document.querySelector("#month");
+      month.oninput = () => {
+        let i = +month.value;
+        document.querySelector("#year").textContent = months[i];
+        document.querySelector("#tasting").textContent = notes[i];
+        document.querySelector(".chart line").setAttribute("x1", 80 + i * 155);
+        document.querySelector(".chart line").setAttribute("x2", 80 + i * 155);
+        document.querySelector("#year").title = `${poly[i]} mg/kg polyphenols`;
+      };
+      function calc() {
+        let size = document.querySelector("#size"),
+          q = +document.querySelector("#qty").value,
+          sub = document.querySelector("#sub").checked,
+          each = +size.value,
+          total = each * q * (sub ? 0.88 : 1);
+        document.querySelector("#summary").textContent =
+          `${q} bottles · ${size.options[size.selectedIndex].text.split(" ")[0]}`;
+        document.querySelector("#price").textContent = "$" + total.toFixed(2);
+        document.querySelector("#price").title = sub
+          ? "12% refill saving applied"
+          : "";
+      }
+      ["size", "qty", "sub"].forEach(
+        (id) => (document.querySelector("#" + id).oninput = calc),
+      );
+      document.querySelector("#order").onsubmit = (e) => {
+        e.preventDefault();
+        document.querySelector("#result").textContent =
+          "Pantry selection saved for this visit.";
+      };
+      calc();
+    </script>
+  </body>
+</html>
