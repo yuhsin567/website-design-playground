@@ -1,536 +1,541 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Luma Dental · care made clear</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      :root {
-        --bg: #f8fafc;
-        --surface: #eaf1f6;
-        --ink: #132232;
-        --muted: #536a7e;
-        --accent: #0f8b8d;
-        --line: #d3e0e8;
-      }
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--ink);
-        font:
-          15px Inter,
-          sans-serif;
-      }
-      a {
-        color: inherit;
-      }
-      header {
-        height: 64px;
-        padding: 0 5vw;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        border-bottom: 1px solid var(--line);
-      }
-      .brand {
-        font: 600 18px "Plus Jakarta Sans";
-        letter-spacing: -0.04em;
-      }
-      .main {
-        padding: 30px 5vw 65px;
-      }
-      .heading {
-        display: flex;
-        justify-content: space-between;
-        align-items: end;
-        margin-bottom: 20px;
-      }
-      .heading h1 {
-        font: 600 clamp(30px, 4vw, 48px)/1.05 "Plus Jakarta Sans";
-        letter-spacing: -0.05em;
-        margin: 0;
-        max-width: 600px;
-      }
-      .heading p {
-        color: var(--muted);
-        max-width: 240px;
-        line-height: 1.5;
-      }
-      .caregrid {
-        display: grid;
-        grid-template-columns: 1fr 350px;
-        gap: 18px;
-      }
-      .mouth {
-        min-height: 375px;
-        background: linear-gradient(145deg, #eaf4f6, #d8e9ee);
-        border: 1px solid var(--line);
-        display: grid;
-        place-items: center;
-        position: relative;
-      }
-      .mouth svg {
-        width: min(92%, 560px);
-        height: auto;
-      }
-      .tooth {
-        fill: #fff;
-        stroke: #78949f;
-        stroke-width: 2;
-        cursor: pointer;
-        transition: fill 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-      .tooth:hover,
-      .tooth:focus {
-        fill: #bde7e5;
-        outline: none;
-      }
-      .tooth.selected {
-        fill: #74c9c5;
-      }
-      .mouthnote {
-        position: absolute;
-        bottom: 15px;
-        left: 18px;
-        color: var(--muted);
-        font-size: 13px;
-      }
-      .panel {
-        padding: 21px;
-        background: white;
-        border: 1px solid var(--line);
-      }
-      .panel h2 {
-        font: 600 22px "Plus Jakarta Sans";
-        letter-spacing: -0.04em;
-        margin: 0 0 16px;
-      }
-      .procedures {
-        display: grid;
-        gap: 8px;
-      }
-      .procedure {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        text-align: left;
-        background: white;
-        border: 1px solid var(--line);
-        padding: 11px;
-        font: inherit;
-        cursor: pointer;
-      }
-      .procedure[aria-pressed="true"] {
-        border-color: var(--accent);
-        background: #effafa;
-      }
-      .procedure strong {
-        font-variant-numeric: tabular-nums;
-      }
-      .coverage {
-        margin-top: 16px;
-        padding-top: 14px;
-        border-top: 1px solid var(--line);
-      }
-      .coverage label {
-        display: flex;
-        gap: 9px;
-        align-items: center;
-      }
-      .coverage select {
-        width: 100%;
-        padding: 10px;
-        border: 1px solid var(--line);
-        margin-top: 9px;
-        background: white;
-      }
-      .estimate {
-        display: flex;
-        justify-content: space-between;
-        padding-top: 15px;
-        margin-top: 15px;
-        border-top: 1px solid var(--line);
-        font-size: 14px;
-      }
-      .estimate strong {
-        font-size: 25px;
-        font-variant-numeric: tabular-nums;
-      }
-      .book {
-        width: 100%;
-        padding: 13px;
-        border: 0;
-        background: var(--accent);
-        color: white;
-        font-weight: 600;
-        margin-top: 16px;
-      }
-      .details {
-        padding: 48px 0;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 55px;
-      }
-      .details h2 {
-        font: 600 34px "Plus Jakarta Sans";
-        letter-spacing: -0.05em;
-        margin: 0 0 13px;
-      }
-      .details p {
-        color: var(--muted);
-        line-height: 1.7;
-      }
-      .hours {
-        border-top: 1px solid var(--line);
-        padding-top: 15px;
-      }
-      .hours div {
-        display: flex;
-        justify-content: space-between;
-        padding: 8px 0;
-        border-bottom: 1px solid var(--line);
-        font-size: 14px;
-      }
-      .drawer {
-        position: fixed;
-        inset: 0;
-        background: #0b1a2990;
-        display: none;
-        justify-content: flex-end;
-        z-index: 4;
-      }
-      .drawer.open {
-        display: flex;
-      }
-      .sheet {
-        background: var(--bg);
-        width: min(430px, 100%);
-        height: 100%;
-        padding: 28px;
-        box-shadow: -12px 0 40px #0002;
-      }
-      .sheet button.close {
-        float: right;
-        background: none;
-        border: 0;
-        font-size: 24px;
-      }
-      .sheet h2 {
-        font: 600 30px "Plus Jakarta Sans";
-        letter-spacing: -0.05em;
-      }
-      .slots {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 8px;
-      }
-      .slots button {
-        padding: 11px;
-        background: white;
-        border: 1px solid var(--line);
-      }
-      .slots button[aria-pressed="true"] {
-        border-color: var(--accent);
-        background: #e7f6f5;
-      }
-      .booking-summary {
-        margin-top: 20px;
-        padding: 16px;
-        background: var(--surface);
-        line-height: 1.7;
-      }
-      details {
-        padding: 20px 0;
-        border-top: 1px solid var(--line);
-      }
-      summary {
-        cursor: pointer;
-      }
-      footer {
-        padding: 18px 5vw;
-        border-top: 1px solid var(--line);
-        color: var(--muted);
-        font-size: 13px;
-      }
-      @media (max-width: 760px) {
-        .heading {
-          display: block;
-        }
-        .heading p {
-          margin-bottom: 0;
-        }
-        .caregrid {
-          grid-template-columns: 1fr;
-        }
-        .mouth {
-          min-height: 300px;
-        }
-        .details {
-          grid-template-columns: 1fr;
-          gap: 24px;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        *,
-        *:before,
-        *:after {
-          transition-duration: 0.01ms !important;
-          animation-duration: 0.01ms !important;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <header>
-      <a class="brand" href="../index.html">Luma Dental</a><span>Neighborhood care, clearly explained</span
-      ><a href="../index.html">← Playground</a>
-    </header>
-    <main class="main">
-      <div class="heading">
-        <h1>A calmer visit starts with a clear plan.</h1>
-        <p>Choose an area to explore care and typical fees.</p>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F8FAFC">
+<meta name="description" content="Luma is a calm neighborhood dental studio with clear care plans and transparent fees.">
+<title>Luma Dental | Care that feels clear</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #F8FAFC;
+  --surface: #EAF1F6;
+  --surface-white: #fff;
+  --ink: #132232;
+  --muted: #536A7E;
+  --accent: #0F8B8D;
+  --sage: #c6ded9;
+  --line: #13223220;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  font-variant-numeric: tabular-nums;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: clip; max-width: 100%; }
+body { margin: 0; overflow-x: clip; max-width: 100%; background: var(--bg); color: var(--ink); font: 14px/1.6 Inter, system-ui, sans-serif; }
+a { color: inherit; text-decoration: none; }
+button, input, select { font: inherit; }
+button { color: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.wrap { width: min(1440px, 100%); margin-inline: auto; }
+.topbar { position: absolute; z-index: 12; inset: 0 0 auto; min-height: 76px; padding: 18px clamp(22px, 6vw, 88px); display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 1px solid #13223216; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font: 700 22px/1 'Plus Jakarta Sans', sans-serif; letter-spacing: -.05em; white-space: nowrap; }
+.brand-mark { width: 25px; height: 25px; border-radius: 50% 50% 50% 12%; transform: rotate(-30deg); background: var(--accent); position: relative; }
+.brand-mark::after { content: ''; position: absolute; inset: 6px; border: 1px solid white; border-radius: 50%; }
+.nav { display: flex; align-items: center; gap: clamp(17px, 2.5vw, 37px); color: var(--muted); font-size: 13px; }
+.nav a { transition: color .24s var(--ease); }
+.nav a:hover { color: var(--accent); }
+.nav .book-link { padding: 10px 14px; color: white; background: var(--accent); }
+.nav .return { color: var(--ink); border-left: 1px solid var(--line); padding-left: 20px; }
+.hero { min-height: min(840px, 100svh); position: relative; overflow: hidden; padding: 130px clamp(22px, 7vw, 104px) 54px; display: flex; align-items: center; background: radial-gradient(ellipse at 70% 52%, #dcebe9 0, #edf4f6 28%, #f8fafc 69%); }
+.hero::before { content: ''; width: min(59vw, 790px); aspect-ratio: 1; position: absolute; right: -9vw; top: 10%; border: 1px solid #0f8b8d22; border-radius: 50%; box-shadow: 0 0 0 48px #0f8b8d06, 0 0 0 96px #0f8b8d04; }
+.hero-inner { width: min(1250px, 100%); margin: auto; display: grid; grid-template-columns: minmax(0, .9fr) minmax(310px, .72fr); align-items: center; gap: clamp(35px, 7vw, 110px); }
+.hero-title { max-width: 740px; margin: 0 0 20px; font: 600 clamp(4rem, 8.2vw, 8.2rem)/.93 'Plus Jakarta Sans', sans-serif; letter-spacing: -.075em; }
+.hero-title span { color: var(--accent); }
+.hero-copy { max-width: 435px; margin: 0; color: var(--muted); font-size: clamp(15px, 1.25vw, 17px); }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 26px; }
+.button-primary { min-height: 51px; padding: 0 19px; display: inline-flex; align-items: center; gap: 12px; border: 1px solid var(--accent); background: var(--accent); color: white; font-weight: 600; transition: transform .28s var(--ease), background-color .28s var(--ease); }
+.button-primary:hover { transform: translateY(-3px); background: #087577; }
+.button-primary span { font-size: 18px; }
+.quiet-link { padding: 8px 0; border-bottom: 1px solid #13223255; color: var(--ink); }
+.finder { position: relative; z-index: 1; padding: 24px; background: #ffffffd9; border: 1px solid #ffffff; box-shadow: 0 24px 70px #1b43531a; backdrop-filter: blur(16px); }
+.finder-head { display: flex; justify-content: space-between; gap: 15px; align-items: baseline; margin-bottom: 17px; }
+.finder-head h2 { margin: 0; font: 600 19px/1.2 'Plus Jakarta Sans', sans-serif; letter-spacing: -.04em; }
+.finder-head span { color: var(--muted); font-size: 12px; }
+.finder-day-row { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 6px; }
+.day-button { min-width: 0; padding: 10px 3px; border: 1px solid #1322321c; background: transparent; color: var(--muted); cursor: pointer; transition: color .2s var(--ease), border-color .2s var(--ease), background-color .2s var(--ease); }
+.day-button span { display: block; font-size: 11px; }
+.day-button strong { display: block; margin-top: 2px; color: var(--ink); font-size: 16px; font-variant-numeric: tabular-nums; }
+.day-button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: white; }
+.day-button[aria-pressed="true"] strong { color: white; }
+.finder-times { margin-top: 19px; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+.time-button { min-height: 42px; border: 1px solid #13223225; background: var(--bg); color: var(--ink); cursor: pointer; transition: color .2s var(--ease), background-color .2s var(--ease), border-color .2s var(--ease); }
+.time-button:hover { border-color: var(--accent); }
+.time-button[aria-pressed="true"] { border-color: var(--accent); background: #e1f2f1; color: #08696b; }
+.finder-foot { margin-top: 17px; padding-top: 15px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; align-items: center; color: var(--muted); font-size: 12px; }
+.finder-foot strong { color: var(--ink); }
+.finder-submit { border: 0; padding: 0; background: transparent; color: var(--accent); font-weight: 700; cursor: pointer; }
+.hero-illustration { position: absolute; right: 9%; bottom: 5%; width: min(22vw, 280px); opacity: .27; pointer-events: none; }
+.section { padding: clamp(75px, 10vw, 140px) clamp(22px, 7vw, 104px); border-top: 1px solid var(--line); }
+.section-inner { width: min(1220px, 100%); margin-inline: auto; }
+.section-head { display: grid; grid-template-columns: minmax(0,1fr) minmax(240px,.46fr); align-items: end; gap: 38px; margin-bottom: 45px; }
+h2 { margin: 0; max-width: 850px; font: 600 clamp(3.4rem, 7vw, 7.3rem)/.95 'Plus Jakarta Sans', sans-serif; letter-spacing: -.075em; }
+.section-head p { max-width: 380px; margin: 0 0 4px; color: var(--muted); font-size: 15px; }
+.explain-section { background: #eef3f6; }
+.explain-stage { min-height: 550px; display: grid; grid-template-columns: minmax(0,1.05fr) minmax(270px,.75fr); gap: 25px; align-items: stretch; }
+.tooth-panel { position: relative; min-height: 490px; overflow: hidden; display: grid; place-items: center; background: linear-gradient(145deg,#dce9ed,#f9fbfc 70%); border: 1px solid #13223212; }
+.tooth-svg { width: min(77%, 480px); max-height: 480px; overflow: visible; filter: drop-shadow(0 20px 22px #31546215); }
+.tooth-shape { fill: #fff; stroke: #91aab2; stroke-width: 2; transition: fill .3s var(--ease), transform .4s var(--ease); transform-origin: center; }
+.tooth-root { fill: #fff; stroke: #91aab2; stroke-width: 2; }
+.tooth-area { cursor: pointer; fill: transparent; stroke: #0f8b8d00; stroke-width: 2; transition: fill .2s var(--ease), stroke .2s var(--ease); }
+.tooth-area:hover, .tooth-area:focus { fill: #0f8b8d35; stroke: var(--accent); outline: none; }
+.tooth-area[aria-pressed="true"] { fill: #0f8b8d55; stroke: var(--accent); }
+.tooth-enamel { fill: none; stroke: #d2e1e5; stroke-width: 6; stroke-linecap: round; }
+.tooth-pulp { fill: #eaa99b; stroke: #bd8178; stroke-width: 1.5; }
+.tooth-pulp-line { fill: none; stroke: #ce8980; stroke-width: 2; }
+.area-guide { position: absolute; width: 90px; height: 90px; border-radius: 50%; border: 1px solid #0f8b8d29; box-shadow: 0 0 0 16px #0f8b8d06, 0 0 0 33px #0f8b8d04; }
+.area-guide::after { content: ''; position: absolute; left: 50%; top: -28px; width: 1px; height: 144px; background: #0f8b8d18; }
+.care-card { padding: 30px; display: flex; flex-direction: column; background: var(--surface-white); border: 1px solid #13223212; }
+.care-card h3 { margin: 0 0 9px; font: 600 28px/1.1 'Plus Jakarta Sans', sans-serif; letter-spacing: -.05em; }
+.care-card > p { margin: 0 0 24px; color: var(--muted); }
+.care-detail { margin-top: auto; padding-top: 20px; border-top: 1px solid var(--line); }
+.care-detail div { display: flex; justify-content: space-between; gap: 14px; padding: 9px 0; color: var(--muted); font-size: 12px; border-bottom: 1px solid #1322320e; }
+.care-detail div strong { color: var(--ink); text-align: right; font-weight: 600; }
+.care-price { margin-top: 18px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.care-price span { color: var(--muted); font-size: 12px; }
+.care-price strong { font: 600 29px/1 'Plus Jakarta Sans', sans-serif; letter-spacing: -.06em; }
+.scrolly-section { padding: 0; background: var(--ink); color: #f5f8fa; }
+.scrolly-layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(330px,.8fr); gap: 5vw; max-width: 1440px; margin-inline: auto; padding: 0 clamp(22px,7vw,104px); }
+.scrolly-copy { min-width: 0; padding: 90px 0; }
+.chapter { min-height: 72vh; display: flex; flex-direction: column; justify-content: center; padding: 30px 0; border-bottom: 1px solid #ffffff20; }
+.chapter:last-child { border-bottom: 0; }
+.chapter h3 { max-width: 500px; margin: 0 0 18px; font: 600 clamp(2.5rem,5vw,5rem)/.98 'Plus Jakarta Sans',sans-serif; letter-spacing: -.07em; }
+.chapter p { max-width: 440px; margin: 0; color: #c3d0d9; font-size: 16px; }
+.chapter .chapter-meta { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 16px; color: #82cfcb; font-size: 13px; }
+.chapter-meta::before { content: ''; width: 25px; height: 1px; background: currentColor; }
+.scrolly-visual { position: relative; min-width: 0; }
+.sticky-stage { position: sticky; top: 0; min-height: 100svh; display: grid; place-items: center; overflow: hidden; }
+.sticky-stage::before { content: ''; position: absolute; width: 80%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle,#285d67 0,#183844 42%,transparent 70%); opacity: .72; }
+.stage-svg { position: relative; z-index: 1; width: min(100%, 520px); max-height: 80vh; overflow: visible; }
+.stage-tooth { fill: #eef5f5; stroke: #fff; stroke-width: 2; transform-origin: center; transition: transform .25s linear; }
+.stage-layer { fill: #7cc4c1; opacity: var(--layer-opacity,.16); transition: opacity .2s linear; }
+.stage-nerve { fill: none; stroke: #e3988d; stroke-width: 10; stroke-linecap: round; stroke-dasharray: 300; stroke-dashoffset: var(--nerve-offset,300); transition: stroke-dashoffset .2s linear; }
+.stage-progress { position: absolute; z-index: 2; left: 28px; right: 28px; bottom: 30px; display: flex; align-items: center; gap: 12px; color: #c3d0d9; font-size: 12px; }
+.stage-track { height: 2px; flex: 1; background: #ffffff30; }
+.stage-track span { display: block; width: var(--progress,0%); height: 100%; background: #82cfcb; transition: width .16s linear; }
+.stage-label { position: absolute; z-index: 3; top: 30px; left: 28px; right: 28px; display: flex; justify-content: space-between; gap: 12px; color: #c3d0d9; font-size: 12px; }
+.stage-label strong { color: white; }
+.estimate-section { background: var(--bg); }
+.estimate-layout { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(280px,.75fr); gap: 24px; align-items: start; }
+.estimate-controls { padding: 29px; background: var(--surface-white); border: 1px solid #13223214; }
+.estimate-row { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 20px; padding: 17px 0; border-bottom: 1px solid var(--line); }
+.estimate-row:first-child { padding-top: 0; }
+.procedure-control { display: flex; align-items: start; gap: 12px; }
+.procedure-control input { width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--accent); }
+.procedure-control label { min-width: 0; display: grid; gap: 3px; cursor: pointer; }
+.procedure-control label strong { font-size: 14px; font-weight: 600; }
+.procedure-control label span { color: var(--muted); font-size: 12px; }
+.estimate-price { font-weight: 600; font-variant-numeric: tabular-nums; }
+.insurance-control { margin-top: 22px; padding-top: 19px; border-top: 1px solid var(--line); }
+.insurance-control label { display: block; margin-bottom: 9px; font-weight: 600; }
+.insurance-control select { width: 100%; min-height: 46px; padding: 0 12px; color: var(--ink); background: var(--bg); border: 1px solid #1322322b; }
+.estimate-summary { position: sticky; top: 24px; padding: 28px; background: #dcebe9; }
+.estimate-summary h3 { margin: 0 0 20px; font: 600 21px/1.2 'Plus Jakarta Sans',sans-serif; letter-spacing: -.04em; }
+.summary-line { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #13223224; color: var(--muted); font-size: 13px; }
+.summary-line strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+.summary-total { margin: 22px 0 7px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.summary-total span { color: var(--muted); }
+.summary-total strong { font: 600 37px/1 'Plus Jakarta Sans',sans-serif; letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
+.estimate-summary p { margin: 13px 0 0; color: var(--muted); font-size: 11px; }
+.estimate-summary .button-primary { margin-top: 22px; width: 100%; justify-content: center; }
+.dial-section { background: #eaf1f6; }
+.dial-layout { display: grid; grid-template-columns: minmax(0,.85fr) minmax(300px,1fr); align-items: center; gap: 60px; }
+.dial-copy p { max-width: 410px; color: var(--muted); font-size: 16px; }
+.dial-copy h2 { margin-bottom: 21px; }
+.dial-stage { min-height: 440px; display: grid; place-items: center; background: radial-gradient(circle at center,#fff,#e7eff2 67%); border: 1px solid #13223210; }
+.dial-wrap { width: min(310px, 74vw); aspect-ratio: 1; position: relative; display: grid; place-items: center; touch-action: none; user-select: none; cursor: grab; }
+.dial-wrap:active { cursor: grabbing; }
+.dial-ring { position: absolute; inset: 0; border-radius: 50%; border: 1px solid #536a7e55; background: repeating-conic-gradient(from -135deg, #fff 0deg 1deg, transparent 1.2deg 15deg); box-shadow: inset 0 0 0 18px #fff, inset 0 0 0 19px #13223215, 0 18px 40px #1a374418; }
+.dial-face { position: absolute; inset: 21%; border-radius: 50%; display: grid; align-content: center; justify-items: center; border: 1px solid #13223218; background: linear-gradient(145deg,#f8fbfc,#dbe8eb); box-shadow: inset 0 3px 9px #fff,0 7px 18px #13223216; }
+.dial-value { font: 600 60px/.95 'Plus Jakarta Sans',sans-serif; letter-spacing: -.08em; font-variant-numeric: tabular-nums; }
+.dial-unit { color: var(--muted); font-size: 12px; }
+.dial-needle { position: absolute; z-index: 2; left: 50%; top: 7%; width: 3px; height: 46%; border-radius: 5px; background: var(--accent); transform-origin: 50% 93%; transform: translateX(-50%) rotate(var(--angle,-135deg)); transition: transform .16s var(--ease); }
+.dial-needle::before { content: ''; position: absolute; left: 50%; top: -3px; width: 9px; height: 9px; border-radius: 50%; transform: translateX(-50%); background: var(--accent); }
+.dial-center { position: absolute; z-index: 3; width: 22px; height: 22px; border-radius: 50%; background: #183448; border: 4px solid #eef4f6; box-shadow: 0 1px 4px #13223266; }
+.dial-instruction { position: absolute; bottom: -35px; left: 0; right: 0; text-align: center; color: var(--muted); font-size: 12px; }
+.dial-scale { position: absolute; inset: 0; pointer-events: none; }
+.dial-scale span { position: absolute; left: 50%; top: 1px; transform: translateX(-50%); color: var(--muted); font-size: 11px; }
+.team-section { background: #fff; }
+.team-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 13px; }
+.team-card { min-width: 0; padding: 23px; border: 1px solid #13223217; background: #f8fafc; }
+.team-art { height: 155px; margin-bottom: 20px; position: relative; overflow: hidden; background: linear-gradient(135deg,#dce9ec,#f0f5f6); }
+.team-art::before { content: ''; position: absolute; width: 130px; height: 130px; left: 50%; top: 57%; transform: translate(-50%,-50%); border-radius: 50%; background: linear-gradient(120deg,#b7cece,#eef4f2); }
+.team-art::after { content: ''; position: absolute; width: 70px; height: 86px; left: 50%; top: 41%; transform: translateX(-50%); border-radius: 48% 48% 40% 40%; background: linear-gradient(90deg,#b7775e,#dfb19b 48%,#97604e); }
+.team-art span { position: absolute; z-index: 1; width: 120px; height: 44px; left: 50%; top: 96px; transform: translateX(-50%); border-radius: 70px 70px 0 0; background: #537d83; }
+.team-card h3 { margin: 0 0 5px; font: 600 19px/1.2 'Plus Jakarta Sans',sans-serif; letter-spacing: -.04em; }
+.team-card p { margin: 0; color: var(--muted); font-size: 12px; }
+.team-focus { margin-top: 14px !important; padding-top: 12px; border-top: 1px solid var(--line); }
+.visit-section { display: grid; grid-template-columns: minmax(0,1fr) minmax(290px,.75fr); gap: 45px; align-items: end; }
+.visit-section > div > p { max-width: 470px; color: var(--muted); }
+.visit-card { padding: 26px; background: var(--surface); border: 1px solid #13223212; }
+.visit-card h3 { margin: 0 0 17px; font: 600 21px/1.2 'Plus Jakarta Sans',sans-serif; letter-spacing: -.04em; }
+.hours { width: 100%; border-collapse: collapse; color: var(--muted); font-size: 12px; }
+.hours td { padding: 9px 0; border-top: 1px solid #1322321c; }
+.hours td:last-child { text-align: right; color: var(--ink); }
+.booking-drawer { position: fixed; z-index: 30; inset: 0; display: grid; grid-template-columns: 1fr minmax(320px, 490px); pointer-events: none; visibility: hidden; }
+.booking-drawer.is-open { visibility: visible; pointer-events: auto; }
+.drawer-scrim { border: 0; background: #0d1b2a00; transition: background-color .35s var(--ease); }
+.booking-drawer.is-open .drawer-scrim { background: #0d1b2a80; }
+.drawer-panel { min-width: 0; height: 100%; padding: 28px; overflow-y: auto; background: var(--bg); box-shadow: -12px 0 45px #1322321f; transform: translateX(100%); transition: transform .45s var(--ease); }
+.booking-drawer.is-open .drawer-panel { transform: translateX(0); }
+.drawer-head { display: flex; justify-content: space-between; gap: 15px; align-items: start; padding-bottom: 21px; border-bottom: 1px solid var(--line); }
+.drawer-head h2 { font-size: 34px; letter-spacing: -.06em; }
+.drawer-close { width: 40px; height: 40px; border: 1px solid var(--line); background: transparent; font-size: 21px; }
+.drawer-summary { margin-top: 24px; padding: 20px; background: var(--surface); }
+.drawer-summary h3 { margin: 0 0 15px; font-size: 15px; }
+.drawer-summary p { margin: 8px 0; color: var(--muted); font-size: 13px; }
+.drawer-summary strong { color: var(--ink); }
+.drawer-form { margin-top: 24px; }
+.drawer-form label { display: block; margin: 15px 0 6px; font-weight: 600; }
+.drawer-form input, .drawer-form select { width: 100%; min-height: 46px; padding: 0 12px; color: var(--ink); background: #fff; border: 1px solid #1322322a; }
+.drawer-form .button-primary { width: 100%; margin-top: 20px; justify-content: center; }
+.drawer-confirm { display: none; margin-top: 18px; padding: 16px; border-left: 3px solid var(--accent); background: #dcebe9; color: #174244; }
+.drawer-confirm.is-visible { display: block; }
+.footer { padding: 35px clamp(22px,7vw,104px); display: flex; justify-content: space-between; align-items: flex-start; gap: 30px; border-top: 1px solid var(--line); color: var(--muted); }
+.footer-brand { color: var(--ink); font: 700 20px/1 'Plus Jakarta Sans',sans-serif; letter-spacing: -.05em; }
+.footer-note { max-width: 560px; font-size: 12px; }
+.footer details { margin-top: 13px; }
+.footer summary { width: max-content; cursor: pointer; color: var(--ink); }
+.footer details p { max-width: 490px; }
+.numeric { font-variant-numeric: tabular-nums; }
+@media (max-width: 780px) {
+  .topbar { min-height: 68px; padding: 13px 20px; flex-wrap: wrap; gap: 11px; }
+  .nav { width: 100%; justify-content: space-between; gap: 9px; font-size: 12px; }
+  .nav .return { padding-left: 10px; }
+  .nav .book-link { padding: 7px 9px; }
+  .hero { min-height: 980px; padding: 145px 22px 42px; }
+  .hero-inner { grid-template-columns: minmax(0,1fr); align-content: center; gap: 32px; }
+  .hero-title { font-size: clamp(4.1rem, 17vw, 7.3rem); }
+  .finder { width: min(100%, 520px); }
+  .hero-illustration { width: 145px; right: 5%; bottom: 2%; }
+  .section-head, .explain-stage, .estimate-layout, .dial-layout, .visit-section { grid-template-columns: minmax(0,1fr); }
+  .section-head { gap: 17px; margin-bottom: 30px; }
+  h2 { font-size: clamp(3.3rem, 14vw, 5.6rem); }
+  .tooth-panel { min-height: 390px; }
+  .tooth-svg { width: min(78%, 350px); max-height: 360px; }
+  .scrolly-layout { display: flex; flex-direction: column; gap: 0; padding-inline: 22px; }
+  .scrolly-visual { order: -1; height: 75svh; }
+  .sticky-stage { min-height: 75svh; }
+  .stage-svg { width: min(85%, 390px); max-height: 60vh; }
+  .scrolly-copy { padding: 8px 0 50px; }
+  .chapter { min-height: 55vh; }
+  .estimate-summary { position: relative; top: auto; }
+  .dial-layout { gap: 28px; }
+  .dial-stage { min-height: 390px; }
+  .team-grid { grid-template-columns: minmax(0,1fr); }
+  .team-art { height: 185px; }
+  .booking-drawer { grid-template-columns: 0 minmax(0,1fr); }
+  .drawer-panel { padding: 22px; }
+  .footer { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  .chapter { min-height: 0; padding-block: 55px; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#top"><i class="brand-mark" aria-hidden="true"></i>Luma Dental</a>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="#care">Care guide</a><a href="#fees">Fees</a><a href="#team">Our team</a><a class="book-link" href="#finder">Find a time</a><a class="return" href="../index.html">← Playground</a>
+  </nav>
+</header>
+<main id="top">
+  <section class="hero" id="finder">
+    <div class="hero-inner">
+      <div>
+        <h1 class="hero-title">Care that feels <span>clear.</span></h1>
+        <p class="hero-copy">Thoughtful neighborhood dentistry with time to listen, explain, and make a plan that fits your day.</p>
+        <div class="hero-actions"><button class="button-primary open-booking" type="button">Choose this visit <span aria-hidden="true">↗</span></button><a class="quiet-link" href="#fees">See our fees</a></div>
       </div>
-      <div class="caregrid">
-        <section class="mouth">
-          <svg viewBox="0 0 600 360" role="img" aria-label="Selectable tooth care diagram">
-            <path
-              d="M90 178Q300 36 510 178Q300 326 90 178Z"
-              fill="#b8667270"
-              stroke="#9a5965"
-              stroke-width="4"
-            />
-            <path
-              d="M120 182Q300 91 480 182Q300 264 120 182Z"
-              fill="#f8dede"
-              stroke="#ad7780"
-              stroke-width="2"
-            />
-            <g id="teeth">
-              <path
-                class="tooth"
-                tabindex="0"
-                data-zone="Upper left molar"
-                d="M165 146q22-25 45 0l-5 41q-5 24-18 5-14 20-19-5z"
-              />
-              <path
-                class="tooth"
-                tabindex="0"
-                data-zone="Upper premolar"
-                d="M218 126q20-19 37 0l-3 51q-8 20-16 3-12 15-16-4z"
-              />
-              <path
-                class="tooth"
-                tabindex="0"
-                data-zone="Upper canine"
-                d="M260 119q18-18 35 0l-4 59q-7 24-15 0-13 17-15-4z"
-              />
-              <path
-                class="tooth"
-                tabindex="0"
-                data-zone="Front tooth"
-                d="M299 115q17-15 32 0v60q-7 17-16 0-9 16-16 0z"
-              />
-              <path
-                class="tooth"
-                tabindex="0"
-                data-zone="Front tooth"
-                d="M337 119q18-18 35 0l-4 59q-7 24-15 0-13 17-15-4z"
-              />
-              <path
-                class="tooth"
-                tabindex="0"
-                data-zone="Upper premolar"
-                d="M379 126q20-19 37 0l-3 51q-8 20-16 3-12 15-16-4z"
-              />
-              <path
-                class="tooth"
-                tabindex="0"
-                data-zone="Upper right molar"
-                d="M430 146q22-25 45 0l-5 41q-5 24-18 5-14 20-19-5z"
-              />
-              <path
-                class="tooth"
-                tabindex="0"
-                data-zone="Lower molar"
-                d="M165 199q22 25 45 0l-5-31q-5-18-18-4-14-18-19 4z"
-              />
-              <path
-                class="tooth"
-                tabindex="0"
-                data-zone="Lower premolar"
-                d="M220 216q19 22 37 0l-3-40q-8-16-16-3-12-15-16 4z"
-              />
-              <path
-                class="tooth"
-                tabindex="0"
-                data-zone="Lower canine"
-                d="M261 221q18 20 35 0l-4-45q-7-19-15 0-13-16-15 4z"
-              />
-              <path
-                class="tooth"
-                tabindex="0"
-                data-zone="Lower front tooth"
-                d="M299 222q17 18 32 0v-44q-7-13-16 0-9-12-16 0z"
-              />
-              <path
-                class="tooth"
-                tabindex="0"
-                data-zone="Lower canine"
-                d="M337 221q18 20 35 0l-4-45q-7-19-15 0-13-16-15 4z"
-              />
-              <path
-                class="tooth"
-                tabindex="0"
-                data-zone="Lower premolar"
-                d="M379 216q19 22 37 0l-3-40q-8-16-16-3-12-15-16 4z"
-              />
-              <path
-                class="tooth"
-                tabindex="0"
-                data-zone="Lower molar"
-                d="M430 199q22 25 45 0l-5-31q-5-18-18-4-14-18-19 4z"
-              />
-            </g></svg
-          ><span class="mouthnote" id="zone" aria-live="polite"
-            >Select a tooth · front teeth checkup $85</span
-          >
-        </section>
-        <aside class="panel">
-          <h2>Transparent estimate</h2>
-          <div class="procedures">
-            <button class="procedure" data-name="Preventive exam" data-price="85" aria-pressed="true">
-              <span>Preventive exam</span><strong>$85</strong></button
-            ><button class="procedure" data-name="Cleaning" data-price="120">
-              <span>Cleaning</span><strong>$120</strong></button
-            ><button class="procedure" data-name="Whitening consult" data-price="60">
-              <span>Whitening consult</span><strong>$60</strong></button
-            ><button class="procedure" data-name="Small filling" data-price="190">
-              <span>Small filling</span><strong>$190</strong>
-            </button>
-          </div>
-          <div class="coverage">
-            <label><input id="insurance" type="checkbox" /> Apply estimated insurance</label
-            ><select id="plan">
-              <option value=".7">Preventive plan · covers 70%</option>
-              <option value=".5">Standard plan · covers 50%</option>
-              <option value=".35">Basic plan · covers 35%</option>
-            </select>
-          </div>
-          <div class="estimate"><span>Estimated out of pocket</span><strong id="estimate">$26</strong></div>
-          <button class="book" id="open">Find a visit time</button>
-          <p id="coverageNote" style="font-size: 12px; color: var(--muted)">
-            Final coverage depends on your plan.
-          </p>
-        </aside>
-      </div>
-      <section class="details">
-        <div>
-          <h2>Thoughtful care,<br />without the guessing.</h2>
-          <p>
-            We explain what we see, show you the options, and agree on a plan together. No rushed appointments
-            and no surprise line items.
-          </p>
-          <p>
-            Our care team works with you at your pace. Tell us what helps you feel at ease and we will make
-            room for it.
-          </p>
+      <section class="finder" aria-labelledby="finderTitle">
+        <div class="finder-head"><h2 id="finderTitle">Find a first visit</h2><span>30 minute welcome</span></div>
+        <div class="finder-day-row" role="group" aria-label="Choose a day">
+          <button class="day-button" type="button" aria-pressed="true" data-day="Tue, 14 May"><span>Tue</span><strong>14</strong></button>
+          <button class="day-button" type="button" aria-pressed="false" data-day="Wed, 15 May"><span>Wed</span><strong>15</strong></button>
+          <button class="day-button" type="button" aria-pressed="false" data-day="Thu, 16 May"><span>Thu</span><strong>16</strong></button>
+          <button class="day-button" type="button" aria-pressed="false" data-day="Fri, 17 May"><span>Fri</span><strong>17</strong></button>
+          <button class="day-button" type="button" aria-pressed="false" data-day="Sat, 18 May"><span>Sat</span><strong>18</strong></button>
         </div>
-        <div class="hours">
-          <h2>Visit the studio</h2>
-          <div><span>Monday to Thursday</span><span>8:00 to 18:00</span></div>
-          <div><span>Friday</span><span>8:00 to 15:00</span></div>
-          <div><span>Saturday</span><span>By appointment</span></div>
-          <div><span>Sunday</span><span>Closed</span></div>
+        <div class="finder-times" role="group" aria-label="Choose an appointment time">
+          <button class="time-button" type="button" aria-pressed="true">09:30</button><button class="time-button" type="button" aria-pressed="false">11:00</button><button class="time-button" type="button" aria-pressed="false">13:30</button>
+          <button class="time-button" type="button" aria-pressed="false">15:00</button><button class="time-button" type="button" aria-pressed="false">16:30</button><button class="time-button" type="button" aria-pressed="false">17:15</button>
         </div>
-      </section>
-      <details>
-        <summary>Craft notes</summary>
-        <p>
-          Selectable tooth map, insurance-adjusted care estimate, and a time-slot booking drawer with visit
-          summary.
-        </p>
-      </details>
-    </main>
-    <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="bookTitle">
-      <section class="sheet">
-        <button class="close" id="close" aria-label="Close booking panel">×</button>
-        <h2 id="bookTitle">Choose a time.</h2>
-        <p>Preventive exam · 45 minutes</p>
-        <div class="slots">
-          <button>Tue · 09:30</button><button>Tue · 14:15</button><button>Wed · 10:45</button
-          ><button>Thu · 16:00</button>
-        </div>
-        <div class="booking-summary" id="bookingSummary">Select a time to see your visit details.</div>
-        <button class="book" id="confirm">Request this visit</button>
-        <p id="bookResult" aria-live="polite"></p>
+        <div class="finder-foot"><span><strong id="finderChoice">Tue, 14 May · 09:30</strong><br>at Luma, North Street</span><button class="finder-submit open-booking" type="button">Continue →</button></div>
       </section>
     </div>
-    <footer>Luma Dental · Care you can understand</footer>
-    <script>
-      let chosen = 85,
-        zoneName = "Front teeth";
-      function estimation() {
-        let cover = document.querySelector("#insurance").checked ? +document.querySelector("#plan").value : 0;
-        document.querySelector("#estimate").textContent = "$" + Math.round(chosen * (1 - cover));
-        document.querySelector("#coverageNote").textContent = cover
-          ? `${Math.round(cover * 100)}% estimated plan contribution. Final coverage depends on your plan.`
-          : "Final coverage depends on your plan.";
-      }
-      document.querySelectorAll(".procedure").forEach(
-        (b) =>
-          (b.onclick = () => {
-            document.querySelectorAll(".procedure").forEach((x) => x.setAttribute("aria-pressed", x === b));
-            chosen = +b.dataset.price;
-            document.querySelector("#zone").textContent = `${zoneName} · ${b.dataset.name} $${chosen}`;
-            estimation();
-          }),
-      );
-      document.querySelector("#insurance").onchange = estimation;
-      document.querySelector("#plan").onchange = estimation;
-      document.querySelectorAll(".tooth").forEach((t) => {
-        let pick = () => {
-          document.querySelectorAll(".tooth").forEach((x) => x.classList.remove("selected"));
-          t.classList.add("selected");
-          zoneName = t.dataset.zone;
-          document.querySelector("#zone").textContent =
-            `${zoneName} · ${document.querySelector(".procedure[aria-pressed=true]").dataset.name} $${chosen}`;
-        };
-        t.onclick = pick;
-        t.onkeydown = (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            pick();
-          }
-        };
-      });
-      const drawer = document.querySelector("#drawer");
-      document.querySelector("#open").onclick = () => drawer.classList.add("open");
-      document.querySelector("#close").onclick = () => drawer.classList.remove("open");
-      drawer.onclick = (e) => {
-        if (e.target === drawer) drawer.classList.remove("open");
-      };
-      document.querySelectorAll(".slots button").forEach(
-        (b) =>
-          (b.onclick = () => {
-            document
-              .querySelectorAll(".slots button")
-              .forEach((x) => x.setAttribute("aria-pressed", x === b));
-            document.querySelector("#bookingSummary").textContent =
-              `${b.textContent} · ${document.querySelector(".procedure[aria-pressed=true]").dataset.name} · estimated $${document.querySelector("#estimate").textContent.slice(1)}`;
-          }),
-      );
-      document.querySelector("#confirm").onclick = () =>
-        (document.querySelector("#bookResult").textContent =
-          "Visit request prepared. Our coordinator will confirm your time.");
-    </script>
-  </body>
+    <svg class="hero-illustration" viewBox="0 0 220 300" role="img" aria-label="Line illustration of a molar tooth">
+      <path d="M51 31c-19-12-38 1-35 24 2 18 12 32 14 47 3 21-2 43 8 59 8 13 18 6 22-8l13-38c5-12 12-12 17 0l15 39c5 14 17 19 23 5 9-19 3-45 7-66 2-14 14-28 14-46 0-23-19-34-38-21-14 9-32 12-45 5-5-3-10-1-15 0Z" fill="none" stroke="#0f8b8d" stroke-width="3"/>
+      <path d="M43 53c25 7 52 7 76-1m-59 27c17 5 35 4 51-2" fill="none" stroke="#0f8b8d" stroke-width="2"/>
+      <circle cx="55" cy="133" r="3" fill="#0f8b8d"/><circle cx="122" cy="138" r="3" fill="#0f8b8d"/>
+    </svg>
+  </section>
+
+  <section class="section explain-section" id="care">
+    <div class="section-inner">
+      <div class="section-head"><h2>Start with what you feel</h2><p>Select an area to see what a clinician may check and the usual next steps. A visit confirms what is right for you.</p></div>
+      <div class="explain-stage">
+        <div class="tooth-panel">
+          <div class="area-guide" aria-hidden="true"></div>
+          <svg class="tooth-svg" viewBox="0 0 400 490" role="img" aria-label="Interactive molar diagram, choose crown, gum, or root area">
+            <defs><linearGradient id="enamel" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#edf5f6"/><stop offset="1" stop-color="#cadde1"/></linearGradient></defs>
+            <path class="tooth-root" d="M105 210c-2 70 8 158 34 210 9 17 26 16 32-5l22-76c5-18 13-19 18 0l22 77c6 21 23 22 32 4 25-53 37-141 33-210Z"/>
+            <path class="tooth-shape" fill="url(#enamel)" d="M101 63c-35-25-70 3-63 50 5 36 25 58 26 91 1 18 5 40 21 50 17 10 31-7 42-24 12-19 28-21 40-2 13 20 26 38 43 27 15-9 20-30 23-51 5-30 23-54 27-89 6-47-29-74-64-50-25 17-64 17-95-2Z"/>
+            <path class="tooth-enamel" d="M92 95c28 14 68 17 103 5m-123 34c37 20 94 23 136 3"/>
+            <path class="tooth-pulp" d="M124 194c3 30 8 78 20 112 6 16 13 12 20-3l20-44 23 47c7 16 16 19 21 1 11-35 19-80 20-112-31 17-79 20-124-1Z"/>
+            <path class="tooth-pulp-line" d="M184 251c-2 35-1 75 4 110m17-111c8 30 14 56 25 71"/>
+            <path class="tooth-area" tabindex="0" role="button" aria-label="Crown and enamel" aria-pressed="true" data-area="crown" d="M101 63c-35-25-70 3-63 50 5 36 25 58 26 91 1 18 5 40 21 50 17 10 31-7 42-24 12-19 28-21 40-2 13 20 26 38 43 27 15-9 20-30 23-51 5-30 23-54 27-89 6-47-29-74-64-50-25 17-64 17-95-2Z"/>
+            <path class="tooth-area" tabindex="0" role="button" aria-label="Gumline" aria-pressed="false" data-area="gum" d="M68 193c74 27 145 26 219-2l-3 36c-74 37-145 30-211-1Z"/>
+            <path class="tooth-area" tabindex="0" role="button" aria-label="Root and sensitivity" aria-pressed="false" data-area="root" d="M105 225c64 28 123 21 195-4-2 70-10 142-33 195-9 18-26 17-32-4l-22-77c-5-18-13-18-18 0l-22 76c-6 21-23 22-32 5-26-52-36-121-36-191Z"/>
+          </svg>
+        </div>
+        <article class="care-card" aria-live="polite">
+          <h3 id="careTitle">Crown and enamel</h3>
+          <p id="careDescription">The visible surface takes everyday wear. We look for changes in enamel, old fillings, and areas that catch food or feel sensitive.</p>
+          <div class="care-detail"><div><span>What we check</span><strong id="careCheck">Enamel, bite, existing restorations</strong></div><div><span>Common next step</span><strong id="careNext">Exam, clean, or a small filling</strong></div><div><span>Visit length</span><strong id="careTime">20 to 45 minutes</strong></div></div>
+          <div class="care-price"><span>Typical starting fee</span><strong id="carePrice">$95</strong></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="scrolly-section" aria-label="How a visit works">
+    <div class="scrolly-layout">
+      <div class="scrolly-copy">
+        <article class="chapter" data-chapter="0"><span class="chapter-meta">Before we begin</span><h3>A conversation, not a checklist.</h3><p>We ask what has been bothering you, what you would like to change, and what helps you feel comfortable. You can pause at any point.</p></article>
+        <article class="chapter" data-chapter="1"><span class="chapter-meta">The examination</span><h3>Look closely. Explain simply.</h3><p>Your dentist checks teeth, gums, bite, and any areas you have noticed. Images are recommended only when they add useful information.</p></article>
+        <article class="chapter" data-chapter="2"><span class="chapter-meta">A shared plan</span><h3>Know the choices and the cost.</h3><p>We show what needs attention now, what can be monitored, and the fee for each option before treatment starts.</p></article>
+      </div>
+      <div class="scrolly-visual">
+        <div class="sticky-stage" id="stickyStage">
+          <div class="stage-label"><span>Visit pathway</span><strong id="stageChapterName">Listen</strong></div>
+          <svg class="stage-svg" id="stageSvg" viewBox="0 0 420 500" role="img" aria-label="Tooth care illustration evolves as you read the visit steps">
+            <path class="stage-tooth" d="M107 78c-35-25-70 3-63 50 5 36 25 58 26 91 1 18 5 40 21 50 17 10 31-7 42-24 12-19 28-21 40-2 13 20 26 38 43 27 15-9 20-30 23-51 5-30 23-54 27-89 6-47-29-74-64-50-25 17-64 17-95-2Z"/>
+            <path class="stage-layer" d="M82 132c47 26 118 23 164-3l-8 70c-42 17-107 19-152-2Z"/>
+            <path class="stage-nerve" d="M201 212c-5 51-4 106 2 161m18-161c10 42 21 76 32 102"/>
+            <circle cx="76" cy="113" r="10" fill="#83c9c6" opacity=".8"/><circle cx="334" cy="274" r="13" fill="#83c9c6" opacity=".6"/>
+          </svg>
+          <div class="stage-progress"><span id="stagePercent">0%</span><div class="stage-track"><span id="stageTrack"></span></div><span>Shared plan</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section estimate-section" id="fees">
+    <div class="section-inner">
+      <div class="section-head"><h2>Fees you can see</h2><p>Build a sample estimate by selecting care. Rebate assumptions are editable so you can understand the range before you call.</p></div>
+      <div class="estimate-layout">
+        <div class="estimate-controls">
+          <div class="estimate-row"><div class="procedure-control"><input type="checkbox" id="exam" checked data-cost="95"><label for="exam"><strong>New patient examination</strong><span>Health history, assessment, and written options</span></label></div><span class="estimate-price">$95</span></div>
+          <div class="estimate-row"><div class="procedure-control"><input type="checkbox" id="clean" data-cost="145"><label for="clean"><strong>Scale and polish</strong><span>Routine cleaning, usually 30 to 45 minutes</span></label></div><span class="estimate-price">$145</span></div>
+          <div class="estimate-row"><div class="procedure-control"><input type="checkbox" id="xray" data-cost="48"><label for="xray"><strong>Bitewing images</strong><span>Only where clinically indicated, per pair</span></label></div><span class="estimate-price">$48</span></div>
+          <div class="estimate-row"><div class="procedure-control"><input type="checkbox" id="filling" data-cost="220"><label for="filling"><strong>Small composite filling</strong><span>Estimate for one surface; complexity changes fee</span></label></div><span class="estimate-price">from $220</span></div>
+          <div class="insurance-control"><label for="cover">Estimated insurance contribution</label><select id="cover"><option value="0">No rebate estimate</option><option value="40">About $40</option><option value="80">About $80</option><option value="120">About $120</option></select></div>
+        </div>
+        <aside class="estimate-summary" aria-live="polite">
+          <h3>Your example estimate</h3>
+          <div class="summary-line"><span>Selected care</span><strong id="selectedCount">1 item</strong></div>
+          <div class="summary-line"><span>Before rebate</span><strong id="subtotal">$95</strong></div>
+          <div class="summary-line"><span>Estimated contribution</span><strong id="rebate">$0</strong></div>
+          <div class="summary-total"><span>Estimated gap</span><strong id="gap">$95</strong></div>
+          <p>Illustrative fees only. Your dentist confirms treatment and item numbers; private health fund benefits depend on your cover and remaining limits.</p>
+          <button class="button-primary open-booking" type="button">Talk through a plan <span aria-hidden="true">↗</span></button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dial-section">
+    <div class="section-inner dial-layout">
+      <div class="dial-copy"><h2>Make room for your pace</h2><p>Set a comfort check-in interval for your appointment. The dial snaps to practical moments, and we can pause to reset whenever you need.</p><p id="dialDescription">A check-in every 10 minutes gives you space to ask a question or take a breath.</p></div>
+      <div class="dial-stage"><div class="dial-wrap" id="comfortDial" role="slider" tabindex="0" aria-label="Comfort check-in interval" aria-valuemin="5" aria-valuemax="30" aria-valuenow="10">
+        <div class="dial-ring"></div><div class="dial-scale" aria-hidden="true"><span style="transform:translateX(-50%) rotate(-135deg) translateY(18px)">5</span><span style="transform:translateX(-50%) rotate(-90deg) translateY(18px)">10</span><span style="transform:translateX(-50%) rotate(-45deg) translateY(18px)">15</span><span style="transform:translateX(-50%) rotate(0deg) translateY(18px)">20</span><span style="transform:translateX(-50%) rotate(45deg) translateY(18px)">25</span><span style="transform:translateX(-50%) rotate(90deg) translateY(18px)">30</span></div>
+        <div class="dial-needle" id="dialNeedle"></div><div class="dial-face"><strong class="dial-value" id="dialValue">10</strong><span class="dial-unit">minute check-in</span></div><i class="dial-center" aria-hidden="true"></i><span class="dial-instruction">Drag the dial or use arrow keys</span>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="section team-section" id="team">
+    <div class="section-inner">
+      <div class="section-head"><h2>People who listen</h2><p>Good care starts with a steady hand and a plain-language conversation. Meet the clinicians at your neighborhood studio.</p></div>
+      <div class="team-grid">
+        <article class="team-card"><div class="team-art" aria-hidden="true"><span></span></div><h3>Dr. Maya Chen</h3><p>General dentist · restorative care</p><p class="team-focus">Enjoys helping nervous patients feel informed and in control.</p></article>
+        <article class="team-card"><div class="team-art" aria-hidden="true"><span></span></div><h3>Dr. Oliver Reed</h3><p>General dentist · prevention</p><p class="team-focus">Focuses on practical habits and care plans that fit real life.</p></article>
+        <article class="team-card"><div class="team-art" aria-hidden="true"><span></span></div><h3>Sam Patel</h3><p>Oral health therapist</p><p class="team-focus">Makes routine cleaning feel calm, clear, and collaborative.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section visit-section">
+    <div><h2>Good care, close by</h2><p>Find us two minutes from North Street station. Step-free entry and a quiet waiting room are available. Tell us what would make your visit easier.</p><button class="button-primary open-booking" type="button">Choose a visit time <span aria-hidden="true">↗</span></button></div>
+    <aside class="visit-card"><h3>Studio hours</h3><table class="hours"><tbody><tr><td>Monday to Thursday</td><td>8:00 to 18:00</td></tr><tr><td>Friday</td><td>8:00 to 16:00</td></tr><tr><td>Saturday</td><td>9:00 to 13:00</td></tr><tr><td>Sunday</td><td>Closed</td></tr><tr><td>North Street</td><td>Level access</td></tr></tbody></table></aside>
+  </section>
+</main>
+<aside class="booking-drawer" id="bookingDrawer" aria-hidden="true" aria-label="Appointment booking">
+  <button class="drawer-scrim" type="button" aria-label="Close appointment panel"></button>
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-head"><h2 id="drawerTitle">Your first visit</h2><button class="drawer-close" type="button" aria-label="Close">×</button></div>
+    <div class="drawer-summary"><h3>Appointment summary</h3><p><strong id="drawerDay">Tue, 14 May</strong></p><p><strong id="drawerTime">09:30</strong> · 30 minute welcome</p><p>North Street studio · New patient appointment</p></div>
+    <form class="drawer-form" id="bookingForm"><label for="patientName">Your name</label><input id="patientName" name="name" autocomplete="name" required><label for="patientEmail">Email address</label><input id="patientEmail" name="email" type="email" autocomplete="email" required><label for="visitReason">What would you like help with?</label><select id="visitReason"><option>First check-up</option><option>Tooth or gum concern</option><option>Cleaning and prevention</option><option>Second opinion</option></select><button class="button-primary" type="submit">Request this time <span aria-hidden="true">→</span></button></form>
+    <div class="drawer-confirm" id="drawerConfirm" role="status">Your request is ready. Luma will confirm the appointment by email.</div>
+  </div>
+</aside>
+<footer class="footer">
+  <div><a class="footer-brand" href="#top">Luma Dental</a><p><a href="../index.html">← Playground</a></p></div>
+  <div class="footer-note"><p>Independent neighborhood dental studio. We explain fees before treatment and provide written options after assessment.</p><details><summary>Craft notes</summary><p>Prices shown are sample studio fees in local dollars for planning only. A clinical examination determines diagnosis, item codes, and final treatment costs. Rebate estimates are not a promise of insurer payment; ask your fund to confirm current benefits.</p></details></div>
+</footer>
+<script>
+const careData = {
+  crown: { title: 'Crown and enamel', description: 'The visible surface takes everyday wear. We look for changes in enamel, old fillings, and areas that catch food or feel sensitive.', check: 'Enamel, bite, existing restorations', next: 'Exam, clean, or a small filling', time: '20 to 45 minutes', price: '$95' },
+  gum: { title: 'Gumline and support', description: 'Gums can become tender or bleed when irritated. We assess gum health gently and discuss a cleaning rhythm that fits your needs.', check: 'Gum tissue, plaque, pocket depth', next: 'Scale, polish, or home-care advice', time: '30 to 60 minutes', price: '$145' },
+  root: { title: 'Root and sensitivity', description: 'Sensitivity may come from exposed root, a crack, or other causes. We listen to the pattern and test carefully before recommending care.', check: 'Cold response, bite, root exposure', next: 'Targeted exam and appropriate imaging', time: '20 to 45 minutes', price: '$95' }
+};
+function chooseArea(area) {
+  const data = careData[area.dataset.area];
+  if (!data) return;
+  document.querySelectorAll('.tooth-area').forEach(item => item.setAttribute('aria-pressed', String(item === area)));
+  document.querySelector('#careTitle').textContent = data.title;
+  document.querySelector('#careDescription').textContent = data.description;
+  document.querySelector('#careCheck').textContent = data.check;
+  document.querySelector('#careNext').textContent = data.next;
+  document.querySelector('#careTime').textContent = data.time;
+  document.querySelector('#carePrice').textContent = data.price;
+}
+document.querySelectorAll('.tooth-area').forEach(area => {
+  area.addEventListener('click', () => chooseArea(area));
+  area.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); chooseArea(area); } });
+});
+
+const chapters = [...document.querySelectorAll('.chapter')];
+const stageSvg = document.querySelector('#stageSvg');
+const stageTrack = document.querySelector('#stageTrack');
+let activeChapter = 0;
+let stageRaf = 0;
+function updateStage() {
+  stageRaf = 0;
+  let chosen = 0;
+  let best = Infinity;
+  chapters.forEach((chapter, index) => {
+    const rect = chapter.getBoundingClientRect();
+    const distance = Math.abs(rect.top + rect.height / 2 - innerHeight / 2);
+    if (distance < best) { best = distance; chosen = index; }
+  });
+  activeChapter = chosen;
+  const section = document.querySelector('.scrolly-section').getBoundingClientRect();
+  const distance = Math.max(0, Math.min(1, (innerHeight - section.top) / (section.height + innerHeight)));
+  const percent = Math.round(distance * 100);
+  const names = ['Listen', 'Examine', 'Plan'];
+  document.querySelector('#stageChapterName').textContent = names[chosen];
+  document.querySelector('#stagePercent').textContent = `${percent}%`;
+  stageTrack.style.setProperty('--progress', `${percent}%`);
+  stageSvg.style.setProperty('--layer-opacity', String(.12 + distance * .58));
+  stageSvg.style.setProperty('--nerve-offset', String(300 - distance * 290));
+  stageSvg.querySelector('.stage-tooth').style.transform = `scale(${1 + distance * .08}) rotate(${(chosen - 1) * 3}deg)`;
+}
+addEventListener('scroll', () => { if (!stageRaf) stageRaf = requestAnimationFrame(updateStage); }, { passive: true });
+addEventListener('resize', () => { if (!stageRaf) stageRaf = requestAnimationFrame(updateStage); });
+if ('IntersectionObserver' in window) {
+  const chapterObserver = new IntersectionObserver(() => { if (!stageRaf) stageRaf = requestAnimationFrame(updateStage); }, { threshold: [.1, .5, .9] });
+  chapters.forEach(chapter => chapterObserver.observe(chapter));
+}
+updateStage();
+
+const estimateInputs = [...document.querySelectorAll('.estimate-controls input[type="checkbox"]')];
+const coverSelect = document.querySelector('#cover');
+function money(value) { return `$${Math.max(0, Math.round(value)).toLocaleString('en-US')}`; }
+function updateEstimate() {
+  const chosen = estimateInputs.filter(input => input.checked);
+  const total = chosen.reduce((sum, input) => sum + Number(input.dataset.cost), 0);
+  const rebateAmount = Math.min(total, Number(coverSelect.value));
+  document.querySelector('#selectedCount').textContent = `${chosen.length} ${chosen.length === 1 ? 'item' : 'items'}`;
+  document.querySelector('#subtotal').textContent = money(total);
+  document.querySelector('#rebate').textContent = `−${money(rebateAmount)}`;
+  document.querySelector('#gap').textContent = money(total - rebateAmount);
+}
+estimateInputs.forEach(input => input.addEventListener('change', updateEstimate));
+coverSelect.addEventListener('change', updateEstimate);
+updateEstimate();
+
+const comfortDial = document.querySelector('#comfortDial');
+const dialValue = document.querySelector('#dialValue');
+const dialNeedle = document.querySelector('#dialNeedle');
+const dialDescription = document.querySelector('#dialDescription');
+const detents = [5, 10, 15, 20, 25, 30];
+let dialDragging = false;
+function setDial(value) {
+  const snapped = detents.reduce((best, item) => Math.abs(item - value) < Math.abs(best - value) ? item : best, detents[0]);
+  const index = detents.indexOf(snapped);
+  const angle = -135 + index * 45;
+  dialValue.textContent = String(snapped);
+  dialNeedle.style.setProperty('--angle', `${angle}deg`);
+  comfortDial.setAttribute('aria-valuenow', String(snapped));
+  dialDescription.textContent = `A check-in every ${snapped} minutes gives you space to ask a question or take a breath.`;
+}
+function dialFromPointer(event) {
+  const rect = comfortDial.getBoundingClientRect();
+  const dx = event.clientX - (rect.left + rect.width / 2);
+  const dy = event.clientY - (rect.top + rect.height / 2);
+  let deg = Math.atan2(dy, dx) * 180 / Math.PI + 90;
+  if (deg < -135) deg += 360;
+  const limited = Math.max(-135, Math.min(90, deg));
+  setDial(5 + ((limited + 135) / 225) * 25);
+}
+comfortDial.addEventListener('pointerdown', event => { dialDragging = true; comfortDial.setPointerCapture(event.pointerId); dialFromPointer(event); });
+comfortDial.addEventListener('pointermove', event => { if (dialDragging) dialFromPointer(event); });
+comfortDial.addEventListener('pointerup', () => { dialDragging = false; });
+comfortDial.addEventListener('pointercancel', () => { dialDragging = false; });
+comfortDial.addEventListener('keydown', event => {
+  const current = Number(comfortDial.getAttribute('aria-valuenow'));
+  if (event.key === 'ArrowRight' || event.key === 'ArrowUp') { event.preventDefault(); setDial(Math.min(30, current + 5)); }
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowDown') { event.preventDefault(); setDial(Math.max(5, current - 5)); }
+  if (event.key === 'Home') { event.preventDefault(); setDial(5); }
+  if (event.key === 'End') { event.preventDefault(); setDial(30); }
+});
+setDial(10);
+
+let selectedDay = 'Tue, 14 May';
+let selectedTime = '09:30';
+function updateFinder() {
+  document.querySelector('#finderChoice').textContent = `${selectedDay} · ${selectedTime}`;
+  document.querySelector('#drawerDay').textContent = selectedDay;
+  document.querySelector('#drawerTime').textContent = selectedTime;
+}
+document.querySelectorAll('.day-button').forEach(button => button.addEventListener('click', () => {
+  document.querySelectorAll('.day-button').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+  selectedDay = button.dataset.day;
+  updateFinder();
+}));
+document.querySelectorAll('.time-button').forEach(button => button.addEventListener('click', () => {
+  document.querySelectorAll('.time-button').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+  selectedTime = button.textContent;
+  updateFinder();
+}));
+
+const drawer = document.querySelector('#bookingDrawer');
+function openDrawer() {
+  drawer.classList.add('is-open');
+  drawer.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  document.querySelector('.drawer-close').focus();
+}
+function closeDrawer() {
+  drawer.classList.remove('is-open');
+  drawer.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+  document.querySelector('.open-booking').focus();
+}
+document.querySelectorAll('.open-booking').forEach(button => button.addEventListener('click', openDrawer));
+document.querySelector('.drawer-close').addEventListener('click', closeDrawer);
+document.querySelector('.drawer-scrim').addEventListener('click', closeDrawer);
+addEventListener('keydown', event => { if (event.key === 'Escape' && drawer.classList.contains('is-open')) closeDrawer(); });
+document.querySelector('#bookingForm').addEventListener('submit', event => {
+  event.preventDefault();
+  document.querySelector('#drawerConfirm').classList.add('is-visible');
+});
+</script>
+</body>
 </html>
