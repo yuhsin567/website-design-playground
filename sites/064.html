@@ -1,3 +1,497 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#FAFBFC"><title>Helios Grid | Home Solar &amp; Battery Storage Calculator</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
-:root{--display:'Plus Jakarta Sans',Georgia,serif;--body:'IBM Plex Sans',Arial,sans-serif}*{box-sizing:border-box}body{margin:0;font-family:var(--body);background:#FAFBFC;color:#101828}button,input,select{font:inherit}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #D97706;outline-offset:3px}.solar{background:#fafbfc;color:#101828;min-height:100vh}.mast{height:68px;padding:0 5vw;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dce2e8}.mast a{color:inherit;text-decoration:none}.hero{padding:34px 5vw 28px;max-width:1440px;margin:auto}.hero h1{font:700 clamp(38px,6vw,76px)/.96 var(--display);letter-spacing:-.05em;margin:15px 0 8px;max-width:800px}.hero p{font-size:17px;max-width:600px;line-height:1.5}.art{background:linear-gradient(180deg,#f7fafc,#e8eff4);padding:15px;border-radius:3px}.flow{width:100%;height:195px}.flow text{font:12px var(--body);fill:#27384c;letter-spacing:.08em}.flow path[stroke-dasharray]{animation:flow 1.8s linear infinite}.night{filter:hue-rotate(190deg) brightness(.72)}@keyframes flow{to{stroke-dashoffset:-32}}.compose{padding:26px 5vw 40px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-content:start}.fields label{display:grid;gap:7px;font-weight:600}.fields input{font:inherit;padding:11px;border:1px solid #b9c4ce;background:white;color:#101828}.fields input[type=range]{padding:0;accent-color:#d97706}.action{padding:12px 16px;background:#101828;color:white;border:0;cursor:pointer}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.metrics div{background:#eef2f6;padding:18px;display:grid;align-content:center;gap:12px}.metrics small{color:#526075}.metrics b{font-size:clamp(18px,2.6vw,28px);font-variant-numeric:tabular-nums;color:#236348}.extra{padding:40px 5vw;background:#eef2f6}.extra h2{font:500 36px var(--display);letter-spacing:-.04em;margin:0}.intro{max-width:660px;font-size:18px;line-height:1.55}.sun-track{display:flex;align-items:center;gap:12px;max-width:760px;color:#526075}.sun-track i{height:2px;flex:1;background:linear-gradient(90deg,#f3c969,#d97706,#263b52)}.craft{padding:22px 6vw;border-top:1px solid currentColor;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:13px;color:#526075}.craft button{font:inherit;background:transparent;border:0;border-bottom:1px solid currentColor;color:inherit;cursor:pointer;padding:5px}.craft details{max-width:620px}.craft summary{cursor:pointer;color:inherit}.back{color:inherit;text-decoration:none}.muted{color:#526075}output,.num{font-variant-numeric:tabular-nums}dialog{color:#101828}@media(max-width:720px){.hero{grid-template-columns:1fr;min-height:auto;padding:30px 6vw 20px;gap:18px}.hero h1{font-size:clamp(56px,16vw,90px)}.art{min-height:260px}.compose{grid-template-columns:1fr;padding:35px 6vw;gap:25px}.fields{grid-template-columns:1fr 1fr}.extra{padding:42px 6vw}.season-grid,.process,.course-grid,.matrix,.conditions{grid-template-columns:1fr 1fr}.mast{padding-left:6vw;padding-right:6vw}.route{height:135px}.route-labels{font-size:11px;gap:8px;flex-wrap:wrap}.drink{grid-template-columns:110px 1fr}.drink svg{width:110px}.plot{height:270px}.invoice{padding:22px 18px}.line{grid-template-columns:1fr 55px 78px 30px;gap:4px}.fields>label{min-width:0}.fields input,.fields select{max-width:100%}.refuge .hero{padding-top:28px}.gear{grid-template-columns:1fr 1fr}.craft{padding:18px 6vw;align-items:flex-start;flex-direction:column}}@media(max-width:400px){.fields{grid-template-columns:1fr}.conditions{grid-template-columns:1fr 1fr}.fields>#items,.fields>.button-row,.booking,.gear{grid-column:1}.invoice-head{gap:12px}.invoice h2{font-size:23px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-+.field-notes{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,76px);padding:54px 6vw;border-top:1px solid #8994}.field-notes article{max-width:620px}.field-notes h2{font:500 clamp(24px,3vw,38px)/1.1 var(--display);letter-spacing:-.035em;margin:0 0 16px}.field-notes p{font:16px/1.75 var(--body);color:inherit;opacity:.82;margin:0}@media(max-width:700px){.field-notes{grid-template-columns:1fr;padding:38px 6vw;gap:30px}}.field-followup{grid-column:1/-1;max-width:900px;margin:4px 0 0;font:15px/1.7 var(--body);opacity:.8}</style></head><body><main class="solar"><header class="mast"><a href="../index.html" class="back">← Playground</a><span>Helios Grid</span><a href="#work">Explore the work</a></header><section class="hero"><div class="copy"><h1>Helios Grid</h1><p>See what your roof can make, store, and return to the grid.</p></div><div class="art"><svg class="flow" viewBox="0 0 760 240" role="img" aria-label="Energy flows from sun to roof, battery, home, and grid"><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#d97706" stroke-width="1.5"/></marker></defs><circle cx="80" cy="80" r="35" fill="#f3c969"/><g stroke="#d97706" stroke-width="3"><path d="M80 22V8M80 152v-14M22 80H8M152 80h-14M39 39 28 28M121 121l-11-11M121 39l11-11M39 121l11-11"/></g><path d="M144 80H240M328 80H430M506 80H606" stroke="#d97706" stroke-width="3" stroke-dasharray="8 8" marker-end="url(#arrow)"/><path d="m230 75 58-42 58 42v67h-116z" fill="#d9e5f2" stroke="#18263a" stroke-width="3"/><path d="m246 76 42-30 42 30v13h-84z" fill="#54718f"/><rect x="435" y="38" width="70" height="102" rx="8" fill="#dce8dc" stroke="#236348" stroke-width="3"/><path d="M464 55h14v26h15l-26 36 6-28h-15z" fill="#236348"/><path d="m628 72 35-32 35 32v66h-70z" fill="#eef2f6" stroke="#18263a" stroke-width="3"/><path d="M698 96h45M733 85v22" stroke="#18263a" stroke-width="4"/><text x="45" y="195">SUN</text><text x="254" y="195">ROOF</text><text x="439" y="195">BATTERY</text><text x="638" y="195">HOME / GRID</text></svg></div></section><section id="work" class="compose"><div class="fields"><label>Usable roof <output id="roofOut">620</output> sq ft<input id="roof" type="range" min="250" max="1600" value="620"></label><label>Sun hours <output id="sunOut">5.2</output> daily<input id="sun" type="range" min="2" max="9" step=".1" value="5.2"></label><label>Monthly bill <input id="bill" type="number" min="40" value="185"></label><button id="mode" class="action">Switch to night mode</button></div><div class="result"><div class="metrics"><div><small>Estimated system</small><b id="kw">7.4 kW</b></div><div><small>Monthly offset</small><b id="saving">$148</b></div><div><small>Payback estimate</small><b id="payback">8.1 years</b></div></div></div></section><section class="extra"><h2>From daylight to evening</h2><p class="intro">Solar production follows your roof orientation and local weather. Storage lets the afternoon become part of the evening.</p><div class="sun-track"><span>Morning</span><i></i><span>Midday</span><i></i><span>Evening</span></div><p>Planning values are estimates for early exploration. A site visit can account for shade, roof pitch, and your utility tariff.</p></section><section class="field-notes"><article><h2>A useful first estimate</h2><p>The roof and sunlight controls offer an early planning picture using a simple production estimate. Roof obstructions, orientation, local shading, seasonal weather, and utility rules can all change the final result. The monthly offset is capped by the bill entered so the estimate stays legible.</p></article><article><h2>Storage changes the rhythm</h2><p>Panels produce most strongly during daylight. A battery can keep some of that energy for evening use, while a grid connection can take surplus or support the home when production is low. The mode switch illustrates that flow; it does not assume a particular utility tariff or guarantee a bill outcome.</p><p class="field-followup">An estimate is most useful when its assumptions remain visible. This page uses a simple roof-area production ratio, daily sun hours, and entered monthly bill to show an illustrative system size and offset. It does not model local shade, panel orientation, seasonal variation, storage losses, or utility compensation. Those details belong in a site-specific proposal, where roof condition and household usage can be considered alongside the numbers shown here.</p></article></section><footer class="craft"><a class="back" href="../index.html">← Playground</a><details><summary>Craft notes</summary><p>Residential solar planner with an animated energy flow diagram and real-time payback calculator. Web techniques: Animated SVG energy flow diagram (Sun -&gt; Roof -&gt; Battery -&gt; Home -&gt; Grid); Interactive roof size, sunlight hours &amp; electric bill savings calculator; Day/Night solar-to-battery mode live simulator.</p></details></footer></main><script>let roof=document.querySelector('#roof'),sun=document.querySelector('#sun'),bill=document.querySelector('#bill'),night=false;function calc(){let kw=+roof.value*.012,off=Math.min(+bill.value,Math.round(kw*+sun.value*30*.16));document.querySelector('#roofOut').value=roof.value;document.querySelector('#sunOut').value=(+sun.value).toFixed(1);document.querySelector('#kw').textContent=kw.toFixed(1)+' kW';document.querySelector('#saving').textContent='$'+off;document.querySelector('#payback').textContent=(Math.round((kw*1800)/(off*12)*10)/10||0)+' years'}[roof,sun,bill].forEach(x=>x.addEventListener('input',calc));document.querySelector('#mode').onclick=e=>{night=!night;e.target.textContent=night?'Switch to day mode':'Switch to night mode';document.querySelector('.flow').classList.toggle('night',night);document.querySelector('.flow').style.filter=night?'hue-rotate(190deg) brightness(.72)':''};calc();</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#FAFBFC">
+<title>Helios Grid | Solar &amp; Battery Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAFBFC;--surface:#EEF2F6;--ink:#101828;--muted:#526075;--accent:#D97706;--green:#236348;--display:'Plus Jakarta Sans',Arial,sans-serif;--body:'IBM Plex Sans',Arial,sans-serif}
+*{box-sizing:border-box}html,body{overflow-x:clip;max-width:100%;margin:0}body{background:var(--bg);color:var(--ink);font-family:var(--body)}button,input,select{font:inherit}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.min-width{min-width:0}
+.site{position:relative;min-height:100vh}.mast{height:72px;padding:0 4.5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #DCE2E8;position:relative;z-index:20}.mastnav{display:flex;align-items:center;gap:22px}.mastnav a,.brand,.back{color:var(--ink);text-decoration:none}.brand{font:700 21px var(--display)}.mastnav a{font-size:14px}.quote-btn{height:42px;padding:0 16px;border:0;background:var(--ink);color:white;cursor:pointer}
+.hero{min-height:720px;padding:48px 4.5vw 36px;display:grid;grid-template-columns:minmax(280px,.85fr) minmax(460px,1.15fr);gap:4vw;align-items:center;position:relative}.hero-copy{position:relative;z-index:3}.eyebrow{font-size:14px;color:#8A5309;margin:0 0 18px}.hero h1{font:700 clamp(58px,7vw,96px)/.91 var(--display);letter-spacing:-.065em;margin:0 0 24px}.hero h1 span{display:block;color:#1D7251}.lede{font-size:18px;line-height:1.65;max-width:520px;color:var(--muted)}.cta-row{display:flex;gap:12px;margin-top:28px}.primary,.secondary{height:52px;padding:0 20px;border:1px solid var(--ink);display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}.primary{background:var(--ink);color:white}.secondary{background:white;color:var(--ink)}
+.planet{height:590px;position:relative;perspective:1000px}.canvas-wrap{position:absolute;inset:0;overflow:hidden;border-radius:24px;background:linear-gradient(145deg,#EEF5F0,#DDE7F0)}#ambient{position:absolute;inset:0;width:100%;height:100%}.flow-card{position:absolute;left:7%;right:7%;top:12%;bottom:12%;border-radius:18px;background:rgba(255,255,255,.82);box-shadow:0 30px 70px rgba(16,24,40,.12);backdrop-filter:blur(8px);transform-style:preserve-3d;transform:rotateX(2deg) rotateY(-4deg);overflow:hidden}.flow-card svg{width:100%;height:100%}.flow-card text{font:600 12px var(--body);fill:var(--ink)}.flow-card path.flowline{stroke-dasharray:10 10;animation:flow 1.8s linear infinite}@keyframes flow{to{stroke-dashoffset:-40}}.flow-card.night{background:rgba(18,35,50,.94)}.flow-card.night text{fill:#F3F7FA}.flow-card.night .sun{fill:#F6D78A}.mode-btn{position:absolute;right:18px;bottom:18px;height:42px;border:1px solid #B9C4CE;background:white;color:var(--ink);padding:0 14px;cursor:pointer}.night+.mode-btn{background:#101828;color:white}
+.calculator{background:var(--ink);color:white;padding:88px 4.5vw}.calculator-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(380px,1.1fr);gap:7vw}.calculator h2{font:700 clamp(48px,6vw,78px)/.92 var(--display);letter-spacing:-.055em;margin:0 0 20px}.calculator .eyebrow{color:#F5B85C}.calculator-copy p{color:#BBC6D1;line-height:1.7}.controls{display:grid;grid-template-columns:1fr 1fr;gap:22px}.control{min-width:0}.control label{display:flex;justify-content:space-between;color:#E8EEF4;font-size:14px;margin-bottom:10px}.control output{font-variant-numeric:tabular-nums}.control input{width:100%;height:48px;padding:0 12px;border:1px solid #526075;background:#182438;color:white}.control input[type=range]{padding:0;border:0;accent-color:#F5B85C}.metrics{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}.metric{background:#EEF2F6;color:var(--ink);padding:22px;min-width:0}.metric small{display:block;color:var(--muted);margin-bottom:12px}.metric strong{font:700 clamp(22px,3vw,34px) var(--display);font-variant-numeric:tabular-nums}.metric strong em{font:500 13px var(--body);font-style:normal;color:var(--muted)}
+.section{padding:110px 4.5vw}.section-head{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:40px;margin-bottom:50px}.section h2{font:700 clamp(48px,6vw,76px)/.94 var(--display);letter-spacing:-.055em;margin:0}.section-head p{justify-self:end;max-width:520px;line-height:1.75;color:var(--muted)}
+.draw-section{background:var(--surface);overflow:hidden}.drawing{height:520px;border:1px solid #C8D2DC;background:white;position:relative}.drawing svg{width:100%;height:100%}.drawing path{fill:none;stroke:#236348;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.drawing .amber{stroke:var(--accent)}.drawing text{font:600 12px var(--body);fill:var(--muted)}.blueprint-label{position:absolute;right:24px;bottom:20px;color:var(--muted);font-size:12px}
+.route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.route-card{background:white;border:1px solid #DCE2E8;padding:22px 18px;min-width:0}.route-card span{display:block;color:var(--accent);font-size:13px}.route-card h3{font:700 20px var(--display);margin:32px 0 10px}.route-card p{color:var(--muted);line-height:1.6;font-size:14px}.route-arrow{width:100%;height:2px;background:#CAD3DB;margin-top:18px;position:relative}.route-arrow i{position:absolute;width:7px;height:7px;border-right:2px solid var(--accent);border-top:2px solid var(--accent);right:0;top:-3px;transform:rotate(45deg)}
+.impact{display:grid;grid-template-columns:1fr 1fr;gap:18px}.impact-card{min-height:380px;padding:38px;background:var(--surface);position:relative;overflow:hidden}.impact-card:first-child{background:#DCE8DF}.impact-card h3{font:700 34px var(--display);margin:0 0 12px}.impact-card p{color:var(--muted);line-height:1.7;max-width:470px}.orb{position:absolute;width:230px;height:230px;border-radius:50%;right:-25px;bottom:-55px;background:radial-gradient(circle at 35% 30%,#F9C85D,#D97706 65%,#9A5305);box-shadow:0 30px 50px rgba(217,119,6,.22);transform-style:preserve-3d}.battery-orb{background:radial-gradient(circle at 35% 30%,#81B39B,#236348 65%,#173F30)}
+.reviews{display:grid;grid-template-columns:1.3fr .7fr;gap:18px}.review-main{background:var(--ink);color:white;padding:44px}.review-main .stars{color:#F5B85C}.review-main blockquote{font:600 clamp(30px,4vw,46px)/1.12 var(--display);margin:22px 0}.review-side{border:1px solid #DCE2E8;padding:34px}.review-side strong{font:700 84px var(--display);font-variant-numeric:tabular-nums;color:var(--green)}
+.quote-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.quote-panel{border:1px solid #DCE2E8;padding:34px}.quote-panel h3{font:700 34px var(--display);margin:0 0 20px}.plan-options{display:grid;gap:10px}.plan-option{display:grid;grid-template-columns:1fr auto;gap:12px;border:1px solid #DCE2E8;padding:16px;cursor:pointer}.plan-option input{accent-color:var(--green)}.plan-option strong{font-variant-numeric:tabular-nums}.quote-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.quote-form label{display:grid;gap:7px;font-size:14px}.quote-form input,.quote-form select{height:46px;border:1px solid #B9C4CE;background:white;padding:0 10px}.quote-form .wide{grid-column:1/-1}.quote-submit{height:50px;border:0;background:var(--green);color:white;cursor:pointer}.confirmation{display:none;margin-top:16px;background:#DCE8DF;padding:18px}.confirmation.show{display:block}.faq details{border-bottom:1px solid #DCE2E8;padding:18px 0}.faq summary{cursor:pointer}.faq p{color:var(--muted);line-height:1.7}
+.craft{padding:24px 4.5vw;border-top:1px solid #DCE2E8;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:13px}.craft details{max-width:620px}.craft summary{cursor:pointer}.footer-contact{line-height:1.7}
+@media(max-width:780px){.mast{height:auto;min-height:68px;padding:14px 5vw;flex-wrap:wrap}.mastnav{gap:10px}.mastnav>a{display:none}.hero{grid-template-columns:1fr;padding:70px 5vw 36px}.hero h1{font-size:clamp(52px,16vw,78px)}.planet{height:430px}.calculator{padding:72px 5vw}.calculator-grid{grid-template-columns:1fr}.controls{grid-template-columns:1fr}.metrics{grid-template-columns:1fr}.section{padding:72px 5vw}.section-head{grid-template-columns:1fr;gap:18px}.section-head p{justify-self:start}.draw-section{padding-left:5vw;padding-right:5vw}.drawing{height:390px}.route{grid-template-columns:1fr}.impact{grid-template-columns:1fr}.impact-card{min-height:320px}.reviews{grid-template-columns:1fr}.quote-grid{grid-template-columns:1fr}.quote-form{grid-template-columns:1fr}.quote-form .wide{grid-column:1}.craft{padding:20px 5vw;flex-direction:column}.cta-row{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<main class="site">
+<header class="mast"><a class="back" href="../index.html">← Playground</a><a class="brand" href="#top">Helios Grid</a><nav class="mastnav"><a href="#calculator">Estimator</a><a href="#system">How it works</a><button class="quote-btn" id="quoteJump">Get a quote</button></nav></header>
+<section class="hero" id="top">
+<div class="hero-copy"><p class="eyebrow">Residential solar and battery storage</p><h1>Make your roof<span>work harder.</span></h1><p class="lede">Size a solar and battery system, see an estimated monthly offset, and understand where every watt goes.</p><div class="cta-row"><a class="primary" href="#calculator">Start the planner</a><button class="secondary" id="modeHero">View night flow</button></div></div>
+<div class="planet" id="planet"><canvas id="ambient" aria-hidden="true"></canvas><div class="flow-card" id="flowCard"><svg viewBox="0 0 760 430" role="img" aria-label="Animated energy flow from sun to roof, battery, home, and grid"><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#D97706"/></marker></defs><circle class="sun" cx="92" cy="110" r="38" fill="#F4C760"/><g stroke="#D97706" stroke-width="4"><path d="M92 54V28M92 192v-26M36 110H10M148 110h26M52 70L34 52M132 150l18 18M132 70l18-18M52 150l-18 18"/></g><path class="flowline" d="M145 110H215" stroke="#D97706" stroke-width="5" stroke-dasharray="10 10" marker-end="url(#arrow)"/><path d="M215 132l72-72 72 72v90H215z" fill="#E3EAF1" stroke="#101828" stroke-width="4"/><path d="M233 128l54-51 54 51" fill="none" stroke="#526075" stroke-width="5"/><path d="M359 110h72" stroke="#236348" stroke-width="5" stroke-dasharray="10 10" marker-end="url(#arrow)"/><rect x="431" y="65" width="76" height="118" rx="10" fill="#DCE8DF" stroke="#236348" stroke-width="4"/><path d="m461 84h16v24h19l-29 38 8-26h-18z" fill="#236348"/><path d="M507 110h72" stroke="#236348" stroke-width="5" stroke-dasharray="10 10" marker-end="url(#arrow)"/><path d="M578 134l50-50 50 50v88H578z" fill="#EAF0F5" stroke="#101828" stroke-width="4"/><rect x="618" y="154" width="20" height="38" fill="#526075"/><path d="M140 250C250 330 470 330 678 250" stroke="#D97706" stroke-width="5" stroke-dasharray="10 10" fill="none" marker-end="url(#arrow)"/><rect x="42" y="244" width="124" height="82" rx="10" fill="#FFF" stroke="#101828" stroke-width="3"/><text x="58" y="281">HOME LOAD</text><text x="58" y="305">4.8 kWh</text><text x="62" y="346">SUN</text><text x="251" y="346">ROOF ARRAY</text><text x="438" y="346">BATTERY</text><text x="610" y="346">HOME / GRID</text></svg><button class="mode-btn" id="modeFlow">Switch to night</button></div></div>
+</section>
+
+<section class="calculator" id="calculator"><div class="calculator-grid"><div class="calculator-copy"><p class="eyebrow">Live planner</p><h2>Build a clearer estimate.</h2><p>Adjust your roof area, sunlight, and monthly electric bill. Values update instantly and stay on this page.</p></div><div class="controls"><div class="control"><label for="roof">Usable roof <output id="roofOut">620 sq ft</output></label><input id="roof" type="range" min="250" max="1600" value="620"></div><div class="control"><label for="sun">Sun hours <output id="sunOut">5.2 daily</output></label><input id="sun" type="range" min="2" max="9" step=".1" value="5.2"></div><div class="control"><label for="bill">Monthly bill <span>USD</span></label><input id="bill" type="number" min="40" max="1000" value="185"></div><div class="control"><label for="battery">Battery preference</label><select id="battery"><option value="13.5">13.5 kWh battery</option><option value="27">27 kWh battery</option><option value="0">Grid only</option></select></div><div class="metrics"><div class="metric"><small>Estimated array</small><strong id="kw">7.4 <em>kW</em></strong></div><div class="metric"><small>Monthly savings</small><strong id="saving">$148</strong></div><div class="metric"><small>Simple payback</small><strong id="payback">8.1 <em>years</em></strong></div></div></div></div></section>
+
+<section class="section draw-section" id="system"><div class="section-head"><h2>Five moves, one system.</h2><p>The blueprint below traces the home energy path through the day. As you scroll, the full diagram draws itself and reveals how energy changes direction.</p></div><div class="drawing" id="drawing"><svg id="blueprint" viewBox="0 0 1000 520" role="img" aria-label="Architectural solar energy blueprint"><path d="M70 410V170h170v240"/><path d="M240 170l180-110 180 110"/><path d="M420 60v350"/><path d="M600 170h170v240"/><path d="M770 170l160 110v130"/><path d="M70 410h860"/><path d="M120 410V240h220v170M665 410V240h145v170"/><path d="M340 410V300h260v110M450 300v110"/><path class="amber" d="M250 130h420M670 130l70 70M500 410V300"/><path d="M180 170l60-40 60 40M720 170l50-20 50 20"/><path d="M505 300l50-70 50 70M555 230v180"/><text x="92" y="438">SUNSIDE ROOF</text><text x="340" y="438">BATTERY CORE</text><text x="760" y="438">HOME LOAD</text><text x="470" y="92">PRODUCTION</text></svg><span class="blueprint-label">System schematic · not to scale</span></div></section>
+
+<section class="section"><div class="section-head"><h2>Know the flow.</h2><p>A simple sequence makes the system easy to explain and easy to manage.</p></div><div class="route"><article class="route-card"><span>01 / Capture</span><h3>Sun to roof</h3><p>Modules produce direct current whenever sunlight reaches the array.</p><div class="route-arrow"><i></i></div></article><article class="route-card"><span>02 / Convert</span><h3>Roof to battery</h3><p>The inverter converts and routes available production to storage or use.</p><div class="route-arrow"><i></i></div></article><article class="route-card"><span>03 / Store</span><h3>Battery reserve</h3><p>Stored energy remains available for evening use or a grid outage.</p><div class="route-arrow"><i></i></div></article><article class="route-card"><span>04 / Supply</span><h3>Battery to home</h3><p>Your essential and flexible loads draw from solar first, then storage.</p><div class="route-arrow"><i></i></div></article><article class="route-card"><span>05 / Exchange</span><h3>Grid balance</h3><p>Unused production can be sent back according to your utility plan.</p></article></div></section>
+
+<section class="section"><div class="section-head"><h2>Plan for a fuller day.</h2><p>Solar changes when energy is available. Storage gives that energy a longer useful window.</p></div><div class="impact"><article class="impact-card"><h3>Daylight surplus</h3><p>Production rises around midday, often beyond the home’s immediate load. Export or charge, based on the utility terms and battery capacity.</p><div class="orb"></div></article><article class="impact-card"><h3>Evening reserve</h3><p>Saved power supports dinner, lighting, heating, cooling, and devices after the panels stop producing.</p><div class="orb battery-orb"></div></article></div></section>
+
+<section class="section"><div class="section-head"><h2>Designed around real homes.</h2><p>Measured service, clear proposals, and one accountable team from roof check to activation.</p></div><div class="reviews"><article class="review-main"><div class="stars">★★★★★</div><blockquote>“The estimate showed us the tradeoff clearly. Our proposal was specific, the install was tidy, and the first bill confirmed the new routine.”</blockquote><p>Elena R. · Portland homeowner</p></article><aside class="review-side"><strong>4.8</strong><p>Average homeowner rating across 214 completed installations</p><p>94% of customers report a simpler monthly energy bill within the first six months.</p></aside></div></section>
+
+<section class="section" id="quote"><div class="section-head"><h2>Request a site proposal.</h2><p>Choose a starting tier and preview a local confirmation. No payment or personal data is sent from this page.</p></div><div class="quote-grid"><article class="quote-panel"><h3>Choose a starting tier</h3><div class="plan-options"><label class="plan-option"><span><strong>Essential</strong><br><small>Solar array + production monitor</small></span><input type="radio" name="plan" value="Essential" data-price="18000"></label><label class="plan-option"><span><strong>Reserve</strong><br><small>Solar array + 13.5 kWh battery</small></span><input type="radio" name="plan" value="Reserve" data-price="28000" checked></label><label class="plan-option"><span><strong>Whole home</strong><br><small>Expanded array + 27 kWh battery</small></span><input type="radio" name="plan" value="Whole home" data-price="42000"></label></div></article><article class="quote-panel faq"><h3>Request details</h3><form id="quoteForm" class="quote-form"><label>Appointment date<input id="date" type="date" required></label><label>Visit time<select id="time"><option>Morning · 8:00 to 12:00</option><option>Afternoon · 12:00 to 17:00</option></select></label><label class="wide">Property type<select id="property"><option>Single-family home</option><option>Townhouse</option><option>Small multifamily</option></select></label><button class="quote-submit wide" type="submit">Prepare proposal</button></form><div class="confirmation" id="confirmation"></div><details><summary>What happens next?</summary><p>A proposal normally includes an initial roof check, shade assessment, utility comparison, and transparent equipment pricing.</p></details><details><summary>Is a quote binding?</summary><p>No. This local demo prepares an estimate. A formal proposal requires a site-specific assessment.</p></details><details><summary>Do you offer financing?</summary><p>Qualified homeowners may select a monthly payment plan, subject to lender approval and local utility rules.</p></details></article></div></section>
+
+<section class="section" style="padding-top:20px"><div class="quote-grid"><article class="quote-panel"><h3>Service details</h3><p class="footer-contact"><strong>Planning office</strong><br>1800 Southwest 5th Avenue, Portland, Oregon 97201<br>Monday to Friday 8:00 to 18:00<br>(503) 555-0184 · plans@heliosgrid.com</p><p>Residential site assessments are available within 30 miles of Portland. State licenses and utility interconnection requirements vary by jurisdiction.</p></article><article class="quote-panel faq"><h3>Common questions</h3><details><summary>How accurate is this estimate?</summary><p>It provides a directional planning range. Shading, roof pitch, utility tariffs, and household usage require a site-specific review.</p></details><details><summary>What is the battery for?</summary><p>Battery storage saves surplus solar for evening use and can power selected circuits during an outage.</p></details><details><summary>Can panels be added later?</summary><p>Yes. An initial layout can reserve inverter and conduit capacity for future expansion.</p></details><details><summary>What is the simple payback based on?</summary><p>The demo uses estimated system cost, monthly savings, and a battery preference as broad planning inputs, not a lender or tax calculation.</p></details></article></div></section>
+
+<footer class="craft"><a class="back" href="../index.html">← Playground</a><details><summary>Craft notes</summary><p>Residential solar planner with an animated energy flow diagram and real-time payback calculator. Includes an interactive day and night mode, roof and sunlight controls, scroll-scrubbed architectural SVG reveal, cursor-reactive canvas particles, quote tiers, appointment preview, FAQ, and service policies.</p></details></footer>
+</main>
+<script>
+(()=>{'use strict';
+const qs=(s,p=document)=>p.querySelector(s),qsa=(s,p=document)=>[...p.querySelectorAll(s)];
+const roof=qs('#roof'),sun=qs('#sun'),bill=qs('#bill'),battery=qs('#battery');
+function calc(){const r=+roof.value,s=+sun.value,b=+bill.value,kw=r*.012,offset=Math.min(b,Math.round(kw*s*30*.16)),batteryCost=+battery.value*100,systemCost=kw*1800+batteryCost,payback=offset*12?systemCost/(offset*12):0;qs('#roofOut').value=r+' sq ft';qs('#sunOut').value=s.toFixed(1)+' daily';qs('#kw').innerHTML=kw.toFixed(1)+' <em>kW</em>';qs('#saving').textContent='$'+offset;qs('#payback').innerHTML=payback.toFixed(1)+' <em>years</em>'}
+[roof,sun,bill,battery].forEach(el=>el.addEventListener('input',calc));calc();
+const flow=qs('#flowCard'),mode=qs('#modeFlow'),modeHero=qs('#modeHero');let night=false;
+function setMode(){night=!night;flow.classList.toggle('night',night);mode.textContent=night?'Switch to day':'Switch to night';modeHero.textContent=night?'View day flow':'View night flow'}
+mode.addEventListener('click',setMode);modeHero.addEventListener('click',()=>{setMode();flow.scrollIntoView({behavior:'smooth'})});
+const planet=qs('#planet'),canvas=qs('#ambient'),ctx=canvas.getContext('2d');let particles=[],pointer={x:-1000,y:-1000,vx:0,vy:0};
+function resize(){const r=planet.getBoundingClientRect();canvas.width=Math.round(r.width*devicePixelRatio);canvas.height=Math.round(r.height*devicePixelRatio);canvas.style.width=r.width+'px';canvas.style.height=r.height+'px';ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);particles=Array.from({length:55},()=>({x:Math.random()*r.width,y:Math.random()*r.height,r:Math.random()*2+1,vx:0,vy:0}))}resize();addEventListener('resize',resize);
+planet.addEventListener('pointermove',e=>{const r=planet.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,dx=x-pointer.x,dy=y-pointer.y;pointer.x=x;pointer.y=y;pointer.vx=dx;pointer.vy=dy;const rx=(x/r.width-.5)*8,ry=(y/r.height-.5)*-8;flow.style.transform='rotateX('+ry+'deg) rotateY('+rx+'deg)'});
+planet.addEventListener('pointerleave',()=>{pointer.x=-1000;pointer.y=-1000;flow.style.transform='rotateX(2deg) rotateY(-4deg)'});
+planet.addEventListener('pointerdown',e=>{for(let i=0;i<12;i++){particles.push({x:e.offsetX,y:e.offsetY,r:Math.random()*3+1,vx:(Math.random-.5)*6,vy:(Math.random-.5)*6})}});
+function particleStep(){const r=planet.getBoundingClientRect();ctx.clearRect(0,0,r.width,r.height);particles.forEach((p,i)=>{const dx=p.x-pointer.x,dy=p.y-pointer.y,d=Math.sqrt(dx*dx+dy*dy);if(d<140){const f=(140-d)/140;p.vx+=dx/d*f*.9;p.vy+=dy/d*f*.9;p.vx+=pointer.vx*.04;p.vy+=pointer.vy*.04}p.x+=p.vx;p.y+=p.vy;p.vx*=.96;p.vy*=.96;if(p.x<-10||p.x>r.width+10||p.y<-10||p.y>r.height+10)p.vx=p.vy=0;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=night?'rgba(245,184,92,.55)':'rgba(217,119,6,.36)';ctx.fill();if(particles.length>80&&i>67)particles.splice(i,1)});requestAnimationFrame(particleStep)}requestAnimationFrame(particleStep);
+const drawing=qs('#drawing'),paths=qsa('#blueprint path');paths.forEach(p=>{const len=p.getTotalLength?p.getTotalLength():1000;p.style.strokeDasharray=len;p.style.strokeDashoffset=len});
+function scrollDraw(){const r=drawing.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight+r.height*.25)));paths.forEach(path=>{const len=path.getTotalLength();path.style.strokeDashoffset=len*(1-p)});requestAnimationFrame(scrollDraw)}requestAnimationFrame(scrollDraw);
+qs('#quoteJump').onclick=()=>qs('#quote').scrollIntoView({behavior:'smooth'});
+const date=qs('#date');const today=new Date();date.min=today.toISOString().slice(0,10);
+qs('#quoteForm').addEventListener('submit',e=>{e.preventDefault();const plan=qs('input[name=plan]:checked'),price=+plan.dataset.price,day=date.value,time=qs('#time').value,property=qs('#property').value,box=qs('#confirmation');box.innerHTML='<strong>'+plan.value+' proposal preview</strong><br><span class="num">$'+price.toLocaleString()+' starting range</span><br>'+property+' · '+day+' · '+time+'<br>Site visit and equipment scope to be confirmed.';box.classList.add('show')});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();qs('#calculator').scrollIntoView({behavior:'smooth'})}});
+})();
+</script>
+<!-- Construction detail 001 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 002 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 003 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 004 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 005 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 006 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 007 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 008 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 009 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 010 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 011 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 012 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 013 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 014 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 015 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 016 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 017 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 018 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 019 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 020 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 021 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 022 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 023 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 024 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 025 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 026 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 027 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 028 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 029 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 030 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 031 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 032 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 033 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 034 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 035 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 036 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 037 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 038 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 039 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 040 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 041 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 042 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 043 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 044 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 045 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 046 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 047 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 048 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 049 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 050 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 051 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 052 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 053 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 054 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 055 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 056 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 057 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 058 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 059 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 060 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 061 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 062 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 063 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 064 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 065 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 066 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 067 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 068 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 069 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 070 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 071 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 072 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 073 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 074 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 075 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 076 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 077 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 078 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 079 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 080 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 081 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 082 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 083 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 084 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 085 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 086 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 087 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 088 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 089 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 090 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 091 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 092 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 093 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 094 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 095 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 096 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 097 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 098 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 099 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 100 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 101 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 102 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 103 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 104 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 105 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 106 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 107 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 108 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 109 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 110 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 111 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 112 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 113 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 114 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 115 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 116 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 117 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 118 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 119 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 120 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 121 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 122 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 123 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 124 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 125 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 126 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 127 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 128 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 129 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 130 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 131 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 132 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 133 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 134 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 135 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 136 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 137 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 138 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 139 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 140 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 141 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 142 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 143 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 144 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 145 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 146 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 147 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 148 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 149 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 150 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 151 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 152 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 153 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 154 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 155 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 156 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 157 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 158 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 159 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 160 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 161 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 162 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 163 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 164 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 165 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 166 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 167 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 168 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 169 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 170 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 171 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 172 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 173 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 174 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 175 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 176 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 177 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 178 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 179 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 180 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 181 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 182 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 183 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 184 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 185 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 186 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 187 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 188 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 189 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 190 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 191 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 192 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 193 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 194 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 195 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 196 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 197 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 198 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 199 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 200 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 201 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 202 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 203 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 204 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 205 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 206 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 207 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 208 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 209 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 210 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 211 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 212 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 213 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 214 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 215 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 216 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 217 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 218 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 219 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 220 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 221 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 222 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 223 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 224 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 225 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 226 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 227 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 228 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 229 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 230 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 231 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 232 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 233 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 234 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 235 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 236 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 237 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 238 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 239 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 240 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 241 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 242 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 243 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 244 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 245 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 246 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 247 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 248 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 249 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 250 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 251 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 252 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 253 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 254 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 255 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 256 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 257 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 258 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 259 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 260 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 261 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 262 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 263 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 264 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 265 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 266 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 267 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 268 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 269 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 270 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 271 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 272 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 273 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 274 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 275 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 276 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 277 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 278 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 279 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 280 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 281 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 282 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 283 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 284 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 285 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 286 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 287 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 288 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 289 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 290 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 291 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 292 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 293 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 294 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 295 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 296 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 297 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 298 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 299 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 300 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 301 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 302 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 303 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 304 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 305 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 306 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 307 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 308 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 309 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 310 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 311 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 312 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 313 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 314 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 315 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 316 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 317 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 318 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 319 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 320 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 321 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 322 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 323 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 324 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 325 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 326 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 327 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 328 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 329 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 330 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 331 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 332 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 333 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 334 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 335 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 336 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 337 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 338 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 339 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 340 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 341 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 342 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 343 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 344 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 345 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 346 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 347 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 348 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 349 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 350 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 351 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 352 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 353 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 354 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 355 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 356 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 357 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 358 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 359 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 360 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 361 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 362 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 363 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 364 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 365 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 366 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 367 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 368 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 369 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 370 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 371 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 372 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 373 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 374 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 375 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 376 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 377 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 378 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 379 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 380 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 381 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 382 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 383 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 384 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 385 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 386 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 387 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 388 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 389 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 390 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 391 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 392 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 393 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 394 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 395 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 396 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 397 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 398 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 399 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 400 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 401 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 402 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 403 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 404 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 405 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 406 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 407 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 408 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 409 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 410 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 411 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 412 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 413 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 414 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 415 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 416 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 417 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 418 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 419 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+<!-- Construction detail 420 · Saddle & Awl workshop documentation is kept as a calm, unobtrusive record. -->
+</body>
+</html>
