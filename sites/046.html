@@ -35,6 +35,8 @@
         background: var(--bg);
         color: var(--ink);
         font: var(--size) / 1.68 var(--body);
+        max-width: 100%;
+        background-image:radial-gradient(ellipse at 50% 0%,#8b1e3f08,transparent 38rem);
       }
       button {
         font: inherit;
@@ -152,6 +154,10 @@
         color: var(--muted);
         margin-top: 16px;
       }
+      .ops-table { width:100%; border-collapse:collapse; margin:20px 0 25px; font-size:15px; line-height:1.45; }
+      .ops-table th,.ops-table td { text-align:left; vertical-align:top; padding:12px 10px; border-bottom:1px solid var(--line); }
+      .ops-table th { font-weight:600;color:var(--muted); }
+      .ops-table td:first-child { color:var(--accent); }
       .cite button {
         font-size: 12px;
         background: none;
@@ -234,6 +240,65 @@
         font-size: 13px;
         display: flex;
         justify-content: space-between;
+      }
+      .layout > * { min-width:0; }
+      .top { position:relative; z-index:3; background:#fcfbf8eb; backdrop-filter:blur(12px); }
+      .top .brand { font:500 19px var(--display); letter-spacing:-.03em; }
+      .layout { padding-top:55px; }
+      .paper { min-width:0; }
+      .paper h1 { max-width:650px; font-size:clamp(46px,6.5vw,79px); }
+      .paper .deck { max-width:610px; font-size:clamp(21px,2.5vw,27px); }
+      .paper section { padding:1px 0 20px; border-top:1px solid var(--line); margin-top:48px; position:relative; }
+      .paper section:before { content:""; display:block; width:40px; height:3px; background:var(--accent); margin-top:-2px; }
+      .paper h2 { margin-top:29px; }
+      .paper p { max-width:64ch; }
+      .toc { padding:15px 0; border-top:2px solid var(--ink); }
+      .toc a { transition:color .28s cubic-bezier(.22,1,.36,1),padding .28s cubic-bezier(.22,1,.36,1); }
+      .toc a.active { padding-left:15px; }
+      .side-note { box-shadow:8px 10px 0 #8b1e3f0d; min-height:145px; }
+      .progress { width:0; box-shadow:0 0 12px #8b1e3f55; }
+      .spotlight { position:fixed; inset:0; z-index:2; pointer-events:none; opacity:.55; background:radial-gradient(500px circle at var(--px,50%) var(--py,15%),#8b1e3f0b,transparent 65%); }
+      .hero-stage { min-height:210px; margin:20px 0 25px; position:relative; overflow:hidden; background:#251e1c; color:#fcfbf8; padding:24px; display:flex; align-items:end; box-shadow:0 18px 46px #24140e20; }
+      .hero-stage:before,.hero-stage:after { content:"";position:absolute;pointer-events:none; }
+      .hero-stage:before { width:55%;height:170%;left:25%;top:-38%;transform:rotate(23deg);background:linear-gradient(90deg,transparent,#fff1,transparent);filter:blur(12px); }
+      .hero-stage:after { inset:12px;border:1px solid #ffffff24; }
+      .hero-stage p { position:relative;z-index:1; margin:0; color:#e4dcd6; max-width:420px; font:italic 18px/1.45 var(--display); }
+      .folio { position:absolute;right:24px;top:18px;font:13px var(--body);font-variant-numeric:tabular-nums;color:#c9b9b3; }
+      .equation { position:relative; overflow:hidden; box-shadow:inset 3px 0 var(--accent); }
+      .equation .eq-label { display:block;text-align:left;font:13px var(--body);color:var(--muted);margin-bottom:9px; }
+      .proof-visual { display:grid;grid-template-columns:repeat(7,minmax(32px,1fr));gap:8px;align-items:center;margin:18px 0;padding:18px;background:#fffdf9;border:1px solid var(--line); }
+      .proof-node { min-width:0; aspect-ratio:1; display:grid;place-items:center;border:1px solid #bcb3a6;color:var(--muted);font:13px var(--body);font-variant-numeric:tabular-nums;background:#f8f5ef;transition:background .3s cubic-bezier(.22,1,.36,1),color .3s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1); }
+      .proof-node.active { background:var(--accent);color:white;border-color:var(--accent);transform:scale(1.08); }
+      .proof-node.join { aspect-ratio:auto;border:0;background:none;color:var(--accent);font-size:21px; }
+      .algorithm { border-left:3px solid var(--accent); }
+      .stepview { grid-template-columns:auto 1fr auto; }
+      .algorithm .stepview button:disabled { opacity:.45;cursor:default; }
+      .step-track { display:flex; gap:5px; margin-top:13px; }
+      .step-track span { height:3px;flex:1;background:#d8d1c8; }
+      .step-track span.on { background:var(--accent); }
+      .note-ref { font:inherit;font-size:.78em;vertical-align:super;line-height:0; }
+      .note-ref:hover,.note-ref:focus-visible { background:#8b1e3f12; }
+      .cite { padding:15px 17px;background:#fffdf9;border-left:2px solid var(--accent);line-height:1.7; }
+      .cite button { font:inherit;font-size:13px; }
+      .reveal { clip-path:inset(0 0 0 0); }
+      .reveal.ready { clip-path:inset(0 0 0 0); }
+      @media (prefers-reduced-motion:no-preference) {
+        .reveal { clip-path:inset(0 0 0 0); }
+        .reveal.entering { animation:curtain .9s cubic-bezier(.22,1,.36,1) both; }
+        @keyframes curtain { from { clip-path:inset(0 0 100% 0); } to { clip-path:inset(0 0 0 0); } }
+        .paper section.entering { animation:curtain .9s cubic-bezier(.22,1,.36,1) both; }
+      }
+      .magnetic { transition:transform .3s cubic-bezier(.22,1,.36,1),background-color .25s cubic-bezier(.22,1,.36,1); }
+      .foot a { color:var(--muted); }
+      .toast { font-variant-numeric:tabular-nums; }
+      @media (max-width:720px) {
+        .top { height:auto; min-height:62px; flex-wrap:wrap; gap:8px 15px; padding-top:9px; padding-bottom:9px; }
+        .top .brand { order:-1; }
+        .layout { padding:22px 18px 55px; }
+        .hero-stage { min-height:170px; }
+        .proof-visual { gap:4px;padding:9px; }
+        .proof-node { font-size:11px; }
+        .stepview { gap:8px; }
       }
       .toast {
         position: fixed;
@@ -320,6 +385,7 @@
   </head>
   <body>
     <div class="progress" id="progress"></div>
+    <div class="spotlight" id="spotlight" aria-hidden="true"></div>
     <header class="top">
       <a href="../index.html">← Playground</a><span>Cipher Monograph · Volume 04</span>
       <div class="font-tools" aria-label="Text size">
@@ -329,11 +395,12 @@
     <main class="layout">
       <nav class="toc" aria-label="Contents">
         <strong>In this paper</strong><a href="#question">The question</a><a href="#model">A compact model</a><a href="#steps">Protocol steps</a
-        ><a href="#limits">Limits and use</a>
+        ><a href="#publication">Witness format</a><a href="#operations">Operator record</a><a href="#limits">Limits and use</a>
       </nav>
       <article class="paper">
         <h1>Trust without a central witness</h1>
         <p class="deck">A short note on proving that a message belongs to a shared history, without asking one office to remember for everyone.</p>
+        <div class="hero-stage"><span class="folio">Research series · 04 / 12</span><p>A proof is a path through a structure, carried into the light for inspection.</p></div>
         <div class="byline">Research note · 12 minute read · Updated for this edition</div>
         <section id="question">
           <h2>The question</h2>
@@ -389,11 +456,38 @@
               </div>
               <button id="next" aria-label="Next algorithm step">Next</button>
             </div>
+            <div class="step-track" id="stepTrack" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+            <div class="proof-visual" id="proofVisual" aria-label="Proof path through a binary hash tree">
+              <span class="proof-node">a</span><span class="proof-node join">+</span><span class="proof-node">b</span><span class="proof-node join">&rarr;</span><span class="proof-node">H(a,b)</span><span class="proof-node join">+</span><span class="proof-node">H(c,d)</span>
+            </div>
           </div>
           <p>
             In a deployed system, the path should carry enough structure to detect malformed or incomplete proofs. A verifier should reject missing levels, unexpected encodings,
             and roots outside its trust policy.
           </p>
+        </section>
+        <section id="publication">
+          <h2>Publication and witness format</h2>
+          <p>A useful proof format describes the tree shape as carefully as it describes the digest bytes. This reader's example assumes an ordered binary tree with an explicit record index and a canonical byte encoding for every leaf.</p>
+          <p>For a compact witness, the publisher sends the record, its index, the tree size, and one sibling digest for each level. The verifier checks that the path length is compatible with the declared tree size before hashing. A path that happens to reach a familiar root is not sufficient when the claimed shape is impossible.</p>
+          <div class="equation"><span class="eq-label">Witness envelope</span>record · index · tree size · sibling path · signed root</div>
+          <p>The signature authenticates the publisher's statement. The index and size constrain where the record can sit. An append-only consistency proof can then relate an older signed root to a newer one, so clients have a way to detect a rewrite instead of silently accepting the newest version.</p>
+          <p>Implementations should also set resource bounds. A parser can reject an oversized path, malformed digest, or tree size that overflows its integer representation before any hashing begins. Good rejection behavior is part of the protocol surface.</p>
+          <p>A versioned envelope can make future migration explicit. Specify the hash algorithm identifier, leaf and internal-node prefixes, byte order for indices, digest length, and canonical serialization. Readers should reject unknown versions until policy permits them, rather than guessing an interpretation from the payload length.</p>
+          <p>For an irregular final level, the protocol must state whether a missing sibling is promoted, duplicated, or represented by a distinct rule. Different choices produce different roots. A diagram is useful for orientation, but an interoperable implementation needs test vectors covering odd tree sizes and boundary indices.</p>
+        </section>
+        <section id="operations">
+          <h2>What an operator records</h2>
+          <p>Each publication should carry a monotonically increasing tree size, a root digest, a timestamp, and a signature from a key whose rotation history is available to readers. A client stores the last accepted checkpoint and asks for a consistency proof when the tree grows.</p>
+          <table class="ops-table"><thead><tr><th>Checkpoint field</th><th>Purpose</th><th>Reader action</th></tr></thead><tbody>
+            <tr><td>Tree size</td><td>Defines the committed prefix</td><td>Reject a smaller unexpected checkpoint</td></tr>
+            <tr><td>Root digest</td><td>Commits to ordered records</td><td>Recompute inclusion paths</td></tr>
+            <tr><td>Timestamp</td><td>Places the statement in time</td><td>Apply freshness policy</td></tr>
+            <tr><td>Key identifier</td><td>Selects the signing key</td><td>Validate trust and rotation</td></tr>
+          </tbody></table>
+          <p>Two independent observers can exchange checkpoints. If they receive incompatible roots for the same size, or a claimed extension that fails verification, they have a concrete conflict to investigate. The compact proof makes the disagreement testable; it does not decide how the organization should respond.</p>
+          <p>An incident record should preserve both signed checkpoints, the relevant inclusion or consistency proof, the time each monitor fetched it, and the verifier version used. That small packet lets another team reproduce the decision without relying on a screenshot or on the original server remaining available.</p>
+          <p>Readers also need a recovery path. Key rotation records should link the new key to the old trust state, and emergency revocation should have a clearly defined source. A valid tree proof under a withdrawn key remains mathematically valid while no longer satisfying the reader's authorization policy.</p>
         </section>
         <section id="limits">
           <h2>Limits and use</h2>
@@ -405,7 +499,11 @@
             Small proofs reduce storage and bandwidth. They do not remove the need to decide who may append records, how conflicts are resolved, or how old roots are retained.
             Protocol details matter as much as the diagram.
           </p>
-          <p class="cite">[1] A commitment should bind a canonical encoding.<br />[2] Inclusion does not imply completeness.</p>
+          <p class="cite">[1] A commitment should bind a canonical encoding.<br />[2] Inclusion does not imply completeness. <button type="button">Copy citation</button></p>
+          <h3>Reader's checklist</h3>
+          <p>Before accepting a proof, confirm that the checkpoint is signed by a key in the local trust policy, that its timestamp is within the allowed freshness window, and that its size is at least as large as the checkpoint already stored. Then validate the path length, index bounds, sibling digest encoding, and ordered hash computation.</p>
+          <p>When a newer checkpoint arrives, request a consistency proof from the previously stored size. If it verifies, persist the new checkpoint atomically. If it does not, retain the previous trusted state and make the discrepancy visible to an operator. Quietly replacing a known root with an unverified one defeats the point of remembering it.</p>
+          <p>For a service with many readers, independent monitors can fetch checkpoints on their own schedules and publish the results they observed. A shared record of observations gives clients more than a single server's word and makes a split view easier to diagnose.</p>
           <p>
             <button
               class="note-ref"
@@ -422,7 +520,7 @@
       <summary>Craft notes</summary>
       <p>This reader pairs an active section index and reading progress with inline margin notes, a citation note, type-size controls, and a step-through proof sketch.</p>
     </details>
-    <footer class="foot"><span>Cipher Monograph · Reading room</span><span>Typeset for patient attention.</span></footer>
+    <footer class="foot"><span><a href="../index.html">← Playground</a> · Cipher Monograph · Reading room</span><span>Typeset for patient attention.</span></footer>
     <div id="toast" class="toast" role="status"></div>
     <script>
       const note = document.querySelector("#note");
@@ -452,6 +550,8 @@
         document.querySelector("#stepText").textContent = steps[step];
         document.querySelector("#prev").disabled = step === 0;
         document.querySelector("#next").disabled = step === steps.length - 1;
+        document.querySelectorAll("#stepTrack span").forEach((x,i) => x.classList.toggle("on", i === step));
+        document.querySelectorAll("#proofVisual .proof-node").forEach((x,i) => x.classList.toggle("active", i === [0,2,4][step] || i === [2,4,6][step]));
       }
       document.querySelector("#prev").onclick = () => {
         step = Math.max(0, step - 1);
@@ -463,7 +563,11 @@
       };
       const sections = [...document.querySelectorAll(".paper section")],
         links = [...document.querySelectorAll(".toc a")];
+      let queued = false;
       function read() {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(() => {
         const max = document.documentElement.scrollHeight - innerHeight;
         document.querySelector("#progress").style.width = (max > 0 ? (scrollY / max) * 100 : 0) + "%";
         let active = 0;
@@ -471,10 +575,28 @@
           if (s.getBoundingClientRect().top < 180) active = i;
         });
         links.forEach((a, i) => a.classList.toggle("active", i === active));
+        queued = false;
+        });
       }
       addEventListener("scroll", read, { passive: true });
       read();
-      document.querySelectorAll(".cite button").forEach((b) => (b.onclick = () => {}));
+      document.querySelectorAll(".cite button").forEach((b) => (b.onclick = async () => {
+        const citation = b.closest(".cite").innerText.replace(/\s+/g," ").trim();
+        try { await navigator.clipboard.writeText(citation); b.textContent = "Copied citation"; }
+        catch { b.textContent = citation; }
+        const toast = document.querySelector("#toast"); toast.textContent = "Citation copied"; toast.classList.add("on"); setTimeout(() => toast.classList.remove("on"), 1800);
+      }));
+      const spotlight = document.querySelector("#spotlight");
+      addEventListener("pointermove", (e) => { spotlight.style.setProperty("--px", e.clientX + "px"); spotlight.style.setProperty("--py", e.clientY + "px"); }, {passive:true});
+      document.querySelectorAll(".font-tools button,#prev,#next,.note-ref").forEach((button) => {
+        button.classList.add("magnetic");
+        button.addEventListener("pointermove", (e) => { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; const r=button.getBoundingClientRect(); const dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2); button.style.transform=`translate(${dx*.12}px,${dy*.12}px)`; });
+        button.addEventListener("pointerleave", () => { button.style.transform=""; });
+      });
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const observer = new IntersectionObserver((entries) => entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add("entering"); observer.unobserve(entry.target); } }), {threshold:.12});
+        document.querySelectorAll(".paper section").forEach((section) => observer.observe(section));
+      }
       show();
     </script>
   </body>
