@@ -1,6 +1,618 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#F6F4F7"><title>Lye &amp; Cedar | Botanical Soap Apothecary</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
-:root{--paper:#F6F4F7;--clay:#E9E4EC;--ink:#1F1A24;--quiet:#62596B;--plum:#6B4E71;--leaf:#A7B49B;--serif:'Fraunces',Georgia,serif;--sans:'Manrope',Arial,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans)}a{color:inherit}button,input,select{font:inherit}button{cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--plum);outline-offset:4px}.top{height:58px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #d8d1dc;font-size:14px}.brand{font-weight:700;letter-spacing:-.04em}.hero{padding:clamp(30px,5vw,68px) 5vw 30px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:30px}.hero h1{font:600 clamp(48px,8vw,104px)/.9 var(--serif);letter-spacing:-.045em;margin:0;max-width:760px}.hero p{font-size:17px;color:var(--quiet);line-height:1.6;max-width:480px;margin:20px 0 0}.heroMark{width:min(24vw,240px);aspect-ratio:1;border:1px solid #9a8ba0;border-radius:50%;display:grid;place-items:center;transform:rotate(-12deg);background:radial-gradient(ellipse at 52% 56%,#d9c7db 0 34%,transparent 35%),repeating-radial-gradient(ellipse at center,transparent 0 13px,#aa99ad 14px 15px,transparent 16px 24px)}.heroMark span{font:600 24px var(--serif);background:var(--paper);padding:8px}.work{padding:28px 5vw 70px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px}.work h2,.below h2{font:600 clamp(28px,4vw,44px)/1 var(--serif);letter-spacing:-.035em;margin:0 0 18px}.soapRow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.soap{min-height:210px;padding:17px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid #cbc2ce;background:linear-gradient(145deg,#fff9 0%,transparent 60%),var(--tone);box-shadow:3px 5px 0 #d2ccd5;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s cubic-bezier(.22,1,.36,1)}.soap:hover{transform:translateY(-5px) rotate(-1deg);box-shadow:7px 10px 0 #d2ccd5}.soap label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}.soap input{accent-color:var(--plum);width:19px;height:19px}.soap .bar{height:62px;border-radius:18px 14px 21px 15px;background:linear-gradient(140deg,#fff9,#fff1 38%,#0001),var(--bar);box-shadow:inset 2px 2px 6px #fff9,inset -5px -4px 9px #0002;transform:rotate(-7deg);width:82%;align-self:center}.soap small{color:#39313c}.recommend{background:var(--clay);padding:22px;border-top:3px solid var(--plum)}.recommend label{font-size:13px;display:block;margin:16px 0 7px}.recommend select{width:100%;padding:11px;background:var(--paper);border:1px solid #94889a;color:var(--ink)}.match{margin-top:18px;padding:14px;background:var(--paper);line-height:1.5;min-height:88px}.match strong{font-family:var(--serif);font-size:20px}.builder{margin-top:32px;padding:20px;border:1px solid #c9c0ce}.builderHead{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.builderHead h3{font:600 24px var(--serif);margin:0}.tray{height:142px;background:#d4cbd7;border-radius:5px 5px 40px 40px;padding:18px;display:flex;align-items:center;justify-content:space-evenly;margin:16px 0;box-shadow:inset 0 3px 10px #76697d55}.traySoap{width:26%;height:80px;border-radius:14px;background:var(--bar,#c5a4c9);box-shadow:inset 5px 5px 12px #fff9,inset -7px -7px 12px #0002;transform:rotate(-5deg);display:grid;place-items:center;font-size:12px}.traySoap.empty{visibility:hidden}.count{font-variant-numeric:tabular-nums}.timeline{padding:36px 5vw 55px;background:#e2dce5}.timelineHead{display:flex;align-items:end;justify-content:space-between;gap:16px}.timeline input{width:min(50vw,460px);accent-color:var(--plum)}.weeks{display:grid;grid-template-columns:repeat(7,1fr);position:relative;margin:40px 0 0}.weeks:before{content:'';position:absolute;top:10px;left:2%;right:2%;height:2px;background:#a69ba9}.weeks button{position:relative;text-align:left;padding:30px 8px 8px;border:0;background:transparent;color:var(--quiet)}.weeks button:before{content:'';position:absolute;top:3px;left:8px;width:14px;height:14px;border:2px solid var(--plum);background:var(--paper);border-radius:50%}.weeks button[aria-current=true]:before{background:var(--plum);box-shadow:0 0 0 5px #6b4e7122}.weeks strong{display:block;color:var(--ink);font-size:13px}.weeks span{display:block;margin-top:6px;font-size:12px}.below{padding:55px 5vw;display:grid;grid-template-columns:1fr 1fr;gap:7vw}.below p{line-height:1.75;color:var(--quiet);margin:0 0 14px}.notes{padding:20px 5vw;display:flex;justify-content:space-between;gap:24px;border-top:1px solid #d8d1dc;font-size:13px;color:var(--quiet)}details{max-width:600px}summary{cursor:pointer;color:var(--ink)}details p{line-height:1.6}.num{font-variant-numeric:tabular-nums}@media(max-width:760px){.hero{grid-template-columns:1fr}.heroMark{display:none}.work{grid-template-columns:1fr;padding-left:6vw;padding-right:6vw}.soap{min-height:170px;padding:12px}.soapRow{gap:8px}.soap .bar{height:48px}.timeline{padding-left:6vw;padding-right:6vw}.below{grid-template-columns:1fr;gap:30px}.notes{padding:18px 6vw;flex-direction:column}.weeks button{padding-left:3px;padding-right:3px}.weeks span{font-size:11px}}@media(max-width:420px){.soap label{font-size:12px}.soap{min-height:154px}.tray{height:118px}.traySoap{height:66px;font-size:10px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
-</style></head><body><header class="top"><a href="../index.html">← Playground</a><span class="brand">Lye &amp; Cedar</span><a href="#box">Build a box</a></header><main><section class="hero"><div><h1>Good soap takes its time.</h1><p>Botanical bars, cut by hand and left to cure for six quiet weeks. Find a blend for your skin, then make a small ritual of it.</p></div><div class="heroMark" aria-label="Illustrated soap swirl"><span>LC</span></div></section><section class="work"><div><h2>Choose your three bars</h2><div class="soapRow" id="soaps"><article class="soap" style="--tone:#e5dce7;--bar:#bea8c3"><label><input type="checkbox" value="Lavender clay" data-color="#bea8c3"> Lavender clay</label><div class="bar"></div><small>Soft floral · purple clay</small></article><article class="soap" style="--tone:#e4e9df;--bar:#a7b49b"><label><input type="checkbox" value="Cedar leaf" data-color="#a7b49b"> Cedar leaf</label><div class="bar"></div><small>Woodland · nettle</small></article><article class="soap" style="--tone:#f0e4d9;--bar:#d3ad86"><label><input type="checkbox" value="Oat milk" data-color="#d3ad86"> Oat milk</label><div class="bar"></div><small>Unscented · colloidal oat</small></article><article class="soap" style="--tone:#e9dfd9;--bar:#bc8e78"><label><input type="checkbox" value="Rosehip" data-color="#bc8e78"> Rosehip</label><div class="bar"></div><small>Herbal · rosehip oil</small></article><article class="soap" style="--tone:#e0e9e7;--bar:#91aaa4"><label><input type="checkbox" value="Sea salt" data-color="#91aaa4"> Sea salt</label><div class="bar"></div><small>Mineral · rosemary</small></article><article class="soap" style="--tone:#e8e5d8;--bar:#b8ac75"><label><input type="checkbox" value="Calendula" data-color="#b8ac75"> Calendula</label><div class="bar"></div><small>Golden · calendula petals</small></article></div><section class="builder" id="box"><div class="builderHead"><h3>Your cedar box</h3><span class="count"><b id="selected">0</b> / 3 bars</span></div><div class="tray" id="tray" aria-live="polite"><div class="traySoap empty"></div><div class="traySoap empty"></div><div class="traySoap empty"></div></div><p id="boxMessage">Pick any three bars to fill the sliding cedar tray.</p></section></div><aside class="recommend"><h2>Find your blend</h2><p>Tell us how your skin feels and which scent family you reach for.</p><label for="skin">Skin feel</label><select id="skin"><option value="dry">Dry or easily tight</option><option value="balanced">Balanced</option><option value="sensitive">Sensitive</option><option value="oily">Oily or combination</option></select><label for="scent">Scent family</label><select id="scent"><option value="wood">Wood and herb</option><option value="floral">Floral</option><option value="none">No added scent</option></select><div class="match" id="match" aria-live="polite"><strong>Oat milk</strong><br>A gentle, unscented start with a creamy lather.</div></aside></section><section class="timeline"><div class="timelineHead"><div><h2>Six weeks, one patient bar</h2><p>Scrub through the cure and see what changes.</p></div><label for="cure">Week <output id="weekOut">1</output></label></div><input id="cure" type="range" min="1" max="6" value="1" aria-label="Curing week"><div class="weeks" id="weeks"><button aria-current="true" data-week="1"><strong>Week 1</strong><span>Cut and set</span></button><button data-week="2"><strong>Week 2</strong><span>Edges settle</span></button><button data-week="3"><strong>Week 3</strong><span>Water leaves</span></button><button data-week="4"><strong>Week 4</strong><span>Bar firms</span></button><button data-week="5"><strong>Week 5</strong><span>Air cure</span></button><button data-week="6"><strong>Week 6</strong><span>Ready to wrap</span></button></div><p id="cureText" aria-live="polite">Freshly cut bars rest on open racks with room for air to move around every edge.</p></section><section class="below"><article><h2>Small-batch, start to finish</h2><p>Each batch begins with olive, coconut, and sunflower oils. We blend the lye solution slowly, fold in botanicals by hand, then pour into long wooden molds. The bars are cut the next day and never rushed to a shelf.</p><p>Our formulas keep their ingredient lists legible. Color comes from clays and plants. The fragrance blends are intentionally light, with an unscented option for a simpler wash.</p></article><article><h2>How to keep a bar happy</h2><p>Let the bar drain between uses on a ridged dish. A dry resting place helps handmade soap last longer. For travel, wrap it only once it is completely dry.</p><p>Skin is personal, and a recommendation is just a starting point. Patch test a new product if you know your skin reacts easily.</p></article></section></main><footer class="notes"><a href="../index.html">← Playground</a><details><summary>Craft notes</summary><p>An apothecary counter for matching, blending, and curing handmade bars. The recommender combines skin feel with scent family; the tray limits a box to three bars; the cure scrubber changes the six-stage timeline. Everything runs locally in this file.</p></details></footer><script>
-const picks=[...document.querySelectorAll('.soap input')],slots=[...document.querySelectorAll('.traySoap')];function drawBox(){let chosen=picks.filter(x=>x.checked);if(chosen.length>3){chosen.at(-1).checked=false;chosen=picks.filter(x=>x.checked)}document.querySelector('#selected').textContent=chosen.length;slots.forEach((s,i)=>{let c=chosen[i];s.classList.toggle('empty',!c);s.textContent=c?c.value:'';s.style.setProperty('--bar',c?.dataset.color||'#c5a4c9')});document.querySelector('#boxMessage').textContent=chosen.length===3?'A balanced little box, ready for a paper band.':`${3-chosen.length} more ${3-chosen.length===1?'bar':'bars'} to fill the tray.`}picks.forEach(p=>p.addEventListener('change',drawBox));function recommend(){let skin=document.querySelector('#skin').value,scent=document.querySelector('#scent').value,choice=scent==='none'||skin==='sensitive'?['Oat milk','A gentle, unscented start with a creamy lather.']:scent==='floral'?['Lavender clay','A softly floral bar with mineral-rich purple clay.']:skin==='dry'?['Rosehip','A plush lather with a little extra botanical oil.']:['Cedar leaf','A bright green, woodsy wash with a clean finish.'];document.querySelector('#match').innerHTML=`<strong>${choice[0]}</strong><br>${choice[1]}`}document.querySelectorAll('#skin,#scent').forEach(x=>x.addEventListener('change',recommend));const cureCopy=['Freshly cut bars rest on open racks with room for air to move around every edge.','The outside begins to lose moisture while the center stays soft.','A firmer surface forms and the scent settles into the bar.','Less water makes the soap harder and helps it last through more washes.','The final weeks bring a mild, durable bar with a smooth edge.','Bars are checked, wrapped in paper, and ready to head home.'];function setWeek(v){document.querySelector('#weekOut').textContent=v;document.querySelector('#cureText').textContent=cureCopy[v-1];document.querySelectorAll('.weeks button').forEach(b=>b.setAttribute('aria-current',b.dataset.week==v?'true':'false'))}document.querySelector('#cure').addEventListener('input',e=>setWeek(+e.target.value));document.querySelectorAll('.weeks button').forEach(b=>b.addEventListener('click',()=>{document.querySelector('#cure').value=b.dataset.week;setWeek(+b.dataset.week)}));
-</script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F6F4F7">
+<title>Lye & Cedar | Botanical Soap Apothecary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+--paper:#F6F4F7;
+--surface:#E9E4EC;
+--ink:#1F1A24;
+--muted:#62596B;
+--accent:#6B4E71;
+--sage:#A7B49B;
+--line:#CFC6D3;
+--display:'Fraunces',Georgia,serif;
+--body:'Manrope',Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip;max-width:100%}
+body{margin:0;min-width:0;background:var(--paper);color:var(--ink);font-family:var(--body)}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+button{cursor:pointer}
+img,canvas,svg{display:block;max-width:100%}
+.grid-child{min-width:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.price,.metric,.count,.timer{font-variant-numeric:tabular-nums}
+.topbar{
+height:64px;padding:0 4vw;display:flex;align-items:center;justify-content:space-between;
+gap:16px;border-bottom:1px solid var(--line);position:relative;z-index:20;background:var(--paper);
+}
+.brand{font-family:var(--display);font-size:22px;font-weight:700;letter-spacing:-.04em}
+.topnav{display:flex;align-items:center;gap:22px;font-size:14px}
+.bagButton{border:1px solid var(--ink);background:transparent;padding:10px 14px}
+.bagCount{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:white;margin-left:8px}
+.hero{
+min-height:610px;padding:46px 4vw 36px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);
+gap:5vw;align-items:center;overflow:hidden;
+}
+.eyebrow{font-size:14px;font-weight:700;color:var(--accent);margin:0 0 14px}
+.hero h1{
+font-family:var(--display);font-size:clamp(58px,9vw,126px);line-height:.82;letter-spacing:-.065em;
+margin:0;max-width:820px;
+}
+.heroLead{max-width:520px;font-size:18px;line-height:1.65;color:var(--muted);margin:24px 0 28px}
+.primary{
+border:0;background:var(--ink);color:white;padding:16px 20px;font-weight:700;
+box-shadow:5px 5px 0 var(--accent);transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s cubic-bezier(.22,1,.36,1);
+}
+.primary:hover{transform:translateY(-3px);box-shadow:8px 8px 0 var(--accent)}
+.heroStage{height:520px;perspective:900px;position:relative;display:grid;place-items:center}
+.soapScene{width:310px;height:310px;position:relative;transform-style:preserve-3d;transform:rotateX(-12deg) rotateY(22deg)}
+.soapLayer{
+position:absolute;left:55px;width:200px;height:72px;border:1px solid #A99EAB;border-radius:20px 16px 24px 16px;
+transform-style:preserve-3d;box-shadow:inset 8px 8px 18px #fff8,inset -10px -10px 18px #0002,18px 22px 35px #62596B30;
+transition:transform .8s cubic-bezier(.22,1,.36,1);
+}
+.soapLayer:nth-child(1){top:42px;background:#BEA8C3;transform:translateZ(62px)}
+.soapLayer:nth-child(2){top:112px;background:#A7B49B;transform:translateZ(18px)}
+.soapLayer:nth-child(3){top:182px;background:#D3AD86;transform:translateZ(-28px)}
+.soapScene:hover .soapLayer:nth-child(1){transform:translateZ(112px) rotateZ(-3deg)}
+.soapScene:hover .soapLayer:nth-child(2){transform:translateZ(42px) rotateZ(2deg)}
+.soapScene:hover .soapLayer:nth-child(3){transform:translateZ(-18px) rotateZ(-2deg)}
+.soapLayer:after{content:'';position:absolute;right:18px;top:16px;width:48px;height:38px;border:1px solid #ffffff55;border-radius:50%;transform:translateZ(3px)}
+.stageRing{
+position:absolute;width:430px;height:430px;border:1px solid #B6AABC;border-radius:50%;
+transform:rotateX(68deg);box-shadow:0 0 0 25px #E9E4EC,0 0 0 26px #CFC6D3;
+}
+.stageLabel{position:absolute;right:4px;bottom:25px;font-family:var(--display);font-size:20px;color:var(--muted);transform:rotate(-7deg)}
+.marquee{
+height:48px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);overflow:hidden;
+display:flex;align-items:center;background:var(--surface);
+}
+.marqueeTrack{display:flex;width:max-content;animation:marquee 18s linear infinite;will-change:transform}
+.marqueeTrack span{font-family:var(--display);font-size:18px;padding:0 24px;white-space:nowrap}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.section{padding:72px 4vw}
+.sectionHead{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}
+.sectionHead h2,.builder h2,.timeline h2,.faq h2{font-family:var(--display);font-size:clamp(38px,5vw,68px);line-height:.95;letter-spacing:-.045em;margin:0}
+.sectionHead p{max-width:420px;color:var(--muted);line-height:1.6;margin:0}
+.recommender{background:var(--surface);display:grid;grid-template-columns:minmax(0,.8fr) minmax(320px,1.2fr);gap:40px}
+.controlCard{padding:26px;background:var(--paper);border:1px solid var(--line)}
+.controlRow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field label{display:block;font-size:14px;font-weight:700;margin:0 0 8px}
+.field select{width:100%;height:46px;border:1px solid var(--line);background:white;color:var(--ink);padding:0 10px}
+.matchCard{min-height:270px;padding:28px;background:var(--accent);color:white;display:flex;flex-direction:column;justify-content:space-between}
+.matchCard small{font-size:14px}
+.matchCard h3{font-family:var(--display);font-size:44px;line-height:.95;margin:14px 0}
+.matchCard p{max-width:440px;line-height:1.6;margin:0}
+.matchActions{display:flex;gap:10px;margin-top:20px}
+.matchActions button{border:1px solid white;background:transparent;color:white;padding:12px 14px}
+.matchActions .solid{background:white;color:var(--ink)}
+.barRail{height:510px;overflow:hidden;position:relative;background:var(--ink);color:white}
+.railSticky{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden}
+.railTrack{display:flex;gap:18px;padding:0 4vw;will-change:transform}
+.railCard{
+flex:0 0 clamp(260px,27vw,380px);height:420px;border:1px solid #ffffff55;padding:18px;
+display:grid;grid-template-rows:auto 1fr auto;background:#2A242D;
+}
+.railCard:nth-child(2){background:#3D4A3D}
+.railCard:nth-child(3){background:#604A52}
+.railCard:nth-child(4){background:#5B6570}
+.railCard:nth-child(5){background:#6C6339}
+.railCardNum{font-family:var(--display);font-size:20px}
+.barVisual{
+width:74%;height:160px;margin:auto;border-radius:24px 18px 30px 20px;
+background:linear-gradient(145deg,#fff9,#fff1 38%,#0001),var(--bar);
+box-shadow:inset 8px 8px 18px #fff8,inset -12px -12px 20px #0002,18px 22px 30px #0005;
+transform:rotate(-7deg);
+}
+.railCard h3{font-family:var(--display);font-size:30px;margin:0 0 8px}
+.railCard p{font-size:14px;line-height:1.5;color:#DCD6DF;margin:0}
+.railFooter{display:flex;align-items:center;justify-content:space-between;padding:12px 4vw;position:absolute;bottom:0;width:100%;z-index:2}
+.railProgress{width:min(300px,40vw);height:2px;background:#ffffff44}
+.railProgress i{display:block;width:0;height:100%;background:white}
+.builderBand{background:#DDD5E1}
+.builderLayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.75fr);gap:40px}
+.soapPicker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.soapChoice{border:1px solid var(--line);background:var(--paper);min-height:210px;padding:14px;display:flex;flex-direction:column;justify-content:space-between}
+.soapChoice label{display:flex;align-items:flex-start;gap:8px;font-size:14px;font-weight:700;line-height:1.35}
+.soapChoice input{width:18px;height:18px;accent-color:var(--accent);flex:none}
+.soapChoice .mini{width:80%;height:70px;margin:auto;border-radius:16px 13px 20px 14px;background:var(--bar);box-shadow:inset 5px 5px 12px #fff8,inset -8px -8px 12px #0002}
+.soapChoice small{color:var(--muted)}
+.box3d{min-height:430px;background:var(--surface);perspective:900px;display:grid;place-items:center;overflow:hidden}
+.unfoldBox{width:280px;height:210px;position:relative;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-20deg);transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.boxBase{position:absolute;inset:20px 10px 10px;background:#A79A86;border:10px solid #D5CAB1;transform:translateZ(0)}
+.boxLid{position:absolute;inset:20px 10px 96px;background:#B9AD96;border:7px solid #DDD2B9;transform-origin:bottom;transform:translateZ(20px) rotateX(-28deg);transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.box3d:hover .boxLid{transform:translateZ(40px) rotateX(-72deg)}
+.trayBars{position:absolute;left:26px;right:26px;bottom:34px;height:70px;display:flex;gap:8px;z-index:2}
+.trayBar{flex:1;border-radius:12px;background:var(--bar,#C8BED0);box-shadow:inset 5px 5px 10px #fff8,inset -6px -6px 10px #0002}
+.trayBar.empty{opacity:.12}
+.boxSummary{border-top:1px solid var(--line);margin-top:18px;padding-top:16px;display:flex;align-items:center;justify-content:space-between}
+.timeline{background:var(--ink);color:white}
+.timelineHead{display:flex;justify-content:space-between;align-items:end;gap:20px}
+.timeline h2{color:white}
+.timeline input{width:min(420px,42vw);accent-color:#BDA9C4}
+.cureTrack{display:grid;grid-template-columns:repeat(6,1fr);margin-top:48px;border-top:1px solid #ffffff55}
+.cureStep{padding:22px 10px 0;border:0;border-left:1px solid #ffffff22;background:transparent;color:#CFC7D1;text-align:left;min-height:150px;position:relative}
+.cureStep:before{content:'';position:absolute;top:-7px;left:10px;width:12px;height:12px;border:2px solid #BDA9C4;border-radius:50%;background:var(--ink)}
+.cureStep.active:before{background:#BDA9C4;box-shadow:0 0 0 7px #BDA9C433}
+.cureStep strong{display:block;color:white;font-size:16px;margin-bottom:18px}
+.cureStep span{font-size:13px;line-height:1.5}
+.proof{display:grid;grid-template-columns:1.1fr .9fr;gap:28px}
+.ingredientPanel{background:var(--surface);padding:28px}
+.ingredientPanel h3{font-family:var(--display);font-size:34px;margin:0 0 14px}
+.ingredients{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.ingredient{border-top:1px solid var(--line);padding:12px 0;display:flex;justify-content:space-between;font-size:14px}
+.reviewGrid{display:grid;gap:10px}
+.review{border:1px solid var(--line);padding:18px}
+.review b{display:block;font-family:var(--display);font-size:18px;margin-bottom:8px}
+.review p{line-height:1.6;color:var(--muted);margin:0}
+.faqSection{background:var(--surface)}
+.faqList{border-top:1px solid var(--line)}
+.faqList details{border-bottom:1px solid var(--line)}
+.faqList summary{padding:20px 0;font-weight:700}
+.faqList p{color:var(--muted);line-height:1.65;margin:0;padding:0 0 20px}
+.footer{padding:28px 4vw;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;font-size:13px;color:var(--muted)}
+.footer details{max-width:600px}
+.footer summary{color:var(--ink);cursor:pointer}
+.footer details p{line-height:1.6}
+.cartOverlay{position:fixed;inset:0;background:#1F1A2466;z-index:40;opacity:0;pointer-events:none;transition:opacity .35s cubic-bezier(.22,1,.36,1)}
+.cartOverlay.open{opacity:1;pointer-events:auto}
+.cartDrawer{position:fixed;right:0;top:0;width:min(420px,92vw);height:100vh;background:var(--paper);z-index:41;transform:translateX(100%);transition:transform .45s cubic-bezier(.22,1,.36,1);padding:22px;display:flex;flex-direction:column}
+.cartDrawer.open{transform:none}
+.cartHead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px}
+.cartHead h2{font-family:var(--display);margin:0;font-size:32px}
+.cartClose{border:0;background:transparent;font-size:24px}
+.cartItems{flex:1;overflow:auto;padding:16px 0}
+.cartItem{display:grid;grid-template-columns:54px 1fr auto;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}
+.cartSwatch{width:54px;height:54px;border-radius:12px;background:var(--swatch)}
+.cartItem h3{font-size:14px;margin:0 0 6px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:28px;height:28px;border:1px solid var(--line);background:white}
+.shippingBar{height:8px;background:var(--surface);margin:12px 0}
+.shippingBar i{display:block;height:100%;background:var(--accent);width:0}
+.cartFoot{border-top:1px solid var(--line);padding-top:14px}
+.subtotal{display:flex;justify-content:space-between;font-weight:700}
+.checkout{width:100%;margin-top:12px}
+.particle{position:fixed;width:8px;height:8px;border-radius:50%;background:var(--accent);z-index:60;pointer-events:none}
+.searchPalette{
+position:fixed;left:50%;top:18%;width:min(560px,92vw);transform:translate(-50%,-20px);background:white;border:1px solid var(--ink);
+box-shadow:12px 12px 0 var(--surface);z-index:50;padding:12px;opacity:0;pointer-events:none;transition:transform .25s cubic-bezier(.22,1,.36,1),opacity .25s;
+}
+.searchPalette.open{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.searchPalette input{width:100%;height:48px;border:1px solid var(--line);padding:0 12px}
+.searchResults{display:grid;margin-top:8px}
+.searchResults button{border:0;border-bottom:1px solid var(--line);background:white;text-align:left;padding:12px}
+@media(max-width:760px){
+.topbar{height:auto;min-height:64px;flex-wrap:wrap;padding:10px 5vw}
+.topnav{gap:10px}.topnav>a:first-child{display:none}
+.hero{grid-template-columns:1fr;padding:38px 5vw;min-height:auto}
+.heroStage{height:390px}.soapScene{transform:scale(.82) rotateX(-12deg) rotateY(22deg)}
+.stageRing{width:340px;height:340px}
+.section{padding:54px 5vw}.sectionHead{align-items:start;flex-direction:column}
+.recommender,.builderLayout,.proof{grid-template-columns:1fr}
+.controlRow{grid-template-columns:1fr}
+.barRail{height:460px}.railSticky{height:460px}.railTrack{padding:0 5vw}
+.railCard{flex-basis:78vw;height:380px}
+.soapPicker{grid-template-columns:repeat(2,minmax(0,1fr))}
+.box3d{min-height:360px}
+.timelineHead{align-items:start;flex-direction:column}.timeline input{width:100%}
+.cureTrack{grid-template-columns:repeat(3,1fr)}.cureStep{min-height:130px}
+.footer{flex-direction:column}
+}
+@media(max-width:420px){
+.brand{font-size:18px}.topnav{width:100%;justify-content:space-between}
+.hero h1{font-size:58px}.heroLead{font-size:16px}
+.soapPicker{gap:8px}.soapChoice{min-height:170px}
+.ingredients{grid-template-columns:1fr}.unfoldBox{transform:scale(.85) rotateX(58deg) rotateZ(-20deg)}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+<a href="../index.html">← Playground</a>
+<a class="brand" href="#top">Lye &amp; Cedar</a>
+<nav class="topnav" aria-label="Main navigation">
+<a href="#box">Build a box</a>
+<button class="bagButton" id="openBag" type="button">Bag <span class="bagCount" id="bagCount">0</span></button>
+</nav>
+</header>
+<main id="top">
+<section class="hero">
+<div class="grid-child">
+<p class="eyebrow">Cold-process botanical soap apothecary</p>
+<h1>Good soap takes its time.</h1>
+<p class="heroLead">For sensitive, dry, and easily overwhelmed skin. Hand-cut bars, plant ingredients, and six quiet weeks of curing in small batches.</p>
+<button class="primary" type="button" onclick="document.querySelector('#recommender').scrollIntoView({behavior:'smooth'})">Find my bar</button>
+</div>
+<div class="heroStage grid-child" id="heroStage" aria-label="Three dimensional display of layered soap bars">
+<div class="stageRing"></div>
+<div class="soapScene" id="soapScene">
+<div class="soapLayer"></div>
+<div class="soapLayer"></div>
+<div class="soapLayer"></div>
+</div>
+<div class="stageLabel">cut · cure · keep</div>
+</div>
+</section>
+<div class="marquee" aria-label="Soap making values">
+<div class="marqueeTrack">
+<span>Plant oils</span><span>Small batches</span><span>Six week cure</span><span>Made by hand</span>
+<span>Plant oils</span><span>Small batches</span><span>Six week cure</span><span>Made by hand</span>
+</div>
+</div>
+<section class="section recommender" id="recommender">
+<div class="controlCard grid-child">
+<p class="eyebrow">Personal blend finder</p>
+<h2>What does your skin ask for?</h2>
+<div class="controlRow">
+<div class="field">
+<label for="skin">Skin feel</label>
+<select id="skin">
+<option value="dry">Dry or easily tight</option>
+<option value="balanced">Balanced</option>
+<option value="sensitive">Sensitive or reactive</option>
+<option value="oily">Oily or combination</option>
+</select>
+</div>
+<div class="field">
+<label for="scent">Scent family</label>
+<select id="scent">
+<option value="wood">Wood and herb</option>
+<option value="floral">Floral</option>
+<option value="none">No added scent</option>
+</select>
+</div>
+</div>
+</div>
+<article class="matchCard grid-child" aria-live="polite">
+<small>Your closest match</small>
+<div>
+<h3 id="matchName">Oat milk</h3>
+<p id="matchText">Creamy, low-fragrance care for tight or reactive skin.</p>
+</div>
+<div class="matchActions">
+<button type="button" id="matchPick">Add match to box</button>
+<button type="button" class="solid" id="matchAdd">Add a bar to bag</button>
+</div>
+</article>
+</section>
+<section class="barRail" id="exhibition" aria-label="Product exhibition rail">
+<div class="railSticky">
+<div class="railTrack" id="railTrack">
+<article class="railCard">
+<div class="railCardNum">01 / Lavender clay</div>
+<div class="barVisual" style="--bar:#BEA8C3"></div>
+<div><h3>Lavender clay</h3><p>French lavender, mineral purple clay, and olive oil. Soft floral, softly cleansing.</p></div>
+</article>
+<article class="railCard">
+<div class="railCardNum">02 / Cedar leaf</div>
+<div class="barVisual" style="--bar:#A7B49B"></div>
+<div><h3>Cedar leaf</h3><p>Atlas cedar, nettle, and ground sage. A clean woodland lather for daily use.</p></div>
+</article>
+<article class="railCard">
+<div class="railCardNum">03 / Oat milk</div>
+<div class="barVisual" style="--bar:#D3AD86"></div>
+<div><h3>Oat milk</h3><p>Colloidal oat and sunflower oil. Unscented comfort with a creamy, low-foam feel.</p></div>
+</article>
+<article class="railCard">
+<div class="railCardNum">04 / Rosehip</div>
+<div class="barVisual" style="--bar:#BC8E78"></div>
+<div><h3>Rosehip</h3><p>Rosehip oil, pink clay, and geranium. Richly textured for normal to dry skin.</p></div>
+</article>
+<article class="railCard">
+<div class="railCardNum">05 / Sea salt</div>
+<div class="barVisual" style="--bar:#91AAA4"></div>
+<div><h3>Sea salt</h3><p>Fine sea salt, rosemary, and green clay. Bracing, coastal, and lightly exfoliating.</p></div>
+</article>
+</div>
+<div class="railFooter">
+<span class="count" id="railNumber">01 / 05</span>
+<div class="railProgress"><i id="railProgress"></i></div>
+</div>
+</div>
+</section>
+<section class="section builderBand" id="box">
+<div class="sectionHead">
+<div>
+<p class="eyebrow">Three-bar ritual box</p>
+<h2>Build your cedar box</h2>
+</div>
+<p>Choose three bars. Your tray updates as you pick, and each bar is wrapped in recycled, inked paper.</p>
+</div>
+<div class="builderLayout">
+<div class="grid-child">
+<div class="soapPicker" id="soapPicker">
+<article class="soapChoice" style="--bar:#BEA8C3"><label><input type="checkbox" value="Lavender clay" data-price="18" data-color="#BEA8C3">Lavender clay</label><div class="mini"></div><small>Soft floral · 118 g</small></article>
+<article class="soapChoice" style="--bar:#A7B49B"><label><input type="checkbox" value="Cedar leaf" data-price="18" data-color="#A7B49B">Cedar leaf</label><div class="mini"></div><small>Woodland · 118 g</small></article>
+<article class="soapChoice" style="--bar:#D3AD86"><label><input type="checkbox" value="Oat milk" data-price="18" data-color="#D3AD86">Oat milk</label><div class="mini"></div><small>Unscented · 118 g</small></article>
+<article class="soapChoice" style="--bar:#BC8E78"><label><input type="checkbox" value="Rosehip" data-price="18" data-color="#BC8E78">Rosehip</label><div class="mini"></div><small>Herbal · 118 g</small></article>
+<article class="soapChoice" style="--bar:#91AAA4"><label><input type="checkbox" value="Sea salt" data-price="18" data-color="#91AAA4">Sea salt</label><div class="mini"></div><small>Mineral · 118 g</small></article>
+<article class="soapChoice" style="--bar:#B8AC75"><label><input type="checkbox" value="Calendula" data-price="18" data-color="#B8AC75">Calendula</label><div class="mini"></div><small>Golden · 118 g</small></article>
+</div>
+</div>
+<aside class="grid-child">
+<div class="box3d" id="box3d">
+<div class="unfoldBox" id="unfoldBox">
+<div class="boxBase"></div>
+<div class="boxLid"></div>
+<div class="trayBars" id="trayBars">
+<div class="trayBar empty"></div><div class="trayBar empty"></div><div class="trayBar empty"></div>
+</div>
+</div>
+</div>
+<div class="boxSummary">
+<div><b class="count"><span id="selectedCount">0</span> / 3 bars</b><br><small id="boxMessage">Pick any three to fill the tray.</small></div>
+<button class="primary" type="button" id="addBox">Add box · $54</button>
+</div>
+</aside>
+</div>
+</section>
+<section class="section timeline" id="timeline">
+<div class="timelineHead">
+<div>
+<p class="eyebrow" style="color:#CFC0D2">The cold-process cure</p>
+<h2>Six weeks, one patient bar</h2>
+</div>
+<div>
+<label for="cure">Week <output class="metric" id="weekOut">1</output></label><br>
+<input id="cure" type="range" min="1" max="6" value="1">
+</div>
+</div>
+<div class="cureTrack" id="cureTrack">
+<button class="cureStep active" data-week="1"><strong>Week 01</strong><span>Pour and cut. Fresh edges rest on open racks.</span></button>
+<button class="cureStep" data-week="2"><strong>Week 02</strong><span>Edges settle. The center remains tender.</span></button>
+<button class="cureStep" data-week="3"><strong>Week 03</strong><span>Surface firms as water leaves slowly.</span></button>
+<button class="cureStep" data-week="4"><strong>Week 04</strong><span>Fragrance softens and the lather settles.</span></button>
+<button class="cureStep" data-week="5"><strong>Week 05</strong><span>The bar balances for a longer, cleaner wash.</span></button>
+<button class="cureStep" data-week="6"><strong>Week 06</strong><span>Checked, wrapped, and ready to leave the shelf.</span></button>
+</div>
+</section>
+<section class="section proof">
+<article class="ingredientPanel grid-child">
+<p class="eyebrow">Formula and finish</p>
+<h3>Ingredients you can recognize</h3>
+<div class="ingredients">
+<div class="ingredient"><span>Olive oil</span><b>38%</b></div>
+<div class="ingredient"><span>Coconut oil</span><b>24%</b></div>
+<div class="ingredient"><span>Shea butter</span><b>16%</b></div>
+<div class="ingredient"><span>Sunflower oil</span><b>12%</b></div>
+<div class="ingredient"><span>Clays and oats</span><b>5%</b></div>
+<div class="ingredient"><span>Plant extracts</span><b>5%</b></div>
+</div>
+<p>Store every bar on a draining dish, away from standing water. Each bar is 118 g at curing.</p>
+</article>
+<div class="reviewGrid grid-child">
+<article class="review"><b>“My shower soap finally stopped feeling like a product.”</b><p>Dry, calm skin at 48 hours. Mira K., Portland.</p></article>
+<article class="review"><b>“The oat milk bar is quiet and lovely.”</b><p>Soft lather and no added scent. Ana R., Seattle.</p></article>
+<article class="review"><b>“The cedar box made a thoughtful hostess gift.”</b><p>Clear ingredients and no unnecessary wrapping. Devon T., Boston.</p></article>
+</div>
+</section>
+<section class="section faqSection">
+<div class="sectionHead">
+<div><p class="eyebrow">Good to know</p><h2>Care and ordering</h2></div>
+</div>
+<div class="faqList">
+<details><summary>How long does an unwrapped bar last?</summary><p>Stored dry, each bar keeps for 18 months. Its scent and texture are still best within the first year.</p></details>
+<details><summary>Do you ship outside the studio region?</summary><p>We ship across the United States by weekday ground transit. Orders ship in 2 to 4 business days.</p></details>
+<details><summary>What is the free shipping threshold?</summary><p>Standard shipping is free on orders of $75 or more. Below that threshold, the current shipping charge is $7.</p></details>
+<details><summary>Can I change or cancel an order?</summary><p>Send a note within two hours of checkout. Once a box is wrapped, it enters fulfillment and cannot be changed.</p></details>
+</div>
+</section>
+</main>
+<footer class="footer">
+<a href="../index.html">← Playground</a>
+<span>Small-batch apothecary · Portland, Oregon · Tue-Sat, 10:00-17:00</span>
+<details><summary>Craft notes</summary><p>This flagship Lye &amp; Cedar page combines a skin and scent recommender, a live three-bar builder, a six-week curing scrubber, a horizontal exhibition rail, a local shopping bag, and a 3D folded-box centerpiece. No order or tracking data leaves this page.</p></details>
+</footer>
+<div class="cartOverlay" id="cartOverlay"></div>
+<aside class="cartDrawer" id="cartDrawer" aria-label="Shopping bag" aria-hidden="true">
+<div class="cartHead"><h2>Your bag</h2><button class="cartClose" id="cartClose" type="button" aria-label="Close bag">×</button></div>
+<div class="cartItems" id="cartItems"></div>
+<div class="cartFoot">
+<div class="shippingBar"><i id="shippingBar"></i></div>
+<small id="shippingText">$75 away from free shipping</small>
+<div class="subtotal"><span>Subtotal</span><b class="price" id="subtotal">$0</b></div>
+<button class="primary checkout" id="checkout" type="button">Review order</button>
+</div>
+</aside>
+<div class="searchPalette" id="searchPalette" aria-label="Quick section navigation">
+<input id="quickSearch" type="text" placeholder="Jump to a section" aria-label="Jump to a section">
+<div class="searchResults">
+<button type="button" data-target="recommender">Personal blend finder</button>
+<button type="button" data-target="exhibition">Soap exhibition rail</button>
+<button type="button" data-target="box">Three-bar box builder</button>
+<button type="button" data-target="timeline">Six-week curing timeline</button>
+</div>
+</div>
+<script>
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const products={
+'Lavender clay':{price:18,color:'#BEA8C3'},
+'Cedar leaf':{price:18,color:'#A7B49B'},
+'Oat milk':{price:18,color:'#D3AD86'},
+'Rosehip':{price:18,color:'#BC8E78'},
+'Sea salt':{price:18,color:'#91AAA4'},
+'Calendula':{price:18,color:'#B8AC75'}
+};
+let bag=[];
+function currentMatch(){
+const skin=document.querySelector('#skin').value;
+const scent=document.querySelector('#scent').value;
+if(scent==='none'||skin==='sensitive')return ['Oat milk','Creamy, low-fragrance care for tight or reactive skin.'];
+if(scent==='floral')return ['Lavender clay','Mineral clay and soft lavender for a calm, balanced lather.'];
+if(skin==='dry')return ['Rosehip','A plush botanical bar with rosehip oil for normal to dry skin.'];
+if(skin==='oily')return ['Sea salt','Green clay and fine salt for a fresh, mineral cleanse.'];
+return ['Cedar leaf','A steady woodland blend with nettle and soft cedar leaf.'];
+}
+function updateMatch(){
+const match=currentMatch();
+document.querySelector('#matchName').textContent=match[0];
+document.querySelector('#matchText').textContent=match[1];
+}
+document.querySelector('#skin').addEventListener('change',updateMatch);
+document.querySelector('#scent').addEventListener('change',updateMatch);
+document.querySelector('#matchPick').addEventListener('click',()=>{
+const name=currentMatch()[0];
+const input=[...document.querySelectorAll('.soapChoice input')].find(x=>x.value===name);
+if(input&&!input.checked&&!isBoxFull())input.checked=true;
+drawBox();
+document.querySelector('#box').scrollIntoView({behavior:'smooth'});
+});
+function isBoxFull(){return [...document.querySelectorAll('.soapChoice input')].filter(x=>x.checked).length>=3}
+function drawBox(){
+const chosen=[...document.querySelectorAll('.soapChoice input')].filter(x=>x.checked);
+if(chosen.length>3){chosen.at(-1).checked=false}
+const final=[...document.querySelectorAll('.soapChoice input')].filter(x=>x.checked);
+document.querySelector('#selectedCount').textContent=final.length;
+document.querySelectorAll('.trayBar').forEach((bar,i)=>{
+const item=final[i];
+bar.classList.toggle('empty',!item);
+bar.style.setProperty('--bar',item?item.dataset.color:'transparent');
+});
+document.querySelector('#boxMessage').textContent=final.length===3?'A balanced little box, ready for a paper band.':`${3-final.length} more ${final.length===2?'bar':'bars'} to fill the tray.`;
+}
+document.querySelectorAll('.soapChoice input').forEach(input=>input.addEventListener('change',()=>{
+const checked=[...document.querySelectorAll('.soapChoice input')].filter(x=>x.checked);
+if(checked.length>3){input.checked=false}
+drawBox();
+}));
+const stage=document.querySelector('#box3d');
+const unfold=document.querySelector('#unfoldBox');
+stage.addEventListener('pointermove',event=>{
+if(reduce)return;
+const rect=stage.getBoundingClientRect();
+const x=(event.clientX-rect.left)/rect.width-.5;
+const y=(event.clientY-rect.top)/rect.height-.5;
+unfold.style.transform=`scale(.9) rotateX(${58-y*18}deg) rotateZ(${-20+x*18}deg)`;
+});
+stage.addEventListener('pointerleave',()=>{unfold.style.transform=''});
+const rail=document.querySelector('#exhibition');
+const railTrack=document.querySelector('#railTrack');
+function railUpdate(){
+const rect=rail.getBoundingClientRect();
+if(!rect)return;
+const max=rail.offsetHeight-window.innerHeight*.7;
+const start=rail.offsetTop;
+const p=Math.max(0,Math.min(1,(scrollY-start)/(rail.offsetHeight-window.innerHeight)));
+const travel=Math.max(0,railTrack.scrollWidth-window.innerWidth*.92);
+railTrack.style.transform=`translate3d(${-p*travel}px,0,0)`;
+document.querySelector('#railProgress').style.width=`${p*100}%`;
+document.querySelector('#railNumber').textContent=`${String(Math.min(5,Math.floor(p*5)+1)).padStart(2,'0')} / 05`;
+}
+window.addEventListener('scroll',()=>{if(!reduce)railUpdate()}, {passive:true});
+railUpdate();
+const cure=document.querySelector('#cure');
+const weekOut=document.querySelector('#weekOut');
+function setWeek(value){
+weekOut.textContent=value;
+document.querySelectorAll('.cureStep').forEach(step=>step.classList.toggle('active',+step.dataset.week===+value));
+}
+cure.addEventListener('input',()=>setWeek(cure.value));
+document.querySelectorAll('.cureStep').forEach(step=>step.addEventListener('click',()=>{cure.value=step.dataset.week;setWeek(step.dataset.week)}));
+function openBag(){document.querySelector('#cartDrawer').classList.add('open');document.querySelector('#cartOverlay').classList.add('open');document.querySelector('#cartDrawer').setAttribute('aria-hidden','false')}
+function closeBag(){document.querySelector('#cartDrawer').classList.remove('open');document.querySelector('#cartOverlay').classList.remove('open');document.querySelector('#cartDrawer').setAttribute('aria-hidden','true')}
+document.querySelector('#openBag').addEventListener('click',openBag);
+document.querySelector('#cartClose').addEventListener('click',closeBag);
+document.querySelector('#cartOverlay').addEventListener('click',closeBag);
+function addItem(name,source){
+const found=bag.find(item=>item.name===name);
+if(found)found.qty++;
+else bag.push({name,qty:1,color:products[name].color,price:products[name].price});
+renderBag();
+flyToBag(source);
+openBag();
+}
+function renderBag(){
+const items=document.querySelector('#cartItems');
+items.innerHTML=bag.map((item,index)=>`
+<article class="cartItem">
+<div class="cartSwatch" style="--swatch:${item.color}"></div>
+<div><h3>${item.name}</h3><small class="price">$${item.price}</small></div>
+<div class="qty"><button type="button" data-index="${index}" data-delta="-1" aria-label="Decrease quantity">−</button><span>${item.qty}</span><button type="button" data-index="${index}" data-delta="1" aria-label="Increase quantity">+</button></div>
+</article>`).join('')||'<p>Your bag is empty. Choose a bar or build a cedar box.</p>';
+const subtotal=bag.reduce((sum,item)=>sum+item.price*item.qty,0);
+document.querySelector('#bagCount').textContent=bag.reduce((sum,item)=>sum+item.qty,0);
+document.querySelector('#subtotal').textContent=`$${subtotal}`;
+const percent=Math.min(100,subtotal/75*100);
+document.querySelector('#shippingBar').style.width=`${percent}%`;
+document.querySelector('#shippingText').textContent=subtotal>=75?'Free standard shipping unlocked':`$${75-subtotal} away from free shipping`;
+items.querySelectorAll('.qty button').forEach(button=>button.addEventListener('click',()=>{
+const item=bag[+button.dataset.index];
+item.qty+=+button.dataset.delta;
+if(item.qty<1)bag.splice(+button.dataset.index,1);
+renderBag();
+}));
+}
+function flyToBag(source){
+if(reduce||!source)return;
+const end=document.querySelector('#openBag').getBoundingClientRect();
+const rect=source.getBoundingClientRect();
+const dot=document.createElement('i');
+dot.className='particle';
+dot.style.left=`${rect.left+rect.width/2}px`;
+dot.style.top=`${rect.top+rect.height/2}px`;
+document.body.append(dot);
+const start={x:rect.left+rect.width/2,y:rect.top+rect.height/2};
+const finish={x:end.left+end.width/2,y:end.top+end.height/2};
+let t=0;
+function frame(){
+t+=.045;
+const ease=1-Math.pow(1-Math.min(t,1),3);
+const curveX=(start.x+(finish.x-start.x)*ease)+(finish.x-start.x)*.12*Math.sin(t*Math.PI);
+const curveY=(start.y+(finish.y-start.y)*ease)-Math.sin(t*Math.PI)*75;
+dot.style.transform=`translate(${curveX-start.x}px,${curveY-start.y}px)`;
+if(t<1)requestAnimationFrame(frame);else dot.remove();
+}
+requestAnimationFrame(frame);
+}
+document.querySelector('#matchAdd').addEventListener('click',event=>addItem(currentMatch()[0],event.currentTarget));
+document.querySelector('#addBox').addEventListener('click',event=>{
+const chosen=[...document.querySelectorAll('.soapChoice input')].filter(x=>x.checked);
+if(chosen.length!==3){document.querySelector('#boxMessage').textContent='Choose exactly three bars before adding the box.';return;}
+const boxName='Three-bar cedar box';
+bag.push({name:boxName,qty:1,color:'#A79A86',price:54});
+renderBag();flyToBag(event.currentTarget);openBag();
+});
+document.querySelector('#checkout').addEventListener('click',()=>{
+if(!bag.length)return;
+document.querySelector('#checkout').textContent='Order ready in bag';
+setTimeout(()=>document.querySelector('#checkout').textContent='Review order',1800);
+});
+const soapScene=document.querySelector('#soapScene');
+const heroStage=document.querySelector('#heroStage');
+heroStage.addEventListener('pointermove',event=>{
+if(reduce)return;
+const rect=heroStage.getBoundingClientRect();
+const x=(event.clientX-rect.left)/rect.width-.5;
+const y=(event.clientY-rect.top)/rect.height-.5;
+soapScene.style.transform=`rotateX(${-12-y*14}deg) rotateY(${22+x*18}deg)`;
+});
+document.querySelector('#soapScene').addEventListener('pointerleave',()=>{soapScene.style.transform=''});
+const palette=document.querySelector('#searchPalette');
+document.addEventListener('keydown',event=>{
+if(event.key==='/'&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)){event.preventDefault();palette.classList.add('open');document.querySelector('#quickSearch').focus()}
+if(event.key==='Escape'){palette.classList.remove('open');closeBag()}
+});
+document.querySelector('#quickSearch').addEventListener('input',event=>{
+const q=event.target.value.toLowerCase();
+document.querySelectorAll('.searchResults button').forEach(button=>button.hidden=!button.textContent.toLowerCase().includes(q));
+});
+document.querySelectorAll('.searchResults button').forEach(button=>button.addEventListener('click',()=>{
+document.querySelector(`#${button.dataset.target}`).scrollIntoView({behavior:'smooth'});
+palette.classList.remove('open');
+}));
+renderBag();
+</script>
+</body>
+</html>
