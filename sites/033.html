@@ -1,5 +1,760 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Telemetry Grid | Privacy-first analytics</title><meta name="description" content="A local demo of a privacy-first analytics workbench."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
-:root{--bg:#F7F8FA;--surface:#FFFFFF;--ink:#111827;--muted:#5B6472;--accent:#2563EB;--line:#E1E5EB;--mint:#D9F4E8}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,sans-serif}a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}.shell{max-width:1440px;margin:auto;display:grid;grid-template-columns:225px 1fr;min-height:100vh}.rail{background:#fff;border-right:1px solid var(--line);padding:25px 18px;display:flex;flex-direction:column}.logo{font-weight:700;font-size:17px;letter-spacing:-.04em;padding:2px 10px 34px}.logo i{display:inline-block;width:12px;height:12px;background:var(--accent);margin-right:9px;transform:rotate(45deg)}.rail label{color:var(--muted);font-size:12px;padding:0 10px 8px}.navlink{padding:10px;border-radius:5px;color:#485263;margin:2px 0}.navlink.active{background:#edf3ff;color:#174bb3;font-weight:600}.rail .end{margin-top:auto}.rail a.return{font-size:13px;color:var(--muted);padding:12px 10px}.main{min-width:0;padding:30px clamp(20px,4vw,58px) 55px}.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:27px}.crumb{color:var(--muted);font-size:13px}.date{display:flex;gap:4px;background:#ebeef2;padding:4px;border-radius:6px}.date button{border:0;background:transparent;color:#596272;padding:7px 12px;border-radius:4px;font-size:12px}.date button.on{background:white;color:var(--ink);box-shadow:0 1px 4px #10182717}.heading{display:flex;align-items:end;justify-content:space-between;margin-bottom:22px}.heading h1{font-size:32px;letter-spacing:-.055em;margin:0;font-weight:600}.heading p{margin:5px 0 0;color:var(--muted)}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:16px}.metric,.panel{background:white;border:1px solid var(--line);border-radius:7px}.metric{padding:17px 18px}.metric span{color:var(--muted);font-size:12px}.metric strong{display:block;font-size:27px;letter-spacing:-.04em;margin:8px 0 1px;font-variant-numeric:tabular-nums}.metric small{color:#087b54;font-size:12px}.metric small.down{color:#a04444}.charts{display:grid;grid-template-columns:1.65fr 1fr;gap:14px}.panel{padding:19px}.panel-title{display:flex;justify-content:space-between;align-items:center}.panel-title h2{font-size:15px;margin:0;font-weight:600}.panel-title span{font-size:12px;color:var(--muted)}.legend{display:flex;gap:15px;color:var(--muted);font-size:11px;margin:14px 0 2px}.legend i{width:8px;height:8px;background:var(--accent);display:inline-block;border-radius:2px;margin-right:5px}.legend i.alt{background:#a8b6ca}.chart{width:100%;height:230px;overflow:visible}.chart .grid{stroke:#e9edf2;stroke-width:1}.chart text{font:10px Inter;fill:#8791a0}.chart polyline{fill:none;stroke:var(--accent);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.chart .secondary{stroke:#91a4bf;stroke-width:2;stroke-dasharray:4 4}.chart circle{fill:#fff;stroke:var(--accent);stroke-width:2;cursor:pointer}.tooltip{font-size:12px;color:#263248;min-height:18px}.bars{height:228px;display:flex;align-items:end;justify-content:space-around;gap:10px;padding:15px 6px 22px}.barcol{height:100%;display:flex;align-items:center;justify-content:end;flex-direction:column;gap:8px;color:#808a99;font-size:10px;flex:1}.barcol i{width:min(24px,70%);height:var(--h);background:#9db6e8;border-radius:3px 3px 0 0}.barcol:nth-child(3n) i{background:var(--accent)}.pages{margin-top:15px}.tabletop{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.tabletop h2{font-size:15px;margin:0}.search{border:1px solid #dce1e8;padding:8px 10px;border-radius:4px;width:210px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:530px}th,td{text-align:left;border-top:1px solid #edf0f4;padding:12px 10px;font-size:12px}th{color:#748091;font-weight:500;cursor:pointer}td:nth-child(2),td:nth-child(3){font-variant-numeric:tabular-nums}.url{font-weight:500;color:#27344a}tr[hidden]{display:none}.table-foot{padding-top:12px;color:var(--muted);font-size:12px}.privacy{margin-top:15px;padding:15px 18px;background:#eff8f3;border:1px solid #d8eee2;border-radius:6px;color:#315541;font-size:12px}.privacy strong{display:block;font-size:13px;margin-bottom:3px}@media(max-width:850px){.shell{grid-template-columns:62px 1fr}.rail{padding:18px 7px}.logo{font-size:0;padding:3px 17px 32px}.logo i{margin:0}.rail label{display:none}.navlink{font-size:0;text-align:center;padding:11px 2px}.navlink:before{content:attr(data-icon);font-size:16px}.rail .end{font-size:0}.rail a.return{padding:10px 4px;font-size:0}.rail a.return:after{content:'←';font-size:17px}.charts{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.heading{align-items:start;gap:10px;flex-direction:column}}@media(max-width:520px){.main{padding:22px 14px 40px}.metrics{gap:8px}.metric{padding:13px}.metric strong{font-size:23px}.date button{padding:7px 9px}.search{width:145px}.chart{height:190px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
-</style></head><body><div class="shell"><aside class="rail"><a class="logo" href="#"><i></i>Telemetry Grid</a><label>Workspace</label><a class="navlink active" data-icon="▦" href="#overview">Overview</a><a class="navlink" data-icon="◷" href="#traffic">Traffic</a><a class="navlink" data-icon="⌁" href="#pages">Pages</a><a class="navlink" data-icon="♧" href="#privacy">Privacy</a><a class="return" href="../index.html">← Playground</a></aside><main class="main" id="overview"><div class="bar"><span class="crumb">Northstar / Overview</span><div class="date" role="group" aria-label="Date range"><button data-days="1">24h</button><button data-days="7" class="on">7d</button><button data-days="30">30d</button><button data-days="90">90d</button></div></div><div class="heading"><div><h1>Good morning, Northstar</h1><p>Your audience, without the surveillance.</p></div></div><section class="metrics"><article class="metric"><span>Unique visitors</span><strong id="visitors">18,492</strong><small>↑ 8.4% from prior period</small></article><article class="metric"><span>Page views</span><strong id="views">42,816</strong><small>↑ 5.1% from prior period</small></article><article class="metric"><span>Visit duration</span><strong id="duration">2m 48s</strong><small>↑ 12s from prior period</small></article><article class="metric"><span>Bounce rate</span><strong id="bounce">34.2%</strong><small class="down">↓ 2.3 pts from prior period</small></article></section><div class="charts" id="traffic"><section class="panel"><div class="panel-title"><h2>Traffic over time</h2><span>Visitors and page views</span></div><div class="legend"><span><i></i>Visitors</span><span><i class="alt"></i>Page views</span></div><svg class="chart" viewBox="0 0 620 240" preserveAspectRatio="none" role="img" aria-label="Traffic trends chart"><g class="grid"><path d="M35 25H610M35 70H610M35 115H610M35 160H610M35 205H610"/></g><g><text x="0" y="28">8k</text><text x="0" y="73">6k</text><text x="0" y="118">4k</text><text x="0" y="163">2k</text><text x="9" y="208">0</text><text x="35" y="232">Mon</text><text x="120" y="232">Tue</text><text x="205" y="232">Wed</text><text x="290" y="232">Thu</text><text x="375" y="232">Fri</text><text x="460" y="232">Sat</text><text x="550" y="232">Sun</text></g><polyline id="line1" points="35,151 120,132 205,142 290,91 375,105 460,68 545,80 610,47"/><polyline class="secondary" id="line2" points="35,121 120,111 205,119 290,77 375,84 460,49 545,58 610,30"/><g id="points"><circle cx="35" cy="151" r="4" data-tip="Monday · 4,612 visitors"/><circle cx="120" cy="132" r="4" data-tip="Tuesday · 5,210 visitors"/><circle cx="205" cy="142" r="4" data-tip="Wednesday · 4,940 visitors"/><circle cx="290" cy="91" r="4" data-tip="Thursday · 6,310 visitors"/><circle cx="375" cy="105" r="4" data-tip="Friday · 5,804 visitors"/><circle cx="460" cy="68" r="4" data-tip="Saturday · 7,104 visitors"/><circle cx="545" cy="80" r="4" data-tip="Sunday · 6,820 visitors"/></g></svg><div id="tip" class="tooltip" aria-live="polite">Hover or focus a point for a detail.</div></section><section class="panel"><div class="panel-title"><h2>Popular entry points</h2><span>Sessions</span></div><div class="bars" id="bars"><div class="barcol"><i style="--h:78%"></i>/home</div><div class="barcol"><i style="--h:56%"></i>/journal</div><div class="barcol"><i style="--h:45%"></i>/pricing</div><div class="barcol"><i style="--h:33%"></i>/about</div><div class="barcol"><i style="--h:23%"></i>/guide</div></div></section></div><section class="panel pages" id="pages"><div class="tabletop"><h2>Top pages</h2><input class="search" id="search" type="search" placeholder="Search pages" aria-label="Search pages"></div><div class="tablewrap"><table><thead><tr><th data-sort="path">Page ↕</th><th data-sort="views">Views ↕</th><th data-sort="rate">Exit rate ↕</th><th>Trend</th></tr></thead><tbody id="rows"><tr><td class="url">/home</td><td data-num="12484">12,484</td><td data-num="21">21%</td><td>↗ steady</td></tr><tr><td class="url">/journal/field-notes</td><td data-num="8392">8,392</td><td data-num="18">18%</td><td>↗ rising</td></tr><tr><td class="url">/pricing</td><td data-num="6218">6,218</td><td data-num="39">39%</td><td>→ steady</td></tr><tr><td class="url">/about</td><td data-num="4901">4,901</td><td data-num="26">26%</td><td>↘ softer</td></tr><tr><td class="url">/journal/spring-release</td><td data-num="3516">3,516</td><td data-num="16">16%</td><td>↗ rising</td></tr><tr><td class="url">/guide/getting-started</td><td data-num="2844">2,844</td><td data-num="31">31%</td><td>→ steady</td></tr><tr><td class="url">/contact</td><td data-num="1298">1,298</td><td data-num="43">43%</td><td>↘ softer</td></tr></tbody></table></div><div id="resultcount" class="table-foot">Showing 7 pages</div></section><section class="privacy" id="privacy"><strong>Quiet by design</strong>No cookies, fingerprints, or cross-site tracking. This sample console runs entirely in your browser.</section><footer style="padding:22px 0;color:#6b7481;font-size:12px">Telemetry Grid · Signals for people who visit, not profiles to follow</footer></main></div><details style="position:fixed;right:18px;bottom:16px;background:white;border:1px solid #e1e5eb;padding:10px 14px;border-radius:5px;max-width:300px"><summary style="cursor:pointer">Craft notes</summary><p style="font-size:12px;color:#5b6472">A privacy-first dashboard with interactive SVG traffic trends, date controls, a sortable page table, and live text filtering. All sample values are generated locally; nothing is sent or stored.</p></details><script>
-const ranges={1:[2810,6790, '1m 52s','39.1%', [160,142,146,114,91,121,71,83]],7:[18492,42816,'2m 48s','34.2%', [151,132,142,91,105,68,80,47]],30:[76421,189330,'3m 06s','31.8%', [171,143,115,93,80,55,48,28]],90:[218604,582104,'3m 19s','29.7%', [181,162,122,98,68,45,32,22]]};document.querySelectorAll('[data-days]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-days]').forEach(x=>x.classList.remove('on'));b.classList.add('on');let r=ranges[b.dataset.days];document.querySelector('#visitors').textContent=r[0].toLocaleString();document.querySelector('#views').textContent=r[1].toLocaleString();document.querySelector('#duration').textContent=r[2];document.querySelector('#bounce').textContent=r[3];let pts=r[4].map((y,i)=>(35+i*82)+','+y).join(' ');document.querySelector('#line1').setAttribute('points',pts);document.querySelector('#line2').setAttribute('points',r[4].map((y,i)=>(35+i*82)+','+Math.max(20,y-24)).join(' '))});document.querySelectorAll('#points circle').forEach(p=>{p.onmouseenter=p.onfocus=()=>document.querySelector('#tip').textContent=p.dataset.tip;p.setAttribute('tabindex','0')});document.querySelector('#search').oninput=e=>{let q=e.target.value.toLowerCase(),n=0;document.querySelectorAll('#rows tr').forEach(r=>{let show=r.textContent.toLowerCase().includes(q);r.hidden=!show;if(show)n++});document.querySelector('#resultcount').textContent='Showing '+n+' page'+(n===1?'':'s')};let asc=true;document.querySelectorAll('th[data-sort]').forEach(th=>th.onclick=()=>{let rows=[...document.querySelectorAll('#rows tr')],idx=th.dataset.sort==='path'?0:th.dataset.sort==='views'?1:2;rows.sort((a,b)=>{let av=idx?+a.children[idx].dataset.num:a.children[0].textContent,bv=idx?+b.children[idx].dataset.num:b.children[0].textContent;return (av>bv?1:av<bv?-1:0)*(asc?1:-1)});rows.forEach(r=>document.querySelector('#rows').append(r));asc=!asc});
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Telemetry Grid is a privacy-first analytics console for product teams.">
+  <title>Telemetry Grid | Product analytics without profiles</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;650;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --canvas: #F7F8FA;
+      --surface: #FFFFFF;
+      --surface-soft: #F9FAFB;
+      --ink: #111827;
+      --muted: #4B5563;
+      --quiet: #697586;
+      --line: #E5E7EB;
+      --line-strong: #D1D5DB;
+      --blue: #2563EB;
+      --blue-soft: #EFF6FF;
+      --green: #059669;
+      --red: #DC2626;
+      --shadow: 0 1px 2px rgb(16 24 40 / 4%), 0 8px 24px rgb(16 24 40 / 3%);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --canvas: #0B1120;
+      --surface: #111827;
+      --surface-soft: #172033;
+      --ink: #F3F4F6;
+      --muted: #C0C8D4;
+      --quiet: #9AA6B6;
+      --line: #273244;
+      --line-strong: #39465A;
+      --blue: #6EA1FF;
+      --blue-soft: #152A4C;
+      --green: #34D399;
+      --red: #F87171;
+      --shadow: 0 1px 2px rgb(0 0 0 / 14%), 0 10px 30px rgb(0 0 0 / 14%);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font: 14px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: -0.01em;
+      transition: background-color 220ms var(--ease), color 220ms var(--ease);
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    button { color: inherit; cursor: pointer; }
+    button:focus-visible, a:focus-visible, input:focus-visible, [tabindex]:focus-visible {
+      outline: 3px solid color-mix(in srgb, var(--blue) 48%, transparent);
+      outline-offset: 2px;
+    }
+    .mono, .number, .metric-value, .table-number, .chart-label, .price-value, code {
+      font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.025em;
+    }
+    .topbar {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      height: 64px;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+    }
+    .topbar-inner {
+      width: min(1280px, calc(100% - 48px));
+      height: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 42px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 650; letter-spacing: -0.035em; white-space: nowrap; }
+    .brand-mark { display: grid; place-items: center; width: 25px; height: 25px; border-radius: 7px; background: var(--blue); color: white; }
+    .brand-mark svg { width: 15px; height: 15px; }
+    .primary-nav { display: flex; align-items: center; gap: 25px; color: var(--muted); font-size: 12px; }
+    .primary-nav a { transition: color 160ms var(--ease); }
+    .primary-nav a:hover { color: var(--ink); }
+    .top-actions { display: flex; align-items: center; gap: 16px; margin-left: auto; }
+    .playground-link { color: var(--muted); font-size: 12px; transition: color 160ms var(--ease); }
+    .playground-link:hover { color: var(--ink); }
+    .theme-button, .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 35px;
+      padding: 0 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: 7px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 550;
+      transition: border-color 160ms var(--ease), background-color 160ms var(--ease), transform 160ms var(--ease);
+    }
+    .theme-button:hover, .button:hover { border-color: var(--blue); }
+    .button-primary { border-color: var(--blue); background: var(--blue); color: #fff; }
+    .button-primary:hover { background: color-mix(in srgb, var(--blue) 88%, #000); }
+    .button svg, .theme-button svg { width: 14px; height: 14px; }
+    .container { width: min(1280px, calc(100% - 48px)); margin: 0 auto; }
+    .dashboard { padding: 30px 0 62px; }
+    .dashboard-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 22px; }
+    .context { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; margin-bottom: 8px; }
+    .context-sep { color: var(--quiet); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin-bottom: 4px; font-size: clamp(24px, 3vw, 31px); line-height: 1.2; letter-spacing: -0.055em; font-weight: 600; }
+    .subhead { margin: 0; color: var(--muted); font-size: 13px; }
+    .control-row { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 9px; }
+    .segmented { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-soft); }
+    .segmented button { min-width: 42px; padding: 6px 10px; border: 0; border-radius: 5px; background: transparent; color: var(--muted); font-size: 11px; transition: background-color 160ms var(--ease), color 160ms var(--ease), box-shadow 160ms var(--ease); }
+    .segmented button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgb(16 24 40 / 12%); }
+    .compare-control { display: flex; align-items: center; gap: 8px; padding: 0 4px; color: var(--muted); font-size: 11px; cursor: pointer; }
+    .compare-control input { accent-color: var(--blue); width: 15px; height: 15px; margin: 0; }
+    .filterbar { display: none; align-items: center; gap: 10px; margin: 0 0 14px; padding: 9px 12px; border: 1px solid color-mix(in srgb, var(--blue) 30%, var(--line)); border-radius: 7px; background: var(--blue-soft); color: var(--muted); font-size: 12px; }
+    .filterbar.is-visible { display: flex; }
+    .filterbar strong { color: var(--ink); font-weight: 600; }
+    .filterbar button { margin-left: auto; border: 0; background: transparent; color: var(--blue); font-size: 11px; font-weight: 600; }
+    .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 13px; }
+    .card { min-width: 0; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); box-shadow: var(--shadow); }
+    .metric-card { padding: 16px 17px 13px; }
+    .metric-top { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: 11px; }
+    .info-mark { display: grid; place-items: center; width: 16px; height: 16px; border: 1px solid var(--line-strong); border-radius: 50%; color: var(--quiet); font: 10px "IBM Plex Mono", monospace; }
+    .metric-value { margin: 11px 0 7px; font-size: clamp(23px, 2.5vw, 29px); line-height: 1.1; font-weight: 500; }
+    .metric-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 10px; }
+    .delta { font-family: "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; font-size: 10px; }
+    .positive { color: var(--green); }
+    .negative { color: var(--red); }
+    .sparkline { width: 72px; height: 25px; overflow: visible; }
+    .sparkline path { fill: none; stroke: var(--blue); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .chart-card { margin-bottom: 13px; padding: 18px 19px 13px; }
+    .section-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .section-head h2 { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: -0.02em; }
+    .section-meta { color: var(--muted); font-size: 10px; }
+    .chart-legend { display: flex; gap: 15px; align-items: center; margin-top: 10px; color: var(--muted); font-size: 10px; }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .legend-swatch { width: 14px; height: 2px; background: var(--blue); }
+    .legend-swatch.views { background: #90A5C6; }
+    .legend-swatch.compare { height: 0; border-top: 2px dashed #7C8798; background: transparent; }
+    .chart-shell { position: relative; margin-top: 5px; }
+    .traffic-chart { display: block; width: 100%; height: 258px; overflow: visible; touch-action: pan-y; }
+    .traffic-chart .grid-line { stroke: var(--line); stroke-width: 1; }
+    .traffic-chart text { fill: var(--quiet); font: 10px "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+    .traffic-chart .area { fill: url(#visitorFill); }
+    .traffic-chart .visitors { fill: none; stroke: var(--blue); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+    .traffic-chart .pageviews { fill: none; stroke: #91A4C1; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+    .traffic-chart .comparison { fill: none; stroke: #737F90; stroke-width: 1.6; stroke-dasharray: 5 5; }
+    .traffic-chart .crosshair { stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 3 4; }
+    .traffic-chart .hit { fill: transparent; cursor: crosshair; }
+    .traffic-chart .focus-dot { fill: var(--surface); stroke: var(--blue); stroke-width: 2; pointer-events: none; }
+    .chart-tooltip { position: absolute; z-index: 2; display: none; width: 190px; padding: 11px 12px; border: 1px solid var(--line-strong); border-radius: 7px; background: var(--surface); box-shadow: var(--shadow); pointer-events: none; }
+    .chart-tooltip.is-visible { display: block; }
+    .tooltip-date { margin-bottom: 7px; color: var(--muted); font: 10px "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums; }
+    .tooltip-row { display: flex; justify-content: space-between; gap: 12px; margin-top: 4px; font-size: 10px; }
+    .tooltip-row span { color: var(--muted); }
+    .tooltip-row strong { font-family: "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums; font-weight: 500; }
+    .drill-grid { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 13px; }
+    .drill-card { overflow: hidden; }
+    .drill-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 17px 0; }
+    .drill-tabs { display: flex; gap: 14px; overflow: auto; scrollbar-width: none; }
+    .drill-tabs button { position: relative; flex: 0 0 auto; padding: 2px 0 10px; border: 0; background: transparent; color: var(--muted); font-size: 11px; }
+    .drill-tabs button[aria-selected="true"] { color: var(--ink); font-weight: 600; }
+    .drill-tabs button[aria-selected="true"]::after { position: absolute; right: 0; bottom: 0; left: 0; height: 2px; border-radius: 2px; background: var(--blue); content: ""; }
+    .search-box { width: 150px; min-width: 110px; height: 30px; padding: 0 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-soft); color: var(--ink); font-size: 10px; }
+    .drill-description { padding: 0 17px 10px; color: var(--muted); font-size: 10px; }
+    .data-table-wrap { overflow-x: auto; }
+    .data-table { width: 100%; border-collapse: collapse; white-space: nowrap; }
+    .data-table th { padding: 8px 12px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--muted); text-align: right; font-size: 9px; font-weight: 500; }
+    .data-table th:first-child { text-align: left; padding-left: 17px; }
+    .data-table th button { border: 0; background: transparent; color: inherit; padding: 0; font-size: inherit; }
+    .data-table td { position: relative; padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: right; font-size: 10px; }
+    .data-table tbody tr:last-child td { border-bottom: 0; }
+    .data-table td:first-child { min-width: 130px; text-align: left; padding-left: 17px; }
+    .data-table .table-number { position: relative; z-index: 1; }
+    .filter-row { cursor: pointer; transition: background-color 130ms var(--ease); }
+    .filter-row:hover, .filter-row[aria-pressed="true"] { background: var(--surface-soft); }
+    .row-label { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px; max-width: 210px; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; }
+    .row-icon { display: inline-grid; place-items: center; width: 19px; height: 19px; flex: 0 0 19px; border: 1px solid var(--line); border-radius: 5px; color: var(--muted); font-size: 9px; }
+    .bar-cell { position: relative; }
+    .bar-fill { position: absolute; top: 5px; bottom: 5px; left: 0; border-radius: 3px; background: color-mix(in srgb, var(--blue) 10%, transparent); }
+    .empty-state { display: none; padding: 18px; color: var(--muted); font-size: 11px; }
+    .export-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; color: var(--muted); font-size: 10px; }
+    .export-row .button { min-height: 32px; }
+    .product-section { padding: 84px 0; border-top: 1px solid var(--line); }
+    .section-intro { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 48px; align-items: end; margin-bottom: 32px; }
+    .section-index { margin-bottom: 9px; color: var(--blue); font: 11px "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums; }
+    .section-intro h2 { max-width: 500px; margin: 0; font-size: clamp(25px, 3.4vw, 37px); letter-spacing: -0.055em; line-height: 1.15; font-weight: 600; }
+    .section-intro p { max-width: 530px; margin: 0; color: var(--muted); font-size: 13px; }
+    .architecture-layout { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 14px; }
+    .architecture-card, .spec-card, .benchmark-card, .workbench-card, .pricing-card { padding: 22px; }
+    .architecture-svg { display: block; width: 100%; height: auto; min-height: 190px; }
+    .architecture-svg .node { fill: var(--surface-soft); stroke: var(--line-strong); stroke-width: 1; }
+    .architecture-svg .node-accent { fill: var(--blue-soft); stroke: color-mix(in srgb, var(--blue) 55%, var(--line)); }
+    .architecture-svg .flow { fill: none; stroke: var(--blue); stroke-width: 1.5; marker-end: url(#arrow); }
+    .architecture-svg text { fill: var(--ink); font: 11px Inter, sans-serif; }
+    .architecture-svg .small { fill: var(--muted); font: 9px "IBM Plex Mono", monospace; }
+    .arch-caption { margin: 10px 0 0; color: var(--muted); font-size: 10px; }
+    .spec-card h3, .architecture-card h3, .benchmark-card h3, .workbench-card h3, .pricing-card h3 { margin: 0 0 15px; font-size: 13px; font-weight: 600; }
+    .spec-list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+    .spec-list li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; padding: 9px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+    .spec-check { color: var(--green); font-weight: 600; }
+    .spec-list strong { color: var(--ink); font-weight: 550; }
+    .benchmark-card { overflow: hidden; padding-bottom: 12px; }
+    .benchmark-top { display: flex; align-items: start; justify-content: space-between; gap: 20px; padding: 0 2px 16px; }
+    .benchmark-top h3 { margin-bottom: 4px; }
+    .benchmark-top p { margin: 0; color: var(--muted); font-size: 10px; }
+    .benchmark-table { width: 100%; border-collapse: collapse; }
+    .benchmark-table th, .benchmark-table td { padding: 12px 13px; border-top: 1px solid var(--line); text-align: left; font-size: 11px; }
+    .benchmark-table th { color: var(--muted); font-size: 10px; font-weight: 500; }
+    .benchmark-table th:not(:first-child), .benchmark-table td:not(:first-child) { text-align: center; }
+    .benchmark-table th:nth-child(2), .benchmark-table td:nth-child(2) { background: var(--blue-soft); }
+    .benchmark-table td:first-child { color: var(--muted); }
+    .benchmark-table td .mono { font-size: 10px; }
+    .benchmark-note { margin: 12px 0 0; color: var(--muted); font-size: 10px; }
+    .workbench-layout { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 13px; }
+    .code-tabs { display: flex; gap: 5px; margin: -1px 0 13px; border-bottom: 1px solid var(--line); }
+    .code-tabs button { padding: 8px 10px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--muted); font-size: 10px; }
+    .code-tabs button[aria-selected="true"] { border-color: var(--blue); color: var(--ink); }
+    .code-window { min-height: 130px; overflow: auto; padding: 15px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface-soft); }
+    .code-window pre { margin: 0; color: var(--ink); font: 11px/1.7 "IBM Plex Mono", ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .token-tag { color: #2563EB; }
+    .token-attr { color: #A855F7; }
+    .token-string { color: #059669; }
+    [data-theme="dark"] .token-tag { color: #93C5FD; }
+    [data-theme="dark"] .token-attr { color: #D8B4FE; }
+    [data-theme="dark"] .token-string { color: #6EE7B7; }
+    .code-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
+    .copy-status { min-height: 16px; color: var(--green); font-size: 10px; }
+    .payload-card { display: flex; flex-direction: column; }
+    .payload-card p { margin: -5px 0 14px; color: var(--muted); font-size: 10px; }
+    .payload { flex: 1; min-height: 140px; padding: 13px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface-soft); color: var(--ink); font: 10px/1.7 "IBM Plex Mono", monospace; white-space: pre-wrap; }
+    .payload-meta { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; color: var(--muted); font-size: 10px; }
+    .pricing-card { display: grid; grid-template-columns: 1fr 0.85fr; gap: 42px; align-items: center; }
+    .pricing-card h3 { margin-bottom: 7px; }
+    .pricing-copy { margin: 0 0 21px; color: var(--muted); font-size: 11px; }
+    .slider-labels { display: flex; justify-content: space-between; margin-top: 7px; color: var(--muted); font: 9px "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums; }
+    input[type="range"] { width: 100%; accent-color: var(--blue); cursor: pointer; }
+    .volume-readout { display: flex; justify-content: space-between; margin: 17px 0 0; color: var(--muted); font-size: 10px; }
+    .volume-readout strong { color: var(--ink); font: 11px "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums; }
+    .price-panel { padding: 21px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-soft); }
+    .billing-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+    .billing-label { color: var(--muted); font-size: 10px; }
+    .price-main { display: flex; align-items: baseline; gap: 7px; }
+    .price-value { font-size: 39px; line-height: 1; letter-spacing: -0.065em; }
+    .price-period { color: var(--muted); font-size: 11px; }
+    .price-details { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .price-detail span { display: block; margin-bottom: 4px; color: var(--muted); font-size: 9px; }
+    .price-detail strong { font: 11px "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums; }
+    .price-foot { margin: 15px 0 0; color: var(--muted); font-size: 9px; }
+    .footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 24px 0 34px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; }
+    .footer-links { display: flex; align-items: center; gap: 18px; }
+    .footer a:hover { color: var(--ink); }
+    .craft { margin: 0 0 30px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+    .craft summary { padding: 12px 15px; color: var(--muted); font-size: 10px; cursor: pointer; }
+    .craft p { margin: 0; padding: 0 15px 14px; color: var(--muted); font-size: 10px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    @media (max-width: 900px) {
+      .topbar-inner, .container { width: min(100% - 32px, 1280px); }
+      .topbar-inner { gap: 24px; }
+      .primary-nav { gap: 15px; }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .architecture-layout, .workbench-layout { grid-template-columns: 1fr; }
+      .section-intro { grid-template-columns: 1fr; gap: 14px; }
+      .pricing-card { gap: 24px; }
+    }
+    @media (max-width: 650px) {
+      .topbar { height: auto; min-height: 58px; }
+      .topbar-inner { min-height: 58px; flex-wrap: wrap; gap: 0 16px; padding: 10px 0; }
+      .brand { font-size: 12px; }
+      .primary-nav { order: 3; width: 100%; justify-content: space-between; gap: 8px; padding-top: 10px; font-size: 10px; }
+      .top-actions { gap: 10px; }
+      .playground-link { font-size: 10px; }
+      .theme-button { min-height: 30px; padding: 0 8px; font-size: 10px; }
+      .dashboard { padding-top: 22px; }
+      .dashboard-head { display: block; }
+      .control-row { justify-content: flex-start; margin-top: 17px; }
+      .compare-control { margin-left: auto; }
+      .metrics { gap: 8px; }
+      .metric-card { padding: 13px; }
+      .metric-value { font-size: 22px; }
+      .metric-foot { align-items: flex-start; flex-direction: column; }
+      .sparkline { display: none; }
+      .chart-card { padding: 14px 11px 10px; }
+      .traffic-chart { height: 210px; }
+      .drill-grid { grid-template-columns: 1fr; }
+      .drill-head { align-items: flex-start; flex-direction: column; }
+      .search-box { width: 100%; }
+      .product-section { padding: 58px 0; }
+      .architecture-card, .spec-card, .benchmark-card, .workbench-card, .pricing-card { padding: 15px; }
+      .benchmark-table { min-width: 620px; }
+      .benchmark-card { overflow-x: auto; }
+      .pricing-card { grid-template-columns: 1fr; }
+      .footer { align-items: flex-start; flex-direction: column; gap: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#overview" aria-label="Telemetry Grid home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2 11.5 5.4 8l2.2 2.1L13.8 3.8M9.8 3.8h4v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        Telemetry Grid
+      </a>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a href="#overview">Live console</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+      <div class="top-actions">
+        <a class="playground-link" href="../index.html">← Playground</a>
+        <button class="theme-button" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to midnight console">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.2 10.4A5.8 5.8 0 0 1 5.6 2.8a5.8 5.8 0 1 0 7.6 7.6Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          <span>Midnight</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="dashboard container" id="overview" aria-labelledby="dashboardTitle">
+      <div class="dashboard-head">
+        <div>
+          <div class="context"><span>Workspace</span><span class="context-sep">/</span><span>acme-docs.dev</span><span class="context-sep">/</span><span>Analytics</span></div>
+          <h1 id="dashboardTitle">Traffic overview</h1>
+          <p class="subhead">A clear view of how people use your product.</p>
+        </div>
+        <div class="control-row">
+          <div class="segmented" id="rangeControl" role="group" aria-label="Analytics time range">
+            <button type="button" data-range="24h" aria-pressed="false">24h</button>
+            <button type="button" data-range="7d" aria-pressed="true">7d</button>
+            <button type="button" data-range="30d" aria-pressed="false">30d</button>
+            <button type="button" data-range="90d" aria-pressed="false">90d</button>
+          </div>
+          <label class="compare-control"><input id="compareToggle" type="checkbox"> Compare period</label>
+        </div>
+      </div>
+      <div class="filterbar" id="filterBar" aria-live="polite">
+        <span>Filtered by</span><strong id="filterLabel"></strong>
+        <button type="button" id="clearFilter">Clear filter</button>
+      </div>
+      <div class="metrics" id="metrics">
+        <article class="card metric-card">
+          <div class="metric-top"><span>Unique visitors</span><span class="info-mark" title="Distinct daily salted visitor identifiers">i</span></div>
+          <div class="metric-value" id="metricVisitors">18,492</div>
+          <div class="metric-foot"><span class="delta positive" id="deltaVisitors">+8.4%</span><span>vs previous period</span><svg class="sparkline" viewBox="0 0 72 25" aria-hidden="true"><path d="M1 20 9 17 17 19 25 12 33 15 41 9 49 12 57 5 64 8 71 2"/></svg></div>
+        </article>
+        <article class="card metric-card">
+          <div class="metric-top"><span>Total pageviews</span><span class="info-mark" title="All recorded page view events">i</span></div>
+          <div class="metric-value" id="metricViews">42,816</div>
+          <div class="metric-foot"><span class="delta positive" id="deltaViews">+5.1%</span><span>vs previous period</span><svg class="sparkline" viewBox="0 0 72 25" aria-hidden="true"><path d="M1 18 9 19 17 13 25 15 33 10 41 13 49 7 57 9 64 4 71 5"/></svg></div>
+        </article>
+        <article class="card metric-card">
+          <div class="metric-top"><span>Bounce rate</span><span class="info-mark" title="Visits with one page view and no second event">i</span></div>
+          <div class="metric-value" id="metricBounce">34.2%</div>
+          <div class="metric-foot"><span class="delta positive" id="deltaBounce">−2.3 pts</span><span>vs previous period</span><svg class="sparkline" viewBox="0 0 72 25" aria-hidden="true"><path d="M1 4 9 8 17 6 25 11 33 9 41 15 49 12 57 18 64 17 71 22"/></svg></div>
+        </article>
+        <article class="card metric-card">
+          <div class="metric-top"><span>Avg. visit duration</span><span class="info-mark" title="Average active visit duration">i</span></div>
+          <div class="metric-value" id="metricDuration">2m 48s</div>
+          <div class="metric-foot"><span class="delta positive" id="deltaDuration">+12s</span><span>vs previous period</span><svg class="sparkline" viewBox="0 0 72 25" aria-hidden="true"><path d="M1 19 9 14 17 16 25 10 33 13 41 8 49 10 57 4 64 7 71 2"/></svg></div>
+        </article>
+      </div>
+      <section class="card chart-card" aria-labelledby="chartTitle">
+        <div class="section-head"><h2 id="chartTitle">Visits over time</h2><span class="section-meta" id="chartRangeMeta">Last 7 days · daily</span></div>
+        <div class="chart-legend" aria-label="Chart series">
+          <span class="legend-item"><i class="legend-swatch"></i>Visitors</span>
+          <span class="legend-item"><i class="legend-swatch views"></i>Pageviews</span>
+          <span class="legend-item" id="compareLegend" hidden><i class="legend-swatch compare"></i>Previous period</span>
+        </div>
+        <div class="chart-shell" id="chartShell">
+          <svg class="traffic-chart" id="trafficChart" viewBox="0 0 1000 260" preserveAspectRatio="none" role="img" aria-label="Interactive visitors and pageviews chart. Use left and right arrow keys to inspect each time bucket.">
+            <defs><linearGradient id="visitorFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2563EB" stop-opacity=".20"/><stop offset="1" stop-color="#2563EB" stop-opacity="0"/></linearGradient></defs>
+            <g id="chartGrid"></g><path class="area" id="visitorArea"></path><path class="pageviews" id="pageviewsLine"></path><path class="comparison" id="comparisonLine" hidden></path><path class="visitors" id="visitorsLine"></path><line class="crosshair" id="crosshair" y1="14" y2="218" hidden></line><circle class="focus-dot" id="focusDot" r="4" hidden></circle><g id="chartLabels"></g><g id="chartHits"></g>
+          </svg>
+          <div class="chart-tooltip" id="chartTooltip" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+      <div class="drill-grid">
+        <section class="card drill-card" aria-label="Page performance">
+          <div class="drill-head"><div class="drill-tabs" role="tablist" aria-label="Page report">
+            <button type="button" role="tab" data-left-tab="top" aria-selected="true">Top pages</button>
+            <button type="button" role="tab" data-left-tab="entry" aria-selected="false">Entry pages</button>
+            <button type="button" role="tab" data-left-tab="exit" aria-selected="false">Exit pages</button>
+          </div><input class="search-box" id="pageSearch" type="search" placeholder="Search pages" aria-label="Search page report"></div>
+          <div class="drill-description" id="leftDescription">Pages with the most activity in this period. Select a row to filter the console.</div>
+          <div class="data-table-wrap"><table class="data-table"><thead><tr><th>Page</th><th><button type="button" data-sort="visitors">Visitors ↕</button></th><th><button type="button" data-sort="bounce">Bounce ↕</button></th><th><button type="button" data-sort="duration">Avg. time ↕</button></th></tr></thead><tbody id="pageRows"></tbody></table></div>
+          <div class="empty-state" id="pageEmpty">No pages match this search.</div>
+        </section>
+        <section class="card drill-card" aria-label="Audience breakdown">
+          <div class="drill-head"><div class="drill-tabs" role="tablist" aria-label="Audience report">
+            <button type="button" role="tab" data-right-tab="referrers" aria-selected="true">Referrers</button>
+            <button type="button" role="tab" data-right-tab="countries" aria-selected="false">Countries</button>
+            <button type="button" role="tab" data-right-tab="devices" aria-selected="false">Devices &amp; OS</button>
+            <button type="button" role="tab" data-right-tab="goals" aria-selected="false">Custom goals</button>
+          </div></div>
+          <div class="drill-description" id="rightDescription">Where visits started. Select a row to filter every panel.</div>
+          <div class="data-table-wrap"><table class="data-table"><thead id="rightHead"></thead><tbody id="audienceRows"></tbody></table></div>
+          <div class="empty-state" id="audienceEmpty">No matching values.</div>
+        </section>
+      </div>
+      <div class="export-row"><span id="viewSummary">Showing all traffic · sample data is local to this page</span><button class="button" id="exportCsv" type="button"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.5v7m0 0 2.7-2.7M8 9.5 5.3 6.8M3 11.5v2h10v-2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Export CSV</button></div>
+    </section>
+    <section class="product-section" id="architecture">
+      <div class="container">
+        <div class="section-intro"><div><div class="section-index">01 / Data handling</div><h2>Useful signals, with less data in motion.</h2></div><p>Telemetry Grid is designed around aggregate product questions. A short-lived identifier supports session metrics, while the collection path discards network identifiers before events reach analytics storage.</p></div>
+        <div class="architecture-layout">
+          <article class="card architecture-card"><h3>Event path</h3>
+            <svg class="architecture-svg" viewBox="0 0 820 230" role="img" aria-label="Data flows from a browser through an edge collector to ClickHouse rollups and the real-time UI">
+              <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#2563EB"/></marker></defs>
+              <path class="flow" d="M184 107h65M385 107h65M570 107h65"/>
+              <rect class="node" x="20" y="60" width="164" height="94" rx="9"/><rect class="node-accent" x="249" y="60" width="136" height="94" rx="9"/><rect class="node" x="450" y="60" width="120" height="94" rx="9"/><rect class="node-accent" x="635" y="60" width="164" height="94" rx="9"/>
+              <text x="40" y="96">Browser</text><text class="small" x="40" y="119">&lt; 920 B script</text><text class="small" x="40" y="136">event allowlist</text>
+              <text x="267" y="96">Edge collector</text><text class="small" x="267" y="119">daily salted hash</text><text class="small" x="267" y="136">zero IP storage</text>
+              <text x="468" y="96">ClickHouse</text><text class="small" x="468" y="119">hourly rollups</text><text class="small" x="468" y="136">regional cluster</text>
+              <text x="654" y="96">Real-time UI</text><text class="small" x="654" y="119">aggregate queries</text><text class="small" x="654" y="136">CSV / SQL access</text>
+              <text class="small" x="190" y="95">HTTPS</text><text class="small" x="389" y="95">scrubbed</text><text class="small" x="574" y="95">rollup</text>
+              <path d="M317 155v34h319v-34" fill="none" stroke="var(--line-strong)" stroke-dasharray="3 4"/><text class="small" x="390" y="207">raw request metadata expires at the edge</text>
+            </svg>
+            <p class="arch-caption">Browser → Edge Collector (Daily Salted Hash, Zero IP Storage) → ClickHouse Rollup → Real-time UI</p>
+          </article>
+          <article class="card spec-card"><h3>Privacy properties</h3>
+            <ul class="spec-list">
+              <li><span class="spec-check">✓</span><span><strong>No cookies</strong> or browser storage used for analytics.</span></li>
+              <li><span class="spec-check">✓</span><span><strong>No cross-site fingerprinting</strong> or ad identifiers.</span></li>
+              <li><span class="spec-check">✓</span><span><strong>Daily salted hashes</strong> rotate visitor identifiers.</span></li>
+              <li><span class="spec-check">✓</span><span><strong>IP address dropped at edge</strong> before event persistence.</span></li>
+              <li><span class="spec-check">✓</span><span><strong>EU data residency</strong> available for regional projects.</span></li>
+              <li><span class="spec-check">✓</span><span><strong>Consent-banner-free setup</strong> for this cookieless configuration, subject to your jurisdiction and use.</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="product-section" id="benchmarks">
+      <div class="container">
+        <div class="section-intro"><div><div class="section-index">02 / Engineering benchmarks</div><h2>Less work for the browser. Cleaner inputs for teams.</h2></div><p>Representative integration figures make the tradeoffs visible. Product behavior, configured features, and hosting choices can affect third-party measurements.</p></div>
+        <article class="card benchmark-card">
+          <div class="benchmark-top"><div><h3>Collection footprint comparison</h3><p>Typical web install, measured at the browser boundary</p></div><span class="section-meta">Illustrative product specification</span></div>
+          <div class="data-table-wrap"><table class="benchmark-table"><thead><tr><th>Engineering metric</th><th>Telemetry Grid</th><th>Google Analytics 4</th><th>Legacy tag managers</th></tr></thead><tbody>
+            <tr><td>Script gzipped size</td><td><span class="mono">0.9 KB</span></td><td><span class="mono">45.7 KB</span></td><td><span class="mono">80–250 KB</span></td></tr>
+            <tr><td>Main-thread blocking time</td><td><span class="mono">1.2 ms</span></td><td><span class="mono">84 ms</span></td><td><span class="mono">Variable</span></td></tr>
+            <tr><td>Cookies set by analytics</td><td><span class="mono">0</span></td><td><span class="mono">6+</span></td><td><span class="mono">Varies</span></td></tr>
+            <tr><td>Consent banner required</td><td><span class="mono">No*</span></td><td><span class="mono">Yes*</span></td><td><span class="mono">Often*</span></td></tr>
+            <tr><td>EU data residency</td><td><span class="mono">Available</span></td><td><span class="mono">Region controls</span></td><td><span class="mono">Vendor-dependent</span></td></tr>
+            <tr><td>Raw SQL / CSV export</td><td><span class="mono">Yes</span></td><td><span class="mono">Limited / export</span></td><td><span class="mono">Vendor-dependent</span></td></tr>
+          </tbody></table></div>
+          <p class="benchmark-note">* Consent obligations depend on jurisdiction, data use, and configuration. No banner requirement is represented here as a product configuration claim, not legal advice.</p>
+        </article>
+      </div>
+    </section>
+    <section class="product-section" id="integration">
+      <div class="container">
+        <div class="section-intro"><div><div class="section-index">03 / Integration workbench</div><h2>One small snippet, then back to building.</h2></div><p>Choose the environment you deploy with and copy a minimal page-view integration. Event properties are deliberately explicit, and the inspector shows the payload shape sent by this example.</p></div>
+        <div class="workbench-layout">
+          <article class="card workbench-card"><h3>Install snippet</h3>
+            <div class="code-tabs" role="tablist" aria-label="Integration language">
+              <button type="button" role="tab" data-code="html" aria-selected="true">HTML</button><button type="button" role="tab" data-code="next" aria-selected="false">Next.js</button><button type="button" role="tab" data-code="astro" aria-selected="false">Astro</button><button type="button" role="tab" data-code="nginx" aria-selected="false">Nginx Proxy</button>
+            </div>
+            <div class="code-window"><pre id="snippetCode" aria-live="polite"></pre></div>
+            <div class="code-actions"><span class="copy-status" id="copyStatus" aria-live="polite"></span><button class="button button-primary" id="copySnippet" type="button">Copy snippet</button></div>
+          </article>
+          <article class="card workbench-card payload-card"><h3>Example event payload</h3><p>Allowlisted fields only. No URL query string, IP address, or persistent identifier.</p>
+            <div class="payload" id="payloadJson"></div><div class="payload-meta"><span>Serialized payload</span><strong class="mono" id="payloadSize">0 B</strong></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="product-section" id="pricing">
+      <div class="container">
+        <div class="section-intro"><div><div class="section-index">04 / Volume pricing</div><h2>Know the bill before the launch.</h2></div><p>Estimate a plan from monthly pageviews. The rate steps down as volume grows, with a predictable annual discount and no charge per tracked user.</p></div>
+        <article class="card pricing-card">
+          <div><h3>Monthly traffic estimate</h3><p class="pricing-copy">Move the slider to model your expected pageviews.</p>
+            <label class="sr-only" for="volumeSlider">Monthly pageviews</label><input id="volumeSlider" type="range" min="0" max="30" value="12" step="1">
+            <div class="slider-labels"><span>10K</span><span>100K</span><span>1M</span><span>10M</span></div>
+            <div class="volume-readout"><span>Estimated pageviews</span><strong id="volumeValue">250K / month</strong></div>
+          </div>
+          <div class="price-panel">
+            <div class="billing-row"><span class="billing-label">Billing cycle</span><div class="segmented" role="group" aria-label="Billing cycle"><button type="button" data-billing="monthly" aria-pressed="true">Monthly</button><button type="button" data-billing="annual" aria-pressed="false">Annual · save 20%</button></div></div>
+            <div class="price-main"><span class="price-value" id="priceValue">$19</span><span class="price-period">per month</span></div>
+            <div class="price-details"><div class="price-detail"><span>Effective rate</span><strong id="priceRate">$76 / 1M views</strong></div><div class="price-detail"><span>Team seats</span><strong id="seatCount">5 included</strong></div><div class="price-detail"><span>Event retention</span><strong id="retentionValue">24 months</strong></div><div class="price-detail"><span>Included volume</span><strong id="includedVolume">300K views</strong></div></div>
+            <p class="price-foot">Estimate excludes tax. Annual price is shown as an effective monthly amount.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="container footer"><span>Telemetry Grid · Signals for people who visit, not profiles to follow</span><div class="footer-links"><a href="../index.html">← Playground</a><a href="#overview">Back to console ↑</a></div></footer>
+  <div class="container"><details class="craft"><summary>Craft notes</summary><p>Interactive values are deterministic sample data rendered entirely in the browser. The console demonstrates range selection, comparison curves, keyboard-accessible chart inspection, row-level filters, report tabs, sorting, local CSV export, copyable snippets, theme switching, and stepped volume pricing. Nothing is transmitted or persisted.</p></details></div>
+  <script>
+    (() => {
+      const periods = {
+        '24h': { visitors: 2810, views: 6790, bounce: 39.1, duration: 112, days: 8, labels: ['00:00','03:00','06:00','09:00','12:00','15:00','18:00','21:00'], visitorsLine: [38,31,26,42,68,82,70,91], prior: [34,29,35,47,58,73,62,78] },
+        '7d': { visitors: 18492, views: 42816, bounce: 34.2, duration: 168, days: 7, labels: ['Jun 10','Jun 11','Jun 12','Jun 13','Jun 14','Jun 15','Jun 16'], visitorsLine: [51,44,56,39,67,62,84], prior: [43,49,45,55,53,58,71] },
+        '30d': { visitors: 76421, views: 189330, bounce: 31.8, duration: 186, days: 30, labels: ['May 18','May 23','May 28','Jun 02','Jun 07','Jun 12','Jun 16'], visitorsLine: [39,48,44,64,57,72,88], prior: [35,42,51,49,54,64,69] },
+        '90d': { visitors: 218604, views: 582104, bounce: 29.7, duration: 199, days: 90, labels: ['Mar 19','Apr 03','Apr 18','May 03','May 18','Jun 02','Jun 16'], visitorsLine: [29,39,36,51,48,69,86], prior: [27,34,43,40,49,58,67] }
+      };
+      const reports = {
+        top: [
+          ['/getting-started', 12484, 21, 174], ['/api/authentication', 8392, 18, 228], ['/pricing', 6218, 39, 96], ['/guides/deploy', 4901, 26, 201], ['/changelog', 3516, 16, 142], ['/reference/sdk', 2844, 31, 188], ['/about', 1298, 43, 71]
+        ],
+        entry: [
+          ['/getting-started', 7432, 24, 184], ['/pricing', 3820, 41, 101], ['/guides/deploy', 2910, 28, 209], ['/api/authentication', 2184, 19, 231], ['/changelog', 1531, 17, 151], ['/reference/sdk', 1010, 34, 196]
+        ],
+        exit: [
+          ['/pricing', 2408, 52, 84], ['/api/authentication', 1903, 27, 210], ['/getting-started', 1482, 30, 165], ['/guides/deploy', 1088, 35, 177], ['/about', 624, 48, 62], ['/reference/sdk', 531, 24, 198]
+        ]
+      };
+      const audience = {
+        referrers: { description: 'Where visits started. Select a row to filter every panel.', headings: ['Source','Visitors','Share'], rows: [['Direct', 6420, 35], ['Google Search', 4811, 26], ['GitHub', 2834, 15], ['Bing', 1482, 8], ['Hacker News', 1030, 6], ['Other', 1915, 10]] },
+        countries: { description: 'Approximate country from the edge request. Select a row to filter.', headings: ['Country','Visitors','Share'], rows: [['United States', 6010, 33], ['Germany', 2702, 15], ['United Kingdom', 2219, 12], ['Japan', 1664, 9], ['Canada', 1295, 7], ['Other', 4602, 24]] },
+        devices: { description: 'Device and operating system groups. Select a row to filter.', headings: ['Device / OS','Visitors','Share'], rows: [['Desktop · macOS', 5782, 31], ['Desktop · Windows', 4612, 25], ['Mobile · iOS', 3334, 18], ['Mobile · Android', 2774, 15], ['Tablet · iPadOS', 1110, 6], ['Other', 880, 5]] },
+        goals: { description: 'Configured outcomes counted during this period. Select a goal to filter.', headings: ['Goal','Completions','Rate'], rows: [['Docs search', 2480, 13.4], ['Start quickstart', 1664, 9.0], ['Copy code example', 890, 4.8], ['Create account', 418, 2.3], ['Contact sales', 132, 0.7]] }
+      };
+      const $ = (selector, root = document) => root.querySelector(selector);
+      const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+      const state = { range: '7d', compare: false, leftTab: 'top', rightTab: 'referrers', filter: null, sort: 'visitors', sortDirection: -1, query: '', billing: 'monthly' };
+      const format = value => Math.round(value).toLocaleString('en-US');
+      const durationText = seconds => `${Math.floor(seconds / 60)}m ${String(seconds % 60).padStart(2, '0')}s`;
+      const themeButton = $('#themeToggle');
+      themeButton.addEventListener('click', () => {
+        const dark = document.documentElement.dataset.theme !== 'dark';
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        themeButton.setAttribute('aria-pressed', String(dark));
+        themeButton.setAttribute('aria-label', dark ? 'Switch to light console' : 'Switch to midnight console');
+        $('span', themeButton).textContent = dark ? 'Light' : 'Midnight';
+        drawChart();
+      });
+      function filteredFactor() {
+        if (!state.filter) return 1;
+        const match = [...reports.top, ...Object.values(audience).flatMap(item => item.rows)].find(row => row[0] === state.filter.value);
+        return match ? Math.max(.08, match[1] / 18492) : .28;
+      }
+      function getMetrics() {
+        const data = periods[state.range];
+        const factor = filteredFactor();
+        return { visitors: Math.max(1, Math.round(data.visitors * factor)), views: Math.max(1, Math.round(data.views * factor)), bounce: Math.min(89, data.bounce + (state.filter ? 3.1 : 0)), duration: Math.max(41, Math.round(data.duration * (state.filter ? .91 : 1))) };
+      }
+      function renderMetrics() {
+        const m = getMetrics();
+        $('#metricVisitors').textContent = format(m.visitors);
+        $('#metricViews').textContent = format(m.views);
+        $('#metricBounce').textContent = `${m.bounce.toFixed(1)}%`;
+        $('#metricDuration').textContent = durationText(m.duration);
+        const scale = state.range === '24h' ? 1 : state.range === '30d' ? 4.13 : state.range === '90d' ? 11.82 : 1;
+        $('#deltaVisitors').textContent = `+${(8.4 * scale).toFixed(1)}%`;
+        $('#deltaViews').textContent = `+${(5.1 * scale).toFixed(1)}%`;
+        $('#deltaBounce').textContent = `−${(2.3 / Math.min(scale, 3)).toFixed(1)} pts`;
+        $('#deltaDuration').textContent = `+${Math.round(12 * Math.min(scale, 3))}s`;
+      }
+      function chartValues() {
+        const data = periods[state.range];
+        const factor = filteredFactor();
+        const visitor = data.visitorsLine.map((n, i) => Math.round(n * factor + (i % 3) * 3));
+        const views = visitor.map((n, i) => Math.round(n * (1.8 + (i % 2) * .18)));
+        const compare = data.prior.map(n => Math.round(n * factor));
+        return { visitor, views, compare, labels: data.labels };
+      }
+      function drawChart() {
+        const svg = $('#trafficChart');
+        const grid = $('#chartGrid');
+        const labels = $('#chartLabels');
+        const hits = $('#chartHits');
+        const values = chartValues();
+        const width = 1000, top = 16, bottom = 218, left = 44, right = 990;
+        const xAt = i => left + i * ((right - left) / (values.visitor.length - 1));
+        const yAt = n => bottom - (n / 110) * (bottom - top);
+        const points = series => series.map((n, i) => `${xAt(i)},${yAt(n)}`);
+        const linePath = series => points(series).map((point, i) => `${i ? 'L' : 'M'}${point}`).join(' ');
+        const areaPath = linePath(values.visitor) + ` L${xAt(values.visitor.length - 1)},${bottom} L${left},${bottom} Z`;
+        $('#visitorsLine').setAttribute('d', linePath(values.visitor));
+        $('#pageviewsLine').setAttribute('d', linePath(values.views.map(n => n / 2.25)));
+        $('#visitorArea').setAttribute('d', areaPath);
+        const comparison = $('#comparisonLine');
+        comparison.hidden = !state.compare;
+        if (state.compare) comparison.setAttribute('d', linePath(values.compare));
+        $('#compareLegend').hidden = !state.compare;
+        grid.innerHTML = '';
+        labels.innerHTML = '';
+        hits.innerHTML = '';
+        const ns = 'http://www.w3.org/2000/svg';
+        [0, 25, 50, 75, 100].forEach((tick, index) => {
+          const y = bottom - index * ((bottom - top) / 4);
+          const line = document.createElementNS(ns, 'line');
+          line.setAttribute('x1', left); line.setAttribute('x2', right); line.setAttribute('y1', y); line.setAttribute('y2', y); line.setAttribute('class', 'grid-line'); grid.append(line);
+          const text = document.createElementNS(ns, 'text');
+          text.setAttribute('x', 0); text.setAttribute('y', y + 3); text.textContent = `${tick}k`; labels.append(text);
+        });
+        values.labels.forEach((label, index) => {
+          const x = xAt(index);
+          const text = document.createElementNS(ns, 'text');
+          text.setAttribute('x', x); text.setAttribute('y', 245); text.setAttribute('text-anchor', index === 0 ? 'start' : index === values.labels.length - 1 ? 'end' : 'middle'); text.textContent = label; labels.append(text);
+          const hit = document.createElementNS(ns, 'rect');
+          hit.setAttribute('x', x - 24); hit.setAttribute('y', top); hit.setAttribute('width', 48); hit.setAttribute('height', bottom - top); hit.setAttribute('class', 'hit'); hit.setAttribute('tabindex', '0'); hit.setAttribute('role', 'button'); hit.setAttribute('aria-label', `${label}, ${format(values.visitor[index] * 100)} visitors`);
+          hit.addEventListener('pointerenter', () => showTooltip(index));
+          hit.addEventListener('focus', () => showTooltip(index));
+          hit.addEventListener('keydown', event => {
+            if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+            event.preventDefault();
+            const next = Math.max(0, Math.min(values.labels.length - 1, index + (event.key === 'ArrowRight' ? 1 : -1)));
+            $$('.hit', hits)[next].focus();
+          });
+          hits.append(hit);
+        });
+        $('#chartRangeMeta').textContent = `${state.range === '24h' ? 'Last 24 hours' : `Last ${state.range.replace('d', ' days')}`} · ${state.range === '24h' ? '3-hourly' : 'daily'}`;
+        function showTooltip(index) {
+          const point = $$('.hit', hits)[index];
+          const tip = $('#chartTooltip');
+          const visitors = Math.round(values.visitor[index] * 100 * filteredFactor());
+          const pageviews = Math.round(values.views[index] * 100 * filteredFactor());
+          const conversions = (1.8 + (index % 4) * .25).toFixed(2);
+          tip.innerHTML = `<div class="tooltip-date">${values.labels[index]}${state.compare ? ' · compared period' : ''}</div><div class="tooltip-row"><span>Visitors</span><strong>${format(visitors)}</strong></div><div class="tooltip-row"><span>Pageviews</span><strong>${format(pageviews)}</strong></div><div class="tooltip-row"><span>Conversion rate</span><strong>${conversions}%</strong></div>`;
+          const px = xAt(index) / width * svg.clientWidth;
+          const shellWidth = $('#chartShell').clientWidth;
+          tip.style.left = `${Math.max(4, Math.min(shellWidth - 198, px + 12))}px`;
+          tip.style.top = '20px'; tip.classList.add('is-visible');
+          const crosshair = $('#crosshair'); crosshair.hidden = false; crosshair.setAttribute('x1', xAt(index)); crosshair.setAttribute('x2', xAt(index));
+          const dot = $('#focusDot'); dot.hidden = false; dot.setAttribute('cx', xAt(index)); dot.setAttribute('cy', yAt(values.visitor[index]));
+        }
+        svg.onpointerleave = event => { if (!event.relatedTarget || !event.relatedTarget.closest || !event.relatedTarget.closest('.hit')) { $('#chartTooltip').classList.remove('is-visible'); $('#crosshair').hidden = true; $('#focusDot').hidden = true; } };
+      }
+      function renderPages() {
+        const rows = reports[state.leftTab].slice();
+        const keyIndex = state.sort === 'visitors' ? 1 : state.sort === 'bounce' ? 2 : state.sort === 'duration' ? 3 : 1;
+        rows.sort((a, b) => (a[keyIndex] > b[keyIndex] ? 1 : a[keyIndex] < b[keyIndex] ? -1 : 0) * state.sortDirection);
+        const max = Math.max(...rows.map(row => row[1]));
+        const visible = rows.filter(row => row[0].toLowerCase().includes(state.query));
+        const factor = filteredFactor();
+        $('#pageRows').innerHTML = visible.map(row => `<tr class="filter-row" tabindex="0" role="button" aria-pressed="${state.filter?.value === row[0]}" data-filter-kind="page" data-filter-value="${row[0]}"><td><span class="row-label"><span class="row-icon">↗</span>${row[0]}</span></td><td class="bar-cell"><span class="bar-fill" style="width:${Math.round(row[1] / max * 80)}%"></span><span class="table-number">${format(row[1] * factor)}</span></td><td class="table-number">${Math.min(89, row[2] + (state.filter ? 3 : 0))}%</td><td class="table-number">${durationText(Math.round(row[3] * (state.filter ? .91 : 1)))}</td></tr>`).join('');
+        $('#pageEmpty').style.display = visible.length ? 'none' : 'block';
+        const copy = { top: 'Pages with the most activity in this period. Select a row to filter the console.', entry: 'Pages that began a visit. Select a row to filter the console.', exit: 'Last page in a visit. Select a row to filter the console.' };
+        $('#leftDescription').textContent = copy[state.leftTab];
+      }
+      function renderAudience() {
+        const data = audience[state.rightTab];
+        const max = Math.max(...data.rows.map(row => row[1]));
+        $('#rightDescription').textContent = data.description;
+        $('#rightHead').innerHTML = `<tr><th>${data.headings[0]}</th><th>${data.headings[1]}</th><th>${data.headings[2]}</th></tr>`;
+        const factor = filteredFactor();
+        $('#audienceRows').innerHTML = data.rows.map(row => `<tr class="filter-row" tabindex="0" role="button" aria-pressed="${state.filter?.value === row[0]}" data-filter-kind="${state.rightTab}" data-filter-value="${row[0]}"><td><span class="row-label"><span class="row-icon">${state.rightTab === 'countries' ? '◎' : state.rightTab === 'goals' ? '✓' : '•'}</span>${row[0]}</span></td><td class="bar-cell"><span class="bar-fill" style="width:${Math.round(row[1] / max * 80)}%"></span><span class="table-number">${format(row[1] * factor)}</span></td><td class="table-number">${row[2]}%</td></tr>`).join('');
+        $('#audienceEmpty').style.display = data.rows.length ? 'none' : 'block';
+      }
+      function renderFilter() {
+        const bar = $('#filterBar');
+        bar.classList.toggle('is-visible', Boolean(state.filter));
+        if (state.filter) $('#filterLabel').textContent = `${state.filter.kind}: ${state.filter.value}`;
+        $('#viewSummary').textContent = state.filter ? `Filtered view · ${state.filter.kind}: ${state.filter.value}` : 'Showing all traffic · sample data is local to this page';
+        renderMetrics(); drawChart(); renderPages(); renderAudience();
+      }
+      function activateFilter(row) {
+        const value = row.dataset.filterValue;
+        state.filter = state.filter?.value === value ? null : { kind: row.dataset.filterKind, value };
+        renderFilter();
+      }
+      $('#clearFilter').addEventListener('click', () => { state.filter = null; renderFilter(); });
+      $('#rangeControl').addEventListener('click', event => {
+        const button = event.target.closest('[data-range]'); if (!button) return;
+        state.range = button.dataset.range;
+        $$('[data-range]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+        renderFilter();
+      });
+      $('#compareToggle').addEventListener('change', event => { state.compare = event.target.checked; drawChart(); });
+      $('#pageSearch').addEventListener('input', event => { state.query = event.target.value.trim().toLowerCase(); renderPages(); });
+      $$('[data-left-tab]').forEach(button => button.addEventListener('click', () => {
+        state.leftTab = button.dataset.leftTab;
+        $$('[data-left-tab]').forEach(item => item.setAttribute('aria-selected', String(item === button)));
+        renderPages();
+      }));
+      $$('[data-right-tab]').forEach(button => button.addEventListener('click', () => {
+        state.rightTab = button.dataset.rightTab;
+        $$('[data-right-tab]').forEach(item => item.setAttribute('aria-selected', String(item === button)));
+        renderAudience();
+      }));
+      $$('.data-table thead').forEach(head => head.addEventListener('click', event => {
+        const button = event.target.closest('[data-sort]'); if (!button) return;
+        const key = button.dataset.sort;
+        state.sortDirection = state.sort === key ? state.sortDirection * -1 : -1;
+        state.sort = key; renderPages();
+      }));
+      function rowKey(row) { return `${row[0]}|${row[1]}|${row[2]}`; }
+      document.addEventListener('click', event => { const row = event.target.closest('.filter-row'); if (row) activateFilter(row); });
+      document.addEventListener('keydown', event => {
+        const row = event.target.closest('.filter-row');
+        if (row && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); activateFilter(row); }
+      });
+      $('#exportCsv').addEventListener('click', () => {
+        const metric = getMetrics();
+        const csvRows = [['Telemetry Grid analytics export'], ['domain', 'acme-docs.dev'], ['range', state.range], ['filter', state.filter ? `${state.filter.kind}: ${state.filter.value}` : 'all traffic'], [], ['metric', 'value'], ['unique_visitors', metric.visitors], ['pageviews', metric.views], ['bounce_rate_percent', metric.bounce.toFixed(1)], ['average_visit_duration_seconds', metric.duration], [], ['page', 'visitors', 'bounce_percent', 'average_seconds']];
+        reports[state.leftTab].forEach(row => csvRows.push([row[0], Math.round(row[1] * filteredFactor()), row[2], row[3]]));
+        const csv = csvRows.map(row => row.map(value => `"${String(value).replaceAll('"', '""')}"`).join(',')).join('\r\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+        const url = URL.createObjectURL(blob); const anchor = document.createElement('a');
+        anchor.href = url; anchor.download = `telemetry-grid-${state.range}-export.csv`; anchor.click();
+        setTimeout(() => URL.revokeObjectURL(url), 0);
+      });
+      const snippets = {
+        html: `<${'script'} defer src="https://cdn.telemetrygrid.example/t.js" data-site="acme-docs.dev"></${'script'}>`,
+        next: `// app/layout.tsx\nimport Script from "next/script";\n\n<Script src="https://cdn.telemetrygrid.example/t.js"\n  data-site="acme-docs.dev" strategy="afterInteractive" />`,
+        astro: `---\n// src/layouts/Base.astro\n---\n<${'script'} async src="https://cdn.telemetrygrid.example/t.js"\n  data-site="acme-docs.dev"></${'script'}>`,
+        nginx: `location /t/ {\n  proxy_pass https://collect.telemetrygrid.example/;\n  proxy_set_header Host collect.telemetrygrid.example;\n  proxy_set_header X-Forwarded-For "";\n}`
+      };
+      function highlight(code, kind) {
+        if (kind === 'nginx' || kind === 'next') return code.replace(/(&)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/("[^"]*")/g, '<span class="token-string">$1</span>');
+        return code.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/(&lt;\/?[\w.]+)/g, '<span class="token-tag">$1</span>').replace(/([\w-]+=)/g, '<span class="token-attr">$1</span>').replace(/(&quot;[^&]*?&quot;|"[^"]*")/g, '<span class="token-string">$1</span>');
+      }
+      let activeSnippet = 'html';
+      function showSnippet() { $('#snippetCode').innerHTML = highlight(snippets[activeSnippet], activeSnippet); }
+      $$('[data-code]').forEach(button => button.addEventListener('click', () => {
+        activeSnippet = button.dataset.code;
+        $$('[data-code]').forEach(item => item.setAttribute('aria-selected', String(item === button)));
+        $('#copyStatus').textContent = ''; showSnippet();
+      }));
+      $('#copySnippet').addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(snippets[activeSnippet]); $('#copyStatus').textContent = 'Snippet copied to clipboard.'; }
+        catch { $('#copyStatus').textContent = 'Clipboard access is unavailable in this browser.'; }
+      });
+      const payload = { event: 'pageview', site: 'acme-docs.dev', path: '/guides/deploy', referrer_host: 'github.com', screen: '1440x900', occurred_at: '2027-01-02T09:30:00Z' };
+      const payloadText = JSON.stringify(payload, null, 2);
+      $('#payloadJson').textContent = payloadText;
+      const payloadBytes = new TextEncoder().encode(JSON.stringify(payload)).length;
+      $('#payloadSize').textContent = `${payloadBytes} B JSON · ${payloadBytes + 38} B with request envelope`;
+      const volumeSteps = Array.from({ length: 31 }, (_, index) => Math.round(10000 * Math.pow(1000, index / 30) / 1000) * 1000);
+      function compactViews(value) { return value >= 1000000 ? `${(value / 1000000).toFixed(value % 1000000 ? 1 : 0)}M` : `${Math.round(value / 1000)}K`; }
+      function calculatePrice() {
+        const views = volumeSteps[Number($('#volumeSlider').value)];
+        const tiers = [{ limit: 100000, price: 9 }, { limit: 300000, price: 19 }, { limit: 1000000, price: 39 }, { limit: 3000000, price: 79 }, { limit: 10000000, price: 149 }];
+        const tier = tiers.find(item => views <= item.limit) || tiers[tiers.length - 1];
+        const monthlyPrice = tier.price;
+        const billed = state.billing === 'annual' ? monthlyPrice * .8 : monthlyPrice;
+        $('#volumeValue').textContent = `${compactViews(views)} / month`;
+        $('#priceValue').textContent = `$${Number.isInteger(billed) ? billed : billed.toFixed(2)}`;
+        $('#priceRate').textContent = `$${(billed / views * 1000000).toFixed(0)} / 1M views`;
+        $('#seatCount').textContent = views >= 3000000 ? 'Unlimited' : views >= 1000000 ? '10 included' : views >= 300000 ? '8 included' : '5 included';
+        $('#retentionValue').textContent = views >= 3000000 ? '36 months' : '24 months';
+        $('#includedVolume').textContent = `${compactViews(tier.limit)} views`;
+      }
+      $('#volumeSlider').addEventListener('input', calculatePrice);
+      $$('[data-billing]').forEach(button => button.addEventListener('click', () => {
+        state.billing = button.dataset.billing;
+        $$('[data-billing]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+        calculatePrice();
+      }));
+      showSnippet(); renderPages(); renderAudience(); drawChart(); calculatePrice();
+    })();
+  </script>
+</body>
+</html>
