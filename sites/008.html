@@ -1,1 +1,726 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Keyforge Lab / Find your sound</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><style>:root{--bg:#16181d;--surface:#22262e;--ink:#f3f5f7;--muted:#9ca3af;--accent:#ff6b2b;--case:#353b46;--key:#d9dce2}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,sans-serif}a{color:inherit;text-decoration:none}header{height:60px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff20}.brand{font:600 19px 'Chakra Petch';letter-spacing:.02em}.nav{display:flex;gap:24px;font-size:13px}.work{padding:34px 5vw 65px}.worktop{display:flex;align-items:end;justify-content:space-between;gap:20px}.work h1{font:600 clamp(40px,6vw,75px)/.93 'Chakra Petch';letter-spacing:-.04em;margin:0}.worktop p{max-width:350px;color:var(--muted);line-height:1.6;font-size:14px}.keyboard-wrap{width:min(1120px,100%);margin:24px auto 18px;background:linear-gradient(145deg,#414752,#242832 65%,#111318);border-radius:18px;padding:20px;box-shadow:0 28px 55px #0007, inset 0 2px #ffffff2c;transform:perspective(1100px) rotateX(5deg)}.keys{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:7px}.key{aspect-ratio:1.05;background:linear-gradient(150deg,#f8f9fa,var(--key));border:0;border-radius:5px;color:#23262c;box-shadow:0 4px 0 #8c929b,0 7px 12px #0006;cursor:pointer;font:500 clamp(9px,1.3vw,14px) 'Chakra Petch';display:flex;align-items:end;justify-content:start;padding:8px}.key.wide{grid-column:span 2}.key.space{grid-column:span 5}.key.dark{background:linear-gradient(145deg,#ff986b,#c94b20);color:#1b1c20;box-shadow:0 4px 0 #813818,0 7px 12px #0006}.key:active,.key.pressed{transform:translateY(3px);box-shadow:0 1px 0 #8c929b}.options{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;max-width:960px;margin:20px auto}.options label{display:block;font-size:13px;margin-bottom:8px}.options select{width:100%;padding:12px;background:var(--surface);border:1px solid #454b55;color:var(--ink);font:inherit}.sound-state{text-align:center;color:var(--muted);font-size:13px;min-height:22px}.section{padding:75px 8vw;border-top:1px solid #ffffff20;display:grid;grid-template-columns:1fr 1fr;gap:6vw}.section h2{font:500 clamp(40px,6vw,74px)/.94 'Chakra Petch';letter-spacing:-.04em;margin:0}.section p{color:var(--muted);line-height:1.7}.plate{width:100%;aspect-ratio:1.7;background:#20242c;border:1px solid #454b55;padding:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.plate div{background:var(--case);border:1px solid #ffffff19;display:grid;place-items:center;font:13px 'Chakra Petch';color:var(--muted)}footer{padding:28px 8vw;display:flex;justify-content:space-between;color:var(--muted);font-size:13px}details summary{cursor:pointer;color:var(--ink)}.craft{line-height:1.6;max-width:470px;margin-top:8px}button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}@media(max-width:700px){.nav a:first-child{display:none}.worktop{display:block}.worktop p{margin-bottom:0}.keyboard-wrap{padding:10px;overflow:hidden}.keys{grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}.key{aspect-ratio:1.2;padding:4px;font-size:9px}.key.space{grid-column:span 4}.options{grid-template-columns:1fr}.section{grid-template-columns:1fr;padding:60px 7vw}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}</style></head><body><header><a class="brand" href="#">KEYFORGE / LAB</a><nav class="nav"><a href="#switches">Switch library</a><a href="#build">Your build</a><a href="../index.html">← Playground</a></nav></header><main><section class="work" id="build"><div class="worktop"><h1>Build your<br>own cadence.</h1><p>Type into the workbench or tap a key. Choose a switch voice and a case finish to hear and see your custom board.</p></div><div class="keyboard-wrap"><div class="keys" id="keys" role="group" aria-label="Playable mechanical keyboard"></div></div><div class="options"><label>Switch feel<select id="switch"><option value="tactile">Tactile · rounded bump</option><option value="linear">Linear · smooth travel</option><option value="clicky">Clicky · sharp release</option></select></label><label>Keycap set<select id="caps"><option value="#d9dce2">Glacier / cool white</option><option value="#e6c89c">Dune / warm sand</option><option value="#8cc9b9">Tide / pale jade</option></select></label><label>Case finish<select id="finish"><option value="#353b46">Anodized graphite</option><option value="#aeb6c0">Brushed aluminum</option><option value="#77433a">Oxide copper</option></select></label></div><div class="sound-state" id="sound-state" aria-live="polite">Audio begins after your first key press.</div></section><section class="section" id="switches"><div><h2>A board is a sound instrument.</h2><p>Every switch has a different travel and return. Type a short phrase to feel the layout under your fingers. The synthesized tone is generated locally by your browser after your first gesture.</p><p>Keycaps are sculpted with a slight front edge and a soft well. The aluminum case adds a bright ring; graphite keeps the note close and dry.</p></div><div class="plate" aria-label="Switch construction diagram"><div>cap</div><div>stem</div><div>spring</div><div>plate</div><div>housing</div><div>case</div></div></section><section class="section"><div><h2>Keep the parts<br>you love.</h2></div><div><p>The 65 percent layout leaves space for a mouse while keeping arrows and navigation close. Hot-swap sockets make each switch replaceable without soldering.</p><p>Build notes are saved only in this page state. Choose a colorway, type a few lines and return when another sound calls.</p></div></section></main><footer><details><summary>Craft notes</summary><div class="craft">The keyboard buttons can be clicked or activated through physical typing. Web Audio creates brief switch-specific synthesized tones on user gesture. Select menus recolor the keycaps and case shell.</div></details><a href="../index.html">← Return to playground</a></footer><script>const rows=['1234567890-=','QWERTYUIOP[]','ASDFGHJKL;','ZXCVBNM,./'];const host=document.querySelector('#keys');rows.forEach((row,ri)=>{for(const ch of row){let b=document.createElement('button');b.className='key'+((ch==='1'||ch==='0')?' dark':'');b.textContent=ch;b.dataset.note=String(150+ch.charCodeAt(0)*2);b.setAttribute('aria-label','Key '+ch);host.append(b)}let enter=document.createElement('button');enter.className='key wide'+(ri===1?' dark':'');enter.textContent=['Tab','Enter','Shift','Fn'][ri];enter.dataset.note=ri===1?'520':'220';host.append(enter)});let space=document.createElement('button');space.className='key space';space.textContent='Space';space.dataset.note='180';host.append(space);let audio;function press(b){b.classList.add('pressed');setTimeout(()=>b.classList.remove('pressed'),130);let type=document.querySelector('#switch').value;document.querySelector('#sound-state').textContent=type+' switch · '+b.textContent+' pressed';try{audio??=new AudioContext();audio.resume();let o=audio.createOscillator(),g=audio.createGain(),f=audio.createBiquadFilter();o.type=type==='clicky'?'square':type==='linear'?'sine':'triangle';o.frequency.value=+b.dataset.note;f.type='lowpass';f.frequency.value=type==='clicky'?3400:type==='linear'?650:1500;g.gain.setValueAtTime(.12,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.09);o.connect(f).connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+.1)}catch{}}host.querySelectorAll('button').forEach(b=>b.onclick=()=>press(b));addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;let b=[...host.querySelectorAll('button')].find(x=>x.textContent.toLowerCase()===e.key.toLowerCase()||(e.code==='Space'&&x.textContent==='Space'));if(b){if(e.code==='Space'&&e.target.tagName!=='INPUT')e.preventDefault();press(b)}});document.querySelector('#caps').oninput=e=>document.querySelectorAll('.key:not(.dark)').forEach(k=>k.style.setProperty('background',`linear-gradient(150deg,#f8f9fa,${e.target.value})`));document.querySelector('#finish').oninput=e=>document.querySelector('.keyboard-wrap').style.background=`linear-gradient(145deg,${e.target.value},#242832 65%,#111318)`;</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#121418">
+<title>KF-65 | Keyforge Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>:root{color-scheme:dark;--bg:#121418;--surface:#1A1E24;--surface-raised:#222730;--ink:#F3F5F7;--muted:#98A2B3;--accent:#FF5A1F;--line:#ffffff20;--case:#20242B;--cap:#d9dce2;--body-size:14px;--small-size:12px;--large-body-size:16px;--ease:cubic-bezier(0.22,1,0.36,1);font-variant-numeric:tabular-nums;}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,sans-serif;font-size:var(--body-size);line-height:1.55;}
+a{color:inherit;text-decoration:none;}
+button,select,input{font:inherit;}
+button{color:inherit;}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px;}
+.shell{width:min(1440px,100%);margin-inline:auto;}
+.site-header{position:sticky;z-index:20;top:0;height:64px;padding:0 4vw;display:flex;align-items:center;justify-content:space-between;gap:30px;background:#121418ed;border-bottom:1px solid var(--line);backdrop-filter:blur(18px);}
+.brand{flex:0 0 auto;font:600 18px/1 'Chakra Petch',sans-serif;letter-spacing:-.035em;}
+.brand span{color:var(--accent);}
+.site-nav{display:flex;align-items:center;gap:clamp(12px,2vw,30px);color:var(--muted);font-size:var(--small-size);white-space:nowrap;}
+.site-nav a{transition:color .25s var(--ease);}
+.site-nav a:hover{color:var(--ink);}
+.site-nav .playground{color:var(--ink);}
+.hero{padding:70px 5vw 76px;}
+.hero-heading{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(240px,.5fr);align-items:end;gap:32px;}
+h1,h2,h3,p{margin-top:0;}
+h1{max-width:950px;margin-bottom:0;font:500 clamp(3.2rem,6.5vw,5.8rem)/.94 'Chakra Petch',sans-serif;letter-spacing:-.065em;}
+.hero-copy{max-width:365px;margin:0 0 5px;color:var(--muted);font-size:var(--large-body-size);line-height:1.6;}
+.hero-action{margin-top:25px;}
+.button-primary{min-height:48px;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--accent);color:#17191d;border:1px solid var(--accent);border-radius:3px;font-weight:600;cursor:pointer;transition:background-color .25s var(--ease),transform .25s var(--ease);}
+.button-primary:hover{background:#ff7849;transform:translateY(-2px);}
+.keyboard-stage{margin:56px auto 0;padding:clamp(20px,3.3vw,48px);overflow:hidden;position:relative;border:1px solid #ffffff12;border-radius:16px;background:radial-gradient(ellipse at 50% 110%,#ff5a1f14 0,transparent 52%),linear-gradient(145deg,#1c2026,#14171c 72%);}
+.keyboard-stage::after{content:"";pointer-events:none;position:absolute;inset:0;background:linear-gradient(155deg,#fff1 0,transparent 25% 78%,#0003);}
+.keyboard-bezel{position:relative;z-index:1;padding:clamp(13px,2.1vw,28px);border:1px solid #ffffff42;border-radius:13px;background:linear-gradient(165deg,#ffffff35,transparent 9%),linear-gradient(145deg,#505762 0%,var(--case) 18%,#171a20 100%);box-shadow:0 32px 60px #0008,inset 0 1px 1px #fff7,inset 0 -2px 4px #000a;transform:perspective(1450px) rotateX(5deg);transition:background .35s var(--ease),box-shadow .35s var(--ease);}
+.keyboard-bezel::before{content:"";position:absolute;inset:5px;border:1px solid #ffffff10;border-radius:9px;pointer-events:none;}
+.keyboard-rows{display:grid;gap:clamp(4px,.65vw,9px);}
+.key-row{display:flex;justify-content:center;gap:clamp(4px,.65vw,9px);min-width:0;}
+.key{--u:1;flex:var(--u) 1 0;min-width:0;max-width:calc(var(--u) * 6.25 * 1% + 70px);height:clamp(38px,5.2vw,70px);padding:7px 8px;display:flex;align-items:flex-end;justify-content:flex-start;overflow:hidden;position:relative;border:1px solid #0e1014;border-radius:clamp(3px,.45vw,7px);background:linear-gradient(150deg,#fff,var(--cap) 75%);color:#242830;box-shadow:0 4px 0 #858b94,0 7px 11px #0006,inset 0 1px #fff;font:500 clamp(8px,.82vw,12px)/1 'Chakra Petch',sans-serif;text-align:left;cursor:pointer;transition:transform .12s var(--ease),box-shadow .12s var(--ease),filter .2s var(--ease),background .3s var(--ease);touch-action:manipulation;}
+.key:hover{filter:brightness(1.08);}
+.key:active,.key.pressed{transform:translateY(2px);box-shadow:0 1px 0 #858b94,0 2px 5px #0005,inset 0 1px #fff;}
+.key::after{content:"";width:4px;height:4px;position:absolute;right:7px;top:7px;border-radius:50%;background:transparent;box-shadow:0 0 0 transparent;}
+.key.pulse::after{background:var(--accent);box-shadow:0 0 12px 3px #ff5a1f80;}
+.key.modifier{background:linear-gradient(150deg,#535a65,#303640);color:#e9edf2;box-shadow:0 4px 0 #15181d,0 7px 11px #0007,inset 0 1px #ffffff30;}
+.key.accent-key{background:linear-gradient(145deg,#ff8756,#d64716);color:#17191d;box-shadow:0 4px 0 #792d12,0 7px 11px #0006,inset 0 1px #ffc3a8;}
+.key.space{justify-content:center;align-items:center;font-size:10px;}
+.key.blank-label{color:transparent;}
+.key.blank-label::before{content:"";}
+.test-readout{position:relative;z-index:1;min-height:60px;margin-top:26px;padding:12px 16px;display:grid;grid-template-columns:1fr auto auto auto;align-items:center;gap:26px;border:1px solid #ffffff18;border-radius:4px;background:#0e1014a8;}
+.readout-text{min-width:0;overflow:hidden;color:var(--muted);white-space:nowrap;text-overflow:ellipsis;}
+.readout-metric{display:grid;gap:1px;}
+.readout-metric span:first-child{color:var(--muted);font-size:var(--small-size);}
+.readout-metric strong{font:500 17px 'Chakra Petch',sans-serif;}
+.readout-metric strong em{color:var(--accent);font-style:normal;font-size:11px;}
+.section{padding:100px 7vw;border-top:1px solid var(--line);}
+.section-head{display:grid;grid-template-columns:minmax(0,.85fr) minmax(250px,.5fr);align-items:end;gap:42px;margin-bottom:50px;}
+h2{max-width:720px;margin-bottom:0;font:500 clamp(2.8rem,5.2vw,4.8rem)/.98 'Chakra Petch',sans-serif;letter-spacing:-.06em;}
+.section-intro{max-width:390px;margin:0;color:var(--muted);font-size:var(--large-body-size);}
+.bench-grid{display:grid;grid-template-columns:minmax(260px,.72fr) minmax(400px,1.28fr);gap:20px;}
+.panel{background:var(--surface);border:1px solid #ffffff17;border-radius:5px;}
+.profile-panel{padding:24px;}
+.panel-title{margin:0 0 20px;font:500 20px 'Chakra Petch',sans-serif;}
+.profile-list{display:grid;gap:8px;}
+.profile-button{width:100%;padding:13px 14px;display:grid;grid-template-columns:1fr auto;gap:3px 12px;text-align:left;background:#ffffff05;border:1px solid #ffffff18;border-radius:3px;cursor:pointer;transition:border-color .25s var(--ease),background-color .25s var(--ease);}
+.profile-button:hover{background:#ffffff0b;}
+.profile-button[aria-pressed="true"]{border-color:var(--accent);background:#ff5a1f0d;}
+.profile-name{font-weight:600;}
+.profile-force{color:var(--accent);font:500 14px 'Chakra Petch',sans-serif;}
+.profile-voice{grid-column:1 / -1;color:var(--muted);font-size:var(--small-size);}
+.curve-panel{padding:20px 22px 18px;}
+.curve-wrap{width:100%;overflow:hidden;}
+.curve-svg{width:100%;min-width:460px;display:block;}
+.curve-grid{stroke:#ffffff12;stroke-width:1;}
+.curve-axis{stroke:#98a2b355;stroke-width:1;}
+.curve-line{fill:none;stroke:var(--accent);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;}
+.curve-area{fill:url(#curveFill);opacity:.35;}
+.curve-point{fill:#121418;stroke:var(--accent);stroke-width:2;}
+.curve-label{fill:var(--muted);font:11px Inter,sans-serif;}
+.curve-value{fill:var(--ink);font:11px Inter,sans-serif;}
+.travel-needle{stroke:#f3f5f7;stroke-width:1.5;stroke-dasharray:3 4;opacity:.8;transition:x1 .14s linear,x2 .14s linear;}
+.curve-footer{display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:var(--small-size);}
+.auto-row{margin-top:20px;display:flex;align-items:center;gap:18px;}
+.button-secondary{min-height:42px;padding:0 14px;display:inline-flex;align-items:center;gap:8px;color:var(--ink);background:transparent;border:1px solid #ffffff38;border-radius:3px;cursor:pointer;transition:border-color .25s var(--ease),color .25s var(--ease);}
+.button-secondary:hover{border-color:var(--accent);color:var(--accent);}
+.auto-note{margin:0;color:var(--muted);font-size:var(--small-size);}
+.assembly-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(270px,.75fr);gap:24px;}
+.assembly-stage{min-height:560px;padding:35px 26px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at center,#29303a 0,#181b21 58%,#14161a 100%);border:1px solid #ffffff17;border-radius:5px;}
+.exploded-svg{width:min(100%,760px);height:auto;overflow:visible;}
+.layer-shape{stroke:#ffffff55;stroke-width:1.2;cursor:pointer;transition:transform .6s var(--ease),filter .3s var(--ease),opacity .3s var(--ease);}
+.layer-shape:hover,.layer-shape.selected{filter:brightness(1.3) drop-shadow(0 0 8px #ff5a1f66);}
+.layer-label{fill:#f3f5f7;font:11px Inter,sans-serif;pointer-events:none;}
+.layer-leader{stroke:#ffffff45;stroke-width:1;pointer-events:none;}
+.assembly-controls{display:flex;flex-direction:column;gap:18px;}
+.slider-panel{padding:20px;}
+.control-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:7px;}
+.control-heading label{font-weight:600;}
+output{color:var(--accent);font:500 14px 'Chakra Petch',sans-serif;}
+input[type="range"]{width:100%;accent-color:var(--accent);cursor:pointer;}
+.range-scale{display:flex;justify-content:space-between;color:var(--muted);font-size:var(--small-size);}
+.layer-list{padding:8px 18px;}
+.layer-button{width:100%;padding:12px 2px;display:grid;grid-template-columns:27px 1fr;gap:10px;text-align:left;background:transparent;border:0;border-bottom:1px solid #ffffff12;cursor:pointer;transition:color .2s var(--ease);}
+.layer-button:last-child{border-bottom:0;}
+.layer-button:hover,.layer-button[aria-pressed="true"]{color:var(--accent);}
+.layer-index{color:var(--muted);font:500 12px 'Chakra Petch',sans-serif;}
+.layer-detail{padding:17px 19px;}
+.layer-detail h3{margin-bottom:7px;font:500 18px 'Chakra Petch',sans-serif;}
+.layer-detail p{margin:0;color:var(--muted);font-size:var(--small-size);}
+.config-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,.8fr);gap:22px;align-items:start;}
+.config-form{padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:21px 18px;}
+.field{display:grid;gap:8px;}
+.field label,.field legend{color:var(--muted);font-size:var(--small-size);}
+.field select{width:100%;min-height:45px;padding:0 12px;color:var(--ink);background:#121418;border:1px solid #ffffff2b;border-radius:3px;}
+.toggle-field{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:45px;}
+.toggle-field label{color:var(--ink);font-size:var(--body-size);}
+.toggle-field input{width:18px;height:18px;accent-color:var(--accent);}
+.bom{padding:23px;}
+.bom-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line);}
+.bom-heading h3{margin:0;font:500 23px 'Chakra Petch',sans-serif;}
+.bom-line{display:flex;justify-content:space-between;gap:15px;padding:10px 0;color:var(--muted);border-bottom:1px solid #ffffff0d;font-size:var(--small-size);}
+.bom-line strong{color:var(--ink);font-weight:500;text-align:right;}
+.bom-total{padding:17px 0 9px;display:flex;align-items:baseline;justify-content:space-between;font:500 25px 'Chakra Petch',sans-serif;}
+.build-metrics{padding:13px 0 18px;display:grid;grid-template-columns:repeat(2,1fr);gap:13px;border-top:1px solid var(--line);}
+.build-metric{display:grid;gap:2px;}
+.build-metric span{color:var(--muted);font-size:var(--small-size);}
+.build-metric strong{font:500 16px 'Chakra Petch',sans-serif;}
+.meter{height:5px;margin-top:5px;overflow:hidden;background:#ffffff1a;border-radius:3px;}
+.meter span{display:block;height:100%;width:45%;background:var(--accent);transition:width .4s var(--ease);}
+.bom-actions{display:flex;flex-wrap:wrap;gap:9px;}
+.bom-actions .button-secondary{min-height:38px;font-size:var(--small-size);}
+.save-status{min-height:19px;margin:10px 0 0;color:var(--muted);font-size:var(--small-size);}
+.spec-grid{display:grid;grid-template-columns:minmax(220px,.65fr) minmax(0,1.35fr);gap:54px;}
+.spec-grid h2{font-size:clamp(2.7rem,4vw,4rem);}
+.spec-table{width:100%;border-collapse:collapse;}
+.spec-table th,.spec-table td{padding:14px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;}
+.spec-table th{width:40%;color:var(--muted);font-size:var(--small-size);font-weight:400;}
+.spec-table td{font-variant-numeric:tabular-nums;}
+.firmware{margin-top:42px;padding:22px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;background:var(--surface);border:1px solid #ffffff17;}
+.firmware h3{margin:0 0 5px;font:500 20px 'Chakra Petch',sans-serif;}
+.firmware p{margin:0;color:var(--muted);}
+.firmware-mark{color:var(--accent);font:600 22px 'Chakra Petch',sans-serif;}
+.site-footer{padding:28px 7vw 38px;display:flex;justify-content:space-between;align-items:start;gap:24px;color:var(--muted);border-top:1px solid var(--line);font-size:var(--small-size);}
+.footer-link{color:var(--ink);}
+details{max-width:520px;}
+summary{color:var(--ink);cursor:pointer;}
+.craft{margin-top:10px;line-height:1.7;}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+@media (min-width:1500px){.hero{padding-inline:72px;}
+}
+@media (max-width:980px){.site-header{padding-inline:3vw;}
+.site-nav{gap:14px;}
+.hero{padding-inline:4vw;}
+.section{padding-inline:5vw;}
+.bench-grid,.assembly-layout,.config-layout{grid-template-columns:1fr;}
+.assembly-stage{min-height:450px;}
+.assembly-controls{display:grid;grid-template-columns:1fr 1fr;}
+.layer-detail{grid-column:1 / -1;}
+}
+@media (max-width:700px){.site-header{height:auto;min-height:58px;padding:11px 4vw;align-items:start;}
+.brand{margin-top:4px;font-size:16px;}
+.site-nav{max-width:72%;overflow-x:auto;padding:3px 0 7px;gap:16px;}
+.site-nav a{flex:0 0 auto;}
+.hero{padding:44px 5vw 58px;}
+.hero-heading{grid-template-columns:1fr;gap:16px;}
+h1{font-size:clamp(3.2rem,14vw,5.8rem);}
+.hero-copy{max-width:500px;font-size:var(--body-size);}
+.hero-action{margin-top:18px;}
+.keyboard-stage{margin-top:36px;padding:15px 10px 20px;border-radius:8px;}
+.keyboard-bezel{padding:10px 6px;border-radius:7px;transform:none;}
+.keyboard-rows{gap:4px;}
+.key-row{gap:3px;}
+.key{height:clamp(31px,9vw,48px);padding:4px 3px;font-size:clamp(6px,1.8vw,9px);border-radius:3px;}
+.key::after{width:3px;height:3px;right:3px;top:3px;}
+.key.space{font-size:7px;}
+.test-readout{grid-template-columns:1fr 1fr 1fr;gap:10px;padding:10px;}
+.readout-text{grid-column:1 / -1;}
+.readout-metric strong{font-size:14px;}
+.section{padding:67px 5vw;}
+.section-head{grid-template-columns:1fr;gap:18px;margin-bottom:30px;}
+h2{font-size:clamp(2.8rem,11vw,4.2rem);}
+.section-intro{font-size:var(--body-size);}
+.profile-panel,.curve-panel{padding:16px;}
+.curve-wrap{overflow-x:auto;}
+.auto-row{align-items:start;flex-direction:column;gap:10px;}
+.assembly-stage{min-height:340px;padding:16px 4px;}
+.assembly-controls{grid-template-columns:1fr;}
+.layer-detail{grid-column:auto;}
+.config-form{grid-template-columns:1fr;padding:18px;}
+.bom{padding:18px;}
+.spec-grid{grid-template-columns:1fr;gap:25px;}
+.spec-grid h2{max-width:none;}
+.firmware{grid-template-columns:1fr;}
+.site-footer{flex-direction:column;padding-inline:5vw;}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto !important;animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="#top" aria-label="Keyforge Lab home">Keyforge <span>/</span> Lab</a>
+<nav class="site-nav" aria-label="Main navigation">
+<a href="#acoustic">Acoustic bench</a>
+<a href="#architecture">Exploded architecture</a>
+<a href="#configurator">Configurator</a>
+<a href="#specifications">Specifications</a>
+<a class="playground" href="../index.html">← Playground</a>
+</nav>
+</header>
+<main class="shell" id="top">
+<section class="hero" aria-labelledby="hero-title">
+<div class="hero-heading">
+<h1 id="hero-title">The instrument<br>you build around.</h1>
+<div>
+<p class="hero-copy">A machined 65% platform tuned by hand, built to make every millimeter of travel feel considered.</p>
+<div class="hero-action"><a class="button-primary" href="#configurator">Configure KF-65 <span aria-hidden="true">↗</span></a></div>
+</div>
+</div>
+<div class="keyboard-stage" aria-label="Interactive true-scale 65 percent ANSI keyboard">
+<div class="keyboard-bezel" id="keyboardBezel">
+<div class="keyboard-rows" id="keyboard" role="group" aria-label="Playable KF-65 keyboard"></div>
+</div>
+<div class="test-readout" aria-live="polite">
+<div class="readout-text" id="typedText">Press a key or type a phrase to test the board.</div>
+<div class="readout-metric"><span>Speed</span><strong><span id="wpm">0</span> <em>WPM</em></strong></div>
+<div class="readout-metric"><span>Last key</span><strong id="lastKey">None</strong></div>
+<div class="readout-metric"><span>Actuation</span><strong><span id="actuation">55</span> <em>gf</em></strong></div>
+</div>
+</div>
+</section>
+<section class="section" id="acoustic" aria-labelledby="acoustic-title">
+<div class="section-head">
+<h2 id="acoustic-title">Hear the shape of travel.</h2>
+<p class="section-intro">Switch geometry determines the voice. Compare four tuned profiles, then watch force build through the stroke as you type.</p>
+</div>
+<div class="bench-grid">
+<div class="panel profile-panel">
+<h3 class="panel-title">Switch acoustic engine</h3>
+<div class="profile-list" id="profileList" role="group" aria-label="Switch profile">
+<button class="profile-button" data-profile="obsidian" aria-pressed="true"><span class="profile-name">Obsidian Linear</span><span class="profile-force">55 gf</span><span class="profile-voice">Deep muted thock, low-pass transient and resonant housing body</span></button>
+<button class="profile-button" data-profile="amber" aria-pressed="false"><span class="profile-name">Tactile Amber</span><span class="profile-force">62 gf</span><span class="profile-voice">Rounded tactile bump at mid-stroke, warm return</span></button>
+<button class="profile-button" data-profile="jade" aria-pressed="false"><span class="profile-name">Jade Clickbar</span><span class="profile-force">50 gf</span><span class="profile-voice">Crisp dual high-frequency metallic click</span></button>
+<button class="profile-button" data-profile="whisper" aria-pressed="false"><span class="profile-name">Whisper Silent</span><span class="profile-force">48 gf</span><span class="profile-voice">Dampened silicone pad thump with a quiet return</span></button>
+</div>
+</div>
+<div class="panel curve-panel">
+<h3 class="panel-title">Precision force / travel curve</h3>
+<div class="curve-wrap">
+<svg class="curve-svg" viewBox="0 0 620 300" role="img" aria-labelledby="curveTitle curveDesc">
+<title id="curveTitle">Force across four millimeters of switch travel</title>
+<desc id="curveDesc">A force travel plot from zero to eighty gram force, with actuation and bottom out points.</desc>
+<defs><linearGradient id="curveFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a1f"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></linearGradient></defs>
+<g class="curve-grid">
+<path d="M60 35H585 M60 85H585 M60 135H585 M60 185H585 M60 235H585"/>
+<path d="M60 35V235 M191 35V235 M322 35V235 M453 35V235 M585 35V235"/>
+</g>
+<path class="curve-axis" d="M60 35V235H585"/>
+<path class="curve-area" id="curveArea" d="M60 235 L112 200 L190 156 L256 120 L322 94 L388 76 L454 58 L520 42 L585 35 L585 235 Z"/>
+<path class="curve-line" id="curveLine" d="M60 235 L112 200 L190 156 L256 120 L322 94 L388 76 L454 58 L520 42 L585 35"/>
+<line class="travel-needle" id="travelNeedle" x1="60" y1="35" x2="60" y2="235"/>
+<circle class="curve-point" id="actuationPoint" cx="256" cy="120" r="5"/>
+<circle class="curve-point" id="peakPoint" cx="322" cy="94" r="5"/>
+<circle class="curve-point" id="bottomPoint" cx="585" cy="35" r="5"/>
+<text class="curve-label" x="11" y="39">80 gf</text><text class="curve-label" x="20" y="239">0 gf</text>
+<text class="curve-label" x="55" y="258">0.0 mm</text><text class="curve-label" x="312" y="258">2.0 mm</text><text class="curve-label" x="553" y="258">4.0 mm</text>
+<text class="curve-label" transform="translate(13 160) rotate(-90)">Force</text>
+<text class="curve-label" x="284" y="286">Travel</text>
+<text class="curve-value" x="230" y="108" id="actuationLabel">Actuation</text>
+<text class="curve-value" x="332" y="91" id="peakLabel">Tactile peak</text>
+<text class="curve-value" x="467" y="28">Bottom-out</text>
+</svg>
+</div>
+<div class="curve-footer"><span>Pre-travel <strong id="preTravel">1.9 mm</strong></span><span>Tactile peak <strong id="peakForce">62 gf</strong></span><span>Bottom-out <strong id="bottomForce">68 gf</strong></span></div>
+<div class="auto-row"><button class="button-secondary" id="autoType">Auto-type test sentence <span aria-hidden="true">↗</span></button><p class="auto-note">Audio is synthesized locally after a key gesture.</p></div>
+</div>
+</div>
+</section>
+<section class="section" id="architecture" aria-labelledby="architecture-title">
+<div class="section-head">
+<h2 id="architecture-title">Seven layers.<br>One quiet chassis.</h2>
+<p class="section-intro">A gasket-mounted stack lets the plate move with the stroke. Separate the assembly and inspect how each material shapes the response.</p>
+</div>
+<div class="assembly-layout">
+<div class="assembly-stage">
+<svg class="exploded-svg" viewBox="0 0 760 560" role="img" aria-label="Interactive exploded isometric view of seven KF-65 layers">
+<g id="explodedLayers">
+<g class="layer-group" data-layer="0"><path class="layer-shape selected" d="M126 110 L425 40 L650 135 L350 210 Z" fill="#d9dce2"/><path class="layer-shape" d="M126 110 L350 210 L350 228 L126 128 Z" fill="#858b94"/><path class="layer-shape" d="M350 210 L650 135 L650 153 L350 228 Z" fill="#aeb4bc"/><path d="M170 111 L424 54 L606 132 L352 193 Z" fill="#303640" stroke="#ffffff40"/><g fill="#d9dce2" stroke="#555b64" stroke-width="1"><path d="M188 106l27-6 18 8-27 7z"/><path d="M224 98l27-6 18 8-27 7z"/><path d="M260 90l27-6 18 8-27 7z"/><path d="M296 82l27-6 18 8-27 7z"/><path d="M332 74l27-6 18 8-27 7z"/><path d="M368 66l27-6 18 8-27 7z"/><path d="M404 58l27-6 18 8-27 7z"/><path d="M440 66l27-6 18 8-27 7z"/><path d="M476 74l27-6 18 8-27 7z"/><path d="M512 82l27-6 18 8-27 7z"/><path d="M548 90l27-6 18 8-27 7z"/></g></g>
+<g class="layer-group" data-layer="1"><path class="layer-shape" d="M126 154 L425 84 L650 179 L350 254 Z" fill="#555d68"/><path class="layer-shape" d="M126 154 L350 254 L350 270 L126 170 Z" fill="#2c3139"/><path class="layer-shape" d="M350 254 L650 179 L650 195 L350 270 Z" fill="#3b424d"/><path d="M153 158L424 95 619 178 349 242Z" fill="none" stroke="#aeb8c5" stroke-width="5"/><circle cx="165" cy="154" r="5" fill="#ff5a1f"/><circle cx="610" cy="179" r="5" fill="#ff5a1f"/></g>
+<g class="layer-group" data-layer="2"><path class="layer-shape" d="M150 197 L425 132 L625 216 L350 282 Z" fill="#d19b78"/><path class="layer-shape" d="M150 197 L350 282 L350 292 L150 207 Z" fill="#96684e"/><path class="layer-shape" d="M350 282 L625 216 L625 226 L350 292 Z" fill="#b68161"/><path d="M189 200l24-6 12 5-24 6zm59-14l24-6 12 5-24 6zm60-14l24-6 12 5-24 6zm60-14l24-6 12 5-24 6zm60-14l24-6 12 5-24 6z" fill="#f0c7a9"/></g>
+<g class="layer-group" data-layer="3"><path class="layer-shape plate-surface" d="M126 242 L425 172 L650 267 L350 342 Z" fill="#32546a"/><path class="layer-shape" d="M126 242 L350 342 L350 359 L126 259 Z" fill="#213644"/><path class="layer-shape" d="M350 342 L650 267 L650 284 L350 359 Z" fill="#2a4557"/><path d="M174 246L424 187 605 265 353 328Z" fill="none" stroke="#91b2c4" stroke-width="4"/><g fill="#121418"><circle cx="225" cy="240" r="8"/><circle cx="270" cy="258" r="8"/><circle cx="315" cy="276" r="8"/><circle cx="360" cy="294" r="8"/><circle cx="405" cy="278" r="8"/><circle cx="450" cy="260" r="8"/><circle cx="495" cy="242" r="8"/><circle cx="540" cy="224" r="8"/></g></g>
+<g class="layer-group" data-layer="4"><path class="layer-shape" d="M145 288 L425 222 L630 310 L350 377 Z" fill="#79a2b4"/><path class="layer-shape" d="M145 288 L350 377 L350 388 L145 299 Z" fill="#476372"/><path class="layer-shape" d="M350 377 L630 310 L630 321 L350 388 Z" fill="#5e8293"/><path d="M190 290L424 235 587 307 352 364Z" fill="#11151a" stroke="#b4d3df" stroke-opacity=".45"/></g>
+<g class="layer-group" data-layer="5"><path class="layer-shape" d="M126 333 L425 262 L650 358 L350 430 Z" fill="#2d7d58"/><path class="layer-shape" d="M126 333 L350 430 L350 447 L126 350 Z" fill="#1b4c37"/><path class="layer-shape" d="M350 430 L650 358 L650 375 L350 447 Z" fill="#236447"/><path d="M165 338L424 277 609 356 350 419Z" fill="#18251f" stroke="#8ec5a6" stroke-width="2"/><path d="M225 346L390 306M275 366L440 326M325 386L490 346M375 405L540 366" stroke="#81bc99" stroke-opacity=".55" stroke-width="2"/></g>
+<g class="layer-group" data-layer="6"><path class="layer-shape" d="M126 386 L425 315 L650 410 L350 485 Z" fill="#9d8051"/><path class="layer-shape" d="M126 386 L350 485 L350 506 L126 407 Z" fill="#665435"/><path class="layer-shape" d="M350 485 L650 410 L650 431 L350 506 Z" fill="#806b44"/><path d="M167 391L424 329 608 407 351 472Z" fill="#bd9e64" stroke="#e2c787" stroke-width="2"/><circle cx="185" cy="394" r="4" fill="#333027"/><circle cx="585" cy="410" r="4" fill="#333027"/></g>
+</g>
+<g aria-hidden="true" opacity=".8"><path class="layer-leader" d="M610 102H704"/><text class="layer-label" x="710" y="106">01</text><path class="layer-leader" d="M628 182H704"/><text class="layer-label" x="710" y="186">02</text><path class="layer-leader" d="M603 238H704"/><text class="layer-label" x="710" y="242">03</text><path class="layer-leader" d="M640 291H704"/><text class="layer-label" x="710" y="295">04</text><path class="layer-leader" d="M622 344H704"/><text class="layer-label" x="710" y="348">05</text><path class="layer-leader" d="M640 392H704"/><text class="layer-label" x="710" y="396">06</text><path class="layer-leader" d="M640 448H704"/><text class="layer-label" x="710" y="452">07</text></g>
+</svg>
+</div>
+<div class="assembly-controls">
+<div class="panel slider-panel">
+<div class="control-heading"><label for="explodeRange">Explode layers</label><output id="explodeOutput" for="explodeRange">0%</output></div>
+<input id="explodeRange" type="range" min="0" max="100" value="0" aria-label="Layer separation from assembled to exploded">
+<div class="range-scale"><span>Assembled</span><span>Exploded</span></div>
+</div>
+<div class="panel layer-list" id="layerList" role="group" aria-label="Assembly layers"></div>
+<div class="panel layer-detail" aria-live="polite"><h3 id="layerTitle">PBT Double-Shot Keycaps</h3><p id="layerNote">1.6 mm wall thickness. Legends are molded through the cap body for durable, even backlight transmission and a crisp top surface.</p></div>
+</div>
+</div>
+</section>
+<section class="section" id="configurator" aria-labelledby="configurator-title">
+<div class="section-head">
+<h2 id="configurator-title">Make it yours.</h2>
+<p class="section-intro">Choose the finish, caps, plate and hardware. Each selection updates the workbench and the assembled layer stack immediately.</p>
+</div>
+<div class="config-layout">
+<form class="panel config-form" id="buildForm">
+<div class="field"><label for="caseFinish">Case finish</label><select id="caseFinish"><option value="graphite">Graphite Anodized</option><option value="silver">Raw Bead-Blasted Silver</option><option value="pine">Deep Pine</option><option value="terracotta">Terracotta Cerakote</option></select></div>
+<div class="field"><label for="keycapSet">Keycap set</label><select id="keycapSet"><option value="carbon">Monochrome Carbon</option><option value="signal">Signal Accent</option><option value="beige">Warm PBT Beige</option><option value="midnight">Midnight Sublegend</option></select></div>
+<div class="field"><label for="plateMaterial">Plate material</label><select id="plateMaterial"><option value="pc">Polycarbonate · Deep / flex</option><option value="fr4" selected>FR4 · Balanced</option><option value="brass">Brushed Brass · Crisp / stiff</option></select></div>
+<div class="field"><label for="switchPack">Switch pack</label><select id="switchPack"><option value="none">No switch pack</option><option value="linear" selected>70 × Obsidian Linear</option><option value="tactile">70 × Tactile Amber</option><option value="clicky">70 × Jade Clickbar</option><option value="silent">70 × Whisper Silent</option></select></div>
+<div class="field toggle-field"><label for="encoder">Rotary encoder knob</label><input id="encoder" type="checkbox" checked></div>
+<div class="field toggle-field"><label for="foamKit">Plate foam kit</label><input id="foamKit" type="checkbox" checked></div>
+</form>
+<aside class="panel bom" aria-labelledby="bomTitle">
+<div class="bom-heading"><h3 id="bomTitle">Build sheet</h3><span id="buildCode">KF65-01</span></div>
+<div id="bomLines"></div>
+<div class="bom-total"><span>Total</span><strong id="totalPrice">$389</strong></div>
+<div class="build-metrics">
+<div class="build-metric"><span>Computed weight</span><strong id="totalWeight">1,840 g</strong></div>
+<div class="build-metric"><span>Lead time</span><strong id="leadTime">2–3 weeks</strong></div>
+<div class="build-metric"><span>Acoustic pitch</span><strong id="pitchLabel">Balanced</strong><div class="meter"><span id="pitchMeter"></span></div></div>
+<div class="build-metric"><span>Plate flex</span><strong id="flexLabel">Balanced</strong><div class="meter"><span id="flexMeter"></span></div></div>
+</div>
+<div class="bom-actions"><button class="button-secondary" id="copySpec" type="button">Copy JSON</button><button class="button-secondary" id="printSheet" type="button">Print build sheet</button></div>
+<p class="save-status" id="saveStatus" aria-live="polite">Your selections stay in this browser session.</p>
+</aside>
+</div>
+</section>
+<section class="section" id="specifications" aria-labelledby="spec-title">
+<div class="spec-grid">
+<div><h2 id="spec-title">Built to a known measure.</h2><p class="section-intro">The proportions are compact. The machining and stack are deliberately substantial.</p></div>
+<div>
+<table class="spec-table">
+<tbody>
+<tr><th scope="row">Machining alloy</th><td>6063-T6 aluminum, CNC milled</td></tr>
+<tr><th scope="row">Typing angle</th><td>6.5°</td></tr>
+<tr><th scope="row">Front height</th><td>17.8 mm</td></tr>
+<tr><th scope="row">Mounting</th><td>Leaf-spring gasket mount</td></tr>
+<tr><th scope="row">Base weight</th><td>1,840 g assembled, barebones</td></tr>
+<tr><th scope="row">Connectivity</th><td>USB-C · QMK · VIA</td></tr>
+<tr><th scope="row">USB polling</th><td>1000 Hz</td></tr>
+<tr><th scope="row">Acoustic level</th><td>42 dB at 30 cm, linear profile</td></tr>
+<tr><th scope="row">Plate tolerance</th><td>±0.05 mm</td></tr>
+</tbody>
+</table>
+<div class="firmware"><div><h3>Open firmware, personal layout.</h3><p>Remap layers, tune tap timing and save the keymap to onboard memory with QMK and VIA support.</p></div><div class="firmware-mark" aria-label="QMK and VIA compatible">QMK / VIA</div></div>
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<details><summary>Craft notes</summary><div class="craft">The acoustic preview is a browser-generated approximation, not a recording of a physical switch. Force curves describe nominal switch behavior and vary by production batch. Keyboard actions are handled locally; the build sheet contains only the selections shown here.</div></details>
+<a class="footer-link" href="../index.html">← Playground</a>
+</footer>
+<script>const rows=[[["Esc",1,
+"modifier"],["~",
+1],["1",
+1],["2",
+1],["3",
+1],["4",
+1],["5",
+1],["6",
+1],["7",
+1],["8",
+1],["9",
+1],["0",
+1],["-",
+1],["=",
+1],["Backspace",
+2,"modifier"],
+["Del",1,
+"modifier"]],[["Tab",
+1.5,"modifier"],
+["Q",1],
+["W",1],
+["E",1],
+["R",1],
+["T",1],
+["Y",1],
+["U",1],
+["I",1],
+["O",1],
+["P",1],
+["[",1],
+["]",1],
+["\\",1.5],
+["PgUp",1,
+"modifier"]],[["Caps",
+1.75,"modifier"],
+["A",1],
+["S",1],
+["D",1],
+["F",1],
+["G",1],
+["H",1],
+["J",1],
+["K",1],
+["L",1],
+[";",1],
+["'",1],
+["Enter",2.25,
+"modifier"],["PgDn",
+1,"modifier"]],
+[["Shift",2.25,
+"modifier"],["Z",
+1],["X",
+1],["C",
+1],["V",
+1],["B",
+1],["N",
+1],["M",
+1],[",",
+1],[".",
+1],["/",
+1],["Shift",
+1.75,"modifier"],
+["↑",1,
+"modifier"]],[["Ctrl",
+1.25,"modifier"],
+["⌘",1.25,
+"modifier"],["Alt",
+1.25,"modifier"],
+["Space",6.25,
+"space"],["Alt",
+1.25,"modifier"],
+["Fn",1.25,
+"modifier"],["Ctrl",
+1,"modifier"],
+["←",1,
+"modifier"],["↓",
+1,"modifier"],
+["→",1,
+"modifier"]]],layerData=[{title:"PBT Double-Shot Keycaps",
+note:"1.6 mm wall thickness. Legends are molded through the cap body for durable, even backlight transmission and a crisp top surface."}
+,{title:"Bead-Blasted 6063-T6 Aluminum Top Frame",
+note:"CNC-machined perimeter with a fine bead-blasted grain. Critical switch openings hold ±0.05 mm tolerance for consistent seating."}
+,{title:"Silicone Poron Leaf-Spring Gaskets",
+note:"Shore 30A gasket strips isolate the plate at seven contact points and provide controlled vertical compliance under load."}
+,{title:"Switch Plate",
+note:"The selected plate changes the board response: polycarbonate is deep and flexible, FR4 balanced, and brushed brass crisp and stiff."}
+,{title:"3.5 mm IXPE + Poron Plate Acoustic Foam",
+note:"A 3.5 mm IXPE sheet reduces upper cavity resonance. Poron under the plate limits switch ping while leaving the gasket free to flex."}
+,{title:"1.6 mm Flex-Cut Hot-Swap QMK/VIA PCB",
+note:"FR4 board with flex cuts between the alphanumeric field and spacebar. Five-pin hot-swap sockets and USB-C daughterboard."}
+,{title:"PVD Sandblasted Internal Brass Weight",
+note:"620 g brass insert lowers the center of mass. Sandblasted PVD finish resists handling marks and seats against the case within ±0.05 mm."}
+],profiles={obsidian:{name:"Obsidian Linear",
+force:55,peak:62,
+bottom:68,act:1.9,
+tone:118,cutoff:720,
+body:84,click:!1,
+silent:!1}
+,amber:{name:"Tactile Amber",
+force:62,peak:72,
+bottom:74,act:2,
+tone:176,cutoff:1450,
+body:66,click:!1,
+silent:!1}
+,jade:{name:"Jade Clickbar",
+force:50,peak:60,
+bottom:64,act:1.8,
+tone:240,cutoff:4200,
+body:54,click:!0,
+silent:!1}
+,whisper:{name:"Whisper Silent",
+force:48,peak:53,
+bottom:57,act:1.9,
+tone:92,cutoff:520,
+body:90,click:!1,
+silent:!0}
+}
+,palette={carbon:{cap:"#aeb5bf",
+dark:"#313741",accent:"#ff5a1f"}
+,
+signal:{cap:"#eceff2",dark:"#434b56",
+accent:"#ff5a1f"}
+,beige:{cap:"#d8c7a7",
+dark:"#5d5140",accent:"#bb8760"}
+,
+midnight:{cap:"#727e91",dark:"#252c38",
+accent:"#85a5d1"}
+}
+,finishes={graphite:{color:"#20242B",
+name:"Graphite Anodized",weight:1840,
+price:289}
+,silver:{color:"#C8CDD4",
+name:"Raw Bead-Blasted Silver",weight:1880,
+price:309}
+,pine:{color:"#1E3228",
+name:"Deep Pine",weight:1850,
+price:299}
+,terracotta:{color:"#9E4229",
+name:"Terracotta Cerakote",weight:1860,
+price:319}
+}
+,plateInfo={pc:{name:"Polycarbonate",
+price:25,weight:-35,
+pitch:22,flex:78,
+label:"Deep / flex",color:"#436c82"}
+,
+fr4:{name:"FR4",price:15,
+weight:0,pitch:50,
+flex:50,label:"Balanced",
+color:"#32546a"}
+,brass:{name:"Brushed Brass",
+price:49,weight:95,
+pitch:76,flex:20,
+label:"Crisp / stiff",color:"#a88b55"}
+}
+,
+switchInfo={none:{name:"Barebones",price:0,
+weight:0}
+,linear:{name:"Obsidian Linear × 70",
+price:42,weight:70}
+,
+tactile:{name:"Tactile Amber × 70",price:45,
+weight:70}
+,clicky:{name:"Jade Clickbar × 70",
+price:48,weight:70}
+,
+silent:{name:"Whisper Silent × 70",price:52,
+weight:70}
+}
+,keyHost=document.querySelector("#keyboard"),
+keyButtons=[];
+let audioContext,activeProfile="obsidian",
+pressCount=0,firstPressTime=0,
+autoTimer=0,selectedLayer=0,
+buildState={}
+;
+const makeKeyboard=()=>{rows.forEach((e,t)=>{const a=document.createElement("div");
+a.className="key-row",
+a.setAttribute("role","presentation"),
+e.forEach(([e,o,
+n])=>{const r=document.createElement("button");
+r.type="button",r.className="key",
+r.style.setProperty("--u",o),
+r.dataset.label=e,r.dataset.row=String(t),
+r.setAttribute("aria-label","Space"===e?"Space":`Key ${e}`),
+r.textContent=e,"modifier"===n&&r.classList.add("modifier"),
+"space"===n&&r.classList.add("space"),["Esc",
+"Enter","Space"].includes(e)&&r.classList.add("accent-key"),
+a.append(r),keyButtons.push(r)}
+),
+keyHost.append(a)}
+)}
+,displayForEvent=e=>"Space"===e.code?"Space":"Escape"===e.key?"Esc":"Backspace"===e.key?"Backspace":"Enter"===e.key?"Enter":"Tab"===e.key?"Tab":"ArrowUp"===e.key?"↑":"ArrowDown"===e.key?"↓":"ArrowLeft"===e.key?"←":"ArrowRight"===e.key?"→":1===e.key.length?e.key.toUpperCase():e.key,
+findKey=e=>keyButtons.find(t=>t.dataset.label.toLowerCase()===e.toLowerCase())||keyButtons.find(e=>"Space"===e.dataset.label),startAudio=()=>{const e=window.AudioContext||window.webkitAudioContext;
+return e?(audioContext||=new e,
+"suspended"===audioContext.state&&audioContext.resume(),audioContext):null}
+,
+playSwitch=()=>{const e=startAudio();
+if(!e)return;
+const t=profiles[activeProfile],a=e.currentTime,
+o=e.createGain(),n=e.createBiquadFilter();
+n.type="lowpass",
+n.frequency.setValueAtTime(t.cutoff,a),
+n.Q.setValueAtTime(t.silent?.45:1.1,a),
+o.gain.setValueAtTime(t.silent?.055:.12,a),
+o.gain.exponentialRampToValueAtTime(1e-4,a+(t.silent?.12:.2)),
+n.connect(o).connect(e.destination);
+const r=e.createOscillator(),c=e.createGain();
+r.type="triangle",
+r.frequency.setValueAtTime(t.tone,a),
+r.frequency.exponentialRampToValueAtTime(.72*t.tone,a+.11),
+c.gain.setValueAtTime(.42,a),
+c.gain.exponentialRampToValueAtTime(1e-4,a+.13),
+r.connect(c).connect(n),r.start(a),
+r.stop(a+.14);
+const i=e.createBuffer(1,Math.floor(.055*e.sampleRate),
+e.sampleRate),s=i.getChannelData(0);
+for(let t=0;
+t<s.length;
+t+=1)s[t]=(2*Math.random()-1)*Math.exp(-t/(.008*e.sampleRate));
+const l=e.createBufferSource(),
+d=e.createGain();
+if(l.buffer=i,d.gain.setValueAtTime(t.silent?.17:.3,
+a),d.gain.exponentialRampToValueAtTime(1e-4,
+a+.055),l.connect(d).connect(n),
+l.start(a),t.click&&[0,
+.018].forEach((t,o)=>{const n=e.createOscillator(),
+r=e.createGain();
+n.type="square",n.frequency.setValueAtTime(o?3100:2250,
+a+t),r.gain.setValueAtTime(.09,
+a+t),r.gain.exponentialRampToValueAtTime(1e-4,
+a+t+.024),n.connect(r).connect(e.destination),
+n.start(a+t),n.stop(a+t+.03)}
+),
+"amber"===activeProfile){const t=e.createOscillator(),o=e.createGain();
+t.type="sine",
+t.frequency.value=490,o.gain.setValueAtTime(.08,
+a+.045),o.gain.exponentialRampToValueAtTime(1e-4,
+a+.105),t.connect(o).connect(e.destination),
+t.start(a+.045),t.stop(a+.11)}
+}
+,
+updateReadout=e=>{const t=performance.now();
+firstPressTime||(firstPressTime=t),pressCount+=1;
+const a=Math.max((t-firstPressTime)/6e4,
+1/60);
+document.querySelector("#wpm").textContent=String(Math.round(pressCount/5/a)),document.querySelector("#lastKey").textContent="Space"===e?"Space":e,
+document.querySelector("#actuation").textContent=String(profiles[activeProfile].force);
+const o=document.querySelector("#typedText"),n=o.dataset.value||"",
+r="Space"===e?`${n} `:1===e.length?`${n}${e.toLowerCase()}`:n;
+o.dataset.value=r.slice(-80),o.textContent=r.slice(-80)||"Press a key or type a phrase to test the board.";
+const c=Number("Space"===e?3.2:profiles[activeProfile].act)/4*525+60,
+i=document.querySelector("#travelNeedle");
+i.setAttribute("x1",String(c)),
+i.setAttribute("x2",String(c))}
+,
+pressKey=(e,t=e.dataset.label)=>{e.classList.add("pressed",
+"pulse"),window.setTimeout(()=>e.classList.remove("pressed",
+"pulse"),145),
+updateReadout(t),playSwitch()}
+;
+makeKeyboard(),
+keyButtons.forEach(e=>e.addEventListener("click",()=>pressKey(e))),
+window.addEventListener("keydown",e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;
+const t=displayForEvent(e),
+a=findKey(t);
+a&&("Space"!==e.code||["INPUT","TEXTAREA",
+"SELECT"].includes(e.target.tagName)||e.preventDefault(),pressKey(a,
+t))}
+),document.querySelectorAll(".profile-button").forEach(e=>{e.addEventListener("click",
+()=>{activeProfile=e.dataset.profile,document.querySelectorAll(".profile-button").forEach(t=>t.setAttribute("aria-pressed",
+String(t===e)));
+const t=profiles[activeProfile];
+document.querySelector("#actuation").textContent=String(t.force),document.querySelector("#preTravel").textContent=`${t.act.toFixed(1)} mm`,
+document.querySelector("#peakForce").textContent=`${t.peak} gf`,document.querySelector("#bottomForce").textContent=`${t.bottom} gf`,
+document.querySelector("#peakPoint").setAttribute("cy",String(235-t.peak/80*200))}
+)}
+);
+const sentence="A considered board turns each small movement into a clear response.";
+document.querySelector("#autoType").addEventListener("click",
+e=>{window.clearInterval(autoTimer);
+const t=e.currentTarget,a=document.querySelector("#typedText");
+a.dataset.value="",
+a.textContent="";
+let o=0;
+t.disabled=!0,autoTimer=window.setInterval(()=>{if(o>=67)return window.clearInterval(autoTimer),
+void(t.disabled=!1);
+const e=sentence[o++],a=" "===e?"Space":e.toUpperCase();
+pressKey(findKey(a),
+a)}
+,105)}
+);
+const layerHost=document.querySelector("#layerList"),
+layerGroups=[...document.querySelectorAll(".layer-group")],selectLayer=e=>{selectedLayer=e;
+const t=layerData[e];
+document.querySelector("#layerTitle").textContent=t.title,
+document.querySelector("#layerNote").textContent=t.note,document.querySelectorAll(".layer-button").forEach((t,
+a)=>t.setAttribute("aria-pressed",String(a===e))),
+document.querySelectorAll(".layer-shape").forEach(e=>e.classList.remove("selected")),layerGroups[e].querySelectorAll(".layer-shape").forEach(e=>e.classList.add("selected"))}
+;
+layerData.forEach((e,
+t)=>{const a=document.createElement("button");
+a.type="button",a.className="layer-button",
+a.setAttribute("aria-pressed",String(0===t)),
+a.innerHTML=`<span class="layer-index">0${t+1}</span><span>${e.title}</span>`,a.addEventListener("click",
+()=>selectLayer(t)),layerHost.append(a),
+layerGroups[t].addEventListener("click",()=>selectLayer(t))}
+);
+const explodeRange=document.querySelector("#explodeRange"),
+updateExplosion=()=>{const e=Number(explodeRange.value);
+document.querySelector("#explodeOutput").value=`${e}%`,layerGroups.forEach((t,
+a)=>{const o=(a-3)*e*.62;
+t.style.transform=`translateY(${o}px)`}
+)}
+;
+explodeRange.addEventListener("input",updateExplosion);
+const configEls={finish:document.querySelector("#caseFinish"),
+caps:document.querySelector("#keycapSet"),plate:document.querySelector("#plateMaterial"),
+switches:document.querySelector("#switchPack"),encoder:document.querySelector("#encoder"),
+foam:document.querySelector("#foamKit")}
+,updateConfig=()=>{const e=finishes[configEls.finish.value],
+t=palette[configEls.caps.value],a=plateInfo[configEls.plate.value],
+o=switchInfo[configEls.switches.value],n=configEls.encoder.checked,
+r=configEls.foam.checked,c=e.weight+a.weight+o.weight+(n?18:0)+(r?12:0),
+i=e.price+a.price+o.price+(n?18:0)+(r?12:0);
+document.documentElement.style.setProperty("--case",e.color),
+document.documentElement.style.setProperty("--cap",t.cap),
+keyButtons.forEach(e=>{e.classList.contains("modifier")?e.style.background=`linear-gradient(150deg,${t.dark},${t.dark}dd)`:e.classList.contains("accent-key")?e.style.background=`linear-gradient(145deg,${t.accent},${t.accent}cc)`:e.style.background=`linear-gradient(150deg,#fff,${t.cap} 75%)`}
+);
+document.querySelector("#keyboardBezel").style.background=`linear-gradient(165deg,#ffffff35,transparent 9%),linear-gradient(145deg,#505762 0%,${e.color} 18%,#171a20 100%)`,document.querySelectorAll(".plate-surface").forEach(e=>e.setAttribute("fill",
+a.color)),document.querySelector("#totalWeight").textContent=`${c.toLocaleString()} g`,
+document.querySelector("#totalPrice").textContent=`$${i.toLocaleString()}`,document.querySelector("#leadTime").textContent=e.price>=310||"brass"===configEls.plate.value?"3–4 weeks":"2–3 weeks",
+document.querySelector("#pitchLabel").textContent=a.pitch<35?"Deep":a.pitch>65?"Clacky":"Balanced",document.querySelector("#flexLabel").textContent=a.flex>65?"Bouncy":a.flex<35?"Stiff":"Balanced",
+document.querySelector("#pitchMeter").style.width=`${a.pitch}%`,document.querySelector("#flexMeter").style.width=`${a.flex}%`;
+const s=[[e.name,
+`$${e.price}`],[`${configEls.caps.options[configEls.caps.selectedIndex].text} keycaps`,
+"$42"],[`${a.name} plate`,
+`$${a.price}`],[o.name,
+`$${o.price}`],["Rotary encoder knob",
+n?"$18":"Not fitted"],["IXPE / Poron foam kit",
+r?"$12":"Not fitted"]];
+document.querySelector("#bomLines").innerHTML=s.map(([e,t])=>`<div class="bom-line"><span>${e}</span><strong>${t}</strong></div>`).join("");
+document.querySelector("#totalPrice").textContent=`$${(i+42).toLocaleString()}`,
+buildState={model:"KF-65",finish:e.name,
+keycaps:configEls.caps.options[configEls.caps.selectedIndex].text,plate:a.name,
+switchPack:o.name,rotaryEncoder:n,
+acousticFoam:r,computedWeightGrams:c,
+totalUsd:i+42,leadTime:document.querySelector("#leadTime").textContent}
+}
+;
+Object.values(configEls).forEach(e=>e.addEventListener("change",
+updateConfig)),document.querySelector("#copySpec").addEventListener("click",
+async()=>{const e=document.querySelector("#saveStatus");
+try{await navigator.clipboard.writeText(JSON.stringify(buildState,null,
+2)),e.textContent="Build JSON copied to clipboard."}
+catch{e.textContent=JSON.stringify(buildState)}
+}
+),
+document.querySelector("#printSheet").addEventListener("click",()=>window.print()),
+updateConfig(),selectLayer(0);</script>
+</body>
+</html>
