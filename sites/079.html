@@ -1,3 +1,1011 @@
-﻿<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zellige Works | Tile patterns in living color</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet"><style>
-:root{--bg:#FAF9F6;--surface:#ECEAE2;--ink:#161F2C;--muted:#546175;--blue:#1D4E89;--green:#23775D}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Work Sans',Arial,sans-serif}a{color:inherit}button,input,select{font:inherit}button{cursor:pointer}.top{padding:16px 5vw;border-bottom:1px solid #d3d1c9;display:flex;justify-content:space-between;font-size:14px}.hero{padding:25px 5vw;display:flex;align-items:end;justify-content:space-between;gap:20px}.hero h1{font:500 clamp(45px,8vw,94px)/.95 Cinzel,Georgia,serif;letter-spacing:-.04em;margin:0}.hero p{max-width:350px;line-height:1.6;color:var(--muted)}.studio{padding:0 5vw 35px;display:grid;grid-template-columns:1.35fr .65fr;gap:24px}.stage{background:#e4e2da;padding:13px;min-height:360px}.stage svg{width:100%;height:100%;display:block;min-height:330px}.controls{padding:21px;background:var(--surface)}h2{font:500 24px Cinzel,Georgia,serif;margin:0 0 12px}.pick{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 20px}.pick button{padding:8px 10px;background:transparent;border:1px solid #89909a;color:var(--ink)}.pick button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white}.colors{display:flex;gap:12px;align-items:center;margin:9px 0 20px}.colors label{display:grid;gap:6px;font-size:13px}.colors input{width:48px;height:38px;border:1px solid #aaa;padding:2px;background:white}.controls select,.controls input[type=number]{padding:9px;border:1px solid #8f969d;background:white;color:var(--ink)}.calc{padding:22px 5vw;background:#e8edf1;display:grid;grid-template-columns:1fr 1fr;gap:24px}.calc label{display:block;margin:12px 0}.calc input{width:100%;accent-color:var(--blue)}.calc output{font:600 27px Cinzel,serif;font-variant-numeric:tabular-nums}.measure{font-size:14px;color:var(--muted);line-height:1.7}.stories{padding:38px 5vw;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.stories article{border-top:3px solid var(--blue);padding-top:13px}.stories h3{font:500 23px Cinzel,Georgia,serif;margin:0 0 8px}.stories p{line-height:1.65;color:var(--muted)}.foot{padding:17px 5vw;border-top:1px solid #d3d1c9;display:flex;justify-content:space-between;font-size:13px}.foot details{max-width:580px}.foot summary{cursor:pointer}@media(max-width:720px){.hero{display:block;padding:24px 6vw}.studio{grid-template-columns:1fr;padding-inline:6vw}.stage{min-height:260px}.stage svg{min-height:240px}.calc{grid-template-columns:1fr;padding-inline:6vw}.stories{grid-template-columns:1fr;padding-inline:6vw}.foot{padding-inline:6vw;flex-direction:column;gap:16px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-</style></head><body><header class="top"><a href="../index.html">← Playground</a><b>Zellige Works</b><a href="#studio">Design a surface</a></header><section class="hero"><h1>Color, cut<br>by hand.</h1><p>Glazed clay tiles shaped one by one. Set a pattern, choose two colors, and see how light settles across a living surface.</p></section><main><section class="studio" id="studio"><div class="stage"><svg id="tileSvg" viewBox="0 0 640 360" role="img" aria-label="Live geometric tile pattern preview"></svg></div><section class="controls"><h2>Pattern study</h2><label>Lay style</label><div class="pick" id="pattern"><button aria-pressed="true" data-pattern="star">Moroccan star</button><button aria-pressed="false" data-pattern="checker">Checker</button><button aria-pressed="false" data-pattern="stacked">Stacked</button><button aria-pressed="false" data-pattern="herringbone">Herringbone</button></div><h2>Glaze and grout</h2><div class="colors"><label>Glaze one<input id="c1" type="color" value="#1D4E89"></label><label>Glaze two<input id="c2" type="color" value="#23775D"></label><label>Grout<input id="grout" type="color" value="#F2EEE4"></label></div><label for="tileSize">Tile scale</label><input id="tileSize" type="range" min="32" max="96" value="64"></section></section><section class="calc"><div><h2>Measure your room</h2><label for="area">Floor area in square feet</label><input id="area" type="number" min="1" value="120"><label for="overage">Extra for cuts and future repairs</label><input id="overage" type="range" min="0" max="20" value="10"><p>Overage: <output id="overageOut">10%</output></p></div><div class="measure"><h2>Boxes to order</h2><output id="boxes">6</output><p id="tileCount">120 sq ft coverage including overage</p><p>Each box covers 24 square feet. A little extra makes room for edge cuts and keeps a few matching tiles available for later repairs.</p></div></section><section class="stories"><article><h3>Clay with memory</h3><p>Our tiles begin as local clay pressed into small molds. Each piece is trimmed and dried before its first firing, then finished with a glaze that pools softly at the edge.</p></article><article><h3>A pattern made to wander</h3><p>Moroccan star layouts reward a closer look. Checker patterns bring a steadier rhythm, while stacked rows let glaze variation become the main movement of the room.</p></article><article><h3>Color changes with the day</h3><p>Glaze samples look different in morning sun, late afternoon, and warm interior light. Order a sample set before choosing a full field, and view each color in the room where it will live.</p></article></section></main><footer class="foot"><a href="../index.html">← Playground</a><details><summary>Craft notes</summary><p>A live zellige pattern board drawn in SVG. Four layout families use two editable glaze colors and a grout color; the size control changes the repeat scale. The area tool includes an adjustable overage allowance and calculates 24 square foot boxes.</p></details></footer><script>let mode="star";const svg=document.querySelector("#tileSvg"),ns="http://www.w3.org/2000/svg";function draw(){let size=+document.querySelector("#tileSize").value,c1=document.querySelector("#c1").value,c2=document.querySelector("#c2").value,gr=document.querySelector("#grout").value;svg.replaceChildren();svg.style.background=gr;function add(tag,attrs){let n=document.createElementNS(ns,tag);for(const[k,v]of Object.entries(attrs))n.setAttribute(k,v);svg.append(n)}for(let y=-size;y<400;y+=size){for(let x=-size;x<700;x+=size){let flip=(Math.round(x/size)+Math.round(y/size))%2===0,color=flip?c1:c2,cx=x+size/2,cy=y+size/2;if(mode==="checker"){add("rect",{x:x+2,y:y+2,width:size-4,height:size-4,fill:color})}else if(mode==="stacked"){add("rect",{x:x+2,y:y+2,width:size-4,height:size-4,fill:color,stroke:gr,"stroke-width":3})}else if(mode==="herringbone"){add("path",{d:`M${x+2} ${y+2}h${size*.58}v${size*.28}h-${size*.58}zM${x+size*.6} ${y+size*.3}h${size*.28}v${size*.58}h-${size*.28}z`,fill:color,stroke:gr,"stroke-width":3})}else{let pts=[];for(let j=0;j<16;j++){let ang=Math.PI*j/8-Math.PI/2,r=size*(j%2?.32:.46);pts.push(`${cx+Math.cos(ang)*r},${cy+Math.sin(ang)*r}`)}add("polygon",{points:pts.join(" "),fill:color,stroke:gr,"stroke-width":2});add("circle",{cx,cy,r:size*.12,fill:flip?c2:c1,stroke:gr,"stroke-width":2})}}}}function calc(){let area=Math.max(0,+document.querySelector("#area").value||0),pct=+document.querySelector("#overage").value;document.querySelector("#overageOut").textContent=pct+"%";document.querySelector("#boxes").textContent=Math.ceil(area*(1+pct/100)/24);document.querySelector("#tileCount").textContent=Math.ceil(area*(1+pct/100))+" sq ft coverage including overage"}document.querySelectorAll("#pattern button").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.pattern;document.querySelectorAll("#pattern button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()}));["c1","c2","grout","tileSize"].forEach(id=>document.querySelector("#"+id).addEventListener("input",draw));["area","overage"].forEach(id=>document.querySelector("#"+id).addEventListener("input",calc));draw();calc();</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zellige Works | Handmade glazed tile</title>
+  <meta name="description" content="Handmade Moroccan glazed tile, pattern design, and project planning from Zellige Works.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #ECEAE2;
+      --ink: #161F2C;
+      --muted: #546175;
+      --accent: #1D4E89;
+      --emerald: #23775D;
+      --line: rgba(22,31,44,.16);
+      --shadow: 0 24px 60px rgba(22,31,44,.15);
+    }
+    * { box-sizing: border-box; }
+    html, body { overflow-x: clip; max-width: 100%; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Work Sans", Arial, sans-serif;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    img, canvas, svg { display: block; max-width: 100%; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: Cinzel, Georgia, serif; }
+    .price, output, .metric, .counter {
+      font-variant-numeric: tabular-nums;
+    }
+    .shell { width: min(1180px, calc(100% - 64px)); margin-inline: auto; min-width: 0; }
+    .topbar {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+      z-index: 30;
+      background: rgba(250,249,246,.94);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-family: Cinzel, Georgia, serif; font-weight: 600; }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: var(--accent);
+      clip-path: polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+    }
+    .nav { display: flex; align-items: center; gap: 26px; font-size: 14px; }
+    .nav a { text-decoration: none; }
+    .nav a:hover { color: var(--accent); }
+    .nav .action {
+      padding: 11px 16px;
+      border: 1px solid var(--ink);
+    }
+    .hero {
+      min-height: 710px;
+      display: grid;
+      grid-template-columns: .82fr 1.18fr;
+      align-items: center;
+      gap: 48px;
+      padding-block: 54px 64px;
+      perspective: 1200px;
+    }
+    .hero-copy { position: relative; z-index: 5; min-width: 0; }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .02em;
+    }
+    .eyebrow::before { content: ""; width: 34px; height: 1px; background: currentColor; }
+    .hero h1 {
+      max-width: 620px;
+      margin-bottom: 22px;
+      font-size: clamp(60px, 8vw, 112px);
+      line-height: .91;
+      letter-spacing: -.055em;
+      font-weight: 500;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero-lede {
+      max-width: 520px;
+      margin-bottom: 28px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+    .hero-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .button {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: white;
+      padding: 12px 18px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .button.secondary { background: transparent; color: var(--ink); }
+    .button:hover { background: var(--accent); border-color: var(--accent); }
+    .tile-stage {
+      min-height: 580px;
+      position: relative;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      overflow: hidden;
+      isolation: isolate;
+      transform-style: preserve-3d;
+      box-shadow: var(--shadow);
+    }
+    .tile-stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 72% 22%, rgba(255,255,255,.78), transparent 22%),
+        linear-gradient(145deg, transparent 55%, rgba(22,31,44,.09));
+      z-index: 3;
+      pointer-events: none;
+    }
+    #heroCanvas {
+      width: 100%;
+      height: 100%;
+      min-height: 580px;
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+    .stage-label {
+      position: absolute;
+      left: 24px;
+      bottom: 22px;
+      z-index: 5;
+      max-width: 260px;
+      padding: 12px 14px;
+      background: rgba(250,249,246,.92);
+      border-left: 3px solid var(--accent);
+      font-size: 13px;
+    }
+    .stage-label strong { display: block; font-family: Cinzel, Georgia, serif; font-size: 17px; }
+    .studio {
+      padding-block: 92px;
+      background: var(--ink);
+      color: #F7F5EE;
+    }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: 36px;
+    }
+    .section-heading h2 { max-width: 720px; margin-bottom: 0; font-size: clamp(44px, 6vw, 76px); line-height: 1; letter-spacing: -.04em; }
+    .section-heading p { max-width: 360px; margin-bottom: 4px; color: #C3CAD4; }
+    .designer {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: 16px;
+      min-width: 0;
+    }
+    .designer-board {
+      min-width: 0;
+      min-height: 520px;
+      position: relative;
+      background: #EDEBE3;
+      overflow: hidden;
+      box-shadow: 0 25px 70px rgba(0,0,0,.25);
+    }
+    #tileSvg { width: 100%; height: 520px; }
+    .designer-tools {
+      min-width: 0;
+      background: #F7F5EE;
+      color: var(--ink);
+      padding: 24px;
+    }
+    .designer-tools h3 { margin-bottom: 18px; font-size: 24px; }
+    .tool-group { margin-bottom: 22px; }
+    .tool-group label, .tool-group legend { display: block; margin-bottom: 9px; font-size: 13px; font-weight: 600; }
+    fieldset.tool-group { border: 0; padding: 0; }
+    .pattern-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .pattern-options button {
+      min-height: 54px;
+      border: 1px solid #A9AFB5;
+      background: transparent;
+      color: var(--ink);
+      text-align: left;
+      padding: 9px;
+    }
+    .pattern-options button[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: white;
+    }
+    .swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .swatch {
+      display: grid;
+      gap: 6px;
+      font-size: 12px;
+    }
+    .swatch input { width: 100%; height: 48px; border: 1px solid #A9AFB5; padding: 4px; background: white; }
+    .range-row { display: grid; gap: 8px; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .range-row output { font-size: 14px; }
+    .exhibition {
+      height: 760px;
+      overflow: hidden;
+      background: #F1EFE7;
+      position: relative;
+    }
+    .exhibition-head {
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      padding-inline: max(32px, calc((100vw - 1180px)/2));
+    }
+    .exhibition-head h2 { margin: 0; font-size: clamp(38px, 5vw, 64px); }
+    .rail-progress { width: 180px; }
+    .rail-progress span { display: block; margin-bottom: 8px; font-size: 13px; }
+    .rail-track {
+      height: 4px;
+      background: #D5D2C8;
+      overflow: hidden;
+    }
+    .rail-track i { display: block; width: 0; height: 100%; background: var(--accent); }
+    .rail-window {
+      height: 640px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .rail-track-cards {
+      display: flex;
+      gap: 24px;
+      width: max-content;
+      will-change: transform;
+      padding-left: max(32px, calc((100vw - 1180px)/2));
+    }
+    .project-card {
+      width: min(62vw, 760px);
+      height: 500px;
+      position: relative;
+      overflow: hidden;
+      background: #D6D8D2;
+      flex: 0 0 auto;
+      box-shadow: 0 22px 48px rgba(22,31,44,.12);
+    }
+    .project-card:nth-child(2) { background: #C8D2D4; }
+    .project-card:nth-child(3) { background: #DCE1D5; }
+    .project-card:nth-child(4) { background: #D9CFC2; }
+    .project-art {
+      position: absolute;
+      inset: 0;
+      background-size: 44px 44px;
+      background-image:
+        linear-gradient(45deg, transparent 47%, rgba(255,255,255,.5) 48%, rgba(255,255,255,.5) 52%, transparent 53%),
+        linear-gradient(-45deg, rgba(29,78,137,.75) 25%, transparent 26%);
+    }
+    .project-card:nth-child(2) .project-art {
+      background-image:
+        radial-gradient(circle at 50% 50%, #23775D 0 13px, transparent 14px),
+        radial-gradient(circle at 0 50%, #1D4E89 0 13px, transparent 14px),
+        linear-gradient(90deg, #ECEAE2 50%, #23775D 50%);
+      background-size: 88px 88px;
+    }
+    .project-card:nth-child(3) .project-art {
+      background-image:
+        linear-gradient(30deg, #ECEAE2 12%, transparent 12.5%, transparent 87%, #ECEAE2 87.5%),
+        linear-gradient(150deg, #ECEAE2 12%, transparent 12.5%, transparent 87%, #ECEAE2 87.5%);
+      background-size: 70px 120px;
+      background-color: #23775D;
+    }
+    .project-card:nth-child(4) .project-art {
+      background-image: linear-gradient(90deg, #1D4E89 50%, #ECEAE2 50%);
+      background-size: 70px 70px;
+    }
+    .project-card-copy {
+      position: absolute;
+      left: 24px;
+      bottom: 24px;
+      max-width: 430px;
+      padding: 18px;
+      background: rgba(250,249,246,.94);
+    }
+    .project-card-copy h3 { margin: 0 0 5px; font-size: 28px; }
+    .project-card-copy p { margin: 0; color: var(--muted); }
+    .depth {
+      padding-block: 100px;
+      perspective: 1200px;
+    }
+    .depth-grid {
+      display: grid;
+      grid-template-columns: .78fr 1.22fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .depth-copy h2 { font-size: clamp(46px, 6vw, 78px); line-height: .98; letter-spacing: -.045em; }
+    .depth-copy p { color: var(--muted); font-size: 17px; max-width: 460px; }
+    .fan {
+      height: 520px;
+      position: relative;
+      transform-style: preserve-3d;
+      transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition: transform 800ms cubic-bezier(.22,1,.36,1);
+    }
+    .fan-card {
+      position: absolute;
+      width: 62%;
+      height: 390px;
+      left: 19%;
+      top: 50px;
+      border: 10px solid #F4F1E8;
+      background: var(--accent);
+      box-shadow: 0 30px 60px rgba(22,31,44,.24);
+      transform-style: preserve-3d;
+      transition: transform 850ms cubic-bezier(.22,1,.36,1), filter 850ms cubic-bezier(.22,1,.36,1);
+      overflow: hidden;
+    }
+    .fan-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(45deg, transparent 42%, rgba(255,255,255,.28) 43%, rgba(255,255,255,.28) 57%, transparent 58%);
+      background-size: 64px 64px;
+    }
+    .fan-card:nth-child(2) { background: var(--emerald); }
+    .fan-card:nth-child(3) { background: #C8D1D7; }
+    .fan.open .fan-card:nth-child(1) { transform: translate3d(-45%, 18px, 70px) rotateZ(-12deg); }
+    .fan.open .fan-card:nth-child(2) { transform: translate3d(0, 0, 130px); }
+    .fan.open .fan-card:nth-child(3) { transform: translate3d(45%, 18px, 70px) rotateZ(12deg); }
+    .fan.open .fan-card:nth-child(2)::after {
+      content: "Cobalt glaze";
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      background: white;
+      color: var(--ink);
+      padding: 8px 10px;
+    }
+    .fan-controls { display: flex; gap: 10px; margin-top: 18px; }
+    .quote {
+      padding-block: 94px;
+      background: #EAE8DF;
+    }
+    .quote-grid {
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 24px;
+    }
+    .testimonial {
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 44px;
+      background: var(--accent);
+      color: white;
+    }
+    .testimonial blockquote { margin: 0; font-family: Cinzel, Georgia, serif; font-size: clamp(30px, 4vw, 48px); line-height: 1.12; }
+    .spec-card { padding: 34px; background: var(--surface); }
+    .spec-row { display: flex; justify-content: space-between; gap: 20px; border-bottom: 1px solid var(--line); padding: 14px 0; }
+    .spec-row strong { text-align: right; }
+    .calculator {
+      padding-block: 90px;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .calc-panel {
+      min-width: 0;
+      padding: 38px;
+      background: var(--surface);
+    }
+    .calc-panel h2 { font-size: 44px; line-height: 1; }
+    .field { display: grid; gap: 8px; margin-bottom: 18px; }
+    .field input, .field select {
+      width: 100%;
+      min-height: 48px;
+      border: 1px solid #9DA4AB;
+      background: white;
+      color: var(--ink);
+      padding: 10px 12px;
+    }
+    .result-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--emerald);
+      color: white;
+    }
+    .box-count { font-family: Cinzel, Georgia, serif; font-size: clamp(80px, 12vw, 150px); line-height: .9; }
+    .result-panel p { max-width: 420px; }
+    .faq {
+      padding-block: 86px;
+      background: var(--ink);
+      color: white;
+    }
+    .faq-grid { display: grid; grid-template-columns: .72fr 1.28fr; gap: 60px; }
+    .faq h2 { font-size: clamp(44px, 6vw, 70px); line-height: 1; }
+    .faq-list details { border-top: 1px solid rgba(255,255,255,.18); }
+    .faq-list details:last-child { border-bottom: 1px solid rgba(255,255,255,.18); }
+    .faq-list summary { padding: 20px 0; cursor: pointer; font-weight: 600; }
+    .faq-list details p { color: #C3CAD4; max-width: 680px; }
+    .footer {
+      padding-block: 34px;
+      border-top: 1px solid var(--line);
+    }
+    .footer-row { display: flex; justify-content: space-between; align-items: start; gap: 24px; font-size: 13px; }
+    .footer details { max-width: 520px; }
+    .footer summary { cursor: pointer; }
+    .marquee {
+      height: 54px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: var(--accent);
+      color: white;
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 38px;
+      white-space: nowrap;
+      will-change: transform;
+      font-family: Cinzel, Georgia, serif;
+    }
+    .marquee-track span { display: inline-flex; align-items: center; gap: 38px; }
+    .marquee-track span::after { content: "◆"; font-size: 10px; }
+    .search-pop {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      z-index: 80;
+      width: min(560px, calc(100% - 32px));
+      transform: translate(-50%, -130%);
+      transition: transform 500ms cubic-bezier(.22,1,.36,1);
+      background: white;
+      box-shadow: var(--shadow);
+      padding: 12px;
+    }
+    .search-pop.open { transform: translate(-50%, 0); }
+    .search-pop input { width: 100%; min-height: 48px; border: 1px solid var(--line); padding: 10px 12px; }
+    .shortcuts {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 70;
+      display: flex;
+      gap: 8px;
+      background: var(--ink);
+      color: white;
+      padding: 8px;
+    }
+    .shortcuts button { border: 0; background: transparent; color: white; padding: 6px 8px; }
+    @media (max-width: 900px) {
+      .shell { width: min(100% - 40px, 1180px); }
+      .topbar { height: auto; min-height: 70px; flex-wrap: wrap; padding-block: 12px; }
+      .nav { width: 100%; justify-content: space-between; gap: 10px; overflow-wrap: anywhere; }
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .tile-stage, #heroCanvas { min-height: 420px; height: 420px; }
+      .designer, .depth-grid, .quote-grid, .calc-grid, .faq-grid { grid-template-columns: 1fr; }
+      .section-heading { align-items: start; flex-direction: column; }
+      .exhibition { height: 660px; }
+      .exhibition-head { height: 120px; padding-inline: 20px; }
+      .rail-window { height: 540px; }
+      .project-card { width: 82vw; height: 430px; }
+      .depth-grid { gap: 20px; }
+      .fan { height: 430px; }
+      .fan-card { height: 330px; }
+      .footer-row { flex-direction: column; }
+    }
+    @media (max-width: 560px) {
+      .shell { width: calc(100% - 28px); }
+      .brand { font-size: 14px; }
+      .brand-mark { width: 32px; height: 32px; }
+      .nav a { font-size: 13px; }
+      .nav .action { padding: 8px 10px; }
+      .hero { padding-block: 34px; gap: 30px; }
+      .hero h1 { font-size: 54px; }
+      .hero-lede { font-size: 16px; }
+      .tile-stage, #heroCanvas { min-height: 330px; height: 330px; }
+      .stage-label { left: 12px; bottom: 12px; max-width: 220px; }
+      .studio, .calculator, .faq, .quote, .depth { padding-block: 64px; }
+      .designer-board, #tileSvg { height: 360px; min-height: 360px; }
+      .designer-tools { padding: 16px; }
+      .pattern-options { grid-template-columns: 1fr 1fr; }
+      .exhibition-head { flex-direction: column; align-items: start; justify-content: center; gap: 8px; }
+      .rail-progress { width: 140px; }
+      .project-card { width: calc(100vw - 28px); height: 390px; }
+      .rail-track-cards { padding-left: 14px; }
+      .fan { height: 360px; }
+      .fan-card { height: 280px; }
+      .testimonial, .spec-card, .calc-panel { padding: 24px; }
+      .testimonial blockquote { font-size: 30px; }
+      .box-count { font-size: 76px; }
+      .shortcuts { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="search-pop" id="searchPop">
+    <input id="siteSearch" type="search" placeholder="Jump to pattern, projects, calculator, or FAQ" aria-label="Search this page">
+  </div>
+  <header class="topbar shell">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">Z</span>
+      <span>Zellige Works</span>
+    </a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="#studio">Pattern studio</a>
+      <a href="#projects">Projects</a>
+      <a href="#calculator">Calculate</a>
+      <a class="action" href="#studio">Design a surface</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero shell">
+      <div class="hero-copy">
+        <div class="eyebrow">Handmade glazed tile studio</div>
+        <h1>Color,<span> cut</span> by hand.</h1>
+        <p class="hero-lede">One-of-a-kind Moroccan glazed tile for kitchens, baths, restaurants, and courtyards. Shape a pattern, choose a glaze, and bring your room into focus.</p>
+        <div class="hero-actions">
+          <a class="button" href="#studio">Open the pattern studio</a>
+          <a class="button secondary" href="#calculator">Plan your project</a>
+        </div>
+      </div>
+      <div class="tile-stage" id="tileStage">
+        <canvas id="heroCanvas" aria-label="Live interactive geometric tile field"></canvas>
+        <div class="stage-label">
+          <strong>Moroccan Star</strong>
+          Cobalt glaze over chalk white grout
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marqueeTrack">
+        <span>Made in small batches</span>
+        <span>Hand cut from clay</span>
+        <span>Custom glaze studies</span>
+        <span>Made in small batches</span>
+        <span>Hand cut from clay</span>
+        <span>Custom glaze studies</span>
+      </div>
+    </div>
+
+    <section class="studio" id="studio">
+      <div class="shell">
+        <div class="section-heading">
+          <h2>Set the rhythm of the room.</h2>
+          <p>Preview four laying traditions and tune the glaze pair before a sample is made.</p>
+        </div>
+        <div class="designer">
+          <div class="designer-board">
+            <svg id="tileSvg" viewBox="0 0 800 520" role="img" aria-label="Interactive glazed tile pattern preview"></svg>
+          </div>
+          <aside class="designer-tools" aria-label="Pattern controls">
+            <h3>Pattern studio</h3>
+            <fieldset class="tool-group">
+              <legend>Lay style</legend>
+              <div class="pattern-options" id="patternOptions">
+                <button type="button" aria-pressed="true" data-pattern="star">Moroccan star</button>
+                <button type="button" aria-pressed="false" data-pattern="checker">Checker</button>
+                <button type="button" aria-pressed="false" data-pattern="stacked">Stacked</button>
+                <button type="button" aria-pressed="false" data-pattern="herringbone">Herringbone</button>
+              </div>
+            </fieldset>
+            <div class="tool-group">
+              <label>Glaze and grout</label>
+              <div class="swatches">
+                <label class="swatch">Glaze one<input id="c1" type="color" value="#1D4E89"></label>
+                <label class="swatch">Glaze two<input id="c2" type="color" value="#23775D"></label>
+                <label class="swatch">Grout<input id="grout" type="color" value="#ECEAE2"></label>
+              </div>
+            </div>
+            <div class="tool-group range-row">
+              <label for="tileScale">Tile scale</label>
+              <input id="tileScale" type="range" min="36" max="96" value="68">
+              <output id="scaleOut">68 units</output>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="exhibition" id="projects">
+      <header class="exhibition-head">
+        <h2>Surface studies</h2>
+        <div class="rail-progress">
+          <span id="railProgressText">01 / 04</span>
+          <div class="rail-track"><i id="railProgress"></i></div>
+        </div>
+      </header>
+      <div class="rail-window" id="railWindow">
+        <div class="rail-track-cards" id="railCards">
+          <article class="project-card">
+            <div class="project-art"></div>
+            <div class="project-card-copy">
+              <h3>North Harbor Kitchen</h3>
+              <p>Cobalt star field with hand-washed chalk grout, 48 square feet.</p>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-art"></div>
+            <div class="project-card-copy">
+              <h3>Rue Garden Bath</h3>
+              <p>Emerald and cobalt checkerwork around a carved limestone basin.</p>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-art"></div>
+            <div class="project-card-copy">
+              <h3>Atlas Courtyard</h3>
+              <p>A weathered emerald geometric field made for filtered afternoon light.</p>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-art"></div>
+            <div class="project-card-copy">
+              <h3>Old Mill Dining Room</h3>
+              <p>Deep blue stacked squares that shift with the tone of the day.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="depth shell">
+      <div class="depth-grid">
+        <div class="depth-copy">
+          <div class="eyebrow">Layered glaze study</div>
+          <h2>Three surfaces. One clear view.</h2>
+          <p>Move across the study to turn the tile assembly. Open the fan to reveal the edge, glaze, and base layers that give every piece a quiet sense of depth.</p>
+          <div class="fan-controls">
+            <button class="button" id="fanToggle" type="button">Open the fan</button>
+            <button class="button secondary" id="fanReset" type="button">Reset</button>
+          </div>
+        </div>
+        <div class="fan" id="fan" aria-label="Interactive 3D fan of tile layers">
+          <div class="fan-card"></div>
+          <div class="fan-card"></div>
+          <div class="fan-card"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote">
+      <div class="shell quote-grid">
+        <div class="testimonial">
+          <blockquote>“The room finally feels like it belongs to the house, not just its floor plan.”</blockquote>
+          <p>Amelia R. · Kitchen remodel, Copenhagen</p>
+        </div>
+        <div class="spec-card">
+          <h2>Made to last</h2>
+          <div class="spec-row"><span>Tile size</span><strong>100 x 100 mm</strong></div>
+          <div class="spec-row"><span>Finish</span><strong>Satin glaze</strong></div>
+          <div class="spec-row"><span>Installation</span><strong>Indoor and covered</strong></div>
+          <div class="spec-row"><span>Lead time</span><strong>6 to 10 weeks</strong></div>
+          <div class="spec-row"><span>Sample set</span><strong>$48, refundable</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="calculator" id="calculator">
+      <div class="shell calc-grid">
+        <div class="calc-panel">
+          <h2>Measure the project.</h2>
+          <div class="field">
+            <label for="areaInput">Room area in square feet</label>
+            <input id="areaInput" type="number" min="1" max="5000" value="120">
+          </div>
+          <div class="field">
+            <label for="overageInput">Project overage: <output id="overageOut">10%</output></label>
+            <input id="overageInput" type="range" min="5" max="20" value="10">
+          </div>
+          <div class="field">
+            <label for="boxCoverage">Coverage per box</label>
+            <select id="boxCoverage">
+              <option value="24">24 square feet</option>
+              <option value="20">20 square feet, custom set</option>
+            </select>
+          </div>
+        </div>
+        <div class="calc-panel result-panel">
+          <div>
+            <span>Recommended order</span>
+            <div class="box-count" id="boxCount">6</div>
+            <p id="orderDetail">132 square feet including 10% overage</p>
+          </div>
+          <button class="button secondary" id="reserveButton" type="button">Add box estimate to inquiry</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <div class="shell faq-grid">
+        <h2>Before you begin.</h2>
+        <div class="faq-list">
+          <details>
+            <summary>Can every tile look exactly the same?</summary>
+            <p>That is not the character of zellige. The clay and hand glazing create small variation in tone and edge. We keep that variation within a selected range so a room feels unified rather than uniform.</p>
+          </details>
+          <details>
+            <summary>Do you ship for exterior projects?</summary>
+            <p>Yes for covered patios and protected walls. Every exterior installation is reviewed for freeze-thaw exposure, slope, substrate, and sealant compatibility before production begins.</p>
+          </details>
+          <details>
+            <summary>How should a sample set be viewed?</summary>
+            <p>Place samples in the intended room and view them in morning, afternoon, and evening light. Glaze depth changes significantly under warm and cool bulbs.</p>
+          </details>
+          <details>
+            <summary>What is included in a custom glaze study?</summary>
+            <p>A study includes a three-piece glaze trial, a scaled pattern board, a written installation range, and a 30-minute conversation with the studio. The fee is applied to a full order.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-row">
+      <div>
+        <a href="../index.html">← Playground</a>
+        <p>Zellige Works · 18 Rue des Métiers · Marrakech · Studio visits by appointment</p>
+      </div>
+      <details>
+        <summary>Craft notes</summary>
+        <p>Interactive canvas, SVG pattern designer, horizontal scroll-linked exhibition, velocity marquee, 3D fan, local project calculator, and keyboard search. Built as a zero-dependency static commerce concept.</p>
+      </details>
+    </div>
+  </footer>
+
+  <div class="shortcuts" aria-label="Section shortcuts">
+    <button type="button" data-jump="studio">Pattern</button>
+    <button type="button" data-jump="projects">Projects</button>
+    <button type="button" data-jump="calculator">Measure</button>
+  </div>
+
+  <script>
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const canvas = document.getElementById("heroCanvas");
+    const ctx = canvas.getContext("2d");
+    let pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawCanvas();
+    }
+
+    function drawCanvas() {
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = "#ECEAE2";
+      ctx.fillRect(0, 0, w, h);
+      const size = 86;
+      const ox = -size + pointer.tx * 12;
+      const oy = -size + pointer.ty * 12;
+      for (let y = oy; y < h + size; y += size) {
+        for (let x = ox; x < w + size; x += size) {
+          const cx = x + size / 2;
+          const cy = y + size / 2;
+          ctx.beginPath();
+          for (let i = 0; i < 16; i++) {
+            const angle = Math.PI * i / 8 - Math.PI / 2;
+            const radius = i % 2 ? size * .28 : size * .43;
+            const px = cx + Math.cos(angle) * radius;
+            const py = cy + Math.sin(angle) * radius;
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.fillStyle = ((Math.round(cx / size) + Math.round(cy / size)) % 2) ? "#1D4E89" : "#23775D";
+          ctx.fill();
+          ctx.strokeStyle = "#ECEAE2";
+          ctx.lineWidth = 5;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(cx, cy, size * .105, 0, Math.PI * 2);
+          ctx.fillStyle = "#FAF9F6";
+          ctx.fill();
+        }
+      }
+    }
+
+    function animateCanvas() {
+      pointer.x += (pointer.tx - pointer.x) * .07;
+      pointer.y += (pointer.ty - pointer.y) * .07;
+      drawCanvas();
+      if (!reduced) requestAnimationFrame(animateCanvas);
+    }
+
+    document.getElementById("tileStage").addEventListener("pointermove", event => {
+      const rect = event.currentTarget.getBoundingClientRect();
+      pointer.tx = (event.clientX - rect.left) / rect.width - .5;
+      pointer.ty = (event.clientY - rect.top) / rect.height - .5;
+    });
+    document.getElementById("tileStage").addEventListener("pointerleave", () => {
+      pointer.tx = 0;
+      pointer.ty = 0;
+    });
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+    if (reduced) drawCanvas();
+    else animateCanvas();
+
+    const svg = document.getElementById("tileSvg");
+    const ns = "http://www.w3.org/2000/svg";
+    let pattern = "star";
+
+    function svgNode(tag, attrs) {
+      const node = document.createElementNS(ns, tag);
+      Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, value));
+      svg.appendChild(node);
+      return node;
+    }
+
+    function drawPattern() {
+      const size = Number(document.getElementById("tileScale").value);
+      const c1 = document.getElementById("c1").value;
+      const c2 = document.getElementById("c2").value;
+      const grout = document.getElementById("grout").value;
+      svg.replaceChildren();
+      svg.style.background = grout;
+      for (let y = -size; y < 560; y += size) {
+        for (let x = -size; x < 840; x += size) {
+          const row = Math.round(y / size);
+          const col = Math.round(x / size);
+          const color = (row + col) % 2 ? c1 : c2;
+          const cx = x + size / 2;
+          const cy = y + size / 2;
+          if (pattern === "checker") {
+            svgNode("rect", { x: x + 3, y: y + 3, width: size - 6, height: size - 6, fill: color });
+          } else if (pattern === "stacked") {
+            svgNode("rect", { x: x + 5, y: y + 5, width: size - 10, height: size - 10, fill: color, rx: 3 });
+          } else if (pattern === "herringbone") {
+            svgNode("path", {
+              d: "M " + (x + 3) + " " + (y + 3) + " h " + (size * .58) + " v " + (size * .28) + " h " + (-size * .58) + " z M " + (x + size * .6) + " " + (y + size * .3) + " h " + (size * .28) + " v " + (size * .58) + " h " + (-size * .28) + " z",
+              fill: color,
+              stroke: grout,
+              "stroke-width": 4
+            });
+          } else {
+            const points = [];
+            for (let i = 0; i < 16; i++) {
+              const angle = Math.PI * i / 8 - Math.PI / 2;
+              const radius = i % 2 ? size * .28 : size * .46;
+              points.push((cx + Math.cos(angle) * radius) + "," + (cy + Math.sin(angle) * radius));
+            }
+            svgNode("polygon", { points: points.join(" "), fill: color, stroke: grout, "stroke-width": 4 });
+            svgNode("circle", { cx: cx, cy: cy, r: size * .09, fill: (row + col) % 2 ? c2 : c1, stroke: grout, "stroke-width": 3 });
+          }
+        }
+      }
+      document.getElementById("scaleOut").textContent = size + " units";
+    }
+
+    document.querySelectorAll("#patternOptions button").forEach(button => {
+      button.addEventListener("click", () => {
+        pattern = button.dataset.pattern;
+        document.querySelectorAll("#patternOptions button").forEach(item => item.setAttribute("aria-pressed", item === button ? "true" : "false"));
+        drawPattern();
+      });
+    });
+    ["c1", "c2", "grout", "tileScale"].forEach(id => {
+      document.getElementById(id).addEventListener("input", drawPattern);
+    });
+    drawPattern();
+
+    const railSection = document.querySelector(".exhibition");
+    const railCards = document.getElementById("railCards");
+    let railMax = 0;
+
+    function updateRail() {
+      const rect = railSection.getBoundingClientRect();
+      const travel = railSection.offsetHeight - window.innerHeight;
+      const raw = travel > 0 ? -rect.top / travel : 0;
+      const progress = Math.max(0, Math.min(1, raw));
+      railMax = Math.max(0, railCards.scrollWidth - railCards.parentElement.clientWidth);
+      railCards.style.transform = "translate3d(" + (-progress * railMax) + "px,0,0)";
+      document.getElementById("railProgress").style.width = (progress * 100) + "%";
+      const index = Math.min(4, Math.max(1, Math.ceil(progress * 4)));
+      document.getElementById("railProgressText").textContent = "0" + index + " / 04";
+    }
+    window.addEventListener("scroll", () => { if (!reduced) updateRail(); }, { passive: true });
+    window.addEventListener("resize", updateRail);
+    updateRail();
+
+    let scrollVelocity = 0;
+    let lastScrollY = window.scrollY;
+    function animateMarquee() {
+      const delta = window.scrollY - lastScrollY;
+      lastScrollY = window.scrollY;
+      scrollVelocity += (delta * 1.8 - scrollVelocity) * .12;
+      const track = document.getElementById("marqueeTrack");
+      track.style.transform = "translate3d(" + (scrollVelocity * 3) + "px,0,0)";
+      requestAnimationFrame(animateMarquee);
+    }
+    if (!reduced) animateMarquee();
+
+    const fan = document.getElementById("fan");
+    document.getElementById("fanToggle").addEventListener("click", () => fan.classList.toggle("open"));
+    document.getElementById("fanReset").addEventListener("click", () => {
+      fan.classList.remove("open");
+      fan.style.setProperty("--rx", "0deg");
+      fan.style.setProperty("--ry", "0deg");
+    });
+    fan.addEventListener("pointermove", event => {
+      const rect = fan.getBoundingClientRect();
+      const rx = ((event.clientY - rect.top) / rect.height - .5) * -12;
+      const ry = ((event.clientX - rect.left) / rect.width - .5) * 16;
+      fan.style.setProperty("--rx", rx + "deg");
+      fan.style.setProperty("--ry", ry + "deg");
+    });
+    fan.addEventListener("pointerleave", () => {
+      fan.style.setProperty("--rx", "0deg");
+      fan.style.setProperty("--ry", "0deg");
+    });
+
+    function calculateBoxes() {
+      const area = Math.max(0, Number(document.getElementById("areaInput").value) || 0);
+      const overage = Number(document.getElementById("overageInput").value);
+      const coverage = Number(document.getElementById("boxCoverage").value);
+      const withOverage = area * (1 + overage / 100);
+      const boxes = Math.ceil(withOverage / coverage);
+      document.getElementById("overageOut").textContent = overage + "%";
+      document.getElementById("boxCount").textContent = boxes;
+      document.getElementById("orderDetail").textContent = withOverage.toFixed(1).replace(".0", "") + " square feet including " + overage + "% overage";
+    }
+    ["areaInput", "overageInput", "boxCoverage"].forEach(id => {
+      document.getElementById(id).addEventListener("input", calculateBoxes);
+    });
+    calculateBoxes();
+
+    document.getElementById("reserveButton").addEventListener("click", event => {
+      const button = event.currentTarget;
+      button.textContent = "Estimate ready";
+      button.style.background = "#F7F5EE";
+      setTimeout(() => {
+        button.textContent = "Add box estimate to inquiry";
+        button.style.background = "";
+      }, 2200);
+    });
+
+    const searchPop = document.getElementById("searchPop");
+    const searchInput = document.getElementById("siteSearch");
+    document.addEventListener("keydown", event => {
+      if (event.key === "/") {
+        event.preventDefault();
+        searchPop.classList.add("open");
+        searchInput.focus();
+      }
+      if (event.key === "Escape") {
+        searchPop.classList.remove("open");
+        searchInput.blur();
+      }
+    });
+    searchInput.addEventListener("keydown", event => {
+      if (event.key !== "Enter") return;
+      const value = searchInput.value.toLowerCase();
+      let target = "studio";
+      if (value.includes("project") || value.includes("gallery")) target = "projects";
+      if (value.includes("measure") || value.includes("box") || value.includes("calc")) target = "calculator";
+      if (value.includes("faq") || value.includes("begin")) target = "faq";
+      document.getElementById(target).scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+      searchPop.classList.remove("open");
+    });
+    document.querySelectorAll("[data-jump]").forEach(button => {
+      button.addEventListener("click", () => document.getElementById(button.dataset.jump).scrollIntoView({ behavior: reduced ? "auto" : "smooth" }));
+    });
+  </script>
+</body>
+</html>
