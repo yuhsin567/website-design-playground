@@ -1,491 +1,509 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#F2F5F3" />
-    <title>Cloud Peak Oolong · Tea from the high slopes</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-    <style>
-      :root {
-        --bg: #f2f5f3;
-        --surface: #e2eae6;
-        --ink: #1b2622;
-        --muted: #546861;
-        --accent: #3c6e58;
-        --line: #c6d6ce;
-        --display: "Cormorant Garamond", Georgia, serif;
-        --body: "Noto Sans", sans-serif;
-      }
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--ink);
-        font: 14px/1.55 var(--body);
-      }
-      button,
-      input {
-        font: inherit;
-        color: inherit;
-      }
-      button {
-        cursor: pointer;
-      }
-      .nav {
-        height: 67px;
-        padding: 0 5vw;
-        border-bottom: 1px solid var(--line);
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-      }
-      .nav a {
-        color: var(--muted);
-        text-decoration: none;
-      }
-      .logo {
-        font: 600 22px var(--display);
-        letter-spacing: -0.02em;
-      }
-      .page {
-        max-width: 1200px;
-        margin: auto;
-        padding: 30px 5vw 80px;
-      }
-      .hero {
-        height: 360px;
-        position: relative;
-        overflow: hidden;
-        background: linear-gradient(#e7eeea, #ccd9d2);
-        display: flex;
-        align-items: flex-start;
-        justify-content: center;
-        text-align: center;
-      }
-      .hero-copy {
-        z-index: 2;
-        padding-top: 23px;
-      }
-      .hero h1 {
-        font: 500 clamp(42px, 6vw, 75px) / 0.93 var(--display);
-        letter-spacing: -0.045em;
-        margin: 0;
-      }
-      .hero p {
-        color: #40564d;
-        max-width: 430px;
-        margin: 12px auto;
-      }
-      .mountains {
-        position: absolute;
-        inset: 80px 0 0;
-        width: 100%;
-        height: 280px;
-      }
-      .ridge-back {
-        fill: #a7bdb2;
-      }
-      .ridge-mid {
-        fill: #789989;
-      }
-      .ridge-front {
-        fill: #466a5a;
-      }
-      .mist {
-        fill: none;
-        stroke: #f7faf8;
-        stroke-width: 18;
-        opacity: 0.7;
-      }
-      .tea-label {
-        position: absolute;
-        bottom: 17px;
-        left: 19px;
-        color: #f6faf7;
-        font-size: 12px;
-        z-index: 2;
-      }
-      .altitude {
-        display: grid;
-        grid-template-columns: 1fr auto;
-        gap: 8px 18px;
-        align-items: center;
-        background: var(--surface);
-        padding: 21px 24px;
-      }
-      .altitude label {
-        grid-column: 1/-1;
-      }
-      .altitude input {
-        width: 100%;
-        accent-color: var(--accent);
-      }
-      .altitude output {
-        font: 500 29px var(--display);
-        font-variant-numeric: tabular-nums;
-      }
-      .tea-profile {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 22px;
-        margin-top: 21px;
-      }
-      .profile-main,
-      .brew,
-      .ratio {
-        background: #eaf0ed;
-        padding: 24px;
-      }
-      .profile-main h2,
-      .brew h2,
-      .ratio h2 {
-        font: 500 30px var(--display);
-        letter-spacing: -0.03em;
-        margin: 0 0 5px;
-      }
-      .profile-main p,
-      .brew p,
-      .ratio p {
-        color: var(--muted);
-        margin: 0;
-      }
-      .profile-name {
-        font: 500 42px/0.98 var(--display);
-        margin: 19px 0 7px;
-      }
-      .origin {
-        display: flex;
-        gap: 7px;
-        align-items: center;
-        color: var(--muted);
-      }
-      .origin svg {
-        width: 28px;
-        height: 34px;
-        fill: var(--accent);
-      }
-      .profile-facts {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 8px;
-        margin-top: 20px;
-        border-top: 1px solid #c6d6ce;
-        padding-top: 15px;
-      }
-      .profile-facts strong {
-        display: block;
-        font: 500 21px var(--display);
-      }
-      .profile-facts span {
-        font-size: 12px;
-        color: var(--muted);
-      }
-      .brew {
-        margin-top: 21px;
-      }
-      .steeps {
-        display: flex;
-        gap: 8px;
-        margin: 16px 0;
-      }
-      .steeps button {
-        border: 1px solid #b7ccc1;
-        background: #f4f7f5;
-        padding: 8px 11px;
-      }
-      .steeps button[aria-pressed="true"] {
-        background: var(--accent);
-        color: white;
-        border-color: var(--accent);
-      }
-      .steep-meta {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 12px;
-        margin-top: 15px;
-      }
-      .steep-meta strong {
-        display: block;
-        font: 500 24px var(--display);
-        font-variant-numeric: tabular-nums;
-      }
-      .steep-meta span {
-        font-size: 12px;
-        color: var(--muted);
-      }
-      .timerrow {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        border-top: 1px solid #c6d6ce;
-        margin-top: 15px;
-        padding-top: 12px;
-      }
-      .timerrow strong {
-        font: 500 37px var(--display);
-        font-variant-numeric: tabular-nums;
-      }
-      .timerrow button {
-        background: var(--accent);
-        border: 0;
-        color: #fff;
-        padding: 10px 14px;
-      }
-      .ratio {
-        margin-top: 21px;
-      }
-      .calculator {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 15px;
-        margin-top: 15px;
-      }
-      .calculator label {
-        display: grid;
-        gap: 5px;
-        color: var(--muted);
-      }
-      .calculator input {
-        width: 100%;
-        accent-color: var(--accent);
-      }
-      .answer {
-        margin-top: 17px;
-        border-top: 1px solid #c6d6ce;
-        padding-top: 15px;
-        display: flex;
-        gap: 30px;
-      }
-      .answer strong {
-        font: 500 28px var(--display);
-        display: block;
-        font-variant-numeric: tabular-nums;
-      }
-      .craft {
-        max-width: 1100px;
-        margin: 25px auto;
-        padding: 0 5vw;
-        color: var(--muted);
-      }
-      .craft summary {
-        cursor: pointer;
-      }
-      .craft p {
-        color: var(--ink);
-      }
-      .foot {
-        border-top: 1px solid var(--line);
-        padding: 21px 5vw;
-        display: flex;
-        justify-content: space-between;
-        color: var(--muted);
-        font-size: 13px;
-      }
-      @media (max-width: 720px) {
-        .nav {
-          padding: 0 17px;
-        }
-        .page {
-          padding: 22px 16px 55px;
-        }
-        .hero {
-          height: 330px;
-        }
-        .hero-copy {
-          padding: 20px 12px;
-        }
-        .hero h1 {
-          font-size: 51px;
-        }
-        .mountains {
-          top: 102px;
-        }
-        .tea-profile {
-          grid-template-columns: 1fr;
-          gap: 13px;
-        }
-        .profile-main,
-        .brew,
-        .ratio {
-          padding: 19px;
-        }
-        .profile-facts {
-          gap: 5px;
-        }
-        .steeps {
-          overflow: auto;
-        }
-        .steeps button {
-          white-space: nowrap;
-        }
-        .foot {
-          padding: 19px;
-          display: block;
-        }
-        .foot span {
-          display: block;
-          margin: 5px 0;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        *,
-        *:before,
-        *:after {
-          animation-duration: 0.01ms !important;
-          transition-duration: 0.01ms !important;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <header class="nav">
-      <a href="../index.html">← Playground</a>
-      <div class="logo">Cloud Peak Oolong</div>
-      <span>Tea made slowly, uphill</span>
-    </header>
-    <main class="page">
-      <section class="hero">
-        <div class="hero-copy">
-          <h1>Where the cloud rests.</h1>
-          <p>Small harvests from Taiwan's high slopes, shaped by cool air and patient hands.</p>
-        </div>
-        <svg class="mountains" viewBox="0 0 1200 340" preserveAspectRatio="none" role="img" aria-label="Layered mountain slopes and drifting mist">
-          <path class="ridge-back" d="M0 228 180 98 300 181 472 40 620 190 770 85 920 190 1060 72 1200 178V340H0Z" />
-          <path class="ridge-mid" d="M0 242 170 170 322 225 502 112 672 234 826 135 1007 233 1150 145 1200 172V340H0Z" />
-          <path class="ridge-front" d="M0 270 210 218 380 268 570 185 730 267 910 207 1080 270 1200 226V340H0Z" />
-          <path class="mist" d="M-10 232Q170 207 355 236T710 232T1210 229" />
-          <path class="mist" d="M-10 165Q170 143 355 166T710 165T1210 162" /></svg
-        ><span class="tea-label" id="peakLabel">Alishan · 800 m above the morning mist</span>
-      </section>
-      <section class="altitude">
-        <label for="height">Explore the mountain by altitude</label><input id="height" type="range" min="800" max="2600" step="100" value="1600" /><output id="heightValue"
-          >1600 m</output
-        >
-      </section>
-      <section class="tea-profile">
-        <article class="profile-main">
-          <h2>Tea changes with the slope</h2>
-          <p>Move through the growing elevations to meet each cup.</p>
-          <div class="profile-name" id="teaName">Cloud garden</div>
-          <div class="origin">
-            <svg viewBox="0 0 30 36" aria-hidden="true">
-              <path d="M15 1C6 1 2 8 3 16c1 9 9 17 12 19 4-3 12-11 12-19C27 8 23 1 15 1Zm0 7 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" /></svg
-            ><span id="origin">Shanlinxi · central Taiwan</span>
-          </div>
-          <p id="teaDescription" style="margin-top: 15px">A round, clear cup with orchid aroma, soft stone fruit, and a gentle sweetness that stays after the sip.</p>
-          <div class="profile-facts">
-            <div><strong id="taste">Orchid</strong><span>First note</span></div>
-            <div><strong id="elevation">1600 m</strong><span>Elevation</span></div>
-            <div><strong id="harvest">Spring 2026</strong><span>Picked in</span></div>
-          </div>
-        </article>
-        <article class="brew">
-          <h2>A little more time</h2>
-          <p>Follow the leaf through several gentle infusions.</p>
-          <div class="steeps" role="group" aria-label="Infusion number">
-            <button aria-pressed="true">First</button><button aria-pressed="false">Second</button><button aria-pressed="false">Third</button
-            ><button aria-pressed="false">Fourth</button><button aria-pressed="false">Fifth</button>
-          </div>
-          <div class="steep-meta">
-            <div><strong id="steepTime">45 s</strong><span>Steep time</span></div>
-            <div><strong id="steepTemp">92 °C</strong><span>Water</span></div>
-            <div><strong id="steepMood">Opening</strong><span>Infusion note</span></div>
-          </div>
-          <div class="timerrow">
-            <div><span>Pour timer</span><strong id="timer">00:45</strong></div>
-            <button id="brewStart">Start steep</button>
-          </div>
-        </article>
-      </section>
-      <section class="ratio">
-        <h2>Prepare a balanced cup</h2>
-        <p>Adjust leaf and water for a small pot or a larger sharing round.</p>
-        <div class="calculator">
-          <label>Dry leaf <input id="leaf" type="range" min="3" max="12" value="6" /><span id="leafValue">6 g</span></label
-          ><label>Water volume <input id="water" type="range" min="100" max="600" step="25" value="150" /><span id="waterValue">150 ml</span></label>
-        </div>
-        <div class="answer">
-          <div><span>Starting temperature</span><strong id="ratioTemp">92 °C</strong></div>
-          <div><span>Leaf to water</span><strong id="ratioText">1 : 25</strong></div>
-        </div>
-      </section>
-    </main>
-    <details class="craft">
-      <summary>Craft notes</summary>
-      <p>The mountain profile responds to an altitude slider, while a five infusion timer and a leaf to water calculator help plan a complete tasting.</p>
-    </details>
-    <footer class="foot"><span>Cloud Peak Oolong · Taiwan</span><span>Use fresh water and leave room for the leaves.</span></footer>
-    <script>
-      const profiles = [
-        [800, "Alishan", "Meadow shade", "Sweet grass", "Light, floral tea with a clean finish and notes of spring vegetables."],
-        [1300, "Lishan", "Soft orchard", "Pear blossom", "Gentle fruit sweetness and a silken body from cool, slow-grown leaves."],
-        [1600, "Shanlinxi", "Cloud garden", "Orchid", "A round, clear cup with orchid aroma, soft stone fruit, and a gentle sweetness that stays after the sip."],
-        [2100, "Lishan high slope", "Quiet ridge", "White peach", "Fine fragrance, restrained sweetness, and a cool, lingering finish."],
-        [2600, "Dayuling", "Above the cloud", "Alpine flower", "Slow leaf growth brings a layered aroma, delicate texture, and a long mineral finish."],
-      ];
-      function altitude() {
-        const n = +document.querySelector("#height").value;
-        let p = profiles.reduce((a, b) => (Math.abs(b[0] - n) < Math.abs(a[0] - n) ? b : a));
-        document.querySelector("#heightValue").textContent = n + " m";
-        document.querySelector("#peakLabel").textContent = p[1] + " · " + n + " m above the morning mist";
-        document.querySelector("#origin").textContent = p[1] + " · central Taiwan";
-        document.querySelector("#teaName").textContent = p[2];
-        document.querySelector("#taste").textContent = p[3];
-        document.querySelector("#elevation").textContent = n + " m";
-        document.querySelector("#teaDescription").textContent = p[4];
-        ratio();
-      }
-      document.querySelector("#height").oninput = altitude;
-      const steep = [45, 55, 70, 90, 120],
-        mood = ["Opening", "Unfolding", "Gathering", "Settling", "Last light"];
-      let selected = 0,
-        seconds = 45,
-        clock = null;
-      function setSteep(i) {
-        selected = i;
-        seconds = steep[i];
-        document.querySelector("#steepTime").textContent = seconds + " s";
-        document.querySelector("#steepTemp").textContent = 90 + i * 2 + " °C";
-        document.querySelector("#steepMood").textContent = mood[i];
-        document.querySelector("#timer").textContent = "00:" + String(seconds).padStart(2, "0");
-        document.querySelectorAll(".steeps button").forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
-      }
-      document.querySelectorAll(".steeps button").forEach((b, i) => (b.onclick = () => setSteep(i)));
-      document.querySelector("#brewStart").onclick = (e) => {
-        if (clock) {
-          clearInterval(clock);
-          clock = null;
-          e.currentTarget.textContent = "Start steep";
-          return;
-        }
-        e.currentTarget.textContent = "Pause steep";
-        clock = setInterval(() => {
-          seconds--;
-          document.querySelector("#timer").textContent = "00:" + String(Math.max(0, seconds)).padStart(2, "0");
-          if (seconds <= 0) {
-            clearInterval(clock);
-            clock = null;
-            e.currentTarget.textContent = "Pour now";
-            e.currentTarget.setAttribute("aria-label", "Steep complete, pour now");
-          }
-        }, 1000);
-      };
-      function ratio() {
-        const leaf = +document.querySelector("#leaf").value,
-          water = +document.querySelector("#water").value;
-        document.querySelector("#leafValue").textContent = leaf + " g";
-        document.querySelector("#waterValue").textContent = water + " ml";
-        document.querySelector("#ratioText").textContent = "1 : " + Math.round(water / leaf);
-        document.querySelector("#ratioTemp").textContent = 88 + Math.round(((+document.querySelector("#height").value - 800) / 1800) * 6) + " °C";
-      }
-      document.querySelectorAll("#leaf,#water").forEach((x) => (x.oninput = ratio));
-      altitude();
-      setSteep(0);
-    </script>
-  </body>
-</html>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#F2F5F3">
+<title>Cloud Peak Oolong | Tea above the clouds</title>
+<meta name="description" content="Small harvest Taiwanese high-mountain oolong, selected by altitude and crafted for repeated infusion.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;
+500;
+600;
+700&family=Noto+Sans:wght@400;
+500;
+600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f5f3;
+--surface:#e2eae6;
+--ink:#1b2622;
+--muted:#546861;
+--accent:#3c6e58;
+--line:#bfcec6;
+--display:"Cormorant Garamond",Georgia,serif;
+--body:"Noto Sans",sans-serif;
+--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}html,body{overflow-x:clip;
+max-width:100%;
+scroll-behavior:smooth}body{margin:0;
+background:var(--bg);
+color:var(--ink);
+font:16px/1.6 var(--body)}button,input,select{font:inherit;
+color:inherit}button,a{touch-action:manipulation}a{color:inherit}button{cursor:pointer}.num,output,.timer-value,.price{font-variant-numeric:tabular-nums}::selection{background:var(--accent);
+color:#fff}
+.nav{position:absolute;
+z-index:4;
+top:0;
+left:0;
+width:100%;
+min-height:78px;
+padding:12px 6vw;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+border-bottom:1px solid #1b262222}.wordmark{font:600 26px/.95 var(--display);
+letter-spacing:-.035em;
+text-decoration:none}.wordmark small{display:block;
+font:500 12px var(--body);
+letter-spacing:.02em;
+margin-top:5px;
+color:var(--muted)}.navlinks{display:flex;
+align-items:center;
+gap:26px}.navlinks a{font-size:14px;
+text-decoration:none;
+color:#43554d}.navlinks a:hover{color:var(--accent)}.navlinks .shop-link{padding:9px 14px;
+border:1px solid var(--accent);
+color:var(--accent)}
+.hero{height:min(950px,100svh);
+min-height:730px;
+position:relative;
+overflow:hidden;
+isolation:isolate;
+background:linear-gradient(180deg,#d8e4dd 0%,#edf1ed 65%,var(--bg) 100%)}.hero-copy{position:absolute;
+z-index:2;
+top:19%;
+left:8vw;
+max-width:540px}.hero-kicker{font-size:14px;
+color:#385b49;
+margin:0 0 15px}.hero h1{font:500 clamp(62px,10vw,132px)/.82 var(--display);
+letter-spacing:-.055em;
+margin:0;
+max-width:580px}.hero-copy p{font-size:17px;
+line-height:1.6;
+max-width:410px;
+color:#40554b;
+margin:22px 0 24px}.button{min-height:48px;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+padding:0 19px;
+border:1px solid var(--accent);
+background:var(--accent);
+color:#fff;
+text-decoration:none;
+font-size:14px;
+transition:transform .3s var(--ease),background .3s var(--ease),box-shadow .3s var(--ease)}.button:hover{transform:translateY(-3px);
+box-shadow:0 9px 22px #3c6e5830}.button.quiet{background:transparent;
+color:var(--accent)}.mountain-art{position:absolute;
+inset:29% 0 0;
+overflow:hidden}.mountain-art svg{width:100%;
+height:100%;
+position:absolute;
+inset:0}.mountain-label{position:absolute;
+z-index:2;
+right:7vw;
+bottom:12%;
+writing-mode:vertical-rl;
+font-size:13px;
+letter-spacing:.06em;
+color:#375646}.height-mark{position:absolute;
+z-index:2;
+left:7vw;
+bottom:10%;
+font:500 15px var(--body);
+color:#335143}.hero-coordinate{position:absolute;
+z-index:2;
+right:7vw;
+top:95px;
+color:#456459;
+font-size:13px}.mist{animation:drift 17s ease-in-out infinite alternate}@keyframes drift{to{transform:translateX(28px)}}.hero-stamp{position:absolute;
+top:43%;
+right:15%;
+width:150px;
+height:150px;
+border:1px solid #3c6e5855;
+border-radius:50%;
+display:grid;
+place-items:center;
+color:#3c6e58;
+transform:rotate(13deg);
+font:500 16px/1.1 var(--display);
+text-align:center}.hero-stamp:before{content:"";
+position:absolute;
+inset:8px;
+border:1px dashed #3c6e5855;
+border-radius:50%}
+.section{max-width:1500px;
+margin:auto;
+padding:108px max(6vw,24px)}.section-heading{display:flex;
+align-items:end;
+justify-content:space-between;
+gap:30px;
+margin-bottom:42px}.eyebrow{color:var(--accent);
+font-size:14px;
+margin:0 0 11px}.section h2{font:500 clamp(42px,6vw,76px)/.91 var(--display);
+letter-spacing:-.045em;
+margin:0;
+max-width:780px}.section-intro{max-width:440px;
+color:var(--muted);
+margin:0}.explorer{display:grid;
+grid-template-columns:minmax(0,1.25fr) minmax(290px,.75fr);
+background:#e8eeea;
+border:1px solid #c4d1c9;
+box-shadow:0 26px 60px #314d3a10}.map-panel{min-height:540px;
+position:relative;
+overflow:hidden;
+background:linear-gradient(180deg,#dce8e1,#f1f4f1)}.map-panel:after{content:"";
+position:absolute;
+inset:0;
+pointer-events:none;
+background:radial-gradient(ellipse at 50% 80%,transparent 38%,#edf3efb3 100%);
+mix-blend-mode:multiply}.topography{position:absolute;
+inset:0;
+width:100%;
+height:100%}.topography .route{fill:none;
+stroke:#3c6e58;
+stroke-width:2;
+stroke-dasharray:900;
+stroke-dashoffset:900}.topography.is-drawn .route{stroke-dashoffset:0;
+transition:stroke-dashoffset 1.4s var(--ease)}.map-caption{position:absolute;
+z-index:2;
+left:24px;
+bottom:20px;
+font-size:13px;
+color:#334d3e;
+background:#f2f5f3d9;
+padding:8px 11px}.map-height{position:absolute;
+z-index:2;
+top:22px;
+left:24px;
+font:500 13px var(--body);
+color:#365947}.altitude-card{padding:clamp(23px,4vw,45px);
+display:flex;
+flex-direction:column;
+justify-content:center}.altitude-card h3{font:500 35px/1 var(--display);
+margin:0 0 10px}.altitude-card>p{color:var(--muted);
+font-size:14px}.altitude-value{font:500 clamp(44px,6vw,72px)/.95 var(--display);
+color:var(--accent);
+letter-spacing:-.04em;
+margin:27px 0 7px}.altitude-value span{font:500 16px var(--body);
+letter-spacing:0}.slider-labels{display:flex;
+justify-content:space-between;
+color:var(--muted);
+font-size:13px;
+margin-top:4px}.altitude-slider{width:100%;
+accent-color:var(--accent);
+margin:16px 0 0}.profile-name{font:500 29px/1.05 var(--display);
+margin:27px 0 7px}.profile-desc{min-height:50px;
+font-size:14px;
+color:var(--muted);
+margin:0}.profile-stats{display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+border-top:1px solid #c4d1c9;
+margin-top:23px;
+padding-top:17px}.profile-stats span{display:block;
+font-size:12px;
+color:var(--muted)}.profile-stats strong{display:block;
+margin-top:4px;
+font-size:14px;
+font-weight:500;
+color:var(--ink);
+font-variant-numeric:tabular-nums}.explore-cta{margin-top:25px;
+align-self:start}
+.brew-section{background:#1b2923;
+color:#f1f4ef;
+max-width:none;
+padding-inline:max(6vw,24px)}.brew-inner{max-width:1380px;
+margin:auto}.brew-section .eyebrow{color:#a7c9ae}.brew-section .section-intro{color:#bfcbc2}.brew-layout{display:grid;
+grid-template-columns:minmax(0,1fr) minmax(290px,.7fr);
+gap:40px;
+margin-top:45px}.steep-list{border-top:1px solid #ffffff34}.steep-row{display:grid;
+grid-template-columns:70px minmax(0,1fr) 100px;
+align-items:center;
+gap:16px;
+padding:17px 3px;
+border-bottom:1px solid #ffffff30;
+cursor:pointer;
+transition:padding .3s var(--ease),background .3s var(--ease)}.steep-row:hover,.steep-row.active{padding-inline:13px;
+background:#ffffff0b}.steep-row b{font:500 18px var(--display);
+color:#b8d6bf}.steep-row span{font-size:14px}.steep-row small{font-size:13px;
+color:#bdc9bf;
+text-align:right;
+font-variant-numeric:tabular-nums}.timer-card{position:relative;
+min-height:360px;
+border:1px solid #76917c77;
+background:radial-gradient(ellipse at 50% 42%,#3f604a,#24352c 66%,#19251f);
+padding:30px;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+overflow:hidden}.timer-card:before{content:"";
+position:absolute;
+inset:13px;
+border:1px solid #c1d4bc38;
+pointer-events:none}.timer-steep{font-size:14px;
+color:#d7e4d8}.timer-value{font:500 clamp(74px,9vw,112px)/.9 var(--display);
+letter-spacing:-.04em;
+margin:20px 0 15px;
+color:#f7f6ed}.timer-caption{font-size:14px;
+color:#c5d4c7;
+min-height:22px}.timer-buttons{display:flex;
+gap:10px;
+margin-top:23px;
+flex-wrap:wrap;
+justify-content:center}.timer-buttons button{min-height:42px;
+padding:0 17px;
+border:1px solid #c0d5c4;
+background:transparent;
+color:#f5f7f2}.timer-buttons button:first-child{background:#dce9db;
+color:#1b2923}.brew-tip{margin-top:16px;
+color:#a9b9ac;
+font-size:13px}
+.recipe{display:grid;
+grid-template-columns:1fr 1fr;
+gap:50px;
+align-items:start}.recipe-copy p{color:var(--muted);
+max-width:520px}.recipe-tool{padding:30px;
+background:#e5ece7;
+border:1px solid #c3d1c8}.recipe-tool h3{font:500 30px var(--display);
+margin:0 0 8px}.recipe-tool>p{font-size:14px;
+color:var(--muted);
+margin:0 0 25px}.input-line{margin:22px 0}.input-line label{display:flex;
+justify-content:space-between;
+gap:12px;
+font-size:14px;
+margin-bottom:9px}.input-line output{font-weight:600;
+color:var(--accent)}.input-line input[type=range]{width:100%;
+accent-color:var(--accent)}.recipe-result{display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-top:27px}.recipe-result div{padding:17px;
+background:#f5f7f5;
+border:1px solid #cad7ce}.recipe-result strong{display:block;
+font:500 34px/1 var(--display);
+font-variant-numeric:tabular-nums;
+color:var(--accent)}.recipe-result span{display:block;
+font-size:13px;
+color:var(--muted);
+margin-top:5px}.water-note{margin-top:20px!important;
+font-size:13px!important}
+.field-section{position:relative;
+overflow:hidden;
+background:#dce7e0;
+padding:100px max(6vw,24px)}.field-section:before{content:"";
+position:absolute;
+inset:0;
+pointer-events:none;
+opacity:.24;
+background-image:radial-gradient(#2f4d3a 0.6px,transparent .7px);
+background-size:5px 5px;
+mix-blend-mode:multiply}.field-inner{position:relative;
+z-index:1;
+max-width:1380px;
+margin:auto}.field-header{display:flex;
+align-items:end;
+justify-content:space-between;
+gap:30px;
+margin-bottom:30px}.field-header h2{font:500 clamp(40px,6vw,74px)/.95 var(--display);
+letter-spacing:-.04em;
+margin:0}.field-header p{max-width:390px;
+color:#52665a;
+margin:0}.canvas-wrap{height:300px;
+position:relative;
+background:linear-gradient(180deg,#dbe7e0aa,#cad8cf55);
+border:1px solid #a9beb0;
+overflow:hidden;
+cursor:crosshair}.canvas-wrap canvas{width:100%;
+height:100%;
+display:block}.canvas-caption{position:absolute;
+bottom:14px;
+left:16px;
+color:#465d4e;
+background:#eff4f0c9;
+padding:5px 9px;
+font-size:13px;
+pointer-events:none}.catalog{display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:18px;
+margin-top:42px}.tea-card{background:#f3f6f3;
+border:1px solid #bdcec2;
+padding:25px;
+min-height:280px;
+display:flex;
+flex-direction:column}.tea-card .place{font-size:13px;
+color:var(--accent)}.tea-card h3{font:500 31px/1 var(--display);
+margin:11px 0}.tea-card p{font-size:14px;
+color:var(--muted);
+margin:0}.tea-card dl{display:grid;
+grid-template-columns:1fr auto;
+gap:6px 10px;
+margin-top:auto;
+padding-top:22px}.tea-card dt,.tea-card dd{font-size:13px;
+margin:0}.tea-card dt{color:var(--muted)}.tea-card dd{font-variant-numeric:tabular-nums;
+color:#273c30}
+.closing{max-width:none;
+padding:80px max(6vw,24px);
+background:#294737;
+color:#f3f6f2}.closing-inner{max-width:1380px;
+margin:auto;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:28px}.closing h2{font:500 clamp(42px,6vw,72px)/.92 var(--display);
+letter-spacing:-.04em;
+margin:0}.closing p{max-width:430px;
+color:#d1ddd3;
+margin:12px 0 0}.closing .button{background:#edf3ed;
+color:#294737;
+border-color:#edf3ed}.footer{padding:34px 6vw 42px;
+display:flex;
+justify-content:space-between;
+align-items:start;
+gap:25px;
+color:var(--muted);
+font-size:13px}.footer a{text-decoration:none;
+color:var(--ink)}.footer details{max-width:440px}.footer summary{cursor:pointer;
+color:#354e3e}.footer details p{line-height:1.65}.footer-links{display:flex;
+gap:18px;
+flex-wrap:wrap}
+@media(max-width:920px){.explorer{grid-template-columns:1fr}.map-panel{min-height:430px}.brew-layout{grid-template-columns:1fr 1fr;
+gap:20px}.recipe{gap:25px}.catalog{gap:12px}.tea-card{padding:20px}}@media(max-width:720px){.nav{align-items:flex-start;
+flex-wrap:wrap;
+padding:12px 5vw}.wordmark{font-size:23px}.navlinks{width:100%;
+justify-content:space-between;
+gap:11px;
+flex-wrap:wrap}.navlinks a{font-size:12px}.hero{height:850px;
+max-height:100svh;
+min-height:670px}.hero-copy{top:20%;
+left:6vw;
+right:6vw}.hero h1{font-size:clamp(62px,17vw,112px)}.hero-copy p{font-size:15px;
+max-width:350px}.mountain-art{inset:43% 0 0}.hero-stamp{width:105px;
+height:105px;
+top:48%;
+right:8%;
+font-size:13px}.hero-coordinate{top:120px;
+right:6vw;
+font-size:12px}.height-mark{left:5vw;
+bottom:6%;
+font-size:13px}.mountain-label{right:4vw;
+bottom:7%;
+font-size:12px}.section{padding:75px 20px}.section-heading,.field-header{display:block}.section-intro,.field-header p{margin-top:18px}.map-panel{min-height:360px}.altitude-card{padding:25px}.brew-section{padding-inline:20px}.brew-layout{grid-template-columns:1fr}.timer-card{min-height:330px}.recipe{grid-template-columns:1fr}.recipe-tool{padding:22px}.field-section{padding:72px 20px}.canvas-wrap{height:240px}.catalog{grid-template-columns:1fr}.tea-card{min-height:245px}.closing-inner{display:block}.closing .button{margin-top:24px}.footer{flex-direction:column}.steep-row{grid-template-columns:53px minmax(0,1fr) 78px;
+gap:9px}.steep-row span{font-size:13px}.steep-row small{font-size:12px}}@media(max-width:390px){.navlinks{gap:7px}.navlinks a{font-size:11px}.hero h1{font-size:59px}.hero-stamp{right:5%;
+width:92px;
+height:92px}.recipe-result strong{font-size:29px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;
+animation-iteration-count:1!important;
+scroll-behavior:auto!important;
+transition-duration:.01ms!important}.mist{animation:none}.topography .route{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<header class="nav"><a class="wordmark" href="#home">Cloud Peak Oolong<small>Tea from Taiwan's high slopes</small></a><nav class="navlinks" aria-label="Main navigation"><a href="#altitude">Explore altitude</a><a href="#brew">Brew guide</a><a href="#collection">Our teas</a><a class="shop-link" href="#collection">Shop the harvest</a><a href="../index.html">← Playground</a></nav></header>
+<main id="home">
+<section class="hero"><div class="hero-copy"><p class="hero-kicker">Small harvests from Taiwan's central range</p><h1>Tea above<br>the clouds.</h1><p>High-mountain oolong shaped by cool nights, steep gardens and the hands that gather each flush.</p><a class="button" href="#altitude">Find your mountain tea</a></div><div class="hero-coordinate">23°30′ N · Nantou County</div><div class="hero-stamp">Grown high<br>made slowly</div><div class="mountain-art" aria-hidden="true"><svg viewBox="0 0 1440 620" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ridgeBack" x2="0" y2="1"><stop stop-color="#8fae9c" stop-opacity=".55"/><stop offset="1" stop-color="#cad9d0" stop-opacity=".08"/></linearGradient><linearGradient id="ridgeMid" x2="0" y2="1"><stop stop-color="#698c77" stop-opacity=".73"/><stop offset="1" stop-color="#9db6a5" stop-opacity=".24"/></linearGradient><linearGradient id="ridgeFront" x2="0" y2="1"><stop stop-color="#456c54"/><stop offset="1" stop-color="#73947e" stop-opacity=".8"/></linearGradient></defs><path d="M0 350 145 252 215 288 334 135 419 220 527 92 632 205 751 109 859 242 961 157 1075 250 1181 120 1312 237 1440 158v462H0Z" fill="url(#ridgeBack)"/><path class="mist" d="M-30 303q170-66 338 0t345 0 354 0 495 0v100H-30Z" fill="#f1f5f1" opacity=".72"/><path d="m0 412 130-124 94 59 142-138 122 119 120-96 143 114 118-135 111 90 146-115 128 111 106-72v395H0Z" fill="url(#ridgeMid)"/><path class="mist" d="M-40 405q180-60 360 0t355 0 380 0 430 0v105H-40Z" fill="#f4f6f3" opacity=".58"/><path d="m0 520 165-139 104 70 151-142 102 93 127-82 163 115 133-118 124 83 138-96 117 97 116-63v282H0Z" fill="url(#ridgeFront)"/><path d="M0 555q210-56 420 0t404 0 616-2v67H0Z" fill="#244b36" opacity=".38"/></svg></div><div class="height-mark">Cloud forest · 800 to 2,600 m</div><div class="mountain-label">Central Mountain Range, Taiwan</div></section>
+<section class="section" id="altitude"><div class="section-heading"><div><p class="eyebrow">A tea changes with the ridge</p><h2>Move uphill.<br>Taste the weather.</h2></div><p class="section-intro">Altitude is a useful beginning, not a promise. Choose a growing elevation to see the harvest character, cultivar and brewing range we look for in the cup.</p></div><div class="explorer"><div class="map-panel"><svg class="topography" id="topography" viewBox="0 0 900 560" preserveAspectRatio="none" aria-label="Illustrated elevation contour map"><defs><linearGradient id="mapFill" x2="0" y2="1"><stop stop-color="#a7c1af" stop-opacity=".88"/><stop offset="1" stop-color="#dce8df" stop-opacity=".2"/></linearGradient></defs><path d="M0 475 90 430 156 442 222 350 280 376 352 259 406 297 474 164 530 208 591 119 652 198 711 144 776 228 842 181 900 205v355H0Z" fill="url(#mapFill)"/><g fill="none" stroke="#769782" stroke-opacity=".44" stroke-width="1.2"><path d="M-40 448q156-102 275-19t218-78 203-7 281-107"/><path d="M-40 466q156-102 275-19t218-78 203-7 281-107"/><path d="M-40 484q156-102 275-19t218-78 203-7 281-107"/><path d="M-40 502q156-102 275-19t218-78 203-7 281-107"/><path d="M-40 520q156-102 275-19t218-78 203-7 281-107"/><path d="M95 465q49-53 109-35t104-38 128-17 111-90 119-52 100 47 117-42"/><path d="M126 478q49-53 109-35t104-38 128-17 111-90 119-52 100 47 117-42"/><path d="M158 490q49-53 109-35t104-38 128-17 111-90 119-52 100 47 117-42"/></g><path class="route" d="M108 452C215 418 242 371 323 381S458 293 497 267s91-106 142-103 79 66 131 40"/><circle cx="108" cy="452" r="6" fill="#3c6e58"/><circle cx="770" cy="204" r="7" fill="#3c6e58"/><g fill="#355744" font-family="Noto Sans,sans-serif" font-size="13"><text x="65" y="487">800 m</text><text x="704" y="174">2,600 m</text><text x="320" y="330">Forest belt</text></g></svg><span class="map-height" id="mapHeight">1,800 m contour</span><span class="map-caption">Illustrated central range · elevation not to scale</span></div><div class="altitude-card"><h3>Altitude explorer</h3><p>Drag the marker along the elevation range.</p><div class="altitude-value"><span id="altitudeNumber">1,800</span> <span>metres</span></div><input class="altitude-slider" id="altitudeSlider" type="range" min="800" max="2600" value="1800" step="50" aria-label="Tea growing altitude"><div class="slider-labels"><span>800 m · Alishan</span><span>2,600 m · Dayuling</span></div><div class="profile-name" id="profileName">High ridge · balanced and clear</div><p class="profile-desc" id="profileDesc">Cool afternoons and generous morning mist hold a bright floral lift over a soft, rounded body.</p><div class="profile-stats"><div><span>Likely cultivar</span><strong id="profileCultivar">Qing Xin</strong></div><div><span>First steep</span><strong id="profileTemp">92°C · 45 sec</strong></div><div><span>Harvest window</span><strong id="profileHarvest">Spring / winter</strong></div></div><a class="button explore-cta" href="#collection">View the harvest</a></div></div></section>
+<section class="section brew-section" id="brew"><div class="brew-inner"><div class="section-heading"><div><p class="eyebrow">Gongfu brewing</p><h2>Short steeps.<br>A longer conversation.</h2></div><p class="section-intro">Use a small vessel and quick infusions to let the leaf open gradually. These starting times are a guide for rolled high-mountain oolong.</p></div><div class="brew-layout"><div class="steep-list" id="steepList"><button class="steep-row active" data-seconds="45" data-steep="1"><b>First</b><span>Rinse and wake the rolled leaf</span><small>45 seconds</small></button><button class="steep-row" data-seconds="25" data-steep="2"><b>Second</b><span>Bright orchid and fresh cream</span><small>25 seconds</small></button><button class="steep-row" data-seconds="30" data-steep="3"><b>Third</b><span>Sweet stem and soft grain</span><small>30 seconds</small></button><button class="steep-row" data-seconds="40" data-steep="4"><b>Fourth</b><span>Rounder texture, gentle mineral</span><small>40 seconds</small></button><button class="steep-row" data-seconds="55" data-steep="5"><b>Fifth</b><span>Let the finish settle</span><small>55 seconds</small></button></div><div class="timer-card"><span class="timer-steep" id="timerSteep">First infusion</span><div class="timer-value" id="timerValue">00:45</div><span class="timer-caption" id="timerCaption" aria-live="polite">Ready when your water is.</span><div class="timer-buttons"><button id="timerStart">Start steep</button><button id="timerReset">Reset timer</button></div><p class="brew-tip">Decant completely when the timer ends.</p></div></div></div></section>
+<section class="section" id="recipe"><div class="section-heading"><div><p class="eyebrow">Make the proportions yours</p><h2>Measure once.<br>Pour with ease.</h2></div><p class="section-intro">A simple starting recipe for a small gaiwan or pot. Increase leaf for a more concentrated cup, then adjust to your water and taste.</p></div><div class="recipe"><div class="recipe-copy"><p>High-grown rolled oolong usually opens well with hot water just below a full boil. Preheat your vessel, add the leaf, and pour in a steady circle. The first rinse is brief and optional for a clean, fresh harvest.</p><p>For a 100 ml gaiwan, begin with 5 to 6 grams. Use the same leaf for several rounds, adding time as its aroma softens. Cooler water can keep a delicate spring picking composed;
+ a mature winter lot can take a little more heat.</p><p>Water quality matters. Choose fresh, low-mineral water and avoid repeatedly boiled water that has gone flat.</p></div><div class="recipe-tool"><h3>Your brew measure</h3><p>Set vessel volume and leaf ratio to calculate a starting dose.</p><div class="input-line"><label for="waterVolume">Water volume <output id="volumeOut">120 ml</output></label><input id="waterVolume" type="range" min="60" max="300" step="10" value="120"></div><div class="input-line"><label for="leafRatio">Leaf per 100 ml <output id="ratioOut">5.0 g</output></label><input id="leafRatio" type="range" min="3" max="8" step="0.5" value="5"></div><div class="recipe-result"><div><strong id="leafAmount">6.0 g</strong><span>Dry leaf</span></div><div><strong id="waterTemp">92°C</strong><span>Starting water temperature</span></div></div><p class="water-note" id="waterNote">A balanced starting point for rolled Qing Xin oolong.</p></div></div></section>
+<section class="field-section" id="collection"><div class="field-inner"><div class="field-header"><div><p class="eyebrow">From the garden notebook</p><h2>Fields, hands, seasons.</h2></div><p>Every lot has a place, a picking window and a particular way of opening. Explore a few profiles from our seasonal selection.</p></div><div class="canvas-wrap"><canvas id="fieldCanvas" aria-label="Interactive tea garden particle illustration"></canvas><span class="canvas-caption">Move or tap to stir the illustrated garden</span></div><div class="catalog"><article class="tea-card"><span class="place">Alishan · 1,250 m · Chiayi</span><h3>Morning cloud</h3><p>Hand-picked Qing Xin, lightly oxidized and rolled. White flower, pear skin and a clear, milky finish.</p><dl><dt>Picking</dt><dd>Spring, late April</dd><dt>Oxidation</dt><dd>18–22%</dd><dt>Roast</dt><dd>Unroasted</dd></dl></article><article class="tea-card"><span class="place">Lishan · 2,050 m · Taichung</span><h3>Quiet orchard</h3><p>A slower winter growth gives this lot a dense, silky body with ripe stone fruit and gentle cane sugar.</p><dl><dt>Picking</dt><dd>Winter, December</dd><dt>Oxidation</dt><dd>20–25%</dd><dt>Roast</dt><dd>Light finish</dd></dl></article><article class="tea-card"><span class="place">Dayuling · 2,450 m · Hualien</span><h3>High pass</h3><p>Cool nights and a long growing season shape a measured cup: orchid, cool mineral and a sweet lingering return.</p><dl><dt>Picking</dt><dd>Spring, May</dd><dt>Oxidation</dt><dd>18–24%</dd><dt>Roast</dt><dd>Unroasted</dd></dl></article></div></div></section>
+<section class="closing"><div class="closing-inner"><div><h2>Let the mountain<br>meet your cup.</h2><p>Browse the current picking and find the tea that fits the way you like to brew.</p></div><a class="button" href="#collection">Explore the collection</a></div></section>
+</main><footer class="footer"><div><a href="../index.html">← Playground</a><p>Cloud Peak Oolong · Nantou, Taiwan · Harvested with care</p></div><div class="footer-links"><a href="#altitude">Growing altitude</a><a href="#brew">Brewing guide</a><a href="mailto:tea@cloudpeak.example">Contact</a></div><details><summary>Craft notes</summary><p>Altitude profiles are illustrative guides drawn from common Taiwanese high-mountain growing conditions. Individual lots vary with cultivar, season and garden practice. Steep times are a starting recipe for small-vessel Gongfu brewing.</p></details></footer>
+<script>
+const altitude=document.querySelector('#altitudeSlider'),profiles=[{max:1250,name:'Lower slope · vivid and fragrant',desc:'A warmer growing season brings a lively floral nose and a crisp, lightly sweet finish.',cultivar:'Qing Xin / Jinxuan',temp:'90°C · 40 sec',harvest:'Spring / autumn'},{max:1750,name:'Forest edge · creamy and open',desc:'Cooler mornings lend a rounded body, gardenia lift and a gentle milk-sugar sweetness.',cultivar:'Jinxuan / Qing Xin',temp:'91°C · 42 sec',harvest:'Spring / winter'},{max:2200,name:'High ridge · balanced and clear',desc:'Cool afternoons and generous morning mist hold a bright floral lift over a soft, rounded body.',cultivar:'Qing Xin',temp:'92°C · 45 sec',harvest:'Spring / winter'},{max:2600,name:'Above the tree line · slow and fine',desc:'Long, cool growth makes a composed infusion with high fragrance, quiet texture and lingering sweetness.',cultivar:'Qing Xin',temp:'94°C · 50 sec',harvest:'Spring'}];
+function updateAltitude(){const m=+altitude.value,p=profiles.find(x=>m<=x.max)||profiles[3];
+document.querySelector('#altitudeNumber').textContent=m.toLocaleString('en-US');
+document.querySelector('#mapHeight').textContent=`${m.toLocaleString('en-US')} m contour`;
+document.querySelector('#profileName').textContent=p.name;
+document.querySelector('#profileDesc').textContent=p.desc;
+document.querySelector('#profileCultivar').textContent=p.cultivar;
+document.querySelector('#profileTemp').textContent=p.temp;
+document.querySelector('#profileHarvest').textContent=p.harvest;
+document.querySelector('#topography').style.setProperty('--pin',`${(m-800)/18}%`)}altitude.addEventListener('input',updateAltitude);
+updateAltitude();
+
+let steep=1,remaining=45,timer=null;
+const rows=[...document.querySelectorAll('.steep-row')];
+function setSteep(n){steep=n;
+remaining=+rows[n-1].dataset.seconds;
+rows.forEach((r,i)=>r.classList.toggle('active',i===n-1));
+document.querySelector('#timerSteep').textContent=['First','Second','Third','Fourth','Fifth'][n-1]+' infusion';
+drawTimer();
+document.querySelector('#timerCaption').textContent='Ready when your water is.';
+document.querySelector('#timerStart').textContent='Start steep'}function drawTimer(){document.querySelector('#timerValue').textContent=`00:${String(remaining).padStart(2,'0')}`}rows.forEach((r,i)=>r.addEventListener('click',()=>setSteep(i+1)));
+function stopTimer(){if(timer){clearInterval(timer);
+timer=null}}document.querySelector('#timerStart').addEventListener('click',()=>{if(timer){stopTimer();
+document.querySelector('#timerStart').textContent='Resume steep';
+document.querySelector('#timerCaption').textContent='Paused';
+return}if(remaining<=0)remaining=+rows[steep-1].dataset.seconds;
+document.querySelector('#timerStart').textContent='Pause steep';
+document.querySelector('#timerCaption').textContent='Water and leaf are together.';
+timer=setInterval(()=>{remaining--;
+drawTimer();
+if(remaining<=0){stopTimer();
+remaining=0;
+drawTimer();
+document.querySelector('#timerCaption').textContent='Time to decant. Enjoy this infusion.';
+document.querySelector('#timerStart').textContent=steep<5?'Next infusion':'Start again';
+if(steep<5){document.querySelector('#timerStart').onclick=()=>{setSteep(steep+1);
+document.querySelector('#timerStart').onclick=null;
+document.querySelector('#timerStart').click()}}}},1000)});
+document.querySelector('#timerReset').addEventListener('click',()=>{stopTimer();
+remaining=+rows[steep-1].dataset.seconds;
+drawTimer();
+document.querySelector('#timerCaption').textContent='Ready when your water is.';
+document.querySelector('#timerStart').textContent='Start steep'});
+
+const volume=document.querySelector('#waterVolume'),ratio=document.querySelector('#leafRatio');
+function updateRecipe(){const ml=+volume.value,g=+ratio.value;
+document.querySelector('#volumeOut').textContent=`${ml} ml`;
+document.querySelector('#ratioOut').textContent=`${g.toFixed(1)} g`;
+document.querySelector('#leafAmount').textContent=`${(ml*g/100).toFixed(1)} g`;
+const t=altitude.value<1300?90:altitude.value<1900?92:94;
+document.querySelector('#waterTemp').textContent=`${t}°C`;
+document.querySelector('#waterNote').textContent=`A ${g.toFixed(1)} g per 100 ml ratio at ${t}°C. Adjust by taste and leaf age.`}volume.addEventListener('input',updateRecipe);
+ratio.addEventListener('input',updateRecipe);
+altitude.addEventListener('input',updateRecipe);
+updateRecipe();
+
+const canvas=document.querySelector('#fieldCanvas'),ctx=canvas.getContext('2d'),wrap=canvas.parentElement;
+let cw=1,ch=1,particles=[],pointer={x:-1000,y:-1000,vx:0,vy:0,down:false};
+function resizeCanvas(){const dpr=Math.min(devicePixelRatio||1,2),r=wrap.getBoundingClientRect();
+cw=r.width;
+ch=r.height;
+canvas.width=cw*dpr;
+canvas.height=ch*dpr;
+ctx.setTransform(dpr,0,0,dpr,0,0);
+particles=Array.from({length:Math.min(72,Math.floor(cw/12))},(_,i)=>({x:Math.random()*cw,y:Math.random()*ch,ox:Math.random()*cw,oy:Math.random()*ch,r:1+Math.random()*2,vx:0,vy:0,h:i%3}))}function renderField(){ctx.clearRect(0,0,cw,ch);
+for(const p of particles){const dx=p.x-pointer.x,dy=p.y-pointer.y,dist=Math.hypot(dx,dy)||1;
+if(dist<115){const force=(115-dist)/115*(pointer.down?2.5:.7);
+p.vx+=dx/dist*force+pointer.vx*.035;
+p.vy+=dy/dist*force+pointer.vy*.035}p.vx+=(p.ox-p.x)*.012;
+p.vy+=(p.oy-p.y)*.012;
+p.vx*=.92;
+p.vy*=.92;
+p.x+=p.vx;
+p.y+=p.vy;
+ctx.beginPath();
+ctx.fillStyle=['#315c40','#719779','#b68355'][p.h];
+ctx.globalAlpha=.45+p.r*.12;
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fill()}ctx.globalAlpha=1;
+requestAnimationFrame(renderField)}function movePointer(e){const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+pointer.vx=x-pointer.x;
+pointer.vy=y-pointer.y;
+pointer.x=x;
+pointer.y=y}canvas.addEventListener('pointermove',movePointer);
+canvas.addEventListener('pointerdown',e=>{pointer.down=true;
+movePointer(e)});
+addEventListener('pointerup',()=>pointer.down=false);
+canvas.addEventListener('pointerleave',()=>{pointer.x=-1000;
+pointer.y=-1000});
+new ResizeObserver(resizeCanvas).observe(wrap);
+resizeCanvas();
+renderField();
+
+const topo=document.querySelector('#topography'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+if(reduced.matches)topo.classList.add('is-drawn');
+else{const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){topo.classList.add('is-drawn');
+observer.disconnect()}}),{threshold:.25});
+observer.observe(topo)}let scrollFrame=false;
+addEventListener('scroll',()=>{if(scrollFrame||reduced.matches)return;
+scrollFrame=true;
+requestAnimationFrame(()=>{const r=topo.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight+r.height)));
+topo.querySelector('.route').style.strokeDashoffset=String(900*(1-p));
+scrollFrame=false})},{passive:true});
+
+</script>
+</body></html>
