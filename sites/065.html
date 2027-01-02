@@ -1,3 +1,759 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0A1914"><title>Apothecary 14 | Botanical Craft Cocktail Bar</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
-:root{--display:'Playfair Display',Georgia,serif;--body:'DM Sans',Arial,sans-serif}*{box-sizing:border-box}body{margin:0;font-family:var(--body);background:#0A1914;color:#F5F0E6}button,input,select{font:inherit}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #E5A93C;outline-offset:3px}.bar{background:#0a1914;color:#f5f0e6;min-height:100vh}.mast{height:74px;padding:0 6vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff20}.mast a{color:inherit;text-decoration:none}.hero{padding:36px 6vw 24px;max-width:1400px;margin:auto}.hero h1{font:500 clamp(48px,7vw,92px)/.9 var(--display);letter-spacing:-.045em;max-width:840px;margin:12px 0}.hero p{font-size:18px;color:#c4d1cb;max-width:570px}.compose{padding:20px 6vw 55px;display:grid;grid-template-columns:1.15fr .85fr;gap:5vw;align-items:center}.plot{height:330px;position:relative;border-left:1px solid #9fb5ac;border-bottom:1px solid #9fb5ac;background:linear-gradient(90deg,transparent 49.8%,#ffffff25 50%,transparent 50.2%),linear-gradient(transparent 49.8%,#ffffff25 50%,transparent 50.2%),radial-gradient(ellipse at 20% 90%,#163d2d,#10231c 65%);cursor:crosshair}.axis{position:absolute;font-size:12px;color:#c0ccc5}.axis.x{bottom:-25px;left:0}.axis.y{top:8px;left:8px;writing-mode:vertical-rl}.dot{position:absolute;width:18px;height:18px;border-radius:50%;border:2px solid #f2d393;background:#e5a93c;cursor:pointer;box-shadow:0 0 20px #e5a93c77}.d1{left:26%;top:66%}.d2{left:72%;top:25%}.d3{left:55%;top:68%}.d4{left:80%;top:75%}.drink{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:22px}.drink svg{width:150px}.drink h3{font:42px var(--display);margin:10px 0}.drink p{line-height:1.5;color:#c9d3cd}.drink small{color:#e5a93c}.controls{display:flex;gap:14px;align-items:end;margin-top:30px}.controls label{display:grid;gap:8px;flex:1}.controls select{font:inherit;padding:12px;background:#132b23;color:#f5f0e6;border:1px solid #476456}.action{background:#e5a93c;border:0;padding:13px 18px;color:#1b211b;font-weight:700;cursor:pointer}.extra{border-top:1px solid #ffffff24;padding:54px 6vw}.extra h2{font:42px var(--display)}.intro{font:20px/1.6 var(--body);max-width:680px;color:#c4d1cb}.menu-lines{max-width:800px}.menu-lines p{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid #ffffff24;padding:14px 0}.menu-lines span{color:#a8bab0}.craft{padding:22px 6vw;border-top:1px solid currentColor;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:13px;color:#9FB5AC}.craft button{font:inherit;background:transparent;border:0;border-bottom:1px solid currentColor;color:inherit;cursor:pointer;padding:5px}.craft details{max-width:620px}.craft summary{cursor:pointer;color:inherit}.back{color:inherit;text-decoration:none}.muted{color:#9FB5AC}output,.num{font-variant-numeric:tabular-nums}dialog{color:#F5F0E6}@media(max-width:720px){.hero{grid-template-columns:1fr;min-height:auto;padding:30px 6vw 20px;gap:18px}.hero h1{font-size:clamp(56px,16vw,90px)}.art{min-height:260px}.compose{grid-template-columns:1fr;padding:35px 6vw;gap:25px}.fields{grid-template-columns:1fr 1fr}.extra{padding:42px 6vw}.season-grid,.process,.course-grid,.matrix,.conditions{grid-template-columns:1fr 1fr}.mast{padding-left:6vw;padding-right:6vw}.route{height:135px}.route-labels{font-size:11px;gap:8px;flex-wrap:wrap}.drink{grid-template-columns:110px 1fr}.drink svg{width:110px}.plot{height:270px}.invoice{padding:22px 18px}.line{grid-template-columns:1fr 55px 78px 30px;gap:4px}.fields>label{min-width:0}.fields input,.fields select{max-width:100%}.refuge .hero{padding-top:28px}.gear{grid-template-columns:1fr 1fr}.craft{padding:18px 6vw;align-items:flex-start;flex-direction:column}}@media(max-width:400px){.fields{grid-template-columns:1fr}.conditions{grid-template-columns:1fr 1fr}.fields>#items,.fields>.button-row,.booking,.gear{grid-column:1}.invoice-head{gap:12px}.invoice h2{font-size:23px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-+.field-notes{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,76px);padding:54px 6vw;border-top:1px solid #8994}.field-notes article{max-width:620px}.field-notes h2{font:500 clamp(24px,3vw,38px)/1.1 var(--display);letter-spacing:-.035em;margin:0 0 16px}.field-notes p{font:16px/1.75 var(--body);color:inherit;opacity:.82;margin:0}@media(max-width:700px){.field-notes{grid-template-columns:1fr;padding:38px 6vw;gap:30px}}.field-followup{grid-column:1/-1;max-width:900px;margin:4px 0 0;font:15px/1.7 var(--body);opacity:.8}</style></head><body><main class="bar"><header class="mast"><a href="../index.html" class="back">← Playground</a><span>Apothecary 14</span><a href="#work">Explore the work</a></header><section class="hero"><div class="copy"><h1>Apothecary 14</h1><p>Find your measure between bright, bitter, soft, and spirit-led.</p></div><div class="art"><div class="plot" id="plot" tabindex="0" role="application" aria-label="Cocktail flavor map. Choose a point to find a drink"><span class="axis x">BRIGHT / SPIRIT-FORWARD</span><span class="axis y">DRY / SWEET</span><button class="dot d1" data-drink="Green Room" aria-label="Green Room"></button><button class="dot d2" data-drink="Golden Hour" aria-label="Golden Hour"></button><button class="dot d3" data-drink="The Orchard" aria-label="The Orchard"></button><button class="dot d4" data-drink="Night Bloom" aria-label="Night Bloom"></button></div></div></section><section id="work" class="compose"><div class="fields"><label>Your mood<select id="mood"><option>Curious</option><option>Restless</option><option>Celebrating</option><option>Taking it slow</option></select></label><button id="secret" class="action">Suggest an off-menu pour</button></div><div class="result"><div class="drink"><svg viewBox="0 0 180 210" aria-label="Layered cocktail glass"><path d="M35 30h110l-18 95-37 26-37-26z" fill="#173b2d" stroke="#ddbb72" stroke-width="3"/><path d="M42 54h96l-11 61-37 23-37-23z" fill="#78a56b"/><path d="M60 70h58l-9 42-20 13-20-13z" fill="#e6ad42"/><path d="M90 151v39M55 190h70" stroke="#d7bf8c" stroke-width="3"/><circle cx="119" cy="45" r="14" fill="none" stroke="#e5a93c" stroke-width="3"/></svg><div><small>THE HOUSE SUGGESTS</small><h3 id="drinkName">Green Room</h3><p id="recipe">Gin, cucumber, lime, herb cordial</p><p id="moodText">Fresh, dry, and gently botanical.</p></div></div></div></section><section class="extra"><h2>A bar guided by the garden</h2><p class="intro">We steep, infuse, and press ingredients in-house. Every drink balances a familiar spirit with a botanical note from the season.</p><div class="menu-lines"><p><b>Green Room</b><span>Gin, cucumber, lime, shiso</span></p><p><b>Golden Hour</b><span>Rye, apricot, gentian, orange</span></p><p><b>The Orchard</b><span>Apple eau-de-vie, fennel, lemon</span></p></div></section><section class="field-notes"><article><h2>Built around a flavor axis</h2><p>The flavor map gives each house drink a place between bright citrus, spirit-forward structure, dry edges, and a softer sweetness. Select one of the plotted points to inspect its ingredients. The location is a starting conversation rather than a score: botanicals, dilution, and garnish can shift how a drink lands.</p></article><article><h2>Infusions made in the room</h2><p>Fresh herbs are steeped in small batches, fruit is pressed close to service, and the menu changes as ingredients move through the season. The off-menu suggestion draws from a short house list and uses the selected mood to frame a simple recommendation for the bartender.</p><p class="field-followup">The plotted recipes use a small set of house ingredients so guests can compare character without needing a long menu. Bright drinks lean on citrus and garden herbs; spirit-led pours give the base a little more room. Sweetness can come from fruit, cordial, or a slow infusion rather than only added sugar. If you have an ingredient preference, the map offers a shared vocabulary for asking the bartender to adjust the balance.</p></article></section><footer class="craft"><a class="back" href="../index.html">← Playground</a><details><summary>Craft notes</summary><p>Craft cocktail lounge featuring an interactive 2D flavor quadrant finder and glass pour-ratio visualizer. Web techniques: 2D interactive flavor quadrant plotter (Spirit-Forward vs. Bright, Dry vs. Sweet); Visual layered SVG cocktail glass showing exact pour ratios; Secret off-menu drink generator based on mood.</p></details></footer></main><script>const drinks={'Green Room':'Gin, cucumber, lime, herb cordial','Golden Hour':'Rye, apricot, gentian, orange','The Orchard':'Apple eau-de-vie, fennel, lemon','Night Bloom':'Aged rum, blackberry, cacao'};document.querySelectorAll('.dot').forEach(b=>b.onclick=()=>show(b.dataset.drink));function show(name){document.querySelector('#drinkName').textContent=name;document.querySelector('#recipe').textContent=drinks[name];document.querySelector('#moodText').textContent='A balanced house pour, mixed to order.'}document.querySelector('#secret').onclick=()=>{let n=['Green Room','Golden Hour','The Orchard','Night Bloom'][Math.floor(Math.random()*4)];show(n);document.querySelector('#moodText').textContent='For '+document.querySelector('#mood').value.toLowerCase()+': a quiet off-menu match.'};document.querySelector('#plot').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show('Night Bloom')}};</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0A1914">
+  <title>Apothecary 14 | Botanical Cocktail Bar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0A1914;
+      --surface: #132B23;
+      --ink: #F5F0E6;
+      --muted: #9FB5AC;
+      --gold: #E5A93C;
+      --line: rgba(245, 240, 230, .16);
+      --display: "Playfair Display", Georgia, serif;
+      --body: "DM Sans", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { overflow-x: clip; max-width: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); }
+    button, input, select { font: inherit; }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid var(--gold); outline-offset: 3px;
+    }
+    .num, output, .price { font-variant-numeric: tabular-nums; }
+    .shell { min-height: 100vh; overflow: clip; }
+    .mast {
+      position: absolute; z-index: 20; top: 0; left: 0; width: 100%;
+      min-height: 78px; padding: 18px 5.5vw;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand-mark {
+      width: 38px; height: 38px; border: 1px solid var(--gold); border-radius: 50%;
+      display: grid; place-items: center; color: var(--gold); font-family: var(--display);
+    }
+    .brand-name { font: 600 21px/1 var(--display); }
+    .mast-actions { display: flex; align-items: center; gap: 16px; }
+    .mast-actions a { text-decoration: none; font-size: 14px; }
+    .bag-button {
+      min-height: 44px; padding: 0 16px; border: 1px solid var(--gold);
+      background: transparent; color: var(--ink); cursor: pointer;
+    }
+    .hero {
+      position: relative; min-height: 790px; padding: 130px 5.5vw 60px;
+      display: grid; grid-template-columns: .84fr 1.16fr; align-items: center; gap: 3vw;
+      background:
+        radial-gradient(circle at 79% 46%, rgba(229,169,60,.12), transparent 18%),
+        linear-gradient(135deg, #07110d 0%, var(--bg) 62%, #10261d 100%);
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
+      background: repeating-linear-gradient(90deg, transparent 0 9.99%, rgba(255,255,255,.025) 10%);
+      pointer-events: none;
+    }
+    .hero-copy { position: relative; z-index: 2; min-width: 0; }
+    .eyebrow { color: var(--gold); font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: none; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 750px; margin: 18px 0 22px;
+      font: 600 clamp(62px, 8vw, 118px)/.84 var(--display); letter-spacing: -.055em;
+    }
+    .hero-lede { max-width: 520px; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.65; color: #CBD6D0; }
+    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .primary, .secondary {
+      min-height: 52px; padding: 0 20px; border: 1px solid var(--gold);
+      display: inline-grid; place-items: center; text-decoration: none; cursor: pointer;
+    }
+    .primary { background: var(--gold); color: #101812; font-weight: 800; }
+    .secondary { background: transparent; color: var(--ink); }
+    .glass-stage {
+      position: relative; z-index: 2; height: 580px; min-width: 0;
+      perspective: 1200px; display: grid; place-items: center;
+    }
+    .glass-rig {
+      position: relative; width: min(520px, 42vw); height: 510px;
+      transform-style: preserve-3d; transform: rotateX(4deg) rotateY(-8deg);
+      transition: transform .8s cubic-bezier(.22,1,.36,1);
+    }
+    .halo {
+      position: absolute; width: 420px; height: 420px; left: 50%; top: 48%;
+      transform: translate(-50%, -50%) translateZ(-80px);
+      border: 1px solid rgba(229,169,60,.38); border-radius: 50%;
+      box-shadow: 0 0 90px rgba(229,169,60,.12), inset 0 0 70px rgba(229,169,60,.05);
+    }
+    .bowl {
+      position: absolute; left: 50%; bottom: 45px; width: 330px; height: 390px;
+      transform: translateX(-50%) translateZ(55px);
+      clip-path: polygon(12% 0, 88% 0, 73% 73%, 65% 84%, 35% 84%, 27% 73%);
+      background:
+        linear-gradient(180deg, rgba(183,220,175,.34) 0 27%, rgba(181,199,91,.52) 27% 54%, rgba(231,177,67,.78) 54% 100%);
+      border: 2px solid rgba(245,240,230,.72);
+      box-shadow: inset 18px 0 24px rgba(255,255,255,.09), 0 38px 80px rgba(0,0,0,.45);
+    }
+    .bowl::before {
+      content: ""; position: absolute; left: 12%; top: 4%; width: 76%; height: 18%;
+      border: 2px solid rgba(245,240,230,.62); border-radius: 50%;
+      background: rgba(255,255,255,.08);
+    }
+    .stem {
+      position: absolute; left: calc(50% - 8px); bottom: 0; width: 16px; height: 120px;
+      transform: translateZ(35px); background: linear-gradient(90deg,#9baea4,#eef4ed,#6b8177);
+      clip-path: polygon(38% 0,62% 0,76% 86%,100% 100%,0 100%,24% 86%);
+    }
+    .garnish {
+      position: absolute; z-index: 4; right: 28px; top: 46px; width: 120px; height: 120px;
+      transform: translateZ(100px) rotate(-18deg); border: 12px solid #6C9662;
+      border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(245,240,230,.6);
+    }
+    .garnish::after {
+      content: ""; position: absolute; width: 32px; height: 32px; left: 32px; top: 32px;
+      border: 2px solid rgba(245,240,230,.7); border-radius: 50%;
+    }
+    .pour-data {
+      position: absolute; z-index: 5; left: 8px; top: 210px; width: 150px;
+      padding: 14px; border-left: 1px solid var(--gold); background: rgba(10,25,20,.84);
+      backdrop-filter: blur(8px); font-size: 13px;
+    }
+    .pour-data strong { display: block; margin-top: 4px; color: var(--gold); font-size: 22px; }
+    .details-rail {
+      position: relative; z-index: 3; display: grid; grid-template-columns: repeat(3, minmax(0,1fr));
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    }
+    .detail { min-width: 0; min-height: 155px; padding: 28px 5.5vw; border-right: 1px solid var(--line); }
+    .detail:last-child { border-right: 0; }
+    .detail strong { display: block; font: 600 26px/1.2 var(--display); }
+    .detail span { display: block; margin-top: 8px; color: var(--muted); line-height: 1.5; font-size: 14px; }
+    .reveal {
+      clip-path: inset(10% 0 10% 0);
+      transition: clip-path 1.1s cubic-bezier(.22,1,.36,1);
+    }
+    .reveal.is-visible { clip-path: inset(0 0 0 0); }
+    .finder { padding: 110px 5.5vw; background: #10251D; }
+    .section-head {
+      display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 44px;
+    }
+    .section-head h2 { max-width: 720px; margin: 10px 0 0; font: 600 clamp(44px,6vw,82px)/.92 var(--display); letter-spacing: -.045em; }
+    .section-head p { max-width: 350px; color: var(--muted); line-height: 1.65; }
+    .finder-grid { display: grid; grid-template-columns: 1.12fr .88fr; gap: 3.5vw; min-width: 0; }
+    .finder-grid > * { min-width: 0; }
+    .plot {
+      position: relative; height: 470px; cursor: crosshair; touch-action: none;
+      border-left: 1px solid rgba(245,240,230,.42); border-bottom: 1px solid rgba(245,240,230,.42);
+      background:
+        linear-gradient(90deg, transparent 49.85%, rgba(245,240,230,.14) 50%, transparent 50.15%),
+        linear-gradient(transparent 49.85%, rgba(245,240,230,.14) 50%, transparent 50.15%);
+    }
+    .axis { position: absolute; color: var(--muted); font-size: 13px; }
+    .axis-x { left: 0; bottom: -30px; }
+    .axis-x2 { right: 0; bottom: -30px; text-align: right; }
+    .axis-y { left: -4px; top: -32px; }
+    .axis-y2 { left: -4px; bottom: 8px; writing-mode: vertical-rl; transform: rotate(180deg); }
+    .plot-dot {
+      position: absolute; width: 20px; height: 20px; border: 2px solid var(--ink);
+      border-radius: 50%; background: var(--gold); cursor: grab;
+      box-shadow: 0 10px 30px rgba(229,169,60,.35);
+      transition: left .45s cubic-bezier(.22,1,.36,1), top .45s cubic-bezier(.22,1,.36,1),
+        transform .45s cubic-bezier(.22,1,.36,1);
+    }
+    .plot-dot:active { cursor: grabbing; transform: scale(.82); }
+    .plot-dot[data-x="1"][data-y="1"] { left: 69%; top: 24%; }
+    .plot-dot[data-x="2"][data-y="1"] { left: 23%; top: 31%; }
+    .plot-dot[data-x="3"][data-y="2"] { left: 51%; top: 67%; }
+    .plot-dot[data-x="4"][data-y="2"] { left: 78%; top: 76%; }
+    .plot-card {
+      min-height: 470px; padding: 34px; background: var(--bg); border: 1px solid var(--line);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .plot-card small { color: var(--gold); }
+    .plot-card h3 { margin: 16px 0 12px; font: 600 48px/.98 var(--display); }
+    .plot-card p { color: #CAD5CF; line-height: 1.65; }
+    .ratio-bar { display: grid; grid-template-columns: repeat(3,1fr); height: 26px; margin: 24px 0 10px; }
+    .ratio-bar span { display: grid; place-items: center; color: #101812; font-size: 12px; font-weight: 700; }
+    .ratio-bar span:nth-child(1) { background: #C2CE9A; }
+    .ratio-bar span:nth-child(2) { background: #E2C675; }
+    .ratio-bar span:nth-child(3) { background: #E5A93C; }
+    .ratio-labels { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; }
+    .off-menu-row { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-top: 22px; }
+    .off-menu-row label { display: grid; gap: 7px; font-size: 13px; }
+    .off-menu-row select { min-height: 44px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); padding: 8px 12px; }
+    .off-menu-row button { min-height: 44px; border: 1px solid var(--gold); background: transparent; color: var(--ink); padding: 0 14px; cursor: pointer; }
+    .configurator { padding: 110px 5.5vw; background: #091711; }
+    .config-grid { display: grid; grid-template-columns: .82fr 1.18fr; gap: 5vw; }
+    .config-grid > * { min-width: 0; }
+    .config-title h2 { margin: 10px 0 18px; font: 600 clamp(44px,5.5vw,76px)/.94 var(--display); letter-spacing: -.04em; }
+    .config-title p { color: var(--muted); line-height: 1.7; max-width: 470px; }
+    .config-panel { border: 1px solid var(--line); background: var(--surface); padding: 30px; }
+    .choice-row { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+    .choice {
+      min-height: 74px; border: 1px solid var(--line); background: transparent; color: var(--ink);
+      cursor: pointer; padding: 10px;
+    }
+    .choice.selected { border-color: var(--gold); background: rgba(229,169,60,.1); }
+    .choice strong { display: block; margin-bottom: 5px; }
+    .tactile {
+      position: relative; height: 154px; margin: 24px 0; border: 1px solid var(--line);
+      background: linear-gradient(90deg, rgba(229,169,60,.08), transparent);
+      touch-action: none; cursor: ew-resize;
+    }
+    .tactile::before { content: ""; position: absolute; left: 12%; right: 12%; top: 50%; height: 1px; background: var(--line); }
+    .handle {
+      position: absolute; left: 50%; top: 50%; width: 84px; height: 84px;
+      transform: translate(-50%,-50%); border: 1px solid var(--gold); border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #F9DF9B, var(--gold) 50%, #8C6119);
+      box-shadow: 0 16px 38px rgba(229,169,60,.22);
+      transition: left .5s cubic-bezier(.22,1,.36,1);
+    }
+    .handle.spring { transition-duration: .18s; }
+    .config-bottom { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .config-bottom .price { font: 600 38px var(--display); }
+    .menu { padding: 110px 5.5vw; background: var(--surface); }
+    .menu-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border-top: 1px solid var(--line); }
+    .menu-item { min-width: 0; min-height: 270px; padding: 30px 24px 24px; border-right: 1px solid var(--line); display: flex; flex-direction: column; }
+    .menu-item:last-child { border-right: 0; }
+    .menu-item h3 { margin: 12px 0 8px; font: 600 34px/1.05 var(--display); }
+    .menu-item p { color: var(--muted); line-height: 1.6; }
+    .menu-item .menu-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; }
+    .menu-item button { min-height: 44px; border: 1px solid var(--gold); background: transparent; color: var(--ink); padding: 0 14px; cursor: pointer; }
+    .reviews { padding: 110px 5.5vw; background: var(--bg); }
+    .review-grid { display: grid; grid-template-columns: 1.2fr .8fr .8fr; gap: 18px; }
+    .review { min-width: 0; min-height: 280px; border: 1px solid var(--line); padding: 32px; background: rgba(255,255,255,.025); }
+    .review.featured { background: var(--surface); }
+    .stars { color: var(--gold); letter-spacing: 4px; }
+    .review blockquote { margin: 24px 0; font: 600 28px/1.35 var(--display); }
+    .review.featured blockquote { font-size: 38px; }
+    .review cite { color: var(--muted); font-style: normal; }
+    .visit { padding: 110px 5.5vw; background: #10251D; }
+    .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5vw; }
+    .visit-grid > * { min-width: 0; }
+    .visit h2 { margin: 10px 0 24px; font: 600 64px/.92 var(--display); letter-spacing: -.04em; }
+    .hours { border-top: 1px solid var(--line); }
+    .hours div { display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+    .booking { background: var(--ink); color: #101812; padding: 28px; }
+    .booking h3 { font: 600 38px var(--display); }
+    .booking-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .booking-grid label { display: grid; gap: 7px; min-width: 0; font-size: 13px; }
+    .booking input, .booking select { width: 100%; min-height: 48px; padding: 10px; border: 1px solid #A7AEA7; background: #FFFDF7; color: #101812; }
+    .slot-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; grid-column: 1/-1; }
+    .slot-row button { min-height: 44px; border: 1px solid #A7AEA7; background: transparent; cursor: pointer; }
+    .slot-row button.selected { background: var(--gold); border-color: var(--gold); }
+    .booking-total { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; }
+    .booking-confirm { width: 100%; min-height: 52px; margin-top: 16px; border: 0; background: #101812; color: var(--ink); cursor: pointer; }
+    .faq { padding: 110px 5.5vw; }
+    .faq-grid { display: grid; grid-template-columns:.72fr 1.28fr; gap: 5vw; }
+    .faq h2 { margin: 10px 0; font: 600 58px/.95 var(--display); }
+    .faq-list { border-top: 1px solid var(--line); }
+    .faq details { border-bottom: 1px solid var(--line); }
+    .faq summary { cursor: pointer; list-style: none; min-height: 74px; display: flex; align-items: center; justify-content: space-between; font-weight: 700; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; color: var(--gold); font-size: 24px; }
+    .faq details[open] summary::after { content: "-"; }
+    .faq details p { max-width: 680px; color: var(--muted); line-height: 1.7; }
+    .footer { padding: 28px 5.5vw 36px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: start; gap: 20px; color: var(--muted); font-size: 13px; }
+    .footer details { max-width: 580px; }
+    .footer summary { cursor: pointer; color: var(--ink); }
+    .footer details p { line-height: 1.6; }
+    .drawer {
+      position: fixed; z-index: 50; right: 0; top: 0; width: min(420px,100%);
+      height: 100dvh; transform: translateX(100%);
+      transition: transform .5s cubic-bezier(.22,1,.36,1);
+      background: #F5F0E6; color: #101812; padding: 24px; display: flex; flex-direction: column;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #BAC1BA; }
+    .drawer-head h2 { font: 600 36px var(--display); }
+    .drawer-head button { border: 0; background: transparent; font-size: 28px; cursor: pointer; }
+    .bag-items { flex: 1; overflow: auto; }
+    .bag-item { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 18px 0; border-bottom: 1px solid #D5D8D1; }
+    .bag-item small { display: block; color: #627066; margin-top: 5px; }
+    .qty { display: flex; align-items: center; gap: 8px; }
+    .qty button { width: 32px; height: 32px; border: 1px solid #A7AEA7; background: transparent; cursor: pointer; }
+    .bag-total { border-top: 1px solid #BAC1BA; padding-top: 18px; }
+    .bag-total div { display: flex; justify-content: space-between; margin-bottom: 10px; }
+    .checkout { width: 100%; min-height: 52px; border: 0; background: #101812; color: var(--ink); cursor: pointer; }
+    .toast {
+      position: fixed; z-index: 80; left: 50%; bottom: 24px; transform: translate(-50%,30px);
+      opacity: 0; pointer-events: none; background: var(--gold); color: #101812;
+      min-height: 48px; padding: 13px 18px; box-shadow: 0 12px 40px rgba(0,0,0,.32);
+      transition: opacity .28s ease, transform .28s cubic-bezier(.22,1,.36,1);
+    }
+    .toast.show { opacity: 1; transform: translate(-50%,0); }
+    .confirmation {
+      display: none; margin-top: 16px; padding: 14px; border: 1px solid #A7AEA7; background: #FFFDF7;
+      font-size: 14px; line-height: 1.5;
+    }
+    .confirmation.show { display: block; }
+    @media (max-width: 900px) {
+      .mast { position: relative; flex-wrap: wrap; min-height: 96px; }
+      .hero { min-height: auto; grid-template-columns: 1fr; padding-top: 42px; }
+      h1 { font-size: clamp(58px,16vw,92px); }
+      .glass-stage { height: 500px; }
+      .glass-rig { width: min(500px,88vw); }
+      .details-rail, .finder-grid, .config-grid, .review-grid, .visit-grid, .faq-grid { grid-template-columns: 1fr; }
+      .detail { border-right: 0; border-bottom: 1px solid var(--line); min-height: 120px; }
+      .section-head { align-items: start; flex-direction: column; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .menu-item { border-right: 0; border-bottom: 1px solid var(--line); }
+      .footer { flex-direction: column; }
+    }
+    @media (max-width: 520px) {
+      .mast { padding: 14px 18px; }
+      .brand-name { font-size: 18px; }
+      .mast-actions a { display: none; }
+      .hero, .finder, .configurator, .menu, .reviews, .visit, .faq { padding-left: 18px; padding-right: 18px; }
+      .hero { padding-top: 34px; }
+      .hero-actions { display: grid; grid-template-columns: 1fr; }
+      .glass-stage { height: 420px; }
+      .bowl { width: 270px; height: 330px; }
+      .garnish { right: 0; width: 92px; height: 92px; }
+      .pour-data { width: 132px; top: 180px; }
+      .details-rail { grid-template-columns: 1fr; }
+      .detail { padding: 24px 18px; }
+      .finder, .configurator, .menu, .reviews, .visit, .faq { padding-top: 74px; padding-bottom: 74px; }
+      .plot { height: 360px; }
+      .plot-card { min-height: 420px; padding: 24px; }
+      .choice-row { grid-template-columns: 1fr; }
+      .choice { min-height: 62px; }
+      .config-panel { padding: 18px; }
+      .config-bottom { align-items: start; flex-direction: column; }
+      .config-bottom .primary { width: 100%; }
+      .booking-grid { grid-template-columns: 1fr; }
+      .slot-row { grid-template-columns: repeat(3,1fr); }
+      .footer { padding-left: 18px; padding-right: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+      .reveal { clip-path: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="mast">
+      <a class="brand" href="#top" aria-label="Apothecary 14 home">
+        <span class="brand-mark">14</span>
+        <span class="brand-name">Apothecary 14</span>
+      </a>
+      <nav class="mast-actions" aria-label="Main navigation">
+        <a href="../index.html">← Playground</a>
+        <a href="#menu">The menu</a>
+        <button class="bag-button" id="openBag">Bag <span id="bagCount">0</span></button>
+      </nav>
+    </header>
+
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <span class="eyebrow">Botanical cocktail bar in the old quarter</span>
+        <h1>Pour from<br>the garden.</h1>
+        <p class="hero-lede">House spirits, fresh herbs, and seasonal infusions meet at one intimate 14-seat bar. Find your balance, then let us build the pour.</p>
+        <div class="hero-actions">
+          <a class="primary" href="#booking">Book a table</a>
+          <a class="secondary" href="#finder">Find my flavor</a>
+        </div>
+      </div>
+      <div class="glass-stage" id="glassStage" aria-label="Layered botanical cocktail illustration">
+        <div class="glass-rig" id="glassRig">
+          <div class="halo"></div>
+          <div class="garnish"></div>
+          <div class="bowl"></div>
+          <div class="stem"></div>
+          <div class="pour-data">Green Room <strong>45 ml</strong> gin base</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="details-rail" aria-label="Bar highlights">
+      <article class="detail"><strong>14 seats</strong><span>Intimate nightly service with a full view of the bar.</span></article>
+      <article class="detail"><strong>28 infusions</strong><span>Small-batch botanicals prepared and steeped in-house.</span></article>
+      <article class="detail"><strong>Tuesday to Sunday</strong><span>First pour at 5 pm. Last seating at 10:30 pm.</span></article>
+    </section>
+
+    <section class="finder reveal" id="finder">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Your flavor map</span>
+          <h2>What should we pour?</h2>
+        </div>
+        <p>Choose a point in the quadrant, or drag a marker to find a house style. The glass updates in real time.</p>
+      </div>
+      <div class="finder-grid">
+        <div class="plot" id="plot" role="application" aria-label="Interactive cocktail flavor quadrant">
+          <span class="axis axis-x">Bright</span>
+          <span class="axis axis-x2">Spirit-forward</span>
+          <span class="axis axis-y">Dry</span>
+          <span class="axis axis-y2">Sweet</span>
+          <button class="plot-dot" data-x="1" data-y="1" data-name="Green Room" aria-label="Green Room, bright and dry"></button>
+          <button class="plot-dot" data-x="2" data-y="1" data-name="Golden Hour" aria-label="Golden Hour, bright and sweet"></button>
+          <button class="plot-dot" data-x="3" data-y="2" data-name="The Orchard" aria-label="The Orchard, spirit-forward and dry"></button>
+          <button class="plot-dot" data-x="4" data-y="2" data-name="Night Bloom" aria-label="Night Bloom, spirit-forward and sweet"></button>
+        </div>
+        <article class="plot-card" id="plotCard">
+          <div>
+            <small id="plotMood">Bright / Dry</small>
+            <h3 id="plotName">Green Room</h3>
+            <p id="plotRecipe">London dry gin, cucumber, shiso, acid cordial, and a clean mineral finish.</p>
+          </div>
+          <div>
+            <div class="ratio-bar" id="ratioBar">
+              <span id="baseRatio">45</span><span id="mixerRatio">20</span><span id="cordialRatio">10</span>
+            </div>
+            <div class="ratio-labels"><span>Spirit ml</span><span>Brightener ml</span><span>House syrup ml</span></div>
+            <div class="off-menu-row">
+              <label>Mood<select id="moodSelect"><option>Curious</option><option>Restless</option><option>Celebrating</option><option>Taking it slow</option></select></label>
+              <button id="secretPour" type="button">Generate off-menu pour</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="configurator reveal" id="config">
+      <div class="config-grid">
+        <div class="config-title">
+          <span class="eyebrow">Build for the table</span>
+          <h2>Make it yours.</h2>
+          <p>Choose a strength and drag the balance gauge. Your preview and price update instantly.</p>
+          <div class="choice-row" id="strengths">
+            <button class="choice" data-strength="Light" data-price="0"><strong>Light</strong><span>single spirit</span></button>
+            <button class="choice selected" data-strength="Classic" data-price="4"><strong>Classic</strong><span>house balance</span></button>
+            <button class="choice" data-strength="Highball" data-price="8"><strong>Highball</strong><span>extended serve</span></button>
+          </div>
+        </div>
+        <div class="config-panel">
+          <div class="tactile" id="tactile" aria-label="Drag to set the botanical balance">
+            <div class="handle" id="handle" aria-hidden="true"></div>
+          </div>
+          <div class="config-bottom">
+            <div>
+              <small>Current balance</small>
+              <strong id="balanceName" class="num">Garden crisp</strong>
+            </div>
+            <div class="price num" id="configPrice">$18</div>
+            <button class="primary" id="addConfig">Add to bag</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu reveal" id="menu">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Tonight's edit</span>
+          <h2>Three garden paths.</h2>
+        </div>
+        <p>Seasonal cocktails, served to the bar's current rhythm.</p>
+      </div>
+      <div class="menu-grid">
+        <article class="menu-item">
+          <small>01 / Floral</small>
+          <h3>Green Room</h3>
+          <p>Cucumber, shiso, London dry gin, saline, lemon, and a white-pepper finish.</p>
+          <div class="menu-foot"><span class="price">$18</span><button data-item="Green Room" data-price="18">Add</button></div>
+        </article>
+        <article class="menu-item">
+          <small>02 / Stone fruit</small>
+          <h3>Golden Hour</h3>
+          <p>Rye, apricot eau-de-vie, gentian, burnt orange, and demerara.</p>
+          <div class="menu-foot"><span class="price">$21</span><button data-item="Golden Hour" data-price="21">Add</button></div>
+        </article>
+        <article class="menu-item">
+          <small>03 / Orchard</small>
+          <h3>The Orchard</h3>
+          <p>Apple eau-de-vie, fennel, lemon, pear cordial, and meadow honey.</p>
+          <div class="menu-foot"><span class="price">$20</span><button data-item="The Orchard" data-price="20">Add</button></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="reviews reveal">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">From the room</span>
+          <h2>Worth staying for.</h2>
+        </div>
+      </div>
+      <div class="review-grid">
+        <article class="review featured">
+          <div class="stars" aria-label="Five stars">★★★★★</div>
+          <blockquote>“The most thoughtful cocktail experience in the old quarter. Precise, warm, and never precious.”</blockquote>
+          <cite>Marin C. / local guide</cite>
+        </article>
+        <article class="review">
+          <div class="stars" aria-label="Five stars">★★★★★</div>
+          <blockquote>“The Green Room is bright, layered, and perfectly balanced.”</blockquote>
+          <cite>Noah P. / first-time guest</cite>
+        </article>
+        <article class="review">
+          <div class="stars" aria-label="Five stars">★★★★★</div>
+          <blockquote>“Small room, serious drinks, genuinely generous service.”</blockquote>
+          <cite>Alice R. / regular</cite>
+        </article>
+      </div>
+    </section>
+
+    <section class="visit reveal" id="booking">
+      <div class="visit-grid">
+        <div>
+          <span class="eyebrow">Find the bar</span>
+          <h2>14 Mercer Lane.</h2>
+          <p>Tuesday to Thursday 5 pm to midnight. Friday and Saturday 5 pm to 1 am. Sunday 5 pm to 11 pm.</p>
+          <div class="hours">
+            <div><span>Bar seat</span><strong>$18-24</strong></div>
+            <div><span>Garden booth</span><strong>table fee $15</strong></div>
+            <div><span>Private room</span><strong>from $180</strong></div>
+          </div>
+        </div>
+        <form class="booking" id="bookingForm">
+          <h3>Reserve a table</h3>
+          <div class="booking-grid">
+            <label>Date<input id="bookDate" type="date" required></label>
+            <label>Party size<select id="partySize"><option>2 guests</option><option>3 guests</option><option>4 guests</option><option>5 guests</option></select></label>
+            <div class="slot-row" aria-label="Choose a time">
+              <button type="button" data-slot="7:00 pm">7:00 pm</button>
+              <button type="button" data-slot="8:30 pm" class="selected">8:30 pm</button>
+              <button type="button" data-slot="9:45 pm">9:45 pm</button>
+            </div>
+          </div>
+          <div class="booking-total"><span>Table deposit</span><strong class="num" id="deposit">$15</strong></div>
+          <button class="booking-confirm" type="submit">Hold this table</button>
+          <div class="confirmation" id="confirmation" role="status"></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="faq reveal">
+      <div class="faq-grid">
+        <div>
+          <span class="eyebrow">Before you visit</span>
+          <h2>Useful notes.</h2>
+        </div>
+        <div class="faq-list">
+          <details><summary>Can you accommodate dietary preferences?</summary><p>Yes. Tell us at booking or at the bar. The team will advise on allergens and adjust a serve where the recipe allows.</p></details>
+          <details><summary>Is a booking required?</summary><p>Reservations are recommended, especially Thursday through Saturday. A few bar seats are held for walk-ins each night.</p></details>
+          <details><summary>What is the cancellation policy?</summary><p>Change or cancel a deposit booking up to four hours before the first pour. Deposits are returned to the original payment method.</p></details>
+          <details><summary>Can I buy a bottle or a gift voucher?</summary><p>Bottle allocations change by release. Gift vouchers are available for 14 Mercer Lane and may be used at the bar.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <a href="../index.html">← Playground</a>
+      <span>Apothecary 14 / 14 Mercer Lane</span>
+      <details><summary>Craft notes</summary><p>Commercial botanical cocktail bar with a live 2D flavor quadrant, exact layered pour ratios, off-menu mood generator, tactile drag configurator, working bag, reservation flow, testimonials, hours, policies, and FAQ.</p></details>
+    </footer>
+  </main>
+
+  <aside class="drawer" id="drawer" aria-label="Shopping bag">
+    <div class="drawer-head"><h2>Your bag</h2><button id="closeBag" aria-label="Close bag">×</button></div>
+    <div class="bag-items" id="bagItems"><p>No pours yet.</p></div>
+    <div class="bag-total">
+      <div><span>Subtotal</span><strong id="subtotal">$0</strong></div>
+      <div><span>Shipping threshold</span><strong id="threshold">$50 gift delivery</strong></div>
+      <button class="checkout" id="checkout">Review order</button>
+    </div>
+  </aside>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reveals = document.querySelectorAll('.reveal');
+    if (!reducedMotion && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: .12 });
+      reveals.forEach(el => observer.observe(el));
+    } else {
+      reveals.forEach(el => el.classList.add('is-visible'));
+    }
+
+    const glassStage = document.querySelector('#glassStage');
+    const glassRig = document.querySelector('#glassRig');
+    if (!reducedMotion) {
+      glassStage.addEventListener('pointermove', event => {
+        const rect = glassStage.getBoundingClientRect();
+        const px = (event.clientX - rect.left) / rect.width - .5;
+        const py = (event.clientY - rect.top) / rect.height - .5;
+        glassRig.style.transform = `rotateX(${-py * 10 + 4}deg) rotateY(${px * 16 - 8}deg)`;
+      });
+      glassStage.addEventListener('pointerleave', () => {
+        glassRig.style.transform = 'rotateX(4deg) rotateY(-8deg)';
+      });
+    }
+
+    const drinks = {
+      'Green Room': ['Bright / Dry','London dry gin, cucumber, shiso, acid cordial, and a clean mineral finish.',['45','20','10']],
+      'Golden Hour': ['Bright / Sweet','Rye, apricot, gentian, burnt orange, and a soft demerara finish.',['35','25','16']],
+      'The Orchard': ['Spirit-forward / Dry','Apple eau-de-vie, fennel, lemon, pear, and a measured mineral edge.',['50','15','8']],
+      'Night Bloom': ['Spirit-forward / Sweet','Aged rum, blackberry, cacao, aromatic bitters, and dark demerara.',['42','18','18']]
+    };
+    function selectDrink(name) {
+      const data = drinks[name];
+      document.querySelector('#plotMood').textContent = data[0];
+      document.querySelector('#plotName').textContent = name;
+      document.querySelector('#plotRecipe').textContent = data[1];
+      data[2].forEach((value, index) => {
+        document.querySelectorAll('#ratioBar span')[index].textContent = value;
+      });
+    }
+    document.querySelectorAll('.plot-dot').forEach(dot => {
+      dot.addEventListener('click', () => selectDrink(dot.dataset.name));
+      dot.addEventListener('pointerdown', event => {
+        if (event.pointerType === 'mouse') dot.setPointerCapture(event.pointerId);
+      });
+    });
+    const plot = document.querySelector('#plot');
+    document.querySelector('#secretPour').addEventListener('click', () => {
+      const names = Object.keys(drinks);
+      const name = names[Math.floor(Math.random() * names.length)];
+      const mood = document.querySelector('#moodSelect').value;
+      selectDrink(name);
+      document.querySelector('#plotRecipe').textContent += ' Off-menu match for ' + mood.toLowerCase() + '.';
+      showToast(name + ' is your secret pour');
+    });
+    plot.addEventListener('pointerdown', event => {
+      if (event.target.classList.contains('plot-dot')) return;
+      const rect = plot.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width;
+      const y = (event.clientY - rect.top) / rect.height;
+      const index = x < .5 ? (y < .5 ? 1 : 3) : (y < .5 ? 0 : 2);
+      selectDrink(Object.keys(drinks)[index]);
+    });
+
+    let strength = 'Classic';
+    let strengthExtra = 4;
+    let balance = 50;
+    document.querySelectorAll('.choice').forEach(choice => {
+      choice.addEventListener('click', () => {
+        document.querySelectorAll('.choice').forEach(item => item.classList.remove('selected'));
+        choice.classList.add('selected');
+        strength = choice.dataset.strength;
+        strengthExtra = Number(choice.dataset.price);
+        updateConfigPrice();
+      });
+    });
+    const tactile = document.querySelector('#tactile');
+    const handle = document.querySelector('#handle');
+    let dragging = false;
+    function setBalance(clientX) {
+      const rect = tactile.getBoundingClientRect();
+      balance = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+      handle.classList.add('spring');
+      handle.style.left = balance + '%';
+      const name = balance < 28 ? 'Botanical bright' : balance < 72 ? 'Garden crisp' : 'Spirit rich';
+      document.querySelector('#balanceName').textContent = name;
+      updateConfigPrice();
+    }
+    tactile.addEventListener('pointerdown', event => {
+      dragging = true;
+      tactile.setPointerCapture(event.pointerId);
+      setBalance(event.clientX);
+    });
+    tactile.addEventListener('pointermove', event => {
+      if (dragging) setBalance(event.clientX);
+    });
+    tactile.addEventListener('pointerup', () => { dragging = false; handle.classList.remove('spring'); });
+    function updateConfigPrice() {
+      const price = 14 + strengthExtra + (balance > 70 ? 2 : 0);
+      document.querySelector('#configPrice').textContent = '$' + price;
+    }
+
+    const bag = [];
+    const drawer = document.querySelector('#drawer');
+    const toast = document.querySelector('#toast');
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      window.clearTimeout(showToast.timer);
+      showToast.timer = window.setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+    function addBag(name, price, variant = 'House serve') {
+      const found = bag.find(item => item.name === name && item.variant === variant);
+      if (found) found.qty += 1;
+      else bag.push({ name, price, variant, qty: 1 });
+      renderBag();
+      showToast(name + ' added to the bag');
+    }
+    function renderBag() {
+      const items = document.querySelector('#bagItems');
+      const count = bag.reduce((sum, item) => sum + item.qty, 0);
+      document.querySelector('#bagCount').textContent = count;
+      if (!bag.length) {
+        items.innerHTML = '<p>No pours yet.</p>';
+      } else {
+        items.innerHTML = bag.map((item, index) => `
+          <div class="bag-item">
+            <div><strong>${item.name}</strong><small>${item.variant}</small></div>
+            <div class="qty"><button data-index="${index}" data-delta="-1" aria-label="Decrease quantity">−</button><span>${item.qty}</span><button data-index="${index}" data-delta="1" aria-label="Increase quantity">+</button></div>
+          </div>`).join('');
+      }
+      const subtotal = bag.reduce((sum, item) => sum + item.price * item.qty, 0);
+      document.querySelector('#subtotal').textContent = '$' + subtotal;
+      document.querySelector('#threshold').textContent = subtotal >= 50 ? 'Gift delivery unlocked' : '$' + (50-subtotal) + ' to gift delivery';
+    }
+    document.querySelectorAll('.menu-item button').forEach(button => {
+      button.addEventListener('click', () => addBag(button.dataset.item, Number(button.dataset.price)));
+    });
+    document.querySelector('#addConfig').addEventListener('click', () => {
+      const price = 14 + strengthExtra + (balance > 70 ? 2 : 0);
+      addBag('Custom pour', price, strength + ' / ' + document.querySelector('#balanceName').textContent);
+    });
+    document.querySelector('#openBag').addEventListener('click', () => drawer.classList.add('open'));
+    document.querySelector('#closeBag').addEventListener('click', () => drawer.classList.remove('open'));
+    document.querySelector('#bagItems').addEventListener('click', event => {
+      const button = event.target.closest('button[data-index]');
+      if (!button) return;
+      const item = bag[Number(button.dataset.index)];
+      item.qty += Number(button.dataset.delta);
+      if (item.qty <= 0) bag.splice(Number(button.dataset.index), 1);
+      renderBag();
+    });
+    document.querySelector('#checkout').addEventListener('click', () => {
+      showToast(bag.length ? 'Order held for pickup at the bar' : 'Add a pour before checkout');
+    });
+
+    let slot = '8:30 pm';
+    document.querySelectorAll('.slot-row button').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('.slot-row button').forEach(item => item.classList.remove('selected'));
+        button.classList.add('selected');
+        slot = button.dataset.slot;
+      });
+    });
+    const dateInput = document.querySelector('#bookDate');
+    const today = new Date();
+    const isoToday = today.toISOString().split('T')[0];
+    dateInput.min = isoToday;
+    dateInput.value = isoToday;
+    document.querySelector('#partySize').addEventListener('change', event => {
+      const party = Number(event.target.value.split(' ')[0]);
+      document.querySelector('#deposit').textContent = '$' + (party > 4 ? 25 : 15);
+    });
+    document.querySelector('#bookingForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const date = dateInput.value;
+      const party = document.querySelector('#partySize').value;
+      const confirmation = document.querySelector('#confirmation');
+      confirmation.textContent = 'Table held for ' + party + ' on ' + date + ' at ' + slot + '. A confirmation card has been created locally.';
+      confirmation.classList.add('show');
+      showToast('Reservation held');
+    });
+  </script>
+</body>
+</html>
