@@ -1,5 +1,1900 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Klangwerk | Sound shaped in stone</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><style>
-:root{--bg:#f2f2f0;--surface:#e4e4e0;--ink:#141413;--muted:#595954;--copper:#b85d19;--display:Syne,Arial,sans-serif;--body:Inter,Arial,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 var(--body)}header{height:65px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between}.logo{font:600 21px var(--display);letter-spacing:-.055em}.nav{display:flex;gap:25px}.nav a{color:inherit;text-decoration:none}.nav a:last-child{color:var(--muted)}main{max-width:1260px;margin:auto;padding:0 5vw 55px}.hero{position:relative;min-height:530px;display:grid;place-items:center;text-align:center;overflow:hidden;background:radial-gradient(circle at center,#fff 0,#e9e9e5 34%,transparent 68%)}.ripple{position:absolute;width:min(88vw,760px);height:min(88vw,760px);border:1px solid #b85d1920;border-radius:50%;box-shadow:0 0 0 35px #b85d1909,0 0 0 70px #b85d1907,0 0 0 105px #b85d1905;animation:pulse 6s ease-in-out infinite}@keyframes pulse{50%{transform:scale(.94);opacity:.55}}.speaker{position:absolute;width:190px;height:300px;top:105px;left:calc(50% - 95px);background:linear-gradient(120deg,#fafaf7,#c6c6c0 55%,#e9e9e3);border:1px solid #77766f;border-radius:7px;box-shadow:18px 25px 50px #201b1722;z-index:1}.speaker:before{content:'';position:absolute;inset:17px 15px;border:1px solid #1a191833;border-radius:4px}.woofer{position:absolute;width:106px;height:106px;border-radius:50%;left:41px;top:118px;background:radial-gradient(circle,#292b2a 0 12%,#777b76 13% 16%,#212323 18% 28%,#aaa9a0 30% 34%,#4a4d4a 36% 57%,#c7c8c2 59% 62%,#303331 64%);box-shadow:0 3px 7px #0005}.tweeter{position:absolute;width:29px;height:29px;border-radius:50%;left:79px;top:56px;background:radial-gradient(circle,#202321 0 35%,#9d9e97 37% 49%,#393a37 52%)}.heroCopy{z-index:2;align-self:end;padding:0 0 35px}.hero h1{font:600 clamp(35px,6vw,71px)/.94 var(--display);letter-spacing:-.07em;margin:0}.hero p{max-width:450px;margin:12px auto;color:var(--muted)}.hero button,.btn{background:var(--ink);color:white;border:0;padding:12px 17px;cursor:pointer}.section{border-top:1px solid #14141326;padding:65px 0}.head{display:flex;justify-content:space-between;align-items:end;margin-bottom:24px}.head h2{font:600 clamp(30px,4vw,47px)/.95 var(--display);letter-spacing:-.06em;margin:0}.head p{max-width:390px;color:var(--muted);margin:0}.lab{display:grid;grid-template-columns:1.15fr .85fr;gap:35px}.eq{background:var(--surface);padding:23px}.eqTop{display:flex;justify-content:space-between;align-items:center}.eqTop h3{font:500 18px var(--display);margin:0}.eq canvas{width:100%;height:185px;display:block;margin:13px 0}.sliders{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.sliders label{font-size:12px;color:var(--muted)}.sliders input{display:block;width:100%;accent-color:var(--copper);margin-top:10px}.sliders output{font:500 13px var(--display);color:var(--ink)}.tone{display:flex;justify-content:space-between;margin-top:16px;align-items:center}.tone button{background:var(--copper);color:white;border:0;padding:10px 14px}.tone span{color:var(--muted);font-size:12px}.room{background:#deded9;padding:22px;position:relative;overflow:hidden}.room svg{width:100%;height:auto;display:block}.room h3{font:500 18px var(--display);margin:0}.room p{color:var(--muted);font-size:12px}.room-controls{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:15px}.room-controls label{font-size:12px;color:var(--muted)}.room-controls input{display:block;width:100%;accent-color:var(--copper)}.room-read{margin-top:12px;font-variant-numeric:tabular-nums;color:var(--ink)}.finish{display:flex;gap:9px;margin-top:12px}.finish button{flex:1;background:transparent;border:1px solid #14141366;padding:10px 5px}.finish button[aria-pressed=true]{background:var(--ink);color:white}.product{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}.product blockquote{margin:0;border-left:2px solid var(--copper);padding:8px 0 8px 22px;font:400 clamp(25px,3vw,38px)/1.16 var(--display);letter-spacing:-.04em}.product p{color:var(--muted)}.footer{display:flex;justify-content:space-between;align-items:start;color:var(--muted);font-size:12px;border-top:1px solid #14141326;padding:20px 0}.footer a{color:inherit}.craft summary{cursor:pointer}.craft p{max-width:600px}.craft{max-width:700px}@media(max-width:760px){header{padding:0 18px}.nav{gap:12px}.nav a:nth-child(2){display:none}main{padding:0 18px 40px}.hero{min-height:490px}.speaker{transform:scale(.85);transform-origin:top center;top:84px}.heroCopy{padding-bottom:30px}.hero h1{font-size:43px}.head{display:block}.head p{margin-top:12px}.lab,.product{grid-template-columns:1fr;gap:17px}.eq{padding:16px}.sliders{gap:9px}.room{padding:17px}.section{padding:50px 0}.footer{flex-wrap:wrap;gap:15px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-</style></head><body><header><a class="logo" href="#home">KLANGWERK</a><nav class="nav"><a href="#listening">Listen</a><a href="#placement">Placement</a><a href="../index.html">← Playground</a></nav></header><main id="home"><section class="hero"><div class="ripple" aria-hidden="true"></div><div class="speaker" aria-label="Sculptural porcelain bookshelf loudspeaker"><div class="tweeter"></div><div class="woofer"></div></div><div class="heroCopy"><h1>Sound, shaped<br>in stone.</h1><p>Hand-finished ceramic enclosures. A listening experience that begins before the first note.</p><button onclick="document.querySelector('#listening').scrollIntoView({behavior:'smooth'})">Enter the listening room</button></div></section><section class="section" id="listening"><div class="head"><h2>Find the room tone.</h2><p>Shape a quiet test sweep across bass, body, and air. The synth starts only when you press play, and stays local to your browser.</p></div><div class="lab"><div class="eq"><div class="eqTop"><h3>Three-band listening study</h3><span id="freqRead">Balanced</span></div><canvas id="eq" aria-label="Live frequency response graph"></canvas><div class="sliders"><label>Low <output id="lowVal">0 dB</output><input id="low" type="range" min="-12" max="12" value="0"></label><label>Mid <output id="midVal">0 dB</output><input id="mid" type="range" min="-12" max="12" value="0"></label><label>High <output id="highVal">0 dB</output><input id="high" type="range" min="-12" max="12" value="0"></label></div><div class="tone"><button id="sweep">Play frequency sweep</button><span id="audioState">Audio waits for a gesture</span></div></div><div class="room" id="placement"><h3>Place the pair</h3><p>Room proportions and listening distance change the triangle. Drag a control to see a more useful setup.</p><svg viewBox="0 0 520 290" role="img" aria-label="Top-down speaker placement simulator in a listening room"><path d="M60 30h390v220H60z" fill="#efefeb" stroke="#898982" stroke-width="2"/><path d="M60 206h22v44H60m368 0v-44h22" fill="#bdbdb6"/><path id="tri" d="M166 90L344 90 260 212z" fill="#b85d1914" stroke="#b85d19" stroke-width="2"/><path d="M150 68l15 12-15 12zm-15 0l-15 12 15 12zm214 0l15 12-15 12zm15 0l15 12-15 12z" fill="#292a28"/><circle id="seat" cx="260" cy="206" r="13" fill="#b85d19"/><circle cx="165" cy="90" r="23" fill="transparent" id="dragL"/><circle cx="355" cy="90" r="23" fill="transparent" id="dragR"/></svg><div class="room-controls"><label>Room width<input id="width" type="range" min="3" max="9" value="6"> <span id="widthV">6.0 m</span></label><label>Listening distance<input id="distance" type="range" min="2" max="5" value="3"> <span id="distV">3.0 m</span></label></div><div class="room-read" id="roomRead">Suggested toe-in: 12° · stereo angle: 60°</div></div></div></section><section class="section"><div class="head"><h2>One form, three finishes.</h2><p>Each shell is poured, fired, and inspected in our small workshop. Choose the surface that belongs in your room.</p></div><div class="product"><div class="speaker" id="sample" style="position:relative;top:auto;left:auto;transform:none;margin:auto"><div class="tweeter"></div><div class="woofer"></div></div><div><div class="finish"><button aria-pressed="true" data-color="linear-gradient(120deg,#fafaf7,#c6c6c0 55%,#e9e9e3)">Porcelain</button><button aria-pressed="false" data-color="linear-gradient(120deg,#4b4d4a,#252725 55%,#3b3d3a)">Charcoal</button><button aria-pressed="false" data-color="linear-gradient(120deg,#d4b58d,#a77c4d 55%,#dfc9a7)">Birch</button></div><blockquote id="finishQuote">Porcelain keeps the room light and lets the sculpted curves catch the afternoon.</blockquote><p>KW / S2 · two-way passive bookshelf speaker · made to order</p><button class="btn" id="details">Request the listening notes</button></div></div></section><footer class="footer"><a href="../index.html">← Playground</a><span>Hand shaped in the north workshop · Klangwerk</span><details class="craft"><summary>Craft notes</summary><p>A user-triggered oscillator sweep passes through EQ filters controlled by three band sliders. The room diagram recalculates stereo geometry, and finish buttons change the ceramic enclosure and its accompanying material note.</p></details></footer></main><script>
-const can=document.querySelector('#eq'),cx=can.getContext('2d');function graph(){let r=can.getBoundingClientRect(),d=devicePixelRatio||1;can.width=r.width*d;can.height=r.height*d;cx.setTransform(d,0,0,d,0,0);let w=r.width,h=r.height;cx.clearRect(0,0,w,h);for(let y=20;y<h;y+=35){cx.strokeStyle='#14141316';cx.beginPath();cx.moveTo(0,y);cx.lineTo(w,y);cx.stroke()}for(let x=0;x<w;x+=w/8){cx.strokeStyle='#14141312';cx.beginPath();cx.moveTo(x,0);cx.lineTo(x,h);cx.stroke()}let vals=['low','mid','high'].map(x=>+document.querySelector('#'+x).value);cx.beginPath();for(let x=0;x<w;x++){let f=x/w, db=vals[0]*Math.exp(-f*8)+vals[1]*Math.exp(-Math.pow((f-.5)*5,2))+vals[2]*Math.exp(-(1-f)*8),y=h/2-db*5;x?cx.lineTo(x,y):cx.moveTo(x,y)}cx.strokeStyle='#b85d19';cx.lineWidth=3;cx.stroke();['low','mid','high'].forEach((k,i)=>document.querySelector('#'+k+'Val').textContent=vals[i]+' dB');document.querySelector('#freqRead').textContent=vals.every(v=>v===0)?'Balanced':vals.map((v,i)=>['Low','Mid','High'][i]+' '+(v>0?'+':'')+v).join(' · ')}['low','mid','high'].forEach(k=>document.querySelector('#'+k).oninput=graph);graph();addEventListener('resize',graph);let audio=null;document.querySelector('#sweep').onclick=async()=>{try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();await audio.resume();let osc=audio.createOscillator(),gain=audio.createGain(),filter=audio.createBiquadFilter();filter.type='peaking';filter.frequency.value=1000;filter.Q.value=.7;let l=+document.querySelector('#low').value,m=+document.querySelector('#mid').value,h=+document.querySelector('#high').value;filter.gain.value=m;gain.gain.value=.045;osc.type='sine';osc.frequency.setValueAtTime(60,audio.currentTime);osc.frequency.exponentialRampToValueAtTime(12000,audio.currentTime+4);osc.connect(filter).connect(gain).connect(audio.destination);osc.start();osc.stop(audio.currentTime+4);document.querySelector('#audioState').textContent=`Sweep: low ${l}, mid ${m}, high ${h} dB`;osc.onended=()=>document.querySelector('#audioState').textContent='Sweep complete'}catch{document.querySelector('#audioState').textContent='Audio is unavailable in this browser'}};function room(){let w=+document.querySelector('#width').value,d=+document.querySelector('#distance').value;document.querySelector('#widthV').textContent=w.toFixed(1)+' m';document.querySelector('#distV').textContent=d.toFixed(1)+' m';let half=55+w*18,base=210-d*11;document.querySelector('#tri').setAttribute('d',`M${260-half} 90L${260+half} 90 260 ${base}`);document.querySelector('#seat').setAttribute('cy',base);document.querySelector('#roomRead').textContent=`Suggested toe-in: ${Math.round(7+d*2)}° · stereo angle: ${Math.round(60+(w-6)*3)}° · distance ${d.toFixed(1)} m`}document.querySelector('#width').oninput=room;document.querySelector('#distance').oninput=room;room();const quotes=['Porcelain keeps the room light and lets the sculpted curves catch the afternoon.','Charcoal recedes into a darker room and gives the copper driver ring a quiet glow.','Birch brings a warm, tactile grain that softens the geometry.'];document.querySelectorAll('.finish button').forEach((b,i)=>b.onclick=()=>{document.querySelectorAll('.finish button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');document.querySelector('#sample').style.background=b.dataset.color;document.querySelector('#finishQuote').textContent=quotes[i]});document.querySelector('#details').onclick=e=>e.currentTarget.textContent='Listening notes ready · studio@klangwerk.example';
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f2f2f0">
+<title>Klangwerk | Sculptural bookshelf speakers</title>
+<meta name="description" content="Hand-finished high fidelity speakers shaped for real rooms, close listening, and long evenings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root {
+--bg:#F2F2F0;
+--surface:#E4E4E0;
+--ink:#141413;
+--muted:#595954;
+--copper:#B85D19;
+--line:#14141326;
+--display:Syne,Arial,sans-serif;
+--body:Inter,Arial,sans-serif;
+--ease:cubic-bezier(.22,1,.36,1)
+}
+
+* {
+box-sizing:border-box
+}
+html,body {
+overflow-x:clip;
+max-width:100%;
+scroll-behavior:smooth
+}
+body {
+margin:0;
+background:var(--bg);
+color:var(--ink);
+font:15px/1.58 var(--body)
+}
+button,input {
+font:inherit
+}
+button,a {
+touch-action:manipulation
+}
+button {
+cursor:pointer
+}
+a {
+color:inherit
+}
+button:focus-visible,a:focus-visible,input:focus-visible {
+outline:3px solid var(--copper);
+outline-offset:3px
+}
+.num,output,time {
+font-variant-numeric:tabular-nums
+}
+
+.mast {
+position:absolute;
+z-index:10;
+left:0;
+top:0;
+width:100%;
+padding:21px clamp(20px,5.5vw,84px);
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:25px;
+border-bottom:1px solid #14141328
+}
+.brand {
+font:600 22px/1 var(--display);
+letter-spacing:-.055em;
+text-decoration:none
+}
+.nav {
+display:flex;
+align-items:center;
+justify-content:flex-end;
+gap:clamp(15px,2.5vw,36px);
+flex-wrap:wrap
+}
+.nav a {
+text-decoration:none;
+font-size:13px
+}
+.nav a:hover {
+color:var(--copper)
+}
+.nav .return {
+color:var(--copper)
+}
+
+.hero {
+min-height:100svh;
+position:relative;
+display:grid;
+grid-template-rows:1fr auto;
+overflow:hidden;
+padding:82px clamp(20px,5.5vw,84px) 44px;
+background:radial-gradient(ellipse at 50% 45%,#fff 0%,#f5f5f2 32%,var(--bg) 70%)
+}
+.hero-copy {
+position:relative;
+z-index:3;
+align-self:end;
+text-align:center;
+padding:0 0 6px;
+max-width:900px;
+margin:0 auto
+}
+.hero h1 {
+font:600 clamp(48px,8vw,112px)/.83 var(--display);
+letter-spacing:-.075em;
+margin:0 auto 20px;
+max-width:880px
+}
+.hero-copy p {
+max-width:490px;
+margin:0 auto 24px;
+color:var(--muted);
+font-size:clamp(16px,1.6vw,20px)
+}
+.primary {
+display:inline-flex;
+background:var(--ink);
+color:#fff;
+text-decoration:none;
+align-items:center;
+gap:18px;
+padding:14px 18px;
+font-size:13px;
+min-height:49px;
+transition:background-color .2s var(--ease),transform .2s var(--ease)
+}
+.primary:hover {
+background:var(--copper);
+transform:translateY(-2px)
+}
+.primary span {
+font-size:19px
+}
+.hero-spec {
+display:flex;
+align-items:center;
+justify-content:center;
+gap:24px;
+margin-top:23px;
+color:var(--muted);
+font-size:12px
+}
+.hero-spec span {
+display:flex;
+align-items:center;
+gap:8px
+}
+.hero-spec i {
+width:5px;
+height:5px;
+border-radius:50%;
+background:var(--copper)
+}
+
+.stage {
+position:absolute;
+inset:78px 0 195px;
+display:grid;
+place-items:center;
+perspective:1100px;
+pointer-events:none
+}
+.ripples {
+position:absolute;
+width:min(70vw,760px);
+aspect-ratio:1;
+border-radius:50%;
+border:1px solid #b85d1935;
+box-shadow:0 0 0 26px #b85d190d,0 0 0 52px #b85d1909,0 0 0 80px #b85d1907,0 0 0 109px #b85d1905,0 0 0 138px #b85d1904;
+animation:ripple-breathe 8s ease-in-out infinite
+}
+.ripples:before,.ripples:after {
+content:"";
+position:absolute;
+inset:15%;
+border:1px solid #b85d1925;
+border-radius:50%
+}
+.ripples:after {
+inset:30%;
+border-color:#b85d1930
+}
+.speaker-stage {
+position:relative;
+width:225px;
+height:340px;
+transform-style:preserve-3d;
+transform:rotateY(-9deg) rotateX(2deg);
+transition:transform .2s var(--ease);
+pointer-events:auto;
+cursor:grab
+}
+.speaker-stage:active {
+cursor:grabbing
+}
+.speaker-shell {
+position:absolute;
+inset:0 14px;
+background:linear-gradient(110deg,#fff 0%,#e2e2de 24%,#fafaf8 47%,#c9c9c3 83%,#e9e9e5 100%);
+border:1px solid #9a9992;
+border-radius:14px 14px 11px 11px;
+box-shadow:inset 4px 0 10px #ffffffb5,inset -8px 0 14px #77787036,22px 29px 52px #22231e2b,0 4px 7px #17171333;
+transform:translateZ(24px)
+}
+.speaker-shell:before {
+content:"";
+position:absolute;
+inset:13px;
+border:1px solid #73746d45;
+border-radius:9px
+}
+.speaker-side {
+position:absolute;
+right:0;
+top:7px;
+bottom:9px;
+width:28px;
+background:linear-gradient(90deg,#b9bab4,#858780 48%,#d9d9d3);
+clip-path:polygon(0 0,100% 5%,100% 94%,0 100%);
+transform:rotateY(58deg) translateZ(-8px);
+transform-origin:left
+}
+.speaker-top {
+position:absolute;
+left:20px;
+right:20px;
+top:-10px;
+height:19px;
+background:linear-gradient(#fdfdfa,#c5c5be);
+border:1px solid #92928a;
+border-radius:10px 10px 4px 4px;
+transform:rotateX(64deg) translateZ(1px)
+}
+.driver {
+position:absolute;
+left:50%;
+transform:translateX(-50%);
+border-radius:50%;
+box-shadow:inset 0 3px 6px #ffffff9c,0 3px 7px #0004
+}
+.tweeter {
+top:51px;
+width:45px;
+height:45px;
+background:radial-gradient(circle,#181a19 0 25%,#777a74 27% 36%,#b85d19 38% 42%,#393a37 45% 69%,#d8d8d3 72% 77%,#686a64 80%)
+}
+.woofer {
+top:128px;
+width:132px;
+height:132px;
+background:radial-gradient(circle,#202321 0 12%,#6c6f69 13% 17%,#1e211f 19% 27%,#a5a59d 29% 33%,#343735 36% 57%,#c3c3bc 59% 63%,#242725 65% 74%,#d7d7d0 76% 80%,#686a64 82%)
+}
+.port {
+position:absolute;
+width:26px;
+height:5px;
+border-radius:4px;
+bottom:28px;
+left:50%;
+transform:translateX(-50%);
+background:#272925;
+box-shadow:0 1px 1px white
+}
+.maker-mark {
+position:absolute;
+bottom:11px;
+left:0;
+right:0;
+text-align:center;
+font:600 8px var(--display);
+letter-spacing:.12em;
+color:#62645e
+}
+.hero-index {
+position:absolute;
+left:clamp(20px,5.5vw,84px);
+top:47%;
+font-size:12px;
+color:var(--muted);
+writing-mode:vertical-rl;
+transform:rotate(180deg)
+}
+.hero-index:before {
+content:"";
+display:inline-block;
+height:45px;
+width:1px;
+background:var(--copper);
+margin-bottom:14px
+}
+
+.wrap {
+max-width:1360px;
+padding:0 clamp(20px,5.5vw,84px);
+margin:auto
+}
+.section {
+padding:clamp(65px,9vw,128px) 0;
+border-top:1px solid var(--line)
+}
+.section-head {
+display:grid;
+grid-template-columns:minmax(0,1fr) minmax(240px,440px);
+gap:35px;
+align-items:end;
+margin-bottom:38px
+}
+.section-head h2 {
+font:600 clamp(36px,5.5vw,74px)/.88 var(--display);
+letter-spacing:-.07em;
+margin:0;
+max-width:750px
+}
+.section-head p {
+margin:0;
+color:var(--muted);
+max-width:440px
+}
+.eyebrow {
+font-size:13px;
+color:var(--copper);
+margin:0 0 12px
+}
+
+.studio {
+display:grid;
+grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);
+gap:clamp(24px,4vw,60px);
+align-items:stretch
+}
+.instrument {
+padding:clamp(17px,3vw,31px);
+background:#e4e4e0;
+border:1px solid #1414131c;
+min-width:0
+}
+.instrument-head {
+display:flex;
+justify-content:space-between;
+align-items:start;
+gap:18px
+}
+.instrument h3 {
+font:600 20px var(--display);
+letter-spacing:-.045em;
+margin:0
+}
+.instrument-head p {
+font-size:12px;
+color:var(--muted);
+margin:3px 0 0
+}
+.response-label {
+font-size:12px;
+color:var(--copper);
+text-align:right;
+white-space:nowrap
+}
+.eq-canvas {
+display:block;
+width:100%;
+height:235px;
+margin:20px 0 13px;
+background:#efefec;
+border:1px solid #14141318
+}
+.axis-legend {
+display:flex;
+justify-content:space-between;
+color:var(--muted);
+font-size:11px
+}
+.eq-controls {
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:16px;
+margin-top:21px
+}
+.eq-controls label {
+font-size:12px;
+color:var(--muted)
+}
+.eq-controls output {
+display:block;
+color:var(--ink);
+font-size:12px;
+margin-top:6px
+}
+.eq-controls input {
+display:block;
+width:100%;
+accent-color:var(--copper);
+margin:11px 0 0
+}
+.audio-row {
+display:flex;
+justify-content:space-between;
+gap:13px;
+align-items:center;
+border-top:1px solid #14141325;
+padding-top:16px;
+margin-top:20px
+}
+.audio-row button {
+border:0;
+background:var(--copper);
+color:white;
+padding:11px 14px;
+font-size:12px
+}
+.audio-row button:hover {
+background:#934713
+}
+.audio-state {
+font-size:11px;
+color:var(--muted);
+text-align:right
+}
+.readout {
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+margin-top:16px;
+color:var(--muted);
+font-size:11px
+}
+.readout b {
+color:var(--ink);
+font-weight:500
+}
+.method {
+background:#d7d7d2;
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+position:relative;
+overflow:hidden;
+padding:clamp(23px,3.5vw,42px)
+}
+.method:after {
+content:"";
+position:absolute;
+right:-100px;
+bottom:-150px;
+width:330px;
+height:330px;
+border:1px solid #b85d193b;
+border-radius:50%;
+box-shadow:0 0 0 24px #b85d190a,0 0 0 49px #b85d190a,0 0 0 74px #b85d1908;
+pointer-events:none
+}
+.method h3 {
+font:600 31px/.95 var(--display);
+letter-spacing:-.06em;
+margin:0 0 13px;
+max-width:380px
+}
+.method p {
+color:var(--muted);
+max-width:410px;
+font-size:14px
+}
+.formula {
+border-top:1px solid #14141336;
+margin-top:32px;
+padding-top:16px;
+position:relative;
+z-index:1
+}
+.formula div {
+display:flex;
+justify-content:space-between;
+gap:14px;
+padding:8px 0;
+border-bottom:1px solid #14141321;
+font-size:12px
+}
+.formula span {
+color:var(--muted)
+}
+
+.placement-grid {
+display:grid;
+grid-template-columns:minmax(0,1.12fr) minmax(270px,.88fr);
+gap:clamp(24px,5vw,68px);
+align-items:start
+}
+.room-card {
+background:#e0e0dc;
+padding:clamp(16px,3vw,32px);
+min-width:0
+}
+.room-card svg {
+width:100%;
+height:auto;
+display:block;
+background:#efefec
+}
+.room-card svg text {
+font-family:Inter,Arial,sans-serif
+}
+.room-card svg .room-stroke {
+stroke:#565752
+}
+.room-card svg .soundline {
+stroke:var(--copper);
+stroke-width:1.5;
+fill:none;
+opacity:.7
+}
+.room-card svg .speaker-icon {
+fill:#30312e
+}
+.room-card svg .seat {
+fill:var(--copper);
+stroke:#fff;
+stroke-width:2
+}
+.sim-copy {
+display:flex;
+justify-content:space-between;
+gap:20px;
+margin-top:14px;
+align-items:start
+}
+.sim-copy h3 {
+font:600 19px var(--display);
+letter-spacing:-.04em;
+margin:0
+}
+.sim-copy p {
+font-size:11px;
+color:var(--muted);
+margin:0;
+max-width:290px
+}
+.sim-sliders {
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:16px;
+margin-top:20px
+}
+.sim-sliders label {
+font-size:12px;
+color:var(--muted)
+}
+.sim-sliders input {
+display:block;
+width:100%;
+accent-color:var(--copper);
+margin-top:9px
+}
+.sim-sliders output {
+color:var(--ink);
+font-variant-numeric:tabular-nums
+}
+.room-summary {
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:1px;
+background:#14141324;
+border:1px solid #14141324;
+margin-top:18px
+}
+.room-summary div {
+background:#e0e0dc;
+padding:12px
+}
+.room-summary small {
+display:block;
+color:var(--muted);
+font-size:10px
+}
+.room-summary strong {
+font:500 16px var(--display);
+font-variant-numeric:tabular-nums
+}
+.placement-notes {
+padding-top:9px
+}
+.placement-notes h3 {
+font:600 33px/.94 var(--display);
+letter-spacing:-.06em;
+margin:0 0 15px;
+max-width:400px
+}
+.placement-notes>p {
+color:var(--muted);
+font-size:14px
+}
+.spec-list {
+margin:27px 0 0;
+border-top:1px solid var(--line)
+}
+.spec-list div {
+display:grid;
+grid-template-columns:1fr auto;
+gap:18px;
+padding:11px 0;
+border-bottom:1px solid var(--line);
+font-size:12px
+}
+.spec-list span {
+color:var(--muted)
+}
+.spec-list b {
+font-weight:500;
+text-align:right;
+font-variant-numeric:tabular-nums
+}
+
+.finish-section {
+display:grid;
+grid-template-columns:minmax(250px,.8fr) minmax(0,1.2fr);
+gap:clamp(30px,7vw,96px);
+align-items:center
+}
+.finish-stage {
+min-height:440px;
+display:grid;
+place-items:center;
+position:relative;
+background:radial-gradient(ellipse,#fff 0%,#e6e6e1 64%,#dbdbd6 100%);
+overflow:hidden
+}
+.finish-stage:before {
+content:"";
+position:absolute;
+width:300px;
+height:300px;
+border-radius:50%;
+border:1px solid #b85d1930;
+box-shadow:0 0 0 22px #b85d190b,0 0 0 46px #b85d1907
+}
+.finish-speaker {
+width:190px;
+height:296px;
+position:relative;
+z-index:1;
+border-radius:12px 12px 8px 8px;
+background:linear-gradient(110deg,#fff,#d4d4cf 35%,#f8f8f5 59%,#c8c8c2);
+border:1px solid #92928a;
+box-shadow:20px 24px 42px #18181430,inset 4px 0 10px #ffffffa8;
+transition:background .35s var(--ease),box-shadow .35s var(--ease)
+}
+.finish-speaker:before {
+content:"";
+position:absolute;
+inset:13px;
+border:1px solid #78797155;
+border-radius:8px
+}
+.finish-speaker .driver {
+transform:translateX(-50%) scale(.82)
+}
+.finish-speaker .tweeter {
+top:45px
+}
+.finish-speaker .woofer {
+top:112px
+}
+.finish-speaker .port {
+bottom:25px
+}
+.finish-controls h3 {
+font:600 35px/.92 var(--display);
+letter-spacing:-.06em;
+margin:0 0 14px
+}
+.finish-controls>p {
+color:var(--muted);
+font-size:14px;
+max-width:490px
+}
+.swatches {
+display:flex;
+gap:8px;
+margin:28px 0 21px
+}
+.swatches button {
+flex:1;
+min-height:52px;
+background:transparent;
+border:1px solid #14141350;
+text-align:left;
+padding:9px 11px;
+color:var(--ink);
+font-size:12px;
+transition:border-color .2s var(--ease),background-color .2s var(--ease)
+}
+.swatches button:before {
+content:"";
+display:inline-block;
+vertical-align:middle;
+width:18px;
+height:18px;
+margin-right:8px;
+border-radius:50%;
+border:1px solid #14141330;
+background:var(--swatch)
+}
+.swatches button[aria-pressed="true"] {
+border-color:var(--copper);
+background:#b85d190c
+}
+.finish-description {
+font-size:14px;
+min-height:50px;
+color:var(--ink)
+}
+.finish-data {
+display:grid;
+grid-template-columns:repeat(3,1fr);
+border-top:1px solid var(--line);
+margin-top:25px
+}
+.finish-data div {
+padding:13px 12px 0 0
+}
+.finish-data small {
+display:block;
+font-size:10px;
+color:var(--muted)
+}
+.finish-data b {
+font-size:12px;
+font-weight:500
+}
+
+.blueprint-section {
+position:relative;
+overflow:hidden;
+background:#e7e7e3
+}
+.blueprint-layout {
+display:grid;
+grid-template-columns:.75fr 1.25fr;
+gap:clamp(25px,5vw,70px);
+align-items:center
+}
+.blueprint-copy h2 {
+font:600 clamp(38px,5.7vw,74px)/.87 var(--display);
+letter-spacing:-.07em;
+margin:0 0 18px
+}
+.blueprint-copy p {
+color:var(--muted);
+max-width:400px
+}
+.blueprint-copy .blue-note {
+font-size:12px;
+margin-top:25px;
+border-left:2px solid var(--copper);
+padding-left:13px
+}
+.blueprint {
+width:100%;
+height:auto;
+display:block;
+overflow:visible
+}
+.blueprint path,.blueprint circle,.blueprint line,.blueprint rect {
+stroke:#333530;
+stroke-width:1.4;
+fill:none;
+vector-effect:non-scaling-stroke
+}
+.blueprint .accent {
+stroke:var(--copper);
+stroke-width:2
+}
+.blueprint .fine {
+stroke:#666760;
+stroke-width:.8;
+stroke-dasharray:3 5
+}
+.blueprint .filled {
+fill:#d0d0ca;
+stroke:#333530
+}
+.blueprint text {
+fill:#595954;
+font:12px Inter,Arial,sans-serif;
+stroke:none
+}
+.blueprint .draw {
+stroke-dasharray:var(--length,1000);
+stroke-dashoffset:var(--length,1000)
+}
+.blueprint.is-drawn .draw {
+stroke-dashoffset:var(--offset,0)
+}
+
+.story-grid {
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:clamp(25px,6vw,88px)
+}
+.story h3 {
+font:600 29px/.96 var(--display);
+letter-spacing:-.055em;
+margin:0 0 13px
+}
+.story p {
+color:var(--muted);
+max-width:510px
+}
+.story figure {
+margin:22px 0 0;
+background:#deded9;
+padding:18px
+}
+.story figure svg {
+width:100%;
+height:210px;
+display:block
+}
+.story figcaption {
+font-size:11px;
+color:var(--muted);
+margin-top:10px
+}
+.process-lines {
+border-top:1px solid var(--line);
+margin-top:26px
+}
+.process-lines div {
+display:grid;
+grid-template-columns:115px 1fr;
+gap:15px;
+padding:12px 0;
+border-bottom:1px solid var(--line);
+font-size:12px
+}
+.process-lines span {
+color:var(--muted)
+}
+
+.field {
+position:relative;
+min-height:330px;
+background:#d9d9d4;
+overflow:hidden;
+border-top:1px solid var(--line);
+border-bottom:1px solid var(--line)
+}
+#field-canvas {
+display:block;
+width:100%;
+height:330px;
+position:absolute;
+inset:0;
+touch-action:pan-y
+}
+.field-overlay {
+pointer-events:none;
+position:relative;
+z-index:1;
+padding:54px clamp(20px,5.5vw,84px);
+max-width:1360px;
+margin:auto
+}
+.field-overlay h2 {
+font:600 clamp(34px,5vw,61px)/.9 var(--display);
+letter-spacing:-.07em;
+max-width:520px;
+margin:0 0 15px
+}
+.field-overlay p {
+max-width:390px;
+color:#464742;
+margin:0;
+font-size:14px
+}
+.field-overlay span {
+display:block;
+margin-top:17px;
+font-size:11px;
+color:#595954
+}
+
+.visit-grid {
+display:grid;
+grid-template-columns:.8fr 1.2fr;
+gap:clamp(25px,6vw,85px)
+}
+.visit-copy h2 {
+font:600 clamp(38px,5vw,64px)/.9 var(--display);
+letter-spacing:-.07em;
+margin:0 0 17px
+}
+.visit-copy p {
+color:var(--muted);
+max-width:400px
+}
+.visit-copy a {
+display:inline-block;
+margin-top:13px;
+font-size:13px;
+color:var(--copper);
+text-underline-offset:5px
+}
+.details-table {
+border-top:2px solid var(--ink)
+}
+.detail-row {
+display:grid;
+grid-template-columns:160px 1fr;
+gap:20px;
+padding:14px 4px;
+border-bottom:1px solid var(--line);
+font-size:13px
+}
+.detail-row span {
+color:var(--muted)
+}
+.detail-row b {
+font-weight:500
+}
+.footer {
+display:grid;
+grid-template-columns:1fr auto;
+gap:22px;
+padding:24px clamp(20px,5.5vw,84px) 32px;
+background:#e6e6e1;
+border-top:1px solid var(--line)
+}
+.footer-top {
+display:flex;
+align-items:center;
+gap:25px;
+flex-wrap:wrap
+}
+.footer .brand {
+font-size:20px
+}
+.footer a {
+font-size:13px
+}
+.footer small {
+color:var(--muted);
+font-size:12px
+}
+.craft {
+grid-column:1/-1;
+border-top:1px solid var(--line);
+padding-top:14px;
+max-width:760px
+}
+.craft summary {
+cursor:pointer;
+color:var(--muted);
+font-size:12px
+}
+.craft p {
+font-size:12px;
+color:var(--muted);
+max-width:730px;
+margin:10px 0 0
+}
+
+@keyframes ripple-breathe {
+50% {
+transform:scale(.93);
+opacity:.55
+}
+
+}
+
+@media(max-width:900px) {
+.section-head {
+grid-template-columns:1fr;
+gap:15px
+}
+.studio,.placement-grid {
+grid-template-columns:1fr
+}
+.method {
+min-height:340px
+}
+.placement-notes {
+padding-top:8px
+}
+.blueprint-layout {
+grid-template-columns:.8fr 1.2fr
+}
+.finish-section {
+gap:35px
+}
+.stage {
+inset:78px 0 195px
+}
+.speaker-stage {
+transform:scale(.9) rotateY(-9deg) rotateX(2deg)
+}
+
+}
+
+@media(max-width:720px) {
+.mast {
+padding:14px 18px;
+align-items:flex-start;
+flex-direction:column;
+gap:10px
+}
+.brand {
+font-size:21px
+}
+.nav {
+width:100%;
+justify-content:space-between;
+gap:9px
+}
+.nav a {
+font-size:12px
+}
+.hero {
+min-height:780px;
+min-height:100svh;
+padding:80px 18px 28px;
+grid-template-rows:1fr auto
+}
+.stage {
+inset:93px 0 250px
+}
+.ripples {
+width:min(86vw,500px);
+box-shadow:0 0 0 18px #b85d190d,0 0 0 36px #b85d1909,0 0 0 54px #b85d1907,0 0 0 72px #b85d1905
+}
+.speaker-stage {
+transform:scale(.78) rotateY(-9deg) rotateX(2deg)
+}
+.hero-index {
+display:none
+}
+.hero-copy {
+padding-bottom:0
+}
+.hero h1 {
+font-size:clamp(48px,13vw,70px);
+margin-bottom:15px
+}
+.hero-copy p {
+font-size:16px;
+margin-bottom:17px
+}
+.hero-spec {
+gap:10px;
+flex-wrap:wrap;
+margin-top:16px;
+font-size:11px
+}
+.wrap {
+padding-inline:18px
+}
+.section {
+padding:62px 0
+}
+.section-head {
+margin-bottom:26px
+}
+.section-head h2 {
+font-size:clamp(38px,10vw,56px)
+}
+.section-head p {
+font-size:14px
+}
+.instrument {
+padding:16px
+}
+.instrument-head {
+gap:8px
+}
+.instrument h3 {
+font-size:17px
+}
+.response-label {
+font-size:11px
+}
+.eq-canvas {
+height:190px;
+margin:16px 0 10px
+}
+.eq-controls {
+gap:10px;
+margin-top:17px
+}
+.eq-controls label,.eq-controls output {
+font-size:11px
+}
+.audio-row {
+align-items:flex-start;
+flex-direction:column
+}
+.audio-state {
+text-align:left
+}
+.method {
+padding:23px;
+min-height:320px
+}
+.placement-grid {
+gap:27px
+}
+.room-card {
+padding:13px
+}
+.sim-copy {
+display:block
+}
+.sim-copy p {
+margin-top:7px
+}
+.sim-sliders {
+gap:12px
+}
+.room-summary div {
+padding:9px 7px
+}
+.room-summary strong {
+font-size:13px
+}
+.finish-section {
+grid-template-columns:1fr;
+gap:28px
+}
+.finish-stage {
+min-height:370px
+}
+.finish-speaker {
+transform:scale(.86)
+}
+.finish-controls h3 {
+font-size:32px
+}
+.swatches {
+gap:5px
+}
+.swatches button {
+padding:7px 5px;
+font-size:11px;
+min-height:48px
+}
+.swatches button:before {
+width:14px;
+height:14px;
+margin-right:4px
+}
+.finish-data {
+gap:5px
+}
+.finish-data b {
+font-size:11px
+}
+.blueprint-layout {
+grid-template-columns:1fr
+}
+.blueprint-copy h2 {
+font-size:47px
+}
+.blueprint {
+margin-top:5px
+}
+.story-grid {
+grid-template-columns:1fr;
+gap:33px
+}
+.story figure svg {
+height:180px
+}
+.process-lines div {
+grid-template-columns:100px 1fr
+}
+.field {
+min-height:310px
+}
+#field-canvas {
+height:310px
+}
+.field-overlay {
+padding:39px 18px
+}
+.field-overlay h2 {
+font-size:42px
+}
+.visit-grid {
+grid-template-columns:1fr;
+gap:28px
+}
+.visit-copy h2 {
+font-size:47px
+}
+.detail-row {
+grid-template-columns:120px 1fr;
+gap:12px;
+font-size:12px
+}
+.footer {
+padding:20px 18px 28px;
+grid-template-columns:1fr
+}
+.footer-top {
+gap:15px
+}
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+html,body {
+scroll-behavior:auto
+}
+.ripples {
+animation:none;
+opacity:.7
+}
+.speaker-stage {
+transform:none
+}
+.finish-speaker {
+transition:none
+}
+*,*:before,*:after {
+scroll-behavior:auto!important;
+animation-duration:.01ms!important;
+transition-duration:.01ms!important
+}
+
+}
+
+
+</style>
+</head>
+<body>
+<header class="mast">
+<a class="brand" href="#top">Klangwerk</a>
+<nav class="nav" aria-label="Main navigation">
+<a href="#listen">Listen</a>
+<a href="#placement">Placement</a>
+<a href="#finishes">Finishes</a>
+<a href="#studio">Studio</a>
+<a class="return" href="../index.html">← Playground</a>
+</nav>
+</header>
+<main id="top">
+<section class="hero" aria-labelledby="hero-title">
+<div class="hero-index">Workshop series · KW / S2</div>
+<div class="stage" aria-hidden="true">
+<div class="ripples">
+</div>
+<div class="speaker-stage" id="hero-speaker">
+<div class="speaker-side">
+</div>
+<div class="speaker-top">
+</div>
+<div class="speaker-shell">
+<div class="driver tweeter">
+</div>
+<div class="driver woofer">
+</div>
+<div class="port">
+</div>
+<div class="maker-mark">KLANGWERK · S2</div>
+</div>
+</div>
+</div>
+<div class="hero-copy">
+<h1 id="hero-title">Let the room finish the instrument.</h1>
+<p>A compact loudspeaker shaped by hand, measured with care, and voiced for the spaces where life happens.</p>
+<a class="primary" href="#listen">Enter the listening room <span aria-hidden="true">↗</span>
+</a>
+<div class="hero-spec">
+<span>
+<i>
+</i>Two-way passive</span>
+<span>
+<i>
+</i>Hand-finished shell</span>
+<span>
+<i>
+</i>Made to order</span>
+</div>
+</div>
+</section>
+<section class="section" id="listen">
+<div class="wrap">
+<div class="section-head">
+<div>
+<p class="eyebrow">An instrument for your room</p>
+<h2>Trace a tone. Shape its balance.</h2>
+</div>
+<p>Explore a gentle test sweep, then adjust the response by ear. The audio begins only when requested and is generated locally in your browser.</p>
+</div>
+<div class="studio">
+<section class="instrument" aria-labelledby="eq-title">
+<div class="instrument-head">
+<div>
+<h3 id="eq-title">Three-band listening study</h3>
+<p>Interactive response curve and audible sweep</p>
+</div>
+<span class="response-label" id="eq-state">Balanced</span>
+</div>
+<canvas class="eq-canvas" id="eq-canvas" aria-label="Frequency response chart">
+</canvas>
+<div class="axis-legend">
+<span>30 Hz</span>
+<span>200 Hz</span>
+<span>1 kHz</span>
+<span>8 kHz</span>
+<span>20 kHz</span>
+</div>
+<div class="eq-controls">
+<label>Low band <output id="low-out">0 dB</output>
+<input type="range" id="low" min="-12" max="12" value="0" aria-label="Low band gain">
+</label>
+<label>Mid band <output id="mid-out">0 dB</output>
+<input type="range" id="mid" min="-12" max="12" value="0" aria-label="Mid band gain">
+</label>
+<label>High band <output id="high-out">0 dB</output>
+<input type="range" id="high" min="-12" max="12" value="0" aria-label="High band gain">
+</label>
+</div>
+<div class="audio-row">
+<button id="sweep" type="button">Play frequency sweep</button>
+<span class="audio-state" id="audio-state" aria-live="polite">Audio waits for your gesture</span>
+</div>
+<div class="readout">
+<span>Signal <b id="signal-read">sine sweep</b>
+</span>
+<span>Duration <b class="num">6 s</b>
+</span>
+<span>Output <b>low level</b>
+</span>
+</div>
+</section>
+<aside class="method">
+<div>
+<h3>Listen for the shape, not a score.</h3>
+<p>This browser demo is a teaching instrument. The plotted curve follows broad low, mid, and high bands, while the sweep passes through real Web Audio filters.</p>
+</div>
+<div class="formula">
+<div>
+<span>Low shelf center</span>
+<b class="num">110 Hz</b>
+</div>
+<div>
+<span>Presence band</span>
+<b class="num">1.1 kHz</b>
+</div>
+<div>
+<span>Air shelf</span>
+<b class="num">7.5 kHz</b>
+</div>
+<div>
+<span>Amplifier level</span>
+<b>Reduced for comfort</b>
+</div>
+</div>
+</aside>
+</div>
+</div>
+</section>
+<section class="section" id="placement">
+<div class="wrap">
+<div class="section-head">
+<div>
+<p class="eyebrow">Room geometry</p>
+<h2>Give the speakers a little breathing room.</h2>
+</div>
+<p>Move the room width and listening distance to see the stereo triangle change. The suggested starting point keeps the listening angle near a focused but relaxed sixty degrees.</p>
+</div>
+<div class="placement-grid">
+<div class="room-card">
+<svg viewBox="0 0 620 390" role="img" aria-labelledby="room-title room-desc">
+<title id="room-title">Adjustable top-down listening room simulator</title>
+<desc id="room-desc">Two speakers at the front wall point toward a movable listening position. A copper triangle shows the listening geometry.</desc>
+<rect x="36" y="35" width="548" height="305" rx="2" fill="#f2f2ef" class="room-stroke" stroke-width="2"/>
+<path d="M36 297h19v43H36m548-43h-19v43h19" fill="#c9c9c3" stroke="#666760"/>
+<path d="M102 310h452" stroke="#a4a49d" stroke-width="1" stroke-dasharray="4 7"/>
+<path id="triangle" d="M205 92L415 92 310 272Z" fill="#b85d1911" stroke="#b85d19" stroke-width="2"/>
+<path id="left-ray" class="soundline" d="M205 92L310 272"/>
+<path id="right-ray" class="soundline" d="M415 92L310 272"/>
+<g id="left-speaker" transform="translate(205 92)">
+<rect class="speaker-icon" x="-13" y="-19" width="26" height="38" rx="3"/>
+<circle cx="0" cy="-7" r="3" fill="#d9d9d4"/>
+<circle cx="0" cy="7" r="8" fill="#7c7d76" stroke="#f2f2ef"/>
+</g>
+<g id="right-speaker" transform="translate(415 92)">
+<rect class="speaker-icon" x="-13" y="-19" width="26" height="38" rx="3"/>
+<circle cx="0" cy="-7" r="3" fill="#d9d9d4"/>
+<circle cx="0" cy="7" r="8" fill="#7c7d76" stroke="#f2f2ef"/>
+</g>
+<circle id="listener" class="seat" cx="310" cy="272" r="13"/>
+<text x="70" y="67">FRONT WALL</text>
+<text id="room-width-label" x="310" y="365" text-anchor="middle">6.0 m room width</text>
+<text id="distance-label" x="325" y="255">3.0 m</text>
+<text x="54" y="192" transform="rotate(-90 54 192)">LISTENING AREA</text>
+</svg>
+<div class="sim-copy">
+<h3>Move the listening point</h3>
+<p>Distance and speaker spacing are starting references. Furniture, boundaries, and your own ears still matter.</p>
+</div>
+<div class="sim-sliders">
+<label>Room width <output id="width-out">6.0 m</output>
+<input type="range" id="room-width" min="3.2" max="8.8" step="0.1" value="6" aria-label="Room width in metres">
+</label>
+<label>Listening distance <output id="distance-out">3.0 m</output>
+<input type="range" id="distance" min="1.8" max="5.2" step="0.1" value="3" aria-label="Listening distance in metres">
+</label>
+</div>
+<div class="room-summary">
+<div>
+<small>Speaker spacing</small>
+<strong id="spacing-out">2.3 m</strong>
+</div>
+<div>
+<small>Listening angle</small>
+<strong id="angle-out">60°</strong>
+</div>
+<div>
+<small>Distance ratio</small>
+<strong id="ratio-out">1.3 : 1</strong>
+</div>
+</div>
+</div>
+<aside class="placement-notes">
+<h3>A useful first position is a starting point.</h3>
+<p>Begin with equal distances between each speaker and your listening seat. Pull the cabinets away from the wall, then listen to familiar recordings before making small changes.</p>
+<div class="spec-list">
+<div>
+<span>Rear clearance</span>
+<b>25–60 cm</b>
+</div>
+<div>
+<span>Side clearance</span>
+<b>40 cm minimum</b>
+</div>
+<div>
+<span>Toe-in</span>
+<b id="toe-in">12° suggested</b>
+</div>
+<div>
+<span>Left / right match</span>
+<b>Within 2 cm</b>
+</div>
+<div>
+<span>Stand height</span>
+<b>Driver near ear level</b>
+</div>
+<div>
+<span>Boundary check</span>
+<b>Listen for bass buildup</b>
+</div>
+</div>
+</aside>
+</div>
+</div>
+</section>
+<section class="section" id="finishes">
+<div class="wrap finish-section">
+<div class="finish-stage">
+<div class="finish-speaker" id="finish-speaker">
+<div class="driver tweeter">
+</div>
+<div class="driver woofer">
+</div>
+<div class="port">
+</div>
+</div>
+</div>
+<div class="finish-controls">
+<p class="eyebrow">Shell studies · KW / S2</p>
+<h3>Three surfaces. One quiet silhouette.</h3>
+<p>Each enclosure starts from the same rounded mineral form. Select a finish to see the surface response and read the workshop note.</p>
+<div class="swatches" role="group" aria-label="Choose enclosure finish">
+<button type="button" aria-pressed="true" data-finish="porcelain" style="--swatch:linear-gradient(135deg,#fff,#cbcac3)">Porcelain</button>
+<button type="button" aria-pressed="false" data-finish="charcoal" style="--swatch:linear-gradient(135deg,#656760,#242522)">Charcoal</button>
+<button type="button" aria-pressed="false" data-finish="birch" style="--swatch:linear-gradient(135deg,#e0c29b,#a97c4e)">Birch</button>
+</div>
+<p class="finish-description" id="finish-description" aria-live="polite">Porcelain catches a soft side light and keeps a small listening room visually open. Satin mineral glaze, hand checked for an even edge.</p>
+<div class="finish-data">
+<div>
+<small>Shell mass</small>
+<b id="mass-read">6.8 kg each</b>
+</div>
+<div>
+<small>Surface</small>
+<b id="surface-read">Satin glaze</b>
+</div>
+<div>
+<small>Lead time</small>
+<b>4–6 weeks</b>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section blueprint-section" id="blueprint">
+<div class="wrap blueprint-layout">
+<div class="blueprint-copy">
+<p class="eyebrow">Form follows the wave</p>
+<h2>A shell made to disappear into sound.</h2>
+<p>Curved cabinet walls resist the parallel surfaces that encourage stored energy. The front baffle keeps the drivers carefully aligned while the edges soften diffraction.</p>
+<p class="blue-note">Scroll to follow the line from cabinet section to the listening axis.</p>
+</div>
+<svg class="blueprint" id="blueprint-svg" viewBox="0 0 720 530" role="img" aria-label="Technical line drawing of the speaker cabinet, drivers, internal brace and sound dispersion">
+<defs>
+<pattern id="hatch" width="8" height="8" patternTransform="rotate(40)" patternUnits="userSpaceOnUse">
+<line x1="0" y1="0" x2="0" y2="8" stroke="#8a8b84" stroke-width="1"/>
+</pattern>
+</defs>
+<path class="draw" style="--length:1050" d="M190 92Q175 98 175 120V404Q175 431 200 438L421 438Q448 435 454 410V117Q451 94 430 90Z"/>
+<path class="draw" style="--length:800" d="M215 118V405H421V118Z"/>
+<path class="draw" style="--length:560" d="M218 252H418M267 253V363H373V253"/>
+<rect class="filled draw" style="--length:300" x="218" y="362" width="203" height="37" fill="url(#hatch)"/>
+<circle class="accent draw" style="--length:300" cx="318" cy="170" r="40"/>
+<circle class="draw" style="--length:220" cx="318" cy="170" r="27"/>
+<circle class="accent draw" style="--length:520" cx="318" cy="315" r="76"/>
+<circle class="draw" style="--length:430" cx="318" cy="315" r="57"/>
+<circle class="draw" style="--length:330" cx="318" cy="315" r="25"/>
+<path class="accent draw" style="--length:500" d="M458 165Q520 204 536 266M459 194Q500 220 511 264M458 221Q481 236 487 264"/>
+<path class="draw" style="--length:360" d="M200 91L167 60H447L430 91"/>
+<line class="fine draw" style="--length:210" x1="318" y1="60" x2="318" y2="91"/>
+<line class="fine draw" style="--length:200" x1="490" y1="314" x2="566" y2="314"/>
+<line class="fine draw" style="--length:180" x1="421" y1="380" x2="550" y2="380"/>
+<line class="fine draw" style="--length:150" x1="217" y1="170" x2="105" y2="170"/>
+<text x="573" y="316">Controlled dispersion</text>
+<text x="555" y="384">Braced chamber</text>
+<text x="56" y="174">Soft edge profile</text>
+<text x="324" y="50">Rounded shell</text>
+<text x="300" y="486">Section study · not to scale</text>
+<path class="accent draw" style="--length:380" d="M225 463H409"/>
+<path class="draw" style="--length:210" d="M225 453v20m184-20v20"/>
+</svg>
+</div>
+</section>
+<section class="section" id="studio">
+<div class="wrap">
+<div class="section-head">
+<div>
+<p class="eyebrow">Built and tuned by hand</p>
+<h2>Measure the cabinet. Then listen again.</h2>
+</div>
+<p>Our workshop pairs repeatable checks with a final listening session. The result is an instrument we can explain, repair, and keep in service.</p>
+</div>
+<div class="story-grid">
+<article class="story">
+<h3>A stiff, quiet enclosure</h3>
+<p>The S2 cabinet is a mineral composite formed around a curved internal shell. The geometry varies wall thickness and avoids broad, opposing panels. A constrained brace links the driver region without closing the rear wave path.</p>
+<figure>
+<svg viewBox="0 0 500 220" role="img" aria-label="Speaker cabinet cutaway showing curved panels and a central brace">
+<path d="M130 24Q112 29 112 48V171Q112 194 134 198H347Q371 195 373 172V48Q371 27 351 24Z" fill="#eee" stroke="#5b5c56" stroke-width="2"/>
+<path d="M150 43V177H336V43Z" fill="#d4d4ce" stroke="#777871"/>
+<path d="M151 112H335M200 112V159H286V112" fill="none" stroke="#b85d19" stroke-width="3"/>
+<circle cx="244" cy="75" r="23" fill="none" stroke="#3b3c38" stroke-width="3"/>
+<circle cx="244" cy="137" r="43" fill="none" stroke="#3b3c38" stroke-width="3"/>
+<path d="M384 61h63m-63 76h63" stroke="#b85d19" stroke-width="1.5"/>
+<text x="390" y="53" fill="#595954" font-size="11">Curved wall</text>
+<text x="390" y="128" fill="#595954" font-size="11">Driver brace</text>
+</svg>
+<figcaption>Cutaway study: curved shell, braced front chamber, serviceable driver mount.</figcaption>
+</figure>
+<div class="process-lines">
+<div>
+<span>Wall section</span>
+<b>Nominal 18 mm, locally varied</b>
+</div>
+<div>
+<span>Driver seat</span>
+<b>Machined flat after cure</b>
+</div>
+<div>
+<span>Joint</span>
+<b>Gasketed, screw serviceable</b>
+</div>
+</div>
+</article>
+<article class="story">
+<h3>Paired by the final half decibel</h3>
+<p>Every matched pair is measured together. We check polarity, impedance sweep, and near-field response before listening for cabinet buzz, vocal balance, and even left-to-right image focus.</p>
+<figure>
+<svg viewBox="0 0 500 220" role="img" aria-label="Matched left and right speaker response traces on a measurement chart">
+<rect x="40" y="22" width="420" height="160" fill="#f0f0ed" stroke="#90918b"/>
+<path d="M40 62H460M40 102H460M40 142H460M110 22V182M180 22V182M250 22V182M320 22V182M390 22V182" stroke="#b9b9b2" stroke-width="1" stroke-dasharray="3 5"/>
+<path d="M43 108C70 107 77 145 104 126S147 79 174 95S213 118 241 94S275 67 301 84S343 116 365 93S408 73 457 82" fill="none" stroke="#b85d19" stroke-width="2.4"/>
+<path d="M43 113C70 111 79 148 106 130S147 83 174 98S213 122 241 97S275 70 301 87S343 120 365 96S408 77 457 86" fill="none" stroke="#373833" stroke-width="1.5"/>
+<text x="42" y="204" fill="#595954" font-size="10">30 Hz</text>
+<text x="398" y="204" fill="#595954" font-size="10">20 kHz</text>
+<text x="354" y="37" fill="#595954" font-size="10">Matched pair</text>
+</svg>
+<figcaption>Illustrative pair match. Listening-room measurements are always position dependent.</figcaption>
+</figure>
+<div class="process-lines">
+<div>
+<span>Pair tolerance</span>
+<b>Within 0.5 dB, 300 Hz–8 kHz</b>
+</div>
+<div>
+<span>Impedance</span>
+<b>Nominal 6 Ω, minimum 4.1 Ω</b>
+</div>
+<div>
+<span>QC record</span>
+<b>Serial-numbered bench sheet</b>
+</div>
+</div>
+</article>
+</div>
+</div>
+</section>
+<section class="field" aria-label="Interactive sound field illustration">
+<canvas id="field-canvas" aria-hidden="true">
+</canvas>
+<div class="field-overlay">
+<h2>A little movement leaves a trace.</h2>
+<p>Move across the field or tap to set a soft wave in motion. A small sketch of the way energy travels through a room.</p>
+<span>Interactive study · drag or click</span>
+</div>
+</section>
+<section class="section">
+<div class="wrap visit-grid">
+<div class="visit-copy">
+<p class="eyebrow">Listen in person</p>
+<h2>Hear how the room answers back.</h2>
+<p>Book a quiet, forty-five minute session in the Klangwerk listening room. We will set the speakers to familiar music and leave time for the details you want to hear.</p>
+<a href="mailto:studio@klangwerk.example?subject=Listening%20room%20session">Ask for a listening session ↗</a>
+</div>
+<div class="details-table">
+<div class="detail-row">
+<span>Model</span>
+<b>KW / S2 compact loudspeaker</b>
+</div>
+<div class="detail-row">
+<span>Configuration</span>
+<b>Two-way, rear-ported, passive</b>
+</div>
+<div class="detail-row">
+<span>Frequency range</span>
+<b class="num">48 Hz–22 kHz (in room)</b>
+</div>
+<div class="detail-row">
+<span>Sensitivity</span>
+<b class="num">87 dB / 2.83 V / 1 m</b>
+</div>
+<div class="detail-row">
+<span>Recommended power</span>
+<b class="num">30–120 W per channel</b>
+</div>
+<div class="detail-row">
+<span>Dimensions</span>
+<b class="num">218 × 342 × 286 mm</b>
+</div>
+<div class="detail-row">
+<span>Pair price</span>
+<b class="num">$2,480 · made to order</b>
+</div>
+<div class="detail-row">
+<span>Included</span>
+<b>Matched pair, feet, bench record</b>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="footer">
+<div class="footer-top">
+<a class="brand" href="#top">Klangwerk</a>
+<a href="../index.html">← Playground</a>
+<small>Small workshop · careful listening · made to order</small>
+</div>
+<small>KW / S2 · North workshop</small>
+<details class="craft">
+<summary>Craft notes</summary>
+<p>The speaker model uses CSS perspective and separated enclosure planes. The EQ canvas and oscillator filters are local browser audio, started only by a user gesture. The SVG placement view recomputes a stereo triangle; finish controls change the enclosure material, and the blueprint line work follows scroll progress.</p>
+</details>
+</footer>
+<script>
+
+const canvas=document.querySelector('#eq-canvas'),ctx=canvas.getContext('2d');
+const bandIds=['low','mid','high'];
+let graphFrame=0;
+
+function curveValue(f,values){return values[0]*Math.exp(-f*7)+values[1]*Math.exp(-Math.pow((f-.49)*5,2))+values[2]*Math.exp(-(1-f)*7)}
+function drawEq(){graphFrame=0;
+const rect=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
+canvas.width=Math.max(1,Math.round(rect.width*dpr));
+canvas.height=Math.max(1,Math.round(rect.height*dpr));
+ctx.setTransform(dpr,0,0,dpr,0,0);
+const w=rect.width,h=rect.height;
+ctx.clearRect(0,0,w,h);
+ctx.fillStyle='#efefec';
+ctx.fillRect(0,0,w,h);
+ctx.lineWidth=1;
+for(let y=18;
+y<h-17;
+y+=(h-35)/4){ctx.strokeStyle='#14141319';
+ctx.beginPath();
+ctx.moveTo(35,y);
+ctx.lineTo(w-8,y);
+ctx.stroke()}for(let i=0;
+i<5;
+i++){const x=35+(w-45)*i/4;
+ctx.strokeStyle='#14141318';
+ctx.beginPath();
+ctx.moveTo(x,12);
+ctx.lineTo(x,h-18);
+ctx.stroke()}const values=bandIds.map(id=>Number(document.querySelector('#'+id).value));
+ctx.beginPath();
+for(let x=0;
+x<=w-44;
+x++){const f=x/(w-44),db=curveValue(f,values),y=h/2-db*5;
+x?ctx.lineTo(35+x,y):ctx.moveTo(35+x,y)}ctx.strokeStyle='#b85d19';
+ctx.lineWidth=2.5;
+ctx.stroke();
+ctx.fillStyle='#595954';
+ctx.font='10px Inter, Arial';
+ctx.fillText('+12',5,22);
+ctx.fillText('0',17,h/2+3);
+ctx.fillText('−12',3,h-13);
+values.forEach((v,i)=>document.querySelector('#'+bandIds[i]+'-out').textContent=(v>0?'+':'')+v+' dB');
+const abs=values.reduce((a,v)=>a+Math.abs(v),0);
+document.querySelector('#eq-state').textContent=abs===0?'Balanced':abs<8?'Subtle contour':'Strong contour'}
+function requestGraph(){if(!graphFrame)graphFrame=requestAnimationFrame(drawEq)}bandIds.forEach(id=>document.querySelector('#'+id).addEventListener('input',requestGraph));
+new ResizeObserver(requestGraph).observe(canvas);
+drawEq();
+
+let audioContext=null,sweepStop=null;
+document.querySelector('#sweep').addEventListener('click',async e=>{const button=e.currentTarget;
+if(sweepStop){sweepStop();
+return}try{audioContext=audioContext||new(window.AudioContext||window.webkitAudioContext)();
+await audioContext.resume();
+const now=audioContext.currentTime,master=audioContext.createGain();
+master.gain.value=.025;
+const low=audioContext.createBiquadFilter(),mid=audioContext.createBiquadFilter(),high=audioContext.createBiquadFilter(),osc=audioContext.createOscillator();
+low.type='lowshelf';
+low.frequency.value=110;
+mid.type='peaking';
+mid.frequency.value=1100;
+mid.Q.value=.8;
+high.type='highshelf';
+high.frequency.value=7500;
+low.gain.value=Number(document.querySelector('#low').value);
+mid.gain.value=Number(document.querySelector('#mid').value);
+high.gain.value=Number(document.querySelector('#high').value);
+osc.type='sine';
+osc.frequency.setValueAtTime(35,now);
+osc.frequency.exponentialRampToValueAtTime(16000,now+6);
+osc.connect(low).connect(mid).connect(high).connect(master).connect(audioContext.destination);
+osc.start(now);
+osc.stop(now+6);
+let ended=false;
+const finish=()=>{if(ended)return;
+ended=true;
+sweepStop=null;
+button.textContent='Play frequency sweep';
+document.querySelector('#audio-state').textContent='Sweep complete'};
+osc.addEventListener('ended',finish,{once:true});
+sweepStop=()=>{osc.stop();
+finish()};
+button.textContent='Stop sweep';
+document.querySelector('#audio-state').textContent='35 Hz to 16 kHz · filtered sweep'}catch{document.querySelector('#audio-state').textContent='Web Audio is unavailable in this browser'}});
+
+const widthInput=document.querySelector('#room-width'),distanceInput=document.querySelector('#distance');
+function updateRoom(){const width=Number(widthInput.value),distance=Number(distanceInput.value),spacing=Math.max(1.25,Math.min(3.8,width*.38)),cx=310,left=310-spacing*42,right=310+spacing*42,seatY=258+distance*5.5;
+document.querySelector('#triangle').setAttribute('d',`M${left} 92L${right} 92 ${cx} ${seatY}`);
+document.querySelector('#left-ray').setAttribute('d',`M${left} 92L${cx} ${seatY}`);
+document.querySelector('#right-ray').setAttribute('d',`M${right} 92L${cx} ${seatY}`);
+document.querySelector('#left-speaker').setAttribute('transform',`translate(${left} 92)`);
+document.querySelector('#right-speaker').setAttribute('transform',`translate(${right} 92)`);
+document.querySelector('#listener').setAttribute('cy',seatY);
+document.querySelector('#distance-label').setAttribute('y',seatY-15);
+const angle=2*Math.atan((spacing/2)/distance)*180/Math.PI,ratio=distance/spacing,toe=Math.max(5,Math.min(22,Math.round((70-angle)*.42+8)));
+document.querySelector('#width-out').textContent=width.toFixed(1)+' m';
+document.querySelector('#distance-out').textContent=distance.toFixed(1)+' m';
+document.querySelector('#room-width-label').textContent=width.toFixed(1)+' m room width';
+document.querySelector('#spacing-out').textContent=spacing.toFixed(1)+' m';
+document.querySelector('#angle-out').textContent=Math.round(angle)+'°';
+document.querySelector('#ratio-out').textContent=ratio.toFixed(1)+' : 1';
+document.querySelector('#toe-in').textContent=toe+'° suggested'}widthInput.addEventListener('input',updateRoom);
+distanceInput.addEventListener('input',updateRoom);
+updateRoom();
+
+const finishData={porcelain:{background:'linear-gradient(110deg,#fff 0%,#deded9 28%,#fafaf8 55%,#c5c5bf 100%)',shadow:'20px 24px 42px #18181430,inset 4px 0 10px #ffffffa8',copy:'Porcelain catches a soft side light and keeps a small listening room visually open. Satin mineral glaze, hand checked for an even edge.',mass:'6.8 kg each',surface:'Satin glaze'},charcoal:{background:'linear-gradient(110deg,#53554f 0%,#282a27 33%,#454741 58%,#222420 100%)',shadow:'20px 24px 42px #18181452,inset 4px 0 10px #ffffff25',copy:'Charcoal settles into a darker room and lets the copper driver trim read as a fine line. Low sheen, sealed mineral finish.',mass:'7.1 kg each',surface:'Low sheen'},birch:{background:'repeating-linear-gradient(12deg,#d9bd98 0 5px,#cda97c 6px 7px,#e2caa8 8px 14px)',shadow:'20px 24px 42px #18181430,inset 4px 0 10px #ffffff69',copy:'Birch brings a warmer grain into the silhouette. Each veneer panel is book-matched before the satin clear coat is applied.',mass:'6.6 kg each',surface:'Satin veneer'}};
+const finishSpeaker=document.querySelector('#finish-speaker');
+document.querySelectorAll('.swatches button').forEach(btn=>btn.addEventListener('click',()=>{const d=finishData[btn.dataset.finish];
+document.querySelectorAll('.swatches button').forEach(b=>b.setAttribute('aria-pressed','false'));
+btn.setAttribute('aria-pressed','true');
+finishSpeaker.style.background=d.background;
+finishSpeaker.style.boxShadow=d.shadow;
+document.querySelector('#finish-description').textContent=d.copy;
+document.querySelector('#mass-read').textContent=d.mass;
+document.querySelector('#surface-read').textContent=d.surface}));
+
+const blueprint=document.querySelector('#blueprint-svg'),drawings=[...blueprint.querySelectorAll('.draw')];
+drawings.forEach(path=>{const length=path.getTotalLength();
+path.style.setProperty('--length',length);
+path.style.setProperty('--offset',length)});
+let blueprintFrame=0;
+function updateBlueprint(){blueprintFrame=0;
+const rect=blueprint.getBoundingClientRect(),range=innerHeight+rect.height*.45,progress=Math.max(0,Math.min(1,(innerHeight-rect.top)/range));
+drawings.forEach((path,index)=>{const length=Number(path.style.getPropertyValue('--length'));
+const local=Math.max(0,Math.min(1,(progress*1.3-index*.009)));
+path.style.setProperty('--offset',length*(1-local))});
+blueprint.classList.toggle('is-drawn',progress>0)}function scheduleBlueprint(){if(!blueprintFrame)blueprintFrame=requestAnimationFrame(updateBlueprint)}const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+if(reduced.matches){drawings.forEach(path=>path.style.setProperty('--offset','0'))}else{addEventListener('scroll',scheduleBlueprint,{passive:true});
+addEventListener('resize',scheduleBlueprint);
+updateBlueprint()}
+const field=document.querySelector('#field-canvas'),fctx=field.getContext('2d'),fieldBox=field.getBoundingClientRect();
+let fw=1,fh=1,dpr=1,particles=[],pointer={x:-500,y:-500,vx:0,vy:0,down:false},lastPointer={x:0,y:0,t:0},fieldFrame=0;
+
+function resizeField(){const rect=field.getBoundingClientRect();
+dpr=Math.min(devicePixelRatio||1,2);
+fw=rect.width;
+fh=rect.height;
+field.width=Math.max(1,Math.round(fw*dpr));
+field.height=Math.max(1,Math.round(fh*dpr));
+fctx.setTransform(dpr,0,0,dpr,0,0);
+particles=[];
+for(let i=0;
+i<Math.min(150,Math.round(fw/7));
+i++)particles.push({x:Math.random()*fw,y:Math.random()*fh,ox:Math.random()*fw,oy:Math.random()*fh,vx:0,vy:0,r:Math.random()*1.7+.6})}function addImpulse(x,y){for(let i=0;
+i<particles.length;
+i++){const p=particles[i],dx=p.x-x,dy=p.y-y,dist=Math.hypot(dx,dy);
+if(dist<115){const force=(1-dist/115)*3.5;
+p.vx+=(dx/(dist||1))*force+(Math.random()-.5)*.6;
+p.vy+=(dy/(dist||1))*force+(Math.random()-.5)*.6}}}
+function drawField(){fieldFrame=0;
+fctx.clearRect(0,0,fw,fh);
+for(const p of particles){const dx=p.x-pointer.x,dy=p.y-pointer.y,dist=Math.hypot(dx,dy);
+if(dist<100){const force=(100-dist)/100*.11;
+p.vx+=dx/(dist||1)*force+pointer.vx*.002;
+p.vy+=dy/(dist||1)*force+pointer.vy*.002}p.vx+=(p.ox-p.x)*.003;
+p.vy+=(p.oy-p.y)*.003;
+p.vx*=.96;
+p.vy*=.96;
+p.x+=p.vx;
+p.y+=p.vy;
+fctx.beginPath();
+fctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+fctx.fillStyle=p.r>1.7?'#b85d19aa':'#3a3b36a0';
+fctx.fill()}for(let i=0;
+i<particles.length;
+i+=3){const a=particles[i];
+for(let j=i+1;
+j<particles.length;
+j+=7){const b=particles[j],dist=Math.hypot(a.x-b.x,a.y-b.y);
+if(dist<53){fctx.strokeStyle=`rgba(65,65,59,${(1-dist/53)*.18})`;
+fctx.lineWidth=.7;
+fctx.beginPath();
+fctx.moveTo(a.x,a.y);
+fctx.lineTo(b.x,b.y);
+fctx.stroke()}}}pointer.vx*=.8;
+pointer.vy*=.8;
+if(Math.abs(pointer.vx)+Math.abs(pointer.vy)>.1&&!reduced.matches)fieldFrame=requestAnimationFrame(drawField)}function queueField(){if(!fieldFrame&&!reduced.matches)fieldFrame=requestAnimationFrame(drawField)}function fieldPoint(e){const r=field.getBoundingClientRect(),now=performance.now(),x=e.clientX-r.left,y=e.clientY-r.top,dt=Math.max(8,now-(lastPointer.t||now));
+pointer.vx=(x-lastPointer.x)/dt*14;
+pointer.vy=(y-lastPointer.y)/dt*14;
+lastPointer={x,y,t:now};
+pointer.x=x;
+pointer.y=y;
+queueField()}field.addEventListener('pointermove',fieldPoint);
+field.addEventListener('pointerleave',()=>{pointer.x=-500;
+pointer.y=-500});
+field.addEventListener('pointerdown',e=>{const r=field.getBoundingClientRect();
+pointer.x=e.clientX-r.left;
+pointer.y=e.clientY-r.top;
+addImpulse(pointer.x,pointer.y);
+queueField()});
+new ResizeObserver(resizeField).observe(field);
+resizeField();
+queueField();
+
+const heroSpeaker=document.querySelector('#hero-speaker');
+let dragging=false,startX=0,startY=0,rotX=2,rotY=-9;
+heroSpeaker.addEventListener('pointerdown',e=>{dragging=true;
+startX=e.clientX;
+startY=e.clientY;
+heroSpeaker.setPointerCapture(e.pointerId)});
+heroSpeaker.addEventListener('pointermove',e=>{if(!dragging||reduced.matches)return;
+rotY=Math.max(-28,Math.min(28,rotY+(e.clientX-startX)*.45));
+rotX=Math.max(-12,Math.min(12,rotX-(e.clientY-startY)*.35));
+startX=e.clientX;
+startY=e.clientY;
+heroSpeaker.style.transform=`rotateY(${rotY}deg) rotateX(${rotX}deg)`});
+heroSpeaker.addEventListener('pointerup',()=>dragging=false);
+heroSpeaker.addEventListener('pointercancel',()=>dragging=false);
+
+
+</script>
+</body>
+</html>
