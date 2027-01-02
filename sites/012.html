@@ -1,473 +1,1423 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Darkroom 35 | Silver, slowly</title>
-    <meta name="theme-color" content="#0c0908" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet" />
-    <style>
-      :root {
-        --bg: #0c0908;
-        --surface: #1b1310;
-        --ink: #f8e8d4;
-        --muted: #b89b7c;
-        --accent: #ff9100;
-        color: var(--ink);
-        background: var(--bg);
-        font:
-          15px "DM Sans",
-          sans-serif;
-      }
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        background: radial-gradient(ellipse at 50% -20%, #51210c 0, transparent 55%), var(--bg);
-      }
-      a {
-        color: inherit;
-      }
-      button,
-      input {
-        font: inherit;
-      }
-      .head {
-        padding: 20px 4vw;
-        display: flex;
-        justify-content: space-between;
-        border-bottom: 1px solid #493025;
-      }
-      .brand {
-        font: 20px Oswald;
-        letter-spacing: 0.02em;
-      }
-      .head nav {
-        display: flex;
-        gap: 28px;
-        font-size: 13px;
-      }
-      .head a {
-        text-decoration: none;
-      }
-      .head .return {
-        color: var(--muted);
-      }
-      .bench {
-        padding: 34px 4vw 56px;
-      }
-      .titleline {
-        display: flex;
-        align-items: end;
-        justify-content: space-between;
-        margin-bottom: 26px;
-      }
-      .titleline h1 {
-        font: clamp(40px, 8vw, 94px) / 0.9 Oswald;
-        margin: 0;
-        letter-spacing: -0.035em;
-      }
-      .titleline p {
-        max-width: 260px;
-        color: var(--muted);
-        line-height: 1.5;
-        margin: 0 0 4px;
-      }
-      .film-window {
-        background: #2c1509;
-        border: 1px solid #61320e;
-        padding: 18px 0;
-        box-shadow: 0 0 70px #ff610c1b;
-        overflow: hidden;
-      }
-      .strip {
-        display: flex;
-        gap: 13px;
-        width: max-content;
-        padding: 0 18px;
-        animation: travel 36s linear infinite;
-      }
-      .strip:hover {
-        animation-play-state: paused;
-      }
-      @keyframes travel {
-        to {
-          transform: translateX(-45%);
-        }
-      }
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0908">
+  <meta name="description" content="A careful independent 35mm film lab. Preview a film stock, build a development plan, and reserve a mail-in sleeve.">
+  <title>Darkroom 35 | Film, handled with care</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+
+      color-scheme: dark;
+
+      --bg: #0c0908;
+
+      --surface: #1b1310;
+
+      --raised: #241913;
+
+      --ink: #f8e8d4;
+
+      --muted: #b89b7c;
+
+      --accent: #ff9100;
+
+      --line: #70503a;
+
+      --display: "Oswald", "Arial Narrow", sans-serif;
+
+      --body: "DM Sans", Arial, sans-serif;
+
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+      font-family: var(--body);
+
+      font-variant-numeric: tabular-nums;
+
+      background: var(--bg);
+
+      color: var(--ink);
+
+
+}
+
+    *, *::before, *::after {
+ box-sizing: border-box;
+
+}
+
+    html, body {
+ overflow-x: clip;
+ max-width: 100%;
+
+}
+
+    html {
+ scroll-behavior: smooth;
+
+}
+
+    body {
+ margin: 0;
+ background: radial-gradient(ellipse at 50% -18%, #54240e 0, transparent 46%), var(--bg);
+
+}
+
+    a {
+ color: inherit;
+
+}
+
+    button, input, select {
+ font: inherit;
+
+}
+
+    button, select, input {
+ accent-color: var(--accent);
+
+}
+
+    button {
+ color: var(--ink);
+
+}
+
+    .wrap {
+ width: min(1440px, calc(100% - 9vw));
+ margin-inline: auto;
+ min-width: 0;
+
+}
+
+    .masthead {
+ position: absolute;
+ z-index: 10;
+ top: 0;
+ left: 0;
+ width: 100%;
+ border-bottom: 1px solid #f8e8d42b;
+
+}
+
+    .head-inner {
+ min-height: 76px;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 24px;
+
+}
+
+    .brand {
+ display: inline-flex;
+ align-items: baseline;
+ gap: 10px;
+ font: 22px var(--display);
+ letter-spacing: .01em;
+ text-decoration: none;
+ white-space: nowrap;
+
+}
+
+    .brand small {
+ color: var(--muted);
+ font: 12px var(--body);
+
+}
+
+    nav {
+ display: flex;
+ align-items: center;
+ gap: clamp(16px, 2.8vw, 42px);
+ font-size: 14px;
+
+}
+
+    nav a {
+ text-decoration: none;
+ color: #e7d2ba;
+ transition: color .25s var(--ease);
+
+}
+
+    nav a:hover {
+ color: var(--accent);
+
+}
+
+    nav .return {
+ color: var(--muted);
+
+}
+
+    .hero {
+ min-height: 770px;
+ min-height: min(850px, max(720px, 100svh));
+ padding: 140px 0 50px;
+ position: relative;
+ isolation: isolate;
+ display: flex;
+ align-items: end;
+ overflow: hidden;
+
+}
+
+    .hero::before {
+ content: "";
+ position: absolute;
+ z-index: -2;
+ inset: 0;
+ background: linear-gradient(180deg, #100a07a6 0%, #120b08a8 55%, #0c0908 100%), radial-gradient(ellipse at 52% 42%, #a94712aa, #35160e 43%, #0c0908 78%);
+
+}
+
+    .hero::after {
+ content: "";
+ position: absolute;
+ z-index: -1;
+ inset: 0;
+ opacity: .11;
+ pointer-events: none;
+ background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.44'/%3E%3C/svg%3E");
+
+}
+
+    .hero-copy {
+ width: min(720px, 100%);
+ padding-bottom: 18px;
+
+}
+
+    .hero h1 {
+ font: clamp(72px, 13vw, 184px)/.82 var(--display);
+ letter-spacing: -.045em;
+ margin: 0 0 24px;
+ max-width: 760px;
+
+}
+
+    .hero p {
+ font-size: clamp(17px, 1.6vw, 21px);
+ line-height: 1.55;
+ color: #e7d2ba;
+ max-width: 500px;
+ margin: 0 0 30px;
+
+}
+
+    .button {
+ display: inline-flex;
+ min-height: 50px;
+ align-items: center;
+ justify-content: center;
+ gap: 14px;
+ padding: 0 20px;
+ border: 1px solid var(--accent);
+ background: var(--accent);
+ color: #1b1009;
+ font-weight: 700;
+ text-decoration: none;
+ cursor: pointer;
+ transition: background .25s var(--ease), color .25s var(--ease), transform .25s var(--ease);
+
+}
+
+    .button:hover {
+ background: transparent;
+ color: var(--accent);
+ transform: translateY(-2px);
+
+}
+
+    .button.secondary {
+ color: var(--ink);
+ border-color: #a37a54;
+ background: transparent;
+
+}
+
+    .button.secondary:hover {
+ border-color: var(--accent);
+ color: var(--accent);
+
+}
+
+    .hero-index {
+ position: absolute;
+ right: 4.5vw;
+ bottom: 54px;
+ color: #e3b57f;
+ font: 15px var(--display);
+ letter-spacing: .04em;
+
+}
+
+    .hero-index span {
+ display: block;
+ font: 12px var(--body);
+ color: var(--muted);
+ margin-top: 7px;
+
+}
+
+    .section {
+ padding: clamp(70px, 9vw, 132px) 0;
+ border-top: 1px solid #ffffff19;
+
+}
+
+    .section-heading {
+ display: flex;
+ justify-content: space-between;
+ align-items: end;
+ gap: 36px;
+ margin-bottom: 40px;
+
+}
+
+    .section-heading h2 {
+ font: clamp(48px, 7vw, 96px)/.9 var(--display);
+ letter-spacing: -.035em;
+ margin: 0;
+ max-width: 760px;
+
+}
+
+    .section-heading p {
+ color: var(--muted);
+ line-height: 1.65;
+ max-width: 340px;
+ margin: 0 0 5px;
+
+}
+
+    .film-bench {
+ background: #120d0a;
+ padding: 70px 0 80px;
+
+}
+
+    .bench-caption {
+ display: flex;
+ align-items: baseline;
+ justify-content: space-between;
+ gap: 22px;
+ margin: 0 0 19px;
+ color: var(--muted);
+ font-size: 14px;
+
+}
+
+    .bench-caption strong {
+ color: var(--ink);
+ font: 22px var(--display);
+
+}
+
+    .film-window {
+ border-block: 1px solid #71451e;
+ padding: 20px 0;
+ background: linear-gradient(90deg, #21130b, #48250d 45%, #1a100b);
+ overflow: hidden;
+
+}
+
+    .film-track {
+ display: flex;
+ gap: 14px;
+ width: max-content;
+ padding-inline: 4.5vw;
+
+}
+
+    .frame {
+ width: clamp(220px, 26vw, 345px);
+ height: clamp(165px, 20vw, 254px);
+ position: relative;
+ overflow: hidden;
+ border: 8px solid #090706;
+ background: #49301c;
+ cursor: crosshair;
+ flex: none;
+
+}
+
+    .frame svg {
+ display: block;
+ width: 100%;
+ height: 100%;
+
+}
+
+    .frame::before, .frame::after {
+ content: "";
+ position: absolute;
+ z-index: 1;
+ left: 0;
+ right: 0;
+ height: 7px;
+ background: repeating-linear-gradient(90deg, #0b0806 0 8px, transparent 8px 19px);
+
+}
+
+    .frame::before {
+ top: 0;
+
+}
+ .frame::after {
+ bottom: 0;
+
+}
+
+    .frame-no {
+ position: absolute;
+ z-index: 2;
+ left: 8px;
+ bottom: 8px;
+ color: #fff6e9;
+ font: 13px var(--display);
+ text-shadow: 0 1px 5px #000;
+
+}
+
+    .loupe {
+ position: fixed;
+ z-index: 30;
+ width: 190px;
+ height: 190px;
+ border: 3px solid var(--accent);
+ border-radius: 50%;
+ pointer-events: none;
+ display: none;
+ background-repeat: no-repeat;
+ box-shadow: 0 12px 55px #000d, inset 0 0 0 5px #110a07;
+
+}
+
+    .loupe-note {
+ text-align: right;
+ padding-top: 12px;
+ font-size: 13px;
+ color: var(--muted);
+
+}
+
+    .sim-layout {
+ display: grid;
+ grid-template-columns: minmax(0, 1.25fr) minmax(290px, .75fr);
+ gap: clamp(28px, 6vw, 90px);
+ align-items: center;
+
+}
+
+    .sim-stage {
+ position: relative;
+ min-width: 0;
+ background: #100b08;
+ padding: 12px;
+ border: 1px solid #54351e;
+ box-shadow: 0 30px 80px #0006;
+
+}
+
+    .sim-stage canvas {
+ display: block;
+ width: 100%;
+ height: clamp(260px, 38vw, 490px);
+ background: #21150e;
+
+}
+
+    .sim-meta {
+ display: flex;
+ justify-content: space-between;
+ gap: 12px;
+ padding: 14px 6px 2px;
+ font-size: 13px;
+ color: var(--muted);
+
+}
+
+    .sim-meta output {
+ color: var(--accent);
+
+}
+
+    .sim-controls h3 {
+ font: 33px var(--display);
+ margin: 0 0 10px;
+
+}
+
+    .sim-controls > p {
+ color: var(--muted);
+ line-height: 1.7;
+ margin: 0 0 28px;
+
+}
+
+    .field {
+ display: grid;
+ gap: 9px;
+ margin: 20px 0;
+
+}
+
+    .field label, .field legend {
+ font-size: 14px;
+ color: #e4cdb4;
+
+}
+
+    .field select, .field input[type="number"] {
+ min-width: 0;
+ width: 100%;
+ padding: 12px 13px;
+ color: var(--ink);
+ background: #211711;
+ border: 1px solid #64472f;
+ border-radius: 0;
+
+}
+
+    .range-line {
+ display: grid;
+ grid-template-columns: 1fr auto;
+ gap: 14px;
+ align-items: center;
+
+}
+
+    input[type="range"] {
+ width: 100%;
+
+}
+
+    output {
+ font-variant-numeric: tabular-nums;
+
+}
+
+    .range-line output {
+ min-width: 56px;
+ color: var(--accent);
+ text-align: right;
+
+}
+
+    .stock-note {
+ border-left: 2px solid var(--accent);
+ padding: 12px 0 12px 16px;
+ color: var(--muted);
+ line-height: 1.6;
+ font-size: 14px;
+
+}
+
+    .spec-grid {
+ display: grid;
+ grid-template-columns: repeat(3, minmax(0, 1fr));
+ border-top: 1px solid var(--line);
+ border-left: 1px solid var(--line);
+ margin-top: 32px;
+
+}
+
+    .spec {
+ min-width: 0;
+ padding: 17px;
+ border-right: 1px solid var(--line);
+ border-bottom: 1px solid var(--line);
+
+}
+
+    .spec span {
+ display: block;
+ font-size: 12px;
+ color: var(--muted);
+ margin-bottom: 7px;
+
+}
+
+    .spec strong {
+ font: 20px var(--display);
+ font-weight: 400;
+
+}
+
+    .process {
+ background: var(--surface);
+
+}
+
+    .process-grid {
+ display: grid;
+ grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+ gap: clamp(34px, 7vw, 110px);
+ align-items: start;
+
+}
+
+    .process-copy h2 {
+ font: clamp(48px, 7vw, 88px)/.92 var(--display);
+ letter-spacing: -.035em;
+ margin: 0 0 21px;
+
+}
+
+    .process-copy p {
+ color: #c8ac90;
+ line-height: 1.75;
+ max-width: 440px;
+
+}
+
+    .process-list {
+ border-top: 1px solid #725139;
+
+}
+
+    .process-step {
+ display: grid;
+ grid-template-columns: 58px minmax(0, 1fr) auto;
+ gap: 18px;
+ padding: 19px 0;
+ align-items: start;
+ border-bottom: 1px solid #725139;
+
+}
+
+    .process-step b {
+ color: var(--accent);
+ font: 24px var(--display);
+ font-weight: 400;
+
+}
+
+    .process-step h3 {
+ margin: 0 0 6px;
+ font: 24px var(--display);
+
+}
+
+    .process-step p {
+ margin: 0;
+ color: #c8ac90;
+ font-size: 14px;
+ line-height: 1.55;
+
+}
+
+    .process-step time {
+ color: var(--muted);
+ font-size: 13px;
+ white-space: nowrap;
+
+}
+
+    .timer-wrap {
+ display: grid;
+ grid-template-columns: minmax(0, .9fr) minmax(280px, 1.1fr);
+ gap: 52px;
+ align-items: start;
+
+}
+
+    .timer-card {
+ background: #211711;
+ padding: clamp(24px, 4vw, 45px);
+ border: 1px solid #5b3d27;
+
+}
+
+    .timer-card h3 {
+ font: 32px var(--display);
+ margin: 0 0 5px;
+
+}
+
+    .timer-card > p {
+ color: var(--muted);
+ line-height: 1.6;
+ font-size: 14px;
+
+}
+
+    .timer-result {
+ border-top: 1px solid var(--line);
+ margin-top: 24px;
+ padding-top: 21px;
+
+}
+
+    .timer-result span {
+ display: block;
+ color: var(--muted);
+ font-size: 13px;
+
+}
+
+    .timer-result output {
+ display: block;
+ color: var(--accent);
+ font: clamp(46px, 7vw, 76px)/1 var(--display);
+ margin: 9px 0;
+
+}
+
+    .timer-result small {
+ color: var(--muted);
+ line-height: 1.5;
+
+}
+
+    .timer-summary {
+ padding-top: 8px;
+
+}
+
+    .timer-summary h3 {
+ font: 29px var(--display);
+ margin: 0 0 14px;
+
+}
+
+    .timer-summary p {
+ color: var(--muted);
+ line-height: 1.7;
+
+}
+
+    .formula {
+ display: block;
+ padding: 16px;
+ margin: 24px 0;
+ background: #17100c;
+ border-left: 2px solid var(--accent);
+ color: #f0d0aa;
+ line-height: 1.6;
+ font-size: 14px;
+
+}
+
+    .price-table {
+ width: 100%;
+ border-collapse: collapse;
+ margin-top: 28px;
+ text-align: left;
+
+}
+
+    .price-table th, .price-table td {
+ border-bottom: 1px solid var(--line);
+ padding: 16px 12px 16px 0;
+ vertical-align: top;
+
+}
+
+    .price-table th {
+ color: var(--muted);
+ font-size: 13px;
+ font-weight: 500;
+
+}
+
+    .price-table td:first-child {
+ font: 21px var(--display);
+
+}
+
+    .price-table td:last-child {
+ color: var(--accent);
+ white-space: nowrap;
+
+}
+
+    .mail-note {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 30px;
+ border-top: 1px solid var(--line);
+ padding-top: 23px;
+ margin-top: 25px;
+ color: var(--muted);
+ line-height: 1.65;
+ font-size: 14px;
+
+}
+
+    .mail-note strong {
+ display: block;
+ color: var(--ink);
+ font-weight: 500;
+ margin-bottom: 7px;
+
+}
+
+    .closing {
+ padding: 80px 0;
+ background: radial-gradient(ellipse at 78% 110%, #51230e, transparent 50%), #130d09;
+
+}
+
+    .closing-inner {
+ display: flex;
+ justify-content: space-between;
+ align-items: end;
+ gap: 32px;
+
+}
+
+    .closing h2 {
+ font: clamp(47px, 8vw, 104px)/.88 var(--display);
+ letter-spacing: -.035em;
+ margin: 0 0 16px;
+
+}
+
+    .closing p {
+ color: var(--muted);
+ max-width: 440px;
+ line-height: 1.65;
+ margin: 0;
+
+}
+
+    footer {
+ border-top: 1px solid #ffffff20;
+ padding: 30px 0;
+
+}
+
+    .footrow {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ gap: 22px;
+ color: var(--muted);
+ font-size: 14px;
+
+}
+
+    .footrow a {
+ color: var(--ink);
+ text-decoration: none;
+
+}
+
+    details {
+ margin-top: 24px;
+ border-top: 1px solid #ffffff20;
+ padding-top: 17px;
+ color: var(--muted);
+
+}
+
+    summary {
+ cursor: pointer;
+ color: var(--ink);
+ font-size: 14px;
+
+}
+
+    details p {
+ max-width: 800px;
+ line-height: 1.65;
+ font-size: 13px;
+
+}
+
+    :focus-visible {
+ outline: 2px solid var(--accent);
+ outline-offset: 4px;
+
+}
+
+    @media (max-width: 800px) {
+
+      .sim-layout, .process-grid, .timer-wrap {
+ grid-template-columns: 1fr;
+
+}
+
+      .sim-layout {
+ gap: 32px;
+
+}
+
+      .process-grid {
+ gap: 34px;
+
+}
+
+      .hero-index {
+ display: none;
+
+}
+
+      .section-heading {
+ display: block;
+
+}
+
+      .section-heading p {
+ margin-top: 18px;
+
+}
+
+      .closing-inner {
+ align-items: start;
+ flex-direction: column;
+
+}
+
+
+}
+
+    @media (max-width: 720px) {
+
+      .wrap {
+ width: calc(100% - 36px);
+
+}
+
+      .head-inner {
+ min-height: 68px;
+ flex-wrap: wrap;
+ padding: 12px 0;
+ row-gap: 10px;
+
+}
+
+      nav {
+ width: 100%;
+ justify-content: space-between;
+ gap: 10px;
+ font-size: 13px;
+
+}
+
+      .hero {
+ min-height: 760px;
+ padding-top: 154px;
+
+}
+
+      .hero h1 {
+ font-size: clamp(76px, 21vw, 130px);
+
+}
+
+      .hero p {
+ font-size: 17px;
+
+}
+
+      .bench-caption {
+ align-items: start;
+ flex-direction: column;
+ gap: 6px;
+
+}
+
       .frame {
-        width: clamp(180px, 24vw, 310px);
-        height: clamp(135px, 18vw, 225px);
-        background: #d78832;
-        position: relative;
-        overflow: hidden;
-        border: 7px solid #100d0b;
-        border-radius: 3px;
-        cursor: crosshair;
-      }
-      .frame svg {
-        width: 100%;
-        height: 100%;
-        display: block;
-      }
-      .frame:nth-child(2n) svg {
-        filter: hue-rotate(35deg) saturate(0.7);
-      }
-      .frame:nth-child(3n) svg {
-        filter: sepia(0.5) contrast(1.1);
-      }
-      .frame::after {
-        content: attr(data-frame);
-        position: absolute;
-        bottom: 5px;
-        left: 8px;
-        color: #fff6;
-        font: 12px Oswald;
-      }
-      .loupe {
-        position: fixed;
-        z-index: 5;
-        width: 150px;
-        height: 150px;
-        border: 3px solid var(--accent);
-        border-radius: 50%;
-        pointer-events: none;
-        display: none;
-        background-size: 300% 300%;
-        box-shadow: 0 8px 40px #000b;
-      }
-      .controls {
-        display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
-        gap: 1px;
-        background: #503121;
-        margin-top: 22px;
-      }
-      .control {
-        padding: 18px;
-        background: #17110e;
-      }
-      .control label,
-      .control legend {
-        display: block;
-        color: var(--muted);
-        font-size: 13px;
-        margin-bottom: 12px;
-      }
-      .control select,
-      .control input {
-        width: 100%;
-        accent-color: var(--accent);
-        background: #241a15;
-        color: var(--ink);
-        border: 1px solid #59402f;
-        padding: 9px;
-      }
-      .readout {
-        font-variant-numeric: tabular-nums;
-        font: 22px Oswald;
-        color: var(--accent);
-        margin-top: 12px;
-      }
-      .grain-zone {
-        padding: 70px 4vw;
-        display: grid;
-        grid-template-columns: 1.2fr 0.8fr;
-        gap: 35px;
-        align-items: center;
-      }
-      .grain-zone canvas {
-        width: 100%;
-        height: 340px;
-        display: block;
-        background: #21150e;
-        border: 1px solid #57391f;
-      }
-      .copy h2 {
-        font: clamp(35px, 5vw, 68px) / 0.95 Oswald;
-        margin: 0 0 18px;
-      }
-      .copy p {
-        line-height: 1.7;
-        color: var(--muted);
-        max-width: 420px;
-      }
-      .copy button,
-      .timer button {
-        background: var(--accent);
-        border: 0;
-        color: #160e08;
-        padding: 12px 18px;
-        cursor: pointer;
-        font-weight: 600;
-      }
-      .timer {
-        margin: 0 4vw 90px;
-        background: var(--surface);
-        padding: 30px;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 25px;
-      }
-      .timer h2 {
-        font: 38px Oswald;
-        margin: 0 0 8px;
-      }
-      .timer p {
-        color: var(--muted);
-        line-height: 1.6;
-      }
-      .timer output {
-        display: block;
-        font: clamp(42px, 7vw, 82px) Oswald;
-        font-variant-numeric: tabular-nums;
-        color: var(--accent);
-        margin: 14px 0;
-      }
-      .timer select {
-        padding: 12px;
-        background: #261a14;
-        color: var(--ink);
-        border: 1px solid #77502e;
-      }
-      .timer .actions {
-        display: flex;
-        gap: 12px;
-        align-items: center;
-        flex-wrap: wrap;
-      }
-      details {
-        margin: 0 4vw 40px;
-        border-top: 1px solid #493025;
-        padding-top: 16px;
-        color: var(--muted);
-      }
-      summary {
-        cursor: pointer;
-      }
-      details p {
-        max-width: 650px;
-        line-height: 1.6;
-      }
-      footer {
-        padding: 22px 4vw;
-        border-top: 1px solid #493025;
-        display: flex;
-        justify-content: space-between;
-        color: var(--muted);
-      }
-      :focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 4px;
-      }
-      @media (max-width: 680px) {
-        .head nav {
-          gap: 12px;
-        }
-        .head nav a:nth-child(2) {
-          display: none;
-        }
-        .titleline {
-          display: block;
-        }
-        .titleline p {
-          margin-top: 18px;
-        }
-        .controls {
-          grid-template-columns: 1fr;
-        }
-        .grain-zone,
-        .timer {
-          grid-template-columns: 1fr;
-        }
-        .grain-zone canvas {
-          height: 260px;
-        }
-        .frame {
-          width: 230px;
-          height: 165px;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        *,
-        *:before,
-        *:after {
-          animation: none !important;
-          scroll-behavior: auto !important;
-          transition: none !important;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <header class="head">
-      <a class="brand" href="#top">DARKROOM 35</a>
-      <nav><a href="#contact">The lab</a><a href="#process">Process</a><a class="return" href="../index.html">← Playground</a></nav>
-    </header>
-    <main id="top">
-      <section class="bench">
-        <div class="titleline">
-          <h1>Silver,<br />slowly.</h1>
-          <p>Thirty six frames, three patient baths, and a little room for surprise.</p>
+ width: 260px;
+ height: 190px;
+
+}
+
+      .spec-grid {
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+
+}
+
+      .process-step {
+ grid-template-columns: 40px minmax(0, 1fr);
+
+}
+
+      .process-step time {
+ grid-column: 2;
+
+}
+
+      .mail-note {
+ grid-template-columns: 1fr;
+ gap: 18px;
+
+}
+
+      .footrow {
+ align-items: start;
+ flex-direction: column;
+
+}
+
+
+}
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *, *::before, *::after {
+ scroll-behavior: auto !important;
+ animation-duration: .01ms !important;
+ animation-iteration-count: 1 !important;
+ transition-duration: .01ms !important;
+
+}
+
+
+}
+
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap head-inner">
+      <a class="brand" href="#top">Darkroom 35 <small>Film lab, since 2012</small>
+</a>
+      <nav aria-label="Main navigation">
+        <a href="#contact">Contact sheet</a>
+        <a href="#stocks">Film stocks</a>
+        <a href="#rates">Mail-in</a>
+        <a class="return" href="../index.html">← Playground</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-copy">
+        <h1 id="hero-title">Keep the<br>light you found.</h1>
+        <p>Thoughtful 35mm developing, frame by frame. See how a stock holds the light, then send your roll to our little room off Mercer Street.</p>
+        <a class="button" href="#contact">Inspect a roll <span aria-hidden="true">↘</span>
+</a>
+      </div>
+      <div class="hero-index">36 exposures <span>Colour negative · 35mm</span>
+</div>
+    </section>
+    <section class="film-bench" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="bench-caption">
+<strong id="contact-title">A roll from the window seat</strong>
+<span>Frame 01 to 06 · hover to inspect grain</span>
+</div>
+      </div>
+      <div class="film-window" aria-label="Six-frame 35mm contact sheet">
+        <div class="film-track" id="filmTrack">
+          <div class="frame" data-scene="street">
+<svg viewBox="0 0 600 420" role="img" aria-label="Late light on a brick street">
+<defs>
+<linearGradient id="s1" x2="0" y2="1">
+<stop stop-color="#e9984e"/>
+<stop offset="1" stop-color="#3a1a17"/>
+</linearGradient>
+</defs>
+<rect width="600" height="420" fill="url(#s1)"/>
+<circle cx="442" cy="100" r="54" fill="#ffd18b"/>
+<path d="M0 265 110 165l74 55 100-116 95 98 70-67 151 111v174H0Z" fill="#5b2820"/>
+<path d="M0 300h600v120H0Z" fill="#211a18"/>
+<path d="M108 220h60v130h-60zm260-62h74v172h-74z" fill="#d27a41" opacity=".55"/>
+<path d="M0 395h600" stroke="#f3b65d" stroke-width="4" opacity=".5"/>
+</svg>
+<span class="frame-no">01 · 09:12</span>
+</div>
+          <div class="frame" data-scene="window">
+<svg viewBox="0 0 600 420" role="img" aria-label="Sunlit curtain and a potted plant">
+<defs>
+<linearGradient id="s2" x2="1" y2="1">
+<stop stop-color="#d4a675"/>
+<stop offset="1" stop-color="#374339"/>
+</linearGradient>
+</defs>
+<rect width="600" height="420" fill="url(#s2)"/>
+<rect x="52" y="35" width="270" height="300" fill="#f4d7a7"/>
+<path d="M180 35v300M52 185h270" stroke="#684a35" stroke-width="10"/>
+<path d="M0 350h600v70H0Z" fill="#4b2a1b"/>
+<path d="M382 353c0-110 31-179 72-212m-51 148c-58-19-69-60-61-89 48 3 72 42 61 89m20-88c35-48 75-48 96-30-15 43-50 56-96 30" fill="#43593d" stroke="#273a2c" stroke-width="8"/>
+<path d="M365 350h104l-14 70h-76z" fill="#a65d3c"/>
+</svg>
+<span class="frame-no">02 · 09:14</span>
+</div>
+          <div class="frame" data-scene="harbor">
+<svg viewBox="0 0 600 420" role="img" aria-label="Harbor boats in soft afternoon haze">
+<defs>
+<linearGradient id="s3" x2="0" y2="1">
+<stop stop-color="#d39b71"/>
+<stop offset=".55" stop-color="#53686a"/>
+<stop offset="1" stop-color="#253f45"/>
+</linearGradient>
+</defs>
+<rect width="600" height="420" fill="url(#s3)"/>
+<circle cx="110" cy="90" r="47" fill="#f0c28a"/>
+<path d="M0 242h600v178H0Z" fill="#35565c"/>
+<path d="M35 291h155l-26 35H65zm203-53h205l-36 45H270z" fill="#332824"/>
+<path d="M102 287v-96l61 96m135-45v-95l80 95" fill="#eee0c4"/>
+<path d="M0 349q120-29 240 0t360 0v71H0Z" fill="#234247"/>
+<path d="M38 362h490" stroke="#c98d5c" stroke-width="3" opacity=".7"/>
+</svg>
+<span class="frame-no">03 · 14:26</span>
+</div>
+          <div class="frame" data-scene="orchard">
+<svg viewBox="0 0 600 420" role="img" aria-label="An orchard path in late summer">
+<defs>
+<linearGradient id="s4" x2="0" y2="1">
+<stop stop-color="#e8b67b"/>
+<stop offset="1" stop-color="#52633d"/>
+</linearGradient>
+</defs>
+<rect width="600" height="420" fill="url(#s4)"/>
+<path d="M0 155q105-95 205 1t204-3q95-85 191-5v180H0Z" fill="#52613b"/>
+<path d="M0 250q111-62 207 11t198-12q95-65 195 0v171H0Z" fill="#2e4831"/>
+<path d="M240 420 290 235h41l73 185Z" fill="#c8a16e"/>
+<g fill="#d77b3b">
+<circle cx="93" cy="182" r="17"/>
+<circle cx="177" cy="230" r="13"/>
+<circle cx="484" cy="185" r="18"/>
+<circle cx="421" cy="257" r="15"/>
+</g>
+<path d="M0 319h600" stroke="#dfba82" opacity=".45" stroke-width="3"/>
+</svg>
+<span class="frame-no">04 · 16:02</span>
+</div>
+          <div class="frame" data-scene="stairs">
+<svg viewBox="0 0 600 420" role="img" aria-label="Concrete steps under a red stairwell">
+<defs>
+<linearGradient id="s5" x2="1" y2="1">
+<stop stop-color="#a85a43"/>
+<stop offset="1" stop-color="#292827"/>
+</linearGradient>
+</defs>
+<rect width="600" height="420" fill="url(#s5)"/>
+<path d="M0 325h140v-56h125v-58h118v-65h217v274H0Z" fill="#d1b08c"/>
+<path d="M0 325h140v-56h125v-58h118v-65h217" fill="none" stroke="#44332d" stroke-width="12"/>
+<path d="M0 90h380l-70 80H0zm420 0h180v125H330z" fill="#6c342a" opacity=".75"/>
+<path d="M421 135v123m49-123v123m48-123v123" stroke="#2c2724" stroke-width="7"/>
+</svg>
+<span class="frame-no">05 · 17:31</span>
+</div>
+          <div class="frame" data-scene="diner">
+<svg viewBox="0 0 600 420" role="img" aria-label="Warm diner booth at night">
+<defs>
+<linearGradient id="s6" x2="0" y2="1">
+<stop stop-color="#332b32"/>
+<stop offset="1" stop-color="#101214"/>
+</linearGradient>
+</defs>
+<rect width="600" height="420" fill="url(#s6)"/>
+<rect x="80" y="58" width="210" height="167" fill="#f5ad55" opacity=".82"/>
+<path d="M80 140h210M185 58v167" stroke="#473039" stroke-width="9"/>
+<path d="M0 274h600v146H0Z" fill="#733c2c"/>
+<path d="M40 294h520v28H40zm65 28v98m380-98v98" fill="#402522"/>
+<circle cx="413" cy="172" r="34" fill="#ffcf7e"/>
+<path d="M413 206v61m-35-11h70" stroke="#c17b48" stroke-width="7"/>
+</svg>
+<span class="frame-no">06 · 20:48</span>
+</div>
         </div>
-        <div class="film-window">
-          <div class="strip" id="strip" aria-label="Film contact strip"></div>
-        </div>
-        <div class="controls">
-          <div class="control">
-            <label for="stock">Film stock</label
-            ><select id="stock">
-              <option value="portra">Warm color negative</option>
-              <option value="chrome">Slide transparency</option>
-              <option value="mono">Silver gelatin</option>
-            </select>
-            <div class="readout" id="stockname">Portra 400</div>
+      </div>
+      <div class="wrap loupe-note">The loupe follows your pointer. Touch users can tap a frame to inspect.</div>
+    </section>
+    <div class="loupe" id="loupe" aria-hidden="true">
+</div>
+    <section class="section" id="stocks" aria-labelledby="stocks-title">
+      <div class="wrap">
+        <div class="section-heading">
+<h2 id="stocks-title">A little more<br>latitude.</h2>
+<p>Choose a familiar emulsion and move its exposure. The preview redraws in real time with a stock-inspired curve and grain field.</p>
+</div>
+        <div class="sim-layout">
+          <div class="sim-stage">
+<canvas id="filmCanvas" width="960" height="620" aria-label="Film stock and grain simulator preview">
+</canvas>
+<div class="sim-meta">
+<span id="simCaption">Colour negative · soft shoulder · fine grain</span>
+<output id="simValue">0.0 stops</output>
+</div>
+</div>
+          <div class="sim-controls">
+            <h3>Stock and exposure</h3>
+<p>This is a visual study, not a scan profile. The shape of the highlights and grain density change with the film family and exposure compensation.</p>
+            <div class="field">
+<label for="stockSelect">Film stock</label>
+<select id="stockSelect">
+<option value="portra">Kodak Portra 400</option>
+<option value="gold">Kodak Gold 200</option>
+<option value="hp5">Ilford HP5 Plus 400</option>
+<option value="ektar">Kodak Ektar 100</option>
+</select>
+</div>
+            <div class="field">
+<label for="exposure">Exposure compensation</label>
+<div class="range-line">
+<input id="exposure" type="range" min="-2" max="2" step="0.1" value="0">
+<output id="exposureOut">0.0 stops</output>
+</div>
+</div>
+            <div class="field">
+<label for="grain">Grain prominence</label>
+<div class="range-line">
+<input id="grain" type="range" min="0" max="100" step="1" value="42">
+<output id="grainOut">42%</output>
+</div>
+</div>
+            <p class="stock-note" id="stockNote">Portra 400 · forgiving colour negative with a calm highlight shoulder and gently warm skin tones.</p>
           </div>
-          <div class="control">
-            <label for="exposure">Exposure</label><input id="exposure" type="range" min="-2" max="2" step=".1" value="0" />
-            <div class="readout"><output id="ev">0.0</output> EV</div>
+        </div>
+        <div class="spec-grid" aria-label="Film stock reference data">
+<div class="spec">
+<span>Format</span>
+<strong>135 · 36 exp.</strong>
+</div>
+<div class="spec">
+<span>Nominal speed</span>
+<strong id="speedValue">ISO 400</strong>
+</div>
+<div class="spec">
+<span>Base process</span>
+<strong id="processValue">C-41</strong>
+</div>
+</div>
+      </div>
+    </section>
+    <section class="section process" aria-labelledby="process-title">
+      <div class="wrap process-grid">
+        <div class="process-copy">
+<h2 id="process-title">The small<br>rituals matter.</h2>
+<p>Every roll gets a numbered sleeve and a handwritten check before it enters the dark. We keep chemistry in control and handle your negatives once they are fully dry.</p>
+<a class="button secondary" href="#rates">See lab rates</a>
+</div>
+        <div class="process-list">
+          <article class="process-step">
+<b>01</b>
+<div>
+<h3>Receive and log</h3>
+<p>We match your order card to the canister, confirm process and push request, then add the roll to its batch tray.</p>
+</div>
+<time>Same day</time>
+</article>
+          <article class="process-step">
+<b>02</b>
+<div>
+<h3>Develop to spec</h3>
+<p>Temperature and replenishment are checked at the start of each run. C-41 is held at 37.8°C with a tight working tolerance.</p>
+</div>
+<time>Next lab day</time>
+</article>
+          <article class="process-step">
+<b>03</b>
+<div>
+<h3>Dry, inspect, cut</h3>
+<p>After a filtered final rinse, the film dries in a dust-controlled cabinet and is inspected under a loupe before cutting.</p>
+</div>
+<time>About 2 days</time>
+</article>
+          <article class="process-step">
+<b>04</b>
+<div>
+<h3>Scan and return</h3>
+<p>JPEGS are delivered by a private download link. Negatives are sleeved in archival pages and mailed back with your order.</p>
+</div>
+<time>3 to 5 days</time>
+</article>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="timer" aria-labelledby="timer-title">
+      <div class="wrap">
+        <div class="section-heading">
+<h2 id="timer-title">Give the push<br>its proper time.</h2>
+<p>Tell us the stock and how far you pushed or pulled it. The calculator shows a practical starting point for the lab timer.</p>
+</div>
+        <div class="timer-wrap">
+          <div class="timer-card">
+            <h3>Development clock</h3>
+<p>Starting times based on a 20°C reference. Always follow the current chemistry and manufacturer data sheet.</p>
+            <div class="field">
+<label for="chemistry">Process and stock</label>
+<select id="chemistry">
+<option value="c41">C-41 colour negative</option>
+<option value="bw">Black and white, stock developer</option>
+<option value="ecn">ECN-2 colour negative</option>
+</select>
+</div>
+            <div class="field">
+<label for="push">Push or pull</label>
+<select id="push">
+<option value="-2">Pull 2 stops</option>
+<option value="-1">Pull 1 stop</option>
+<option value="0" selected>Box speed</option>
+<option value="1">Push 1 stop</option>
+<option value="2">Push 2 stops</option>
+</select>
+</div>
+            <div class="timer-result">
+<span>Reference time</span>
+<output id="timeOutput">3 min 15 sec</output>
+<small id="timerDetail">C-41 is processed at a fixed cycle. Tell us the exposure index so we can confirm the right handling.</small>
+</div>
           </div>
-          <div class="control">
-            <label for="grain">Grain structure</label><input id="grain" type="range" min="0" max="100" value="42" />
-            <div class="readout"><output id="grainout">42</output>%</div>
-          </div>
+          <div class="timer-summary">
+<h3>What the adjustment means</h3>
+<p id="pushSummary">At box speed, the roll follows its standard process. A one-stop change means rating a 400-speed film at ISO 800 or ISO 200. The lab verifies stock-specific instructions before processing.</p>
+<span class="formula">Black and white guide: time × 1.25 per push stop, or × 0.8 per pull stop. This estimate is a conversation starter, not a substitute for the developer chart.</span>
+<p>Colour negative and motion-picture processes have tighter chemical controls. For those, your order receives a note for the lab rather than an improvised time change.</p>
+</div>
         </div>
-      </section>
-      <section class="grain-zone" id="process">
-        <canvas id="grainCanvas" width="960" height="420" aria-label="Live film grain simulation"></canvas>
-        <div class="copy">
-          <h2>Every frame<br />has a weather.</h2>
-          <p>Choose a stock, then adjust exposure and grain. Our proofing preview redraws a small silver sky with the character of your selected emulsion.</p>
-          <button id="refresh">Re-draw the proof</button>
-        </div>
-      </section>
-      <section class="timer" id="contact">
-        <div>
-          <h2>Development clock</h2>
-          <p>Set your film and push value. The lab timer includes a gentle agitation interval and a final rinse reminder.</p>
-          <label for="push">Process recipe</label
-          ><select id="push">
-            <option value="8">Tri-X 400 · normal · 8 min</option>
-            <option value="10">HP5 · +1 push · 10 min</option>
-            <option value="6">Portra 400 · C-41 · 6 min</option>
-            <option value="12">Delta 3200 · +2 push · 12 min</option>
-          </select>
-        </div>
-        <div>
-          <output id="clock">08:00</output>
-          <div class="actions"><button id="start">Start timer</button><button id="reset">Reset</button><span id="timerstate" aria-live="polite">Ready for the tank</span></div>
-        </div>
-      </section>
-      <details>
-        <summary>Craft notes</summary>
-        <p>
-          A moving contact strip gives the page its darkroom rhythm. The pointer loupe follows individual frames; the grain proof is a real canvas; the process clock calculates from the recipe
-          selection.
-        </p>
-      </details>
-    </main>
-    <footer><span>Darkroom 35 · Develop with care</span><a href="../index.html">← Playground</a></footer>
-    <div class="loupe" id="loupe"></div>
-    <script>
-      const strip = document.querySelector("#strip");
-      for (let i = 1; i <= 18; i++) {
-        const f = document.createElement("div");
-        f.className = "frame";
-        f.dataset.frame = String(i).padStart(2, "0");
-        f.innerHTML = `<svg viewBox="0 0 300 210" aria-hidden="true"><rect width="300" height="210" fill="#${["bd7138", "a76a3d", "d18b42", "81502e"][i % 4]}"/><circle cx="${35 + ((i * 11) % 240)}" cy="${48 + ((i * 9) % 90)}" r="${22 + (i % 28)}" fill="#f1c677" opacity=".68"/><path d="M0 170 Q55 ${95 + (i % 40)} 105 156T205 128T300 155V210H0Z" fill="#29251e"/><path d="M0 188L100 110l48 55 52-89 100 102v32H0Z" fill="#4b3928"/><path d="M0 185h300" stroke="#f4d7a1" opacity=".38"/></svg>`;
-        strip.append(f);
+      </div>
+    </section>
+    <section class="section" id="rates" aria-labelledby="rates-title">
+      <div class="wrap">
+        <div class="section-heading">
+<h2 id="rates-title">A clear way<br>back to you.</h2>
+<p>One roll, one order sleeve. Choose a scan size that fits the way you share and print your photographs.</p>
+</div>
+        <table class="price-table">
+<thead>
+<tr>
+<th>Service</th>
+<th>What is included</th>
+<th>From</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Develop only</td>
+<td>C-41, ECN-2 with rem-jet handling, or black and white</td>
+<td>$9</td>
+</tr>
+<tr>
+<td>Standard scan</td>
+<td>Develop plus 2400 px JPEG, colour corrected by a human</td>
+<td>$17</td>
+</tr>
+<tr>
+<td>Archive scan</td>
+<td>Develop plus 4000 px TIFF and JPEG, full roll delivery</td>
+<td>$26</td>
+</tr>
+<tr>
+<td>Push or pull</td>
+<td>Stock-specific handling request, per stop and per roll</td>
+<td>+$3</td>
+</tr>
+</tbody>
+</table>
+        <div class="mail-note">
+<div>
+<strong>Mail your roll</strong>Place the canister in a padded envelope with your name and email. Never send loose film. Orders are logged Tuesday through Saturday.</div>
+<div>
+<strong>Turnaround</strong>Most colour orders leave the lab within 3 to 5 business days. Black and white work can take 7 days when the wash cycle is full.</div>
+</div>
+      </div>
+    </section>
+    <section class="closing">
+<div class="wrap closing-inner">
+<div>
+<h2>Light is patient.<br>We can be too.</h2>
+<p>Make a small note of your stock and exposure. We will take it from there, with the care a good roll deserves.</p>
+</div>
+<a class="button" href="#timer">Build a processing note <span aria-hidden="true">↗</span>
+</a>
+</div>
+</section>
+  </main>
+  <footer>
+<div class="wrap">
+<div class="footrow">
+<span>Darkroom 35 · Mercer Street, Portland</span>
+<a href="../index.html">← Playground</a>
+<span>Tuesday to Saturday · 10:00 to 18:00</span>
+</div>
+<details>
+<summary>Craft notes</summary>
+<p>Darkroom 35 is an independent lab concept. The contact sheet scenes are original inline vector drawings. Film rendering is a procedural preview and is not intended for colour-critical decisions. Development values are rounded references; actual processing follows the film and chemistry data sheet.</p>
+</details>
+</div>
+</footer>
+  <script>
+    const stockData = {
+      portra: { name: "Portra 400", speed: "ISO 400", process: "C-41", label: "Colour negative · soft shoulder · fine grain", note: "Portra 400 · forgiving colour negative with a calm highlight shoulder and gently warm skin tones.", hue: 0, sat: 1.03, curve: 0.86, seed: 25 },
+      gold: { name: "Gold 200", speed: "ISO 200", process: "C-41", label: "Colour negative · warm contrast · visible grain", note: "Gold 200 · sunlit colour negative with a warm bias, a little extra contrast, and a lively grain texture.", hue: 12, sat: 1.12, curve: 1.02, seed: 58 },
+      hp5: { name: "HP5 Plus", speed: "ISO 400", process: "B&W", label: "Panchromatic · broad midtones · classic grain", note: "HP5 Plus · panchromatic black and white with broad midtones and expressive grain, especially when pushed.", hue: 0, sat: 0, curve: 1.08, seed: 92 },
+      ektar: { name: "Ektar 100", speed: "ISO 100", process: "C-41", label: "Colour negative · fine grain · saturated colour", note: "Ektar 100 · fine-grained colour negative with confident saturation and clean detail in bright light.", hue: -8, sat: 1.24, curve: 1.14, seed: 136 }
+    };
+    const canvas = document.getElementById("filmCanvas");
+    const ctx = canvas.getContext("2d", { alpha: false });
+    const stockSelect = document.getElementById("stockSelect");
+    const exposure = document.getElementById("exposure");
+    const grain = document.getElementById("grain");
+    function drawFilm() {
+      const w = canvas.width, h = canvas.height, stock = stockData[stockSelect.value];
+      const stops = Number(exposure.value), ev = Math.pow(2, stops), noise = Number(grain.value) / 100;
+      const sky = ctx.createLinearGradient(0, 0, w, h);
+      if (stockSelect.value === "hp5") { sky.addColorStop(0, "#d1c9b3"); sky.addColorStop(.48, "#76716b"); sky.addColorStop(1, "#242422"); }
+      else { sky.addColorStop(0, "#e9b777"); sky.addColorStop(.45, "#bd7443"); sky.addColorStop(1, "#463528"); }
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);
+      ctx.save(); ctx.globalAlpha = .55;
+      ctx.fillStyle = stockSelect.value === "hp5" ? "#ece8da" : "#ffe0a2";
+      ctx.beginPath(); ctx.arc(w * .76, h * .22, h * .105, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      ctx.fillStyle = stockSelect.value === "hp5" ? "#45423e" : "#503327";
+      ctx.beginPath(); ctx.moveTo(0, h * .68); ctx.lineTo(w * .17, h * .35); ctx.lineTo(w * .3, h * .54); ctx.lineTo(w * .48, h * .29); ctx.lineTo(w * .7, h * .64); ctx.lineTo(w * .86, h * .4); ctx.lineTo(w, h * .6); ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = stockSelect.value === "hp5" ? "#262522" : "#241c18"; ctx.fillRect(0, h * .78, w, h * .22);
+      for (let i = 0; i < 23; i++) {
+        const x = (i * 83 + 25) % w, base = h * (.46 + (i % 4) * .045), tall = h * (.13 + (i % 5) * .018);
+        ctx.fillStyle = stockSelect.value === "hp5" ? "#77716b" : (i % 3 ? "#d8904a" : "#a85936");
+        ctx.globalAlpha = .42 + (i % 4) * .09; ctx.fillRect(x, base - tall, 28 + (i % 3) * 15, tall);
       }
-      const loupe = document.querySelector("#loupe");
-      document.querySelectorAll(".frame").forEach((f) => {
-        f.addEventListener("pointermove", (e) => {
-          loupe.style.display = "block";
-          loupe.style.left = e.clientX + 18 + "px";
-          loupe.style.top = e.clientY + 18 + "px";
-          loupe.style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(f.querySelector("svg").outerHTML)}")`;
-          loupe.style.backgroundPosition = `${(e.offsetX / f.clientWidth) * 100}% ${(e.offsetY / f.clientHeight) * 100}%`;
-        });
-        f.addEventListener("pointerleave", () => (loupe.style.display = "none"));
-      });
-      const stock = document.querySelector("#stock"),
-        exp = document.querySelector("#exposure"),
-        grain = document.querySelector("#grain"),
-        names = {
-          portra: "Portra 400",
-          chrome: "Ektachrome E100",
-          mono: "Tri-X 400",
-        };
-      function tune() {
-        document.querySelector("#stockname").textContent = names[stock.value];
-        document.querySelector("#ev").value = Number(exp.value).toFixed(1);
-        document.querySelector("#grainout").value = grain.value;
-        draw();
-      }
-      [stock, exp, grain].forEach((el) => el.addEventListener("input", tune));
-      const canvas = document.querySelector("#grainCanvas"),
-        ctx = canvas.getContext("2d");
-      function draw() {
-        const w = canvas.width,
-          h = canvas.height;
-        let base = stock.value === "mono" ? [48, 43, 37] : stock.value === "chrome" ? [82, 66, 43] : [103, 61, 31],
-          ev = Number(exp.value);
-        ctx.fillStyle = `rgb(${base.map((v) => Math.max(0, Math.min(255, v + ev * 34))).join(",")})`;
-        ctx.fillRect(0, 0, w, h);
-        let g = ctx.createLinearGradient(0, 0, w, h);
-        g.addColorStop(0, "#e2ad66");
-        g.addColorStop(0.5, "#7c6048");
-        g.addColorStop(1, "#171a17");
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.moveTo(0, h * 0.62);
-        for (let x = 0; x <= w; x += 20) ctx.lineTo(x, h * 0.52 + Math.sin(x * 0.012) * 40);
-        ctx.lineTo(w, h);
-        ctx.lineTo(0, h);
-        ctx.fill();
-        for (let i = 0; i < Number(grain.value) * 30; i++) {
-          let x = Math.random() * w,
-            y = Math.random() * h;
-          ctx.fillStyle = `rgba(255,235,205,${Math.random() * 0.25})`;
-          ctx.fillRect(x, y, Math.random() * 2 + 1, 1);
-        }
-        ctx.fillStyle = "#10100d";
-        ctx.fillRect(w * 0.68, h * 0.28, 90, h * 0.38);
-      }
-      draw();
-      document.querySelector("#refresh").addEventListener("click", draw);
-      let remain = 480,
-        handle = null;
-      const clock = document.querySelector("#clock");
-      function paint() {
-        clock.value = `${String(Math.floor(remain / 60)).padStart(2, "0")}:${String(remain % 60).padStart(2, "0")}`;
-      }
-      document.querySelector("#push").addEventListener("change", (e) => {
-        remain = Number(e.target.value) * 60;
-        paint();
-      });
-      document.querySelector("#start").addEventListener("click", () => {
-        if (handle) return;
-        document.querySelector("#timerstate").textContent = "Agitate gently each minute";
-        handle = setInterval(() => {
-          remain = Math.max(0, remain - 1);
-          paint();
-          if (!remain) {
-            clearInterval(handle);
-            handle = null;
-            document.querySelector("#timerstate").textContent = "Bath complete. Rinse the film.";
-          }
-        }, 1000);
-      });
-      document.querySelector("#reset").addEventListener("click", () => {
-        clearInterval(handle);
-        handle = null;
-        remain = Number(document.querySelector("#push").value) * 60;
-        paint();
-        document.querySelector("#timerstate").textContent = "Ready for the tank";
-      });
-      paint();
-    </script>
-  </body>
+      ctx.globalAlpha = 1;
+      const exposureOverlay = ctx.createLinearGradient(0, 0, 0, h);
+      exposureOverlay.addColorStop(0, `rgba(255,229,184,${Math.min(.42, Math.max(0, (ev - 1) * .16))})`);
+      exposureOverlay.addColorStop(1, `rgba(0,0,0,${Math.min(.58, Math.max(0, (1 - ev) * .42))})`);
+      ctx.fillStyle = exposureOverlay; ctx.fillRect(0, 0, w, h);
+      ctx.globalCompositeOperation = "soft-light"; ctx.fillStyle = `hsl(${stock.hue + 20} 45% 50%)`; ctx.globalAlpha = Math.max(0, (stock.curve - .7) * .42); ctx.fillRect(0, 0, w, h); ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
+      let seed = stock.seed + Math.round(stops * 10);
+      function random() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+      const count = Math.floor(w * h * .024 * noise);
+      for (let i = 0; i < count; i++) { const shade = random() > .5 ? 255 : 0; ctx.fillStyle = `rgba(${shade},${shade},${shade},${.1 + random() * .23})`; const size = random() > .94 ? 2 : 1; ctx.fillRect(random() * w, random() * h, size, size); }
+      ctx.fillStyle = "rgba(14,9,7,.18)"; const vignette = ctx.createRadialGradient(w / 2, h / 2, h * .22, w / 2, h / 2, w * .72); vignette.addColorStop(0, "transparent"); vignette.addColorStop(1, "#080605"); ctx.fillStyle = vignette; ctx.fillRect(0, 0, w, h);
+      document.getElementById("simCaption").textContent = stock.label;
+      document.getElementById("simValue").textContent = `${stops > 0 ? "+" : ""}${stops.toFixed(1)} stops`;
+      document.getElementById("exposureOut").textContent = `${stops > 0 ? "+" : ""}${stops.toFixed(1)} stops`;
+      document.getElementById("grainOut").textContent = `${grain.value}%`;
+      document.getElementById("stockNote").textContent = stock.note;
+      document.getElementById("speedValue").textContent = stock.speed;
+      document.getElementById("processValue").textContent = stock.process;
+    }
+    stockSelect.addEventListener("input", drawFilm); exposure.addEventListener("input", drawFilm); grain.addEventListener("input", drawFilm); drawFilm();
+    const loupe = document.getElementById("loupe");
+    function showLoupe(frame, x, y) {
+      const rect = frame.getBoundingClientRect();
+      loupe.style.display = "block";
+      loupe.style.left = `${Math.min(window.innerWidth - 205, Math.max(8, x + 24))}px`;
+      loupe.style.top = `${Math.min(window.innerHeight - 205, Math.max(8, y - 95))}px`;
+      loupe.style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(new XMLSerializer().serializeToString(frame.querySelector("svg")))}")`;
+      loupe.style.backgroundSize = "560% 560%";
+      const px = Math.max(0, Math.min(100, ((x - rect.left) / rect.width) * 100));
+      const py = Math.max(0, Math.min(100, ((y - rect.top) / rect.height) * 100));
+      loupe.style.backgroundPosition = `${px}% ${py}%`;
+    }
+    document.querySelectorAll(".frame").forEach((frame) => {
+      frame.addEventListener("pointermove", (event) => showLoupe(frame, event.clientX, event.clientY));
+      frame.addEventListener("pointerleave", () => { if (!frame.matches(":focus")) loupe.style.display = "none"; });
+      frame.addEventListener("click", (event) => { if (event.pointerType === "touch") showLoupe(frame, event.clientX, event.clientY); });
+    });
+    const chemistry = document.getElementById("chemistry"), push = document.getElementById("push");
+    const formatTime = (seconds) => `${Math.floor(seconds / 60)} min ${String(seconds % 60).padStart(2, "0")} sec`;
+    function updateTimer() {
+      const stops = Number(push.value), type = chemistry.value;
+      const time = document.getElementById("timeOutput"), detail = document.getElementById("timerDetail"), summary = document.getElementById("pushSummary");
+      if (type === "c41") { time.textContent = "3 min 15 sec"; detail.textContent = "C-41 is processed at a fixed cycle. Tell us the exposure index so we can confirm the right handling."; }
+      else if (type === "ecn") { time.textContent = "3 min 00 sec"; detail.textContent = "ECN-2 uses a controlled colour process with rem-jet removal. Push requests are checked against the stock data sheet."; }
+      else { const seconds = Math.round(420 * Math.pow(stops >= 0 ? 1.25 : .8, Math.abs(stops))); time.textContent = formatTime(seconds); detail.textContent = "Approximate reference from a 7 minute stock-developer starting point at 20°C. Agitation and developer dilution change the result."; }
+      const label = stops === 0 ? "box speed" : `${stops > 0 ? "push" : "pull"} ${Math.abs(stops)} stop${Math.abs(stops) > 1 ? "s" : ""}`;
+      summary.textContent = `At ${label}, a 400-speed film is rated at ISO ${Math.round(400 * Math.pow(2, stops))}. The lab verifies stock-specific instructions before processing. The displayed figure is a reference, not an automatic lab instruction.`;
+    }
+    chemistry.addEventListener("change", updateTimer); push.addEventListener("change", updateTimer); updateTimer();
+  </script>
+</body>
 </html>
