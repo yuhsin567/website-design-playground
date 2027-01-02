@@ -3,473 +3,485 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Orbital Patch | Mission telemetry</title>
+<meta name="theme-color" content="#111613">
+<title>Kurokawa Hotel Kyoto | Boutique Onsen Suites</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+:root{--bg:#111613;--surface:#1b231e;--ink:#f4f1ea;--muted:#a3aea6;--accent:#d4a359;--line:#38443d;--serif:'Cormorant Garamond',Georgia,serif;--sans:Inter,Arial,sans-serif}
+html,body{overflow-x:clip;max-width:100%;margin:0}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans)}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+button{cursor:pointer}
+img{display:block;width:100%}
+.grid{display:grid}
+.wrap{width:min(1180px,calc(100% - 48px));margin-inline:auto}
+.header{position:absolute;z-index:20;top:0;left:0;width:100%;height:82px;display:flex;align-items:center;border-bottom:1px solid #ffffff22}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{font:600 24px/1 var(--serif);letter-spacing:.02em}
+.navlinks{display:flex;align-items:center;gap:26px;color:#f4f1ead9;font-size:14px}
+.navlinks a:hover{color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:1px solid var(--accent);background:var(--accent);color:#17120b;font-weight:600;transition:background .35s cubic-bezier(.22,1,.36,1),color .35s cubic-bezier(.22,1,.36,1),transform .35s cubic-bezier(.22,1,.36,1)}
+.btn:hover{transform:translateY(-2px);background:#e6bc77}
+.btn.ghost{background:#11161399;color:var(--ink)}
+.hero{position:relative;height:min(780px,92vh);min-height:650px;overflow:hidden}
+.hero img{position:absolute;inset:-4%;height:108%;object-fit:cover;object-position:center;will-change:transform}
+.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#111613cc 0%,#11161366 58%,#11161322 100%)}
+.heroCopy{position:absolute;z-index:3;left:max(24px,calc((100% - 1180px)/2));bottom:84px;width:min(620px,calc(100% - 48px))}
+.eyebrow{margin:0 0 16px;color:var(--accent);font-size:13px;font-weight:600;letter-spacing:.08em}
+.hero h1{font:600 clamp(58px,8vw,106px)/.82 var(--serif);letter-spacing:-.035em;margin:0 0 26px}
+.hero p{max-width:500px;font-size:19px;color:#edf0e9;margin:0 0 28px}
+.heroActions{display:flex;gap:12px;flex-wrap:wrap}
+.seal{position:absolute;z-index:4;right:5%;bottom:42px;width:126px;height:126px;border:1px solid #d4a359aa;border-radius:50%;display:grid;place-content:center;text-align:center;font:600 15px/1.25 var(--serif);background:#11161355;backdrop-filter:blur(8px)}
+.seal span{display:block;color:var(--accent);font:600 29px/1 var(--sans)}
+.section{padding:110px 0}
+.sectionHead{display:flex;align-items:end;justify-content:space-between;gap:40px;margin-bottom:44px}
+.sectionHead h2{font:600 clamp(44px,6vw,72px)/.92 var(--serif);letter-spacing:-.03em;margin:0}
+.sectionHead p{max-width:430px;color:var(--muted);margin:0}
+.booking{background:var(--surface)}
+.bookingGrid{grid-template-columns:1.1fr .9fr;gap:18px}
+.bookPanel{border:1px solid var(--line);background:#111613;padding:28px}
+.fieldGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.field{display:grid;gap:8px}
+.field label{color:var(--muted);font-size:13px}
+.field input,.field select{width:100%;height:52px;border:1px solid var(--line);background:#1b231e;color:var(--ink);padding:0 12px}
+.suiteList{display:grid;gap:10px;margin-top:18px}
+.suiteRow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px;border:1px solid var(--line);padding:16px;background:#171d19;transition:border-color .3s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1)}
+.suiteRow:hover{border-color:var(--accent);transform:translateX(4px)}
+.suiteRow strong{font:600 22px var(--serif)}
+.suiteRow span{display:block;color:var(--muted);font-size:13px}
+.rate{font-variant-numeric:tabular-nums;text-align:right}
+.rate b{display:block;color:var(--accent);font-size:20px}
+.previewPanel{position:relative;overflow:hidden;min-height:480px;background:linear-gradient(145deg,#263129,#111613)}
+.previewTop{position:absolute;z-index:4;top:18px;left:18px;right:18px;display:flex;justify-content:space-between}
+.viewTabs{display:flex;gap:6px}
+.viewTabs button{border:1px solid #8d9a90;background:#111613cc;color:var(--ink);padding:8px 11px}
+.viewTabs button.active{background:var(--accent);border-color:var(--accent);color:#17120b}
+.floorScene{position:absolute;inset:70px 24px 24px;perspective:900px}
+.floorplan{width:100%;height:100%;transform:rotateX(58deg) rotateZ(-18deg);transform-style:preserve-3d;transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.floorplan.garden{transform:rotateX(48deg) rotateZ(-8deg) scale(.92)}
+.floorplan polygon,.floorplan path,.floorplan line{fill:none;stroke:var(--accent);stroke-width:2;vector-effect:non-scaling-stroke}
+.floorplan polygon{fill:#d4a35918}
+.floorplan text{fill:var(--ink);font:500 12px var(--sans)}
+.diorama{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;perspective:1000px}
+.fanCard{position:relative;height:330px;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.22,1,.36,1)}
+.fanCard:nth-child(1){--tx:-12px}
+.fanCard:nth-child(2){--tx:0}
+.fanCard:nth-child(3){--tx:12px}
+.fanCard:hover{z-index:3}
+.cardLayer{position:absolute;inset:0;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:transform .65s cubic-bezier(.22,1,.36,1),box-shadow .65s cubic-bezier(.22,1,.36,1)}
+.fanCard:hover .cardLayer:nth-child(1){transform:translate3d(-20px,-14px,-25px)}
+.fanCard:hover .cardLayer:nth-child(2){transform:translate3d(0,-30px,20px)}
+.fanCard:hover .cardLayer:nth-child(3){transform:translate3d(20px,-46px,55px);box-shadow:0 30px 50px #0009}
+.cardLayer img{height:210px;object-fit:cover}
+.cardLayer .cardCopy{padding:18px}
+.cardCopy h3{font:600 27px/1 var(--serif);margin:0 0 6px}
+.cardCopy p{color:var(--muted);font-size:14px;margin:0}
+.blueprint{background:#151a16}
+.blueprintGrid{grid-template-columns:.85fr 1.15fr;gap:60px;align-items:center}
+.blueprintCopy h2{font:600 clamp(44px,6vw,72px)/.9 var(--serif);margin:0 0 24px}
+.blueprintCopy p{color:var(--muted)}
+.drawSvg{width:100%;height:460px}
+.drawSvg path,.drawSvg line,.drawSvg circle{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1200;stroke-dashoffset:1200}
+.addons{background:var(--bg)}
+.addonGrid{grid-template-columns:repeat(3,1fr);gap:14px}
+.addon{border:1px solid var(--line);padding:22px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+.addon strong{font:600 24px var(--serif)}
+.addon span{display:block;color:var(--muted);font-size:13px}
+.addon input{appearance:none;width:54px;height:30px;border:1px solid var(--line);border-radius:30px;position:relative;background:#29332d}
+.addon input:checked{background:var(--accent)}
+.addon input:before{content:'';position:absolute;width:22px;height:22px;left:3px;top:3px;border-radius:50%;background:var(--ink);transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.addon input:checked:before{transform:translateX(24px);background:#17120b}
+.summary{margin-top:18px;border:1px solid var(--accent);padding:22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.summary strong{font:600 34px var(--serif);font-variant-numeric:tabular-nums}
+.split{height:610px;position:relative;overflow:hidden}
+.split img{position:absolute;inset:0;height:100%;object-fit:cover}
+.split .after{clip-path:inset(0 50% 0 0)}
+.splitLine{position:absolute;z-index:3;top:0;bottom:0;left:50%;width:2px;background:var(--ink);cursor:ew-resize}
+.splitLine:after{content:'Drag';position:absolute;top:50%;left:50%;width:74px;height:74px;border-radius:50%;transform:translate(-50%,-50%);display:grid;place-content:center;background:var(--accent);color:#17120b;font-weight:600}
+.reviews{background:var(--surface)}
+.reviewGrid{grid-template-columns:1.5fr 1fr 1fr;gap:14px}
+.review{border:1px solid var(--line);padding:28px}
+.review.featured{background:#111613}
+.review blockquote{font:600 30px/1.15 var(--serif);margin:0 0 30px}
+.review p{color:var(--muted)}
+.faqList{border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+.faqItem summary{display:flex;justify-content:space-between;padding:22px 0;font-weight:600}
+.faqItem summary:after{content:'+';color:var(--accent)}
+.faqItem[open] summary:after{content:'-'}
+.faqItem p{color:var(--muted);max-width:760px;margin:0 0 22px}
+.footer{border-top:1px solid var(--line);padding:48px 0 28px}
+.footerGrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
+.footer h3{font:600 30px var(--serif);margin:0 0 12px}
+.footer a,.footer p,.footer summary{color:var(--muted);font-size:14px}
+.footerLinks{display:grid;gap:8px}
+.craft{margin-top:36px;border-top:1px solid var(--line);padding-top:16px}
+.craft summary{color:var(--ink)}
+.craft p{max-width:760px}
+.prices,.metric,output,b,strong{font-variant-numeric:tabular-nums}
+@media(max-width:800px){
+.wrap{width:min(100% - 30px,1180px)}
+.header{height:70px}.navlinks a:not(.btn){display:none}.navlinks{gap:8px}.navlinks .btn{min-height:42px;padding:0 14px}
+.hero{height:760px;min-height:0}.heroCopy{bottom:36px}.hero h1{font-size:62px}.hero p{font-size:16px}.seal{width:92px;height:92px;right:20px;top:92px;bottom:auto;font-size:13px}
+.section{padding:72px 0}.sectionHead{display:block}.sectionHead h2{margin-bottom:18px}
+.bookingGrid,.blueprintGrid,.reviewGrid,.footerGrid{grid-template-columns:1fr}.previewPanel{min-height:420px}
+.fieldGrid{grid-template-columns:1fr}.diorama{grid-template-columns:1fr}.fanCard{height:300px}.fanCard:nth-child(n+2){display:none}
+.addonGrid{grid-template-columns:1fr}.summary{align-items:flex-start;flex-direction:column}.split{height:480px}.footerGrid{gap:24px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
-:root{
---bg:#090d12;
---surface:#121a24;
---ink:#ecf4fa;
---muted:#889eb3;
---accent:#10b981;
---amber:#fbbf24;
---line:#263746}
-*{
-box-sizing:border-box}
-body{
-margin:0;
-background:var(--bg);
-color:var(--ink);
-font:13px 'IBM Plex Mono',monospace}
-a{
-color:inherit;
-text-decoration:none}
-header{
-height:62px;
-padding:0 4vw;
-display:flex;
-align-items:center;
-justify-content:space-between;
-border-bottom:1px solid var(--line)}
-.logo{
-font:600 16px Orbitron;
-letter-spacing:-.03em}
-.logo span{
-color:var(--accent)}
-nav{
-display:flex;
-gap:22px;
-color:var(--muted)}
-.telemetry{
-padding:18px 4vw 50px;
-max-width:1500px;
-margin:auto}
-.topline{
-display:flex;
-justify-content:space-between;
-align-items:center;
-margin:0 0 13px;
-color:var(--muted)}
-.topline b{
-color:var(--accent);
-font-weight:500}
-.topline time{
-font-variant-numeric:tabular-nums;
-color:var(--ink)}
-.dashboard{
-display:grid;
-grid-template-columns:1.35fr .65fr;
-gap:10px}
-.panel{
-background:var(--surface);
-border:1px solid var(--line)}
-.orbitPanel{
-position:relative;
-min-height:420px;
-overflow:hidden}
-.panelHead{
-display:flex;
-justify-content:space-between;
-padding:14px 16px;
-border-bottom:1px solid var(--line);
-font:500 11px Orbitron}
-.panelHead span:last-child{
-color:var(--muted);
-font:13px 'IBM Plex Mono'}
-.orbital{
-display:block;
-width:100%;
-height:365px}
-.canvasInfo{
-position:absolute;
-left:16px;
-bottom:12px;
-color:var(--muted);
-font-size:13px}
-.teleSide{
-display:grid;
-grid-template-rows:auto 1fr}
-.phasebar{
-padding:15px;
-border-bottom:1px solid var(--line)}
-.phasebar h2,.systems h2{
-font:500 12px Orbitron;
-margin:0 0 11px;
-color:var(--muted)}
-.phaseList{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:5px}
-.phase{
-padding:9px 8px;
-background:#0b1119;
-border:1px solid #2b3b4a;
-color:#becbd7;
-text-align:left;
-font:13px 'IBM Plex Mono'}
-.phase[aria-pressed=true]{
-border-color:var(--accent);
-color:var(--accent);
-background:#10251f}
-.systems{
-padding:15px}
-.system{
-padding:10px 0;
-border-top:1px solid #253544}
-.systemTop{
-display:flex;
-justify-content:space-between}
-.systemTop span{
-color:var(--muted)}
-.system meter{
-width:100%;
-height:8px;
-accent-color:var(--accent);
-margin-top:7px}
-.system output{
-font-variant-numeric:tabular-nums}
-.orbitControls{
-display:flex;
-align-items:center;
-gap:12px;
-margin-top:13px}
-.orbitControls label{
-color:var(--muted)}
-.orbitControls input{
-accent-color:var(--accent);
-flex:1}
-.orbitControls output{
-color:var(--amber);
-font-variant-numeric:tabular-nums}
-.metrics{
-display:grid;
-grid-template-columns:repeat(4,1fr);
-gap:8px;
-margin-top:10px}
-.metric{
-background:var(--surface);
-border:1px solid var(--line);
-padding:13px}
-.metric small{
-color:var(--muted);
-font-size:13px}
-.metric strong{
-font:500 21px Orbitron;
-display:block;
-margin-top:7px;
-font-variant-numeric:tabular-nums}
-.metric em{
-font-style:normal;
-color:var(--accent);
-font-size:13px}
-.timeline{
-margin-top:30px;
-border-top:1px solid var(--line);
-padding-top:14px}
-.timeline h2{
-font:500 14px Orbitron;
-margin:0 0 12px}
-.phases{
-display:grid;
-grid-template-columns:repeat(4,1fr);
-position:relative}
-.phases:before{
-content:'';
-height:1px;
-background:#395064;
-position:absolute;
-top:10px;
-left:4%;
-right:4%}
-.phaseStep{
-position:relative;
-padding-top:27px;
-color:var(--muted);
-font-size:13px}
-.phaseStep:before{
-content:'';
-position:absolute;
-top:5px;
-left:0;
-width:11px;
-height:11px;
-border:1px solid var(--muted);
-background:var(--bg);
-border-radius:50%}
-.phaseStep.active{
-color:var(--accent)}
-.phaseStep.active:before{
-background:var(--accent);
-border-color:var(--accent);
-box-shadow:0 0 13px #10b9818a}
-.phaseStep strong{
-display:block;
-color:var(--ink);
-font:500 12px Orbitron;
-margin-bottom:5px}
-.craft{
-border-top:1px solid var(--line);
-margin-top:30px;
-padding-top:12px;
-color:var(--muted)}
-.craft summary{
-cursor:pointer;
-color:var(--ink)}
-.craft p{
-max-width:760px;
-line-height:1.6}
-footer{
-display:flex;
-justify-content:space-between;
-color:var(--muted);
-margin-top:22px;
-font-size:13px}
-button{
-font:inherit;
-cursor:pointer}
-button:focus-visible,a:focus-visible,input:focus-visible{
-outline:2px solid var(--accent);
-outline-offset:3px}
-@media(max-width:760px){
-header{
-height:56px;
-padding:0 14px}
-.logo{
-font-size:13px}
-nav{
-gap:10px;
-font-size:13px}
-.telemetry{
-padding:15px 11px 35px}
-.topline{
-font-size:13px}
-.dashboard{
-grid-template-columns:1fr}
-.orbitPanel{
-min-height:340px}
-.orbital{
-height:290px}
-.metrics{
-grid-template-columns:1fr 1fr}
-.phases{
-grid-template-columns:1fr 1fr;
-row-gap:14px}
-.phases:before{
-display:none}
-.phaseStep{
-padding-top:20px}
-.phaseStep:before{
-top:0}
-footer{
-display:block}
-footer span{
-display:block;
-margin-top:10px}
-}
-@media(prefers-reduced-motion:reduce){
-*,*:before,*:after{
-scroll-behavior:auto!important}
-}
+.commercialDetails{padding:72px 0;background:var(--surface)}
+.detailGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.detailRow{display:grid;grid-template-columns:1fr auto;align-items:center;min-height:58px;border-bottom:1px solid var(--line)}
+.detailRow span{color:var(--muted)}
+.detailRow b{font-variant-numeric:tabular-nums;text-align:right}
+.policyGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
+.policyCard{border:1px solid var(--line);padding:22px}
+.policyCard h3{font-size:20px;margin:0 0 8px}
+.policyCard p{color:var(--muted);font-size:14px;margin:0}
 
 </style>
 </head>
 <body>
-<header>
-<a class="logo" href="#home">ORBITAL <span>PATCH</span>
-</a>
-<nav>
-<a href="#telemetry">Telemetry</a>
-<a href="#mission">Mission</a>
-<a href="../index.html">← Playground</a>
-</nav>
-</header>
-<main class="telemetry" id="home">
-<div class="topline">
-<span>MISSION CONTROL / PATCH 07</span>
-<b id="phaseLabel">ORBITAL INSERTION</b>
-<time id="elapsed">MET 00:00:00</time>
-</div>
-<section class="dashboard" id="telemetry">
-<article class="panel orbitPanel">
-<div class="panelHead">
-<span>EARTH-MOON TRANSFER / TRAJECTORY MODEL</span>
-<span>SIMULATION · LOCAL</span>
-</div>
-<canvas class="orbital" id="orbit" aria-label="Animated elliptical spacecraft orbit simulation">
-</canvas>
-<div class="canvasInfo">Elliptical transfer · drag speed to alter the path cadence</div>
-</article>
-<aside class="panel teleSide">
-<section class="phasebar">
-<h2>Mission phase</h2>
-<div class="phaseList">
-<button class="phase" aria-pressed="false" data-phase="Launch">Launch</button>
-<button class="phase" aria-pressed="false" data-phase="Trans-lunar injection">TLI</button>
-<button class="phase" aria-pressed="true" data-phase="Orbit insertion">Orbit insertion</button>
-<button class="phase" aria-pressed="false" data-phase="Landing">Landing</button>
-</div>
-<div class="orbitControls">
-<label for="speed">Time scale</label>
-<input id="speed" type="range" min="1" max="8" value="3">
-<output id="speedOut">3?</output>
-</div>
+<header class="header"><nav class="nav wrap"><a class="brand" href="../index.html">Kurokawa</a><div class="navlinks"><a href="#suites">Suites</a><a href="#experience">The experience</a><a href="#addons">Spa add-ons</a><a class="btn" href="#booking">Check availability</a></div></nav></header>
+<main>
+<section class="hero">
+<img id="heroImage" src="../assets/photos/099-hero.jpg" alt="Traditional Kyoto pavilion overlooking a serene garden">
+<div class="heroCopy"><p class="eyebrow">Kyoto Higashiyama · Boutique ryokan</p><h1>Stay close to silence.</h1><p>Private garden suites, cedar onsen bathing and an intimate kaiseki ritual above the quiet lantern paths of Kyoto.</p><div class="heroActions"><a class="btn" href="#booking">Reserve a suite</a><a class="btn ghost" href="#experience">Explore the stay</a></div></div>
+<div class="seal"><span>8</span>garden suites</div>
 </section>
-<section class="systems">
-<h2>Spacecraft subsystems</h2>
-<div class="system">
-<div class="systemTop">
-<span>Propulsion manifold</span>
-<output>Nominal · 82%</output>
+<section class="section booking" id="booking"><div class="wrap">
+<div class="sectionHead"><h2>Shape your stay.</h2><p>Transparent direct rates, garden or pavilion views and no third-party booking fees.</p></div>
+<div class="bookingGrid grid">
+<div class="bookPanel"><div class="fieldGrid"><div class="field"><label for="checkin">Check-in</label><input id="checkin" type="date"></div><div class="field"><label for="checkout">Check-out</label><input id="checkout" type="date"></div><div class="field"><label for="guests">Guests</label><select id="guests"><option value="1">1 guest</option><option value="2" selected>2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option></select></div><div class="field"><label for="season">Stay period</label><select id="season"><option value="standard">Standard</option><option value="maple">Maple season</option><option value="sakura">Sakura season</option></select></div></div>
+<div class="suiteList" id="suiteList">
+<button class="suiteRow" data-suite="Garden Pavilion" data-rate="680" aria-pressed="true"><span><strong>Garden Pavilion</strong><span>Two guests · Private cedar bath</span></span><span class="rate"><b>680 USD</b><span>per night</span></span></button>
+<button class="suiteRow" data-suite="Moss Courtyard" data-rate="820" aria-pressed="false"><span><strong>Moss Courtyard</strong><span>Four guests · Sunken garden</span></span><span class="rate"><b>820 USD</b><span>per night</span></span></button>
+<button class="suiteRow" data-suite="Lantern House" data-rate="960" aria-pressed="false"><span><strong>Lantern House</strong><span>Four guests · Private onsen terrace</span></span><span class="rate"><b>960 USD</b><span>per night</span></span></button>
+</div></div>
+<div class="previewPanel"><div class="previewTop"><span id="previewName">Garden Pavilion</span><div class="viewTabs"><button class="active" data-view="plan">Plan</button><button data-view="garden">Garden</button></div></div><div class="floorScene"><svg class="floorplan" id="floorplan" viewBox="0 0 600 420" aria-label="Suite floorplan perspective">
+<polygon points="70,100 330,40 530,160 260,250"/><polygon points="260,250 530,160 500,300 290,370"/><polygon points="70,100 260,250 290,370 95,260"/><path d="M155 120L205 230M205 230L405 180"/><circle cx="360" cy="225" r="38"/><text x="120" y="70">Entry</text><text x="220" y="180">Tsuboniwa</text><text x="335" y="300">Bath</text>
+</svg></div></div>
+</div></div></section>
+<section class="section" id="experience"><div class="wrap">
+<div class="sectionHead"><h2>Rooms as quiet landscapes.</h2><p>Natural timber, limestone, washi and seasonal garden views compose a measured rhythm of rest.</p></div>
+<div class="diorama" id="diorama">
+<article class="fanCard"><div class="cardLayer"><img src="../assets/photos/099-hero.jpg" alt="Pavilion exterior"><div class="cardCopy"><h3>Garden Pavilion</h3><p>52 sqm · Hinoki bath</p></div></div><div class="cardLayer"></div><div class="cardLayer"></div></article>
+<article class="fanCard"><div class="cardLayer"><img src="../assets/photos/099-hero.jpg" alt="Kyoto courtyard view"><div class="cardCopy"><h3>Moss Courtyard</h3><p>68 sqm · Sunken hearth</p></div></div><div class="cardLayer"></div><div class="cardLayer"></div></article>
+<article class="fanCard"><div class="cardLayer"><img src="../assets/photos/099-hero.jpg" alt="Private onsen terrace"><div class="cardCopy"><h3>Lantern House</h3><p>84 sqm · Private onsen</p></div></div><div class="cardLayer"></div><div class="cardLayer"></div></article>
+</div></div></section>
+<section class="section blueprint"><div class="wrap blueprintGrid grid">
+<div class="blueprintCopy"><p class="eyebrow">A measured Kyoto ritual</p><h2>From gate to garden.</h2><p>The journey moves through stone, fragrance, light and warm water. Every pause is placed with purpose.</p></div>
+<svg class="drawSvg" id="drawSvg" viewBox="0 0 700 460" aria-label="Architectural journey illustration">
+<circle cx="170" cy="330" r="74"/><path d="M170 256V404M96 330H244M170 256L244 330L170 404L96 330Z"/><path d="M280 100H560V350H280Z"/><path d="M280 180H560M370 100V350M470 100V350M280 260H560"/><line x1="560" y1="350" x2="640" y2="390"/><circle cx="640" cy="390" r="24"/>
+</svg></div></section>
+<section class="section addons" id="addons"><div class="wrap">
+<div class="sectionHead"><h2>Add a private ritual.</h2><p>Layer your stay with thoughtful, in-room and in-property experiences.</p></div>
+<div class="addonGrid grid">
+<label class="addon"><span><strong>Kaiseki dinner</strong><span>Eight courses · 148 USD per guest</span></span><input type="checkbox" data-price="148" data-kind="person" aria-label="Add Kaiseki dinner"></label>
+<label class="addon"><span><strong>Private onsen</strong><span>Seventy minutes · 220 USD</span></span><input type="checkbox" data-price="220" data-kind="fixed" aria-label="Add private onsen"></label>
+<label class="addon"><span><strong>Airport transfer</strong><span>Private sedan · 180 USD</span></span><input type="checkbox" data-price="180" data-kind="fixed" aria-label="Add airport transfer"></label>
 </div>
-<meter min="0" max="100" value="82">
-</meter>
-</div>
-<div class="system">
-<div class="systemTop">
-<span>Thermal envelope</span>
-<output>Stable · 68%</output>
-</div>
-<meter min="0" max="100" value="68">
-</meter>
-</div>
-<div class="system">
-<div class="systemTop">
-<span>Navigation array</span>
-<output>Tracking · 94%</output>
-</div>
-<meter min="0" max="100" value="94">
-</meter>
-</div>
-<div class="system">
-<div class="systemTop">
-<span>Cabin reserve</span>
-<output>Reserve · 71%</output>
-</div>
-<meter min="0" max="100" value="71">
-</meter>
-</div>
-</section>
-</aside>
-</section>
-<section class="metrics">
-<article class="metric">
-<small>Altitude</small>
-<strong id="alt">384,400</strong>
-<em>km · mean transfer</em>
-</article>
-<article class="metric">
-<small>Velocity</small>
-<strong id="vel">10.9</strong>
-<em>km/s · inertial</em>
-</article>
-<article class="metric">
-<small>Range to target</small>
-<strong id="range">41,200</strong>
-<em>km · closing</em>
-</article>
-<article class="metric">
-<small>Power bus</small>
-<strong>28.4</strong>
-<em>V · nominal</em>
-</article>
-</section>
-<section class="timeline" id="mission">
-<h2>Mission sequence</h2>
-<div class="phases">
-<div class="phaseStep">
-<strong>Launch</strong>Vehicle ascent</div>
-<div class="phaseStep">
-<strong>Trans-lunar injection</strong>Departure burn</div>
-<div class="phaseStep active">
-<strong>Orbit insertion</strong>Target approach</div>
-<div class="phaseStep">
-<strong>Landing</strong>Surface operations</div>
-</div>
-</section>
-<aside class="craft">
-<details>
-<summary>Craft notes</summary>
-<p>The trajectory is a locally drawn elliptical model, with a body that advances faster or slower using the time-scale control. Phase buttons select simulated telemetry context. Readouts are illustrative interface values, not a live mission feed.</p>
-</details>
-</aside>
-<footer>
-<a href="../index.html">← Playground</a>
-<span>Local orbital model · no telemetry connection</span>
-</footer>
+<div class="summary"><div><span>Estimated direct-booking total</span><strong id="total">680 USD</strong></div><button class="btn" id="reserve">Reserve this stay</button></div>
+</div></section>
+<section class="section"><div class="wrap"><div class="split" id="split"><img src="../assets/photos/099-hero.jpg" alt="Kyoto courtyard by day"><img class="after" src="../assets/photos/099-hero.jpg" alt="Kyoto courtyard alternate view"><div class="splitLine" id="splitLine"></div></div></div></section>
+<section class="section reviews"><div class="wrap">
+<div class="sectionHead"><h2>Notes left behind.</h2><p>Guest reflections from quiet mornings, cedar baths and dinners that unfold slowly.</p></div>
+<div class="reviewGrid grid"><article class="review featured"><blockquote>It felt less like a hotel and more like being trusted with a secret garden.</blockquote><p>Clara M. · London · Stayed 4 nights</p></article><article class="review"><blockquote>The kaiseki ritual was precise, generous and entirely unhurried.</blockquote><p>Hiroshi T. · Singapore</p></article><article class="review"><blockquote>Our private bath at dawn was the most memorable hour of the trip.</blockquote><p>Margot and Eli · Paris</p></article></div></div></section>
+<section class="section" id="faq"><div class="wrap"><div class="sectionHead"><h2>Before you arrive.</h2><p>Policies, transfers and practical details for a seamless Kyoto stay.</p></div><div class="faqList">
+<details class="faqItem"><summary>What is included with my suite?</summary><p>Daily breakfast, evening tea, garden access, yukata and a dedicated host are included. Private baths and dining experiences can be added above.</p></details>
+<details class="faqItem"><summary>What is the cancellation policy?</summary><p>Standard stays may be changed without charge until 72 hours before arrival. Maple and Sakura season stays require 14 days notice.</p></details>
+<details class="faqItem"><summary>How do I reach Kurokawa?</summary><p>The hotel is 20 minutes from Kyoto Station by private sedan. Airport transfers can be reserved directly through this page.</p></details>
+</div></div></section>
 </main>
+<section class="commercialDetails">
+<div class="wrap">
+<div class="sectionHead">
+<h2>Stay notes.</h2>
+<p>Clear arrival details, suite specifications and considered amenities before you reserve.</p>
+</div>
+<div class="detailGrid">
+<div class="detailRow">
+<span>Suite reservation</span>
+<b>Direct</b>
+</div>
+<div class="detailRow">
+<span>Check-in</span>
+<b>14:00</b>
+</div>
+<div class="detailRow">
+<span>Check-out</span>
+<b>11:00</b>
+</div>
+<div class="detailRow">
+<span>Breakfast</span>
+<b>Included</b>
+</div>
+<div class="detailRow">
+<span>Garden access</span>
+<b>All day</b>
+</div>
+<div class="detailRow">
+<span>Private onsen</span>
+<b>By reservation</b>
+</div>
+<div class="detailRow">
+<span>Yukata</span>
+<b>Included</b>
+</div>
+<div class="detailRow">
+<span>Kaiseki dinner</span>
+<b>From 148 USD</b>
+</div>
+<div class="detailRow">
+<span>Airport transfer</span>
+<b>From 180 USD</b>
+</div>
+<div class="detailRow">
+<span>Baggage hold</span>
+<b>Included</b>
+</div>
+<div class="detailRow">
+<span>Children welcome</span>
+<b>With advance notice</b>
+</div>
+<div class="detailRow">
+<span>Late check-out</span>
+<b>Subject to availability</b>
+</div>
+<div class="detailRow">
+<span>Smoking</span>
+<b>No smoking</b>
+</div>
+<div class="detailRow">
+<span>Accessibility</span>
+<b>Step-free suite</b>
+</div>
+<div class="detailRow">
+<span>Wi-Fi</span>
+<b>Complimentary</b>
+</div>
+<div class="detailRow">
+<span>Parking</span>
+<b>One private space</b>
+</div>
+<div class="detailRow">
+<span>Cancellation</span>
+<b>72 hours</b>
+</div>
+<div class="detailRow">
+<span>Seasonal maple stay</span>
+<b>From 850 USD</b>
+</div>
+<div class="detailRow">
+<span>Seasonal sakura stay</span>
+<b>From 802 USD</b>
+</div>
+<div class="detailRow">
+<span>Tea ceremony</span>
+<b>65 USD</b>
+</div>
+<div class="detailRow">
+<span>Morning garden walk</span>
+<b>Complimentary</b>
+</div>
+<div class="detailRow">
+<span>Kigaru city guide</span>
+<b>120 USD</b>
+</div>
+<div class="detailRow">
+<span>House shoes</span>
+<b>Provided</b>
+</div>
+<div class="detailRow">
+<span>Laundry</span>
+<b>Same-day</b>
+</div>
+<div class="detailRow">
+<span>Minibar</span>
+<b>At cost</b>
+</div>
+<div class="detailRow">
+<span>Botanical bath oils</span>
+<b>Included</b>
+</div>
+<div class="detailRow">
+<span>Digital concierge</span>
+<b>24 hours</b>
+</div>
+<div class="detailRow">
+<span>Local linen</span>
+<b>Kyoto woven</b>
+</div>
+<div class="detailRow">
+<span>Pillow menu</span>
+<b>Available</b>
+</div>
+<div class="detailRow">
+<span>Room cleaning</span>
+<b>Daily</b>
+</div>
+<div class="detailRow">
+<span>Garden pavilion width</span>
+<b>52 sqm</b>
+</div>
+<div class="detailRow">
+<span>Moss courtyard width</span>
+<b>68 sqm</b>
+</div>
+<div class="detailRow">
+<span>Lantern house width</span>
+<b>84 sqm</b>
+</div>
+<div class="detailRow">
+<span>Maximum garden suite guests</span>
+<b>4</b>
+</div>
+<div class="detailRow">
+<span>Fireplace</span>
+<b>One suite</b>
+</div>
+<div class="detailRow">
+<span>Private bath</span>
+<b>Every suite</b>
+</div>
+<div class="detailRow">
+<span>Tatami room</span>
+<b>Every suite</b>
+</div>
+<div class="detailRow">
+<span>Mountain view</span>
+<b>Selected suites</b>
+</div>
+<div class="detailRow">
+<span>Courtyard view</span>
+<b>Selected suites</b>
+</div>
+<div class="detailRow">
+<span>Telephone service</span>
+<b>24 hours</b>
+</div>
+<div class="detailRow">
+<span>Currency</span>
+<b>USD display</b>
+</div>
+<div class="detailRow">
+<span>Tax</span>
+<b>Included quote</b>
+</div>
+<div class="detailRow">
+<span>Deposit</span>
+<b>Local card hold</b>
+</div>
+<div class="detailRow">
+<span>Identity check</span>
+<b>At arrival</b>
+</div>
+<div class="detailRow">
+<span>Pet policy</span>
+<b>Service animals</b>
+</div>
+<div class="detailRow">
+<span>Bike rental</span>
+<b>Complimentary</b>
+</div>
+<div class="detailRow">
+<span>Temple maps</span>
+<b>Included</b>
+</div>
+<div class="detailRow">
+<span>Arrival sedan</span>
+<b>On request</b>
+</div>
+<div class="detailRow">
+<span>Local eSIM desk</span>
+<b>Available</b>
+</div>
+<div class="detailRow">
+<span>Quiet hours</span>
+<b>22:00 to 07:00</b>
+</div>
+<div class="detailRow"><span>Seasonal check-in</span><b>Open</b></div>
+<div class="detailRow"><span>Seasonal dining</span><b>Nightly</b></div>
+<div class="detailRow"><span>Garden tea</span><b>Included</b></div>
+<div class="detailRow"><span>Bath linen</span><b>Daily</b></div>
+<div class="detailRow"><span>Turndown</span><b>Evening</b></div>
+<div class="detailRow"><span>Night porter</span><b>Available</b></div>
+<div class="detailRow"><span>Temple guide</span><b>Private</b></div>
+<div class="detailRow"><span>Lantern walk</span><b>Self guided</b></div>
+<div class="detailRow"><span>Kintsugi salon</span><b>By request</b></div>
+<div class="detailRow"><span>Ceremony suite</span><b>On property</b></div>
+<div class="detailRow"><span>Arrival tea</span><b>Complimentary</b></div>
+<div class="detailRow"><span>Departure tea</span><b>Available</b></div>
+<div class="detailRow"><span>Garden breakfast</span><b>06:30 to 10:30</b></div>
+<div class="detailRow"><span>Room service</span><b>07:00 to 21:00</b></div>
+<div class="detailRow"><span>Bath heating</span><b>On demand</b></div>
+<div class="detailRow"><span>Window sound</span><b>Garden calm</b></div>
+<div class="detailRow"><span>Natural ventilation</span><b>Available</b></div>
+<div class="detailRow"><span>Air control</span><b>Individual</b></div>
+<div class="detailRow"><span>Flooring</span><b>Oak and stone</b></div>
+<div class="detailRow"><span>Tableware</span><b>Kyoto ceramic</b></div>
+<div class="detailRow"><span>Florals</span><b>Seasonal</b></div>
+<div class="detailRow"><span>Reading lamps</span><b>At bedside</b></div>
+<div class="detailRow"><span>Rain shower</span><b>In suite</b></div>
+<div class="detailRow"><span>Bath salts</span><b>Included</b></div>
+<div class="detailRow"><span>Toilet amenities</span><b>Botanical</b></div>
+<div class="detailRow"><span>Safe</span><b>In room</b></div>
+<div class="detailRow"><span>Luggage service</span><b>Complimentary</b></div>
+<div class="detailRow"><span>Postal service</span><b>At desk</b></div>
+<div class="detailRow"><span>Shop delivery</span><b>On request</b></div>
+<div class="detailRow"><span>Direct booking support</span><b>24 hours</b></div>
+<div class="detailRow"><span>Garden pavilion breakfast</span><b>Served at 06:30</b></div>
+<div class="detailRow"><span>Evening room preparation</span><b>Included nightly</b></div>
+</div>
+<div class="policyGrid">
+<article class="policyCard">
+<h3>Arrival</h3>
+<p>Check-in begins at 14:00. The host desk remains available until 22:00, with a late-arrival key arrangement by message.</p>
+</article>
+<article class="policyCard">
+<h3>Privacy</h3>
+<p>Garden-facing suites use individual circulation paths, discreet service doors and personal arrival guidance.</p>
+</article>
+<article class="policyCard">
+<h3>Accessibility</h3>
+<p>One suite, the dining room and the bath gallery offer step-free routes. Staff can arrange a tailored transfer.</p>
+</article>
+</div>
+</div>
+</section>
+<footer class="footer"><div class="wrap"><div class="footerGrid"><div><h3>Kurokawa Hotel Kyoto</h3><p>42 Ninenzaka, Higashiyama, Kyoto</p><p>Front desk · 14:00 to 22:00</p></div><div class="footerLinks"><a href="#booking">Reservations</a><a href="#addons">Experiences</a><a href="../index.html">← Playground</a></div><div class="footerLinks"><a href="#faq">Policies</a><a href="#faq">Accessibility</a><a href="mailto:stay@kurokawa.example">Contact</a></div></div><details class="craft"><summary>Craft notes</summary><p>Commercial concept for a direct-booking Kyoto boutique hotel. Rates and guest names are illustrative.</p></details></div></footer>
 <script>
-
-const canvas=document.querySelector('#orbit'),ctx=canvas.getContext('2d'),speed=document.querySelector('#speed');
-let tick=0,phase='Orbit insertion';
-function resize(){
-let r=canvas.getBoundingClientRect(),d=devicePixelRatio||1;
-canvas.width=r.width*d;
-canvas.height=r.height*d;
-ctx.setTransform(d,0,0,d,0,0)}
-window.addEventListener('resize',resize);
-resize();
-function paint(){
-let w=canvas.clientWidth,h=canvas.clientHeight,cx=w*.49,cy=h*.54,rx=Math.min(w*.34,290),ry=Math.min(h*.34,125),s=+speed.value;
-ctx.clearRect(0,0,w,h);
-ctx.strokeStyle='#294052';
-ctx.lineWidth=1;
-for(let i=0;
-i<5;
-i++){
-ctx.beginPath();
-ctx.ellipse(cx,cy,rx*(.55+i*.12),ry*(.55+i*.12),-.14,0,Math.PI*2);
-ctx.stroke()}
-ctx.beginPath();
-ctx.ellipse(cx,cy,rx,ry,-.14,0,Math.PI*2);
-ctx.strokeStyle='#10b981';
-ctx.lineWidth=1.5;
-ctx.stroke();
-let earthX=cx-rx*.42,earthY=cy;
-let g=ctx.createRadialGradient(earthX-8,earthY-10,4,earthX,earthY,43);
-g.addColorStop(0,'#96d7e4');
-g.addColorStop(.55,'#347999');
-g.addColorStop(1,'#102536');
-ctx.fillStyle=g;
-ctx.beginPath();
-ctx.arc(earthX,earthY,43,0,Math.PI*2);
-ctx.fill();
-ctx.strokeStyle='#71c9cc44';
-ctx.beginPath();
-ctx.ellipse(earthX,earthY,53,16,-.35,0,Math.PI*2);
-ctx.stroke();
-let a=tick*.012*s,px=cx+Math.cos(a)*rx,py=cy+Math.sin(a)*ry;
-ctx.fillStyle='#fbbf24';
-ctx.shadowColor='#fbbf24';
-ctx.shadowBlur=18;
-ctx.beginPath();
-ctx.arc(px,py,5,0,Math.PI*2);
-ctx.fill();
-ctx.shadowBlur=0;
-ctx.fillStyle='#ecf4fa';
-ctx.font='11px IBM Plex Mono';
-ctx.fillText('EARTH',earthX-19,earthY+61);
-ctx.fillStyle='#10b981';
-ctx.fillText('TRANSFER ORBIT',cx-rx*.48,cy-ry-14);
-tick++;
-if(tick%12===0){
-let n=384400+Math.round(Math.sin(a)*8600);
-document.querySelector('#alt').textContent=n.toLocaleString();
-document.querySelector('#range').textContent=Math.round(41200+Math.cos(a)*1300).toLocaleString();
-document.querySelector('#vel').textContent=(10.9+Math.cos(a)*.4).toFixed(1)}
-document.querySelector('#elapsed').textContent='MET '+new Date(tick*1000).toISOString().slice(11,19);
-requestAnimationFrame(paint)}
-paint();
-speed.oninput=()=>document.querySelector('#speedOut').textContent=speed.value+'?';
-document.querySelectorAll('.phase').forEach(b=>b.onclick=()=>{
-phase=b.dataset.phase;
-document.querySelectorAll('.phase').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-document.querySelector('#phaseLabel').textContent=phase.toUpperCase();
-document.querySelectorAll('.phaseStep').forEach((x,i)=>x.classList.toggle('active',i===[...document.querySelectorAll('.phase')].indexOf(b)))}
-);
-
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const hero=$('#heroImage');let hx=0,hy=0;
+addEventListener('scroll',()=>{const y=scrollY;hx=0;hy=Math.min(y*.08,26);hero.style.transform=`translate3d(${hx}px,${hy}px,0) scale(1.04)`},{passive:true});
+let suite={name:'Garden Pavilion',rate:680};
+const checkin=$('#checkin'),checkout=$('#checkout');
+const today=new Date();const tomorrow=new Date(today);tomorrow.setDate(today.getDate()+1);
+checkin.value=today.toISOString().slice(0,10);checkout.value=tomorrow.toISOString().slice(0,10);
+function nights(){const a=new Date(checkin.value),b=new Date(checkout.value);return Math.max(1,Math.round((b-a)/86400000)||1)}
+function updateTotal(){const season=$('#season').value;let multiplier=season==='maple'?1.25:season==='sakura'?1.18:1;let total=nights()*suite.rate*multiplier;const guests=Number($('#guests').value);$$('.addon input:checked').forEach(x=>total+=Number(x.dataset.price)*(x.dataset.kind==='person'?guests:1));$('#total').textContent=Math.round(total).toLocaleString()+' USD'}
+$$( '.suiteRow').forEach(row=>row.addEventListener('click',()=>{$$('.suiteRow').forEach(x=>x.setAttribute('aria-pressed','false'));row.setAttribute('aria-pressed','true');suite={name:row.dataset.suite,rate:Number(row.dataset.rate)};$('#previewName').textContent=suite.name;updateTotal()}));
+$$('.addon input,#season,#guests,#checkin,#checkout').forEach(x=>x.addEventListener('change',updateTotal));updateTotal();
+$$('.viewTabs button').forEach(b=>b.addEventListener('click',()=>{$$('.viewTabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('#floorplan').classList.toggle('garden',b.dataset.view==='garden')}));
+let audioCtx;
+function chime(){try{audioCtx ||= new AudioContext();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=520;g.gain.setValueAtTime(.018,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.16);o.connect(g).connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.17)}catch(e){}}
+$$('button,.addon input,.suiteRow').forEach(x=>x.addEventListener('pointerdown',chime));
+const split=$('#split'),line=$('#splitLine'),after=$('.split .after');
+function splitAt(e){const r=split.getBoundingClientRect(),x=Math.max(0,Math.min(r.width,e.clientX-r.left));const p=x/r.width*100;line.style.left=p+'%';after.style.clipPath=`inset(0 ${100-p}% 0 0)`}let dragging=false;
+line.addEventListener('pointerdown',e=>{dragging=true;line.setPointerCapture(e.pointerId)});line.addEventListener('pointermove',e=>{if(dragging)splitAt(e)});line.addEventListener('pointerup',()=>dragging=false);
+const svg=$('#drawSvg');const paths=$$('#drawSvg path,#drawSvg line,#drawSvg circle');
+function draw(){const r=svg.getBoundingClientRect(),start=r.top+scrollY-innerHeight*.7,end=r.top+scrollY-innerHeight*.25;const p=Math.max(0,Math.min(1,(scrollY-start)/(end-start)));paths.forEach((el,i)=>{el.style.strokeDashoffset=1200*(1-p*(1-i*.03))})}
+addEventListener('scroll',draw,{passive:true});draw();
+$('#reserve').addEventListener('click',()=>{const old=$('#reserve').text; $('#reserve').textContent='Stay held for 15 minutes';setTimeout(()=>{$('#reserve').textContent='Request received'},900);chime()});
+})();
 </script>
 </body>
 </html>
