@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#FFFFFF" />
+    <title>Sora Lin · Principal designer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #ffffff;
+        --surface: #f5f7fa;
+        --ink: #0e1117;
+        --muted: #57606f;
+        --accent: #0047ff;
+        --line: #dce1e8;
+        --display: "Plus Jakarta Sans", sans-serif;
+        --body: Inter, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 14px/1.55 var(--body);
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      .top {
+        height: 62px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 6vw;
+        border-bottom: 1px solid var(--line);
+      }
+      .top a {
+        color: var(--muted);
+        text-decoration: none;
+      }
+      .top button {
+        border: 1px solid var(--line);
+        background: white;
+        padding: 8px 12px;
+      }
+      .sheet {
+        max-width: 1050px;
+        margin: 0 auto;
+        padding: 51px 6vw 72px;
+      }
+      .identity {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: end;
+        gap: 20px;
+        border-bottom: 2px solid var(--ink);
+        padding-bottom: 23px;
+      }
+      .identity h1 {
+        font: 600 clamp(38px, 5vw, 58px) / 1 var(--display);
+        letter-spacing: -0.055em;
+        margin: 0;
+      }
+      .identity p {
+        color: var(--muted);
+        font-size: 17px;
+        margin: 11px 0 0;
+      }
+      .contact {
+        display: grid;
+        gap: 7px;
+        text-align: right;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .contact a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      .focusbar {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 16px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .focusbar strong {
+        margin-right: auto;
+        font-size: 13px;
+      }
+      .focusbar button {
+        background: white;
+        border: 1px solid var(--line);
+        padding: 8px 11px;
+        font-size: 13px;
+      }
+      .focusbar button[aria-pressed="true"] {
+        color: white;
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+      .section {
+        display: grid;
+        grid-template-columns: 175px 1fr;
+        gap: 24px;
+        padding: 25px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .section h2 {
+        font: 600 18px var(--display);
+        letter-spacing: -0.025em;
+        margin: 0;
+      }
+      .experience {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 4px 20px;
+        padding: 0 0 19px;
+        margin-bottom: 18px;
+        border-bottom: 1px solid #e8ebef;
+        transition: opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .experience:last-child {
+        margin-bottom: 0;
+        border: 0;
+        padding-bottom: 0;
+      }
+      .experience.faded {
+        opacity: 0.23;
+      }
+      .experience h3 {
+        font: 600 16px var(--display);
+        margin: 0;
+      }
+      .experience time {
+        font-size: 13px;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+      .experience .role {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .experience p {
+        grid-column: 1/-1;
+        margin: 7px 0 0;
+        max-width: 680px;
+      }
+      .case-toggle {
+        grid-column: 1/-1;
+        justify-self: start;
+        border: 0;
+        background: transparent;
+        padding: 5px 0;
+        color: var(--accent);
+        text-decoration: underline;
+        font-size: 13px;
+      }
+      .case-note {
+        grid-column: 1/-1;
+        background: var(--surface);
+        padding: 13px 15px;
+        margin-top: 4px;
+        color: #343b46;
+      }
+      .case-note[hidden] {
+        display: none;
+      }
+      .skills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px 22px;
+        color: #39404a;
+      }
+      .skills span {
+        border-bottom: 1px solid #bdc7d6;
+        padding-bottom: 3px;
+      }
+      .education {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .edu-item h3 {
+        font: 600 15px var(--display);
+        margin: 0;
+      }
+      .edu-item p {
+        margin: 4px 0;
+        color: var(--muted);
+      }
+      .print-note {
+        font-size: 12px;
+        color: var(--muted);
+        margin: 18px 0 0;
+      }
+      .toast {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        background: var(--ink);
+        color: white;
+        padding: 11px 15px;
+        opacity: 0;
+        transform: translateY(8px);
+        transition:
+          opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .toast.on {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .craft {
+        max-width: 930px;
+        margin: 0 auto 38px;
+        padding: 0 6vw;
+        color: var(--muted);
+      }
+      .craft summary {
+        cursor: pointer;
+      }
+      .craft p {
+        color: var(--ink);
+      }
+      .foot {
+        padding: 19px 6vw;
+        border-top: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      @media (max-width: 650px) {
+        .top {
+          padding: 0 17px;
+        }
+        .sheet {
+          padding: 32px 19px 50px;
+        }
+        .identity {
+          grid-template-columns: 1fr;
+          align-items: start;
+        }
+        .identity h1 {
+          font-size: 43px;
+        }
+        .contact {
+          text-align: left;
+          grid-template-columns: 1fr 1fr;
+        }
+        .focusbar {
+          flex-wrap: wrap;
+        }
+        .focusbar strong {
+          flex-basis: 100%;
+        }
+        .section {
+          grid-template-columns: 1fr;
+          gap: 12px;
+          padding: 19px 0;
+        }
+        .experience {
+          grid-template-columns: 1fr;
+        }
+        .experience time {
+          grid-row: 2;
+        }
+        .experience .role {
+          grid-row: 3;
+        }
+        .education {
+          display: block;
+        }
+        .edu-item + .edu-item {
+          margin-top: 16px;
+        }
+        .foot {
+          padding: 18px;
+          display: block;
+        }
+        .foot span {
+          display: block;
+          margin: 5px 0;
+        }
+      }
+      @media print {
+        .top,
+        .focusbar,
+        .case-toggle,
+        .craft,
+        .foot,
+        .print-note {
+          display: none !important;
+        }
+        body {
+          font-size: 11pt;
+        }
+        .sheet {
+          padding: 0;
+          max-width: none;
+        }
+        .experience.faded {
+          opacity: 1;
+        }
+        .case-note[hidden] {
+          display: block;
+        }
+        .section {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top"><a href="../index.html">← Playground</a><span>Portfolio / 2026</span><button id="copyEmail">Copy email</button></header>
+    <main class="sheet">
+      <section class="identity">
+        <div>
+          <h1>Sora Lin</h1>
+          <p>Principal designer · Products that make complex work feel clear</p>
+        </div>
+        <div class="contact">
+          <span>Brooklyn, NY</span><span>Available for select work</span><a href="mailto:hello@soralin.design" id="email">hello@soralin.design</a
+          ><a href="#experience">Experience below</a>
+        </div>
+      </section>
+      <div class="focusbar" aria-label="Role focus filter">
+        <strong>Bring a focus</strong><button data-focus="All" aria-pressed="true">All work</button><button data-focus="Systems" aria-pressed="false">Systems</button
+        ><button data-focus="Product" aria-pressed="false">Product</button><button data-focus="Leadership" aria-pressed="false">Leadership</button>
+      </div>
+      <section class="section" id="experience">
+        <h2>Experience</h2>
+        <div>
+          <article class="experience" data-tags="Systems Leadership">
+            <h3>Fieldwork · Design director</h3>
+            <time>2022 to now</time>
+            <div class="role">New York · 14 person product studio</div>
+            <p>
+              Built a design practice across product strategy, interaction craft, and durable systems. Led teams through uncertain problems with close research and clear
+              prototypes.
+            </p>
+            <button class="case-toggle" aria-expanded="false">Read impact notes</button>
+            <div class="case-note" hidden>
+              Established a shared pattern library used by four product teams, shortened new feature exploration from several weeks to a few focused workshops, and paired designers
+              with engineers through implementation.
+            </div>
+          </article>
+          <article class="experience" data-tags="Product Systems">
+            <h3>Northstar Health · Staff product designer</h3>
+            <time>2018 to 2022</time>
+            <div class="role">Remote · Care coordination tools</div>
+            <p>Made operational software more legible for teams coordinating visits, records, and follow-up across a fragmented care journey.</p>
+            <button class="case-toggle" aria-expanded="false">Read impact notes</button>
+            <div class="case-note" hidden>
+              Redesigned intake and referral flows with clinicians, created service blueprints for edge cases, and shipped a responsive component set that brought the care and
+              admin surfaces together.
+            </div>
+          </article>
+          <article class="experience" data-tags="Product Leadership">
+            <h3>Commonplace · Product designer</h3>
+            <time>2015 to 2018</time>
+            <div class="role">Brooklyn · Civic information tools</div>
+            <p>Designed public-facing services with community groups and city teams, translating policy and process into useful everyday interfaces.</p>
+            <button class="case-toggle" aria-expanded="false">Read impact notes</button>
+            <div class="case-note" hidden>
+              Facilitated neighborhood sessions, prototyped language with residents, and created a content model that let local teams publish updates without a custom engineering
+              request.
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="section">
+        <h2>Selected practice</h2>
+        <div class="skills">
+          <span>Product direction</span><span>Interaction design</span><span>Design systems</span><span>Research synthesis</span><span>Workshop facilitation</span
+          ><span>Prototyping</span><span>Service design</span><span>Team coaching</span>
+        </div>
+      </section>
+      <section class="section">
+        <h2>Education</h2>
+        <div class="education">
+          <div class="edu-item">
+            <h3>California College of the Arts</h3>
+            <p>MA, Interaction Design · 2015</p>
+          </div>
+          <div class="edu-item">
+            <h3>University of Washington</h3>
+            <p>BA, Comparative Literature · 2012</p>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <h2>Outside the screen</h2>
+        <div>
+          <p style="margin: 0">I teach a small critique group, keep a notebook of public signs, and take the long route home whenever the weather is kind.</p>
+        </div>
+      </section>
+      <p class="print-note">Print view hides filters and expands each impact note.</p>
+    </main>
+    <details class="craft">
+      <summary>Craft notes</summary>
+      <p>
+        Role focus filters emphasize relevant experience, impact notes expand in place, and the print layout removes controls while exposing the complete resume. Email copy uses
+        the clipboard when available.
+      </p>
+    </details>
+    <footer class="foot"><span>Sora Lin · Principal designer</span><span>hello@soralin.design</span></footer>
+    <div class="toast" id="toast" role="status"></div>
+    <script>
+      document.querySelectorAll("[data-focus]").forEach(
+        (b) =>
+          (b.onclick = () => {
+            const focus = b.dataset.focus;
+            document.querySelectorAll("[data-focus]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+            document.querySelectorAll(".experience").forEach((card) => card.classList.toggle("faded", focus !== "All" && !card.dataset.tags.split(" ").includes(focus)));
+          }),
+      );
+      document.querySelectorAll(".case-toggle").forEach(
+        (b) =>
+          (b.onclick = () => {
+            const note = b.nextElementSibling,
+              open = note.hidden;
+            note.hidden = !open;
+            b.setAttribute("aria-expanded", String(open));
+            b.textContent = open ? "Close impact notes" : "Read impact notes";
+          }),
+      );
+      let toastTimer;
+      function toast(msg) {
+        const t = document.querySelector("#toast");
+        t.textContent = msg;
+        t.classList.add("on");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove("on"), 2000);
+      }
+      document.querySelector("#copyEmail").onclick = async () => {
+        const email = document.querySelector("#email").textContent;
+        try {
+          await navigator.clipboard.writeText(email);
+          toast("Email copied");
+        } catch {
+          toast(email);
+        }
+      };
+    </script>
+  </body>
+</html>

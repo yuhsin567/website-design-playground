@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#F8F7F4" />
+    <title>Pigment Lab · Color, considered in a room</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f8f7f4;
+        --surface: #eceae4;
+        --ink: #1a1a1a;
+        --muted: #5e5e5a;
+        --accent: #2c5f4f;
+        --paint: #d4d4c6;
+        --light: 1;
+        --line: #d9d6ce;
+        --display: Syne, sans-serif;
+        --body: Manrope, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 14px var(--body);
+        transition:
+          background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+          color 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      button,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      .nav {
+        height: 66px;
+        padding: 0 5vw;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--line);
+      }
+      .nav a {
+        color: var(--muted);
+        text-decoration: none;
+      }
+      .brand {
+        font: 600 20px var(--display);
+        letter-spacing: -0.045em;
+      }
+      .page {
+        max-width: 1200px;
+        margin: auto;
+        padding: 29px 5vw 80px;
+      }
+      .hero {
+        position: relative;
+        min-height: 345px;
+        overflow: hidden;
+        background: #e8e4d8;
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+      }
+      .hero-copy {
+        z-index: 2;
+        padding: 32px 0 30px 32px;
+      }
+      .hero h1 {
+        font: 500 clamp(42px, 5.8vw, 68px) / 0.96 var(--display);
+        letter-spacing: -0.06em;
+        margin: 0;
+        max-width: 430px;
+      }
+      .hero p {
+        max-width: 300px;
+        color: #4d4a43;
+        line-height: 1.6;
+      }
+      .room {
+        position: relative;
+        overflow: hidden;
+        min-height: 345px;
+        background: #f0ece1;
+        filter: brightness(var(--light));
+      }
+      .ceiling {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 16%;
+        background: #eee9dc;
+      }
+      .wall {
+        position: absolute;
+        inset: 16% 0 17%;
+        background: var(--paint);
+        transition: background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .floor {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 18%;
+        background: #a9896b;
+        clip-path: polygon(0 0, 100% 0, 110% 100%, -10% 100%);
+      }
+      .window {
+        position: absolute;
+        right: 13%;
+        top: 12%;
+        width: 25%;
+        height: 54%;
+        border: 10px solid #f6f1e6;
+        background: linear-gradient(90deg, #c9d4cf 49%, #f5f2e8 50% 52%, #c9d4cf 53%);
+        box-shadow: 0 5px 15px #433a2930;
+      }
+      .window:after {
+        content: "";
+        position: absolute;
+        inset: 50% -8px auto;
+        height: 7px;
+        background: #f6f1e6;
+      }
+      .sofa {
+        position: absolute;
+        left: 15%;
+        bottom: 12%;
+        width: 38%;
+        height: 26%;
+        background: #a96449;
+        border-radius: 12px 12px 4px 4px;
+        box-shadow: 0 9px #7e4f3e;
+      }
+      .sofa:before {
+        content: "";
+        position: absolute;
+        left: 8%;
+        right: 8%;
+        top: -33%;
+        height: 40%;
+        background: #c47d60;
+        border-radius: 9px 9px 0 0;
+      }
+      .plant {
+        position: absolute;
+        bottom: 16%;
+        right: 9%;
+        width: 42px;
+        height: 95px;
+        border-left: 3px solid #4f704a;
+      }
+      .plant:before,
+      .plant:after {
+        content: "";
+        position: absolute;
+        width: 34px;
+        height: 17px;
+        background: #718b62;
+        border-radius: 100% 0;
+        transform: rotate(-30deg);
+        top: 18px;
+        left: -25px;
+        box-shadow:
+          16px 26px #65845c,
+          -7px 49px #7b9167;
+      }
+      .plant:after {
+        transform: rotate(35deg);
+        left: 5px;
+        top: 34px;
+      }
+      .wall-label {
+        position: absolute;
+        left: 17px;
+        bottom: 14px;
+        font-size: 12px;
+        color: #32352f;
+        background: #f8f7f4cc;
+        padding: 6px 8px;
+      }
+      .swatch-area {
+        display: grid;
+        grid-template-columns: 1.4fr 0.6fr;
+        gap: 25px;
+        margin-top: 25px;
+      }
+      .palette-panel,
+      .sim-panel,
+      .calc-panel {
+        background: var(--surface);
+        padding: 22px 24px;
+      }
+      .palette-panel h2,
+      .sim-panel h2,
+      .calc-panel h2 {
+        font: 500 25px var(--display);
+        letter-spacing: -0.04em;
+        margin: 0 0 5px;
+      }
+      .palette-panel p,
+      .sim-panel p,
+      .calc-panel p {
+        color: var(--muted);
+        margin: 0;
+      }
+      .swatches {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 9px;
+        margin-top: 16px;
+      }
+      .swatch {
+        border: 0;
+        padding: 0;
+        text-align: left;
+        background: transparent;
+        min-width: 0;
+      }
+      .swatch span {
+        display: block;
+        height: 66px;
+        background: var(--swatch);
+        border: 2px solid transparent;
+        transition:
+          border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .swatch:hover span {
+        transform: translateY(-2px);
+      }
+      .swatch[aria-pressed="true"] span {
+        border-color: var(--ink);
+      }
+      .swatch b {
+        display: block;
+        font-size: 11px;
+        font-weight: 500;
+        margin-top: 6px;
+        white-space: nowrap;
+      }
+      .swatch small {
+        display: block;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .sim-panel {
+        display: flex;
+        flex-direction: column;
+      }
+      .lights {
+        display: grid;
+        gap: 7px;
+        margin-top: 15px;
+      }
+      .lights button {
+        border: 1px solid #d2d0c8;
+        background: #f7f6f2;
+        text-align: left;
+        padding: 10px 11px;
+      }
+      .lights button[aria-pressed="true"] {
+        border-color: var(--accent);
+        box-shadow: inset 3px 0 var(--accent);
+      }
+      .light-note {
+        margin-top: auto !important;
+        padding-top: 15px;
+      }
+      .calc-panel {
+        margin-top: 22px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 23px;
+        align-items: center;
+      }
+      .calc-panel h2 {
+        margin-bottom: 5px;
+      }
+      .coverage {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 8px;
+        margin-top: 13px;
+      }
+      .coverage label {
+        grid-column: 1/-1;
+      }
+      .coverage input {
+        width: 100%;
+        accent-color: var(--accent);
+      }
+      .coverage output {
+        font-variant-numeric: tabular-nums;
+      }
+      .calc-result {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        border-left: 1px solid #d0cdc3;
+        padding-left: 25px;
+      }
+      .calc-result strong {
+        display: block;
+        font: 500 33px var(--display);
+        font-variant-numeric: tabular-nums;
+      }
+      .calc-result span {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .craft {
+        margin: 24px auto 32px;
+        max-width: 1100px;
+        padding: 0 5vw;
+        color: var(--muted);
+      }
+      .craft summary {
+        cursor: pointer;
+      }
+      .craft p {
+        color: var(--ink);
+      }
+      .foot {
+        border-top: 1px solid var(--line);
+        padding: 21px 5vw;
+        display: flex;
+        justify-content: space-between;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      @media (max-width: 760px) {
+        .nav {
+          padding: 0 17px;
+        }
+        .page {
+          padding: 20px 15px 55px;
+        }
+        .hero {
+          grid-template-columns: 1fr;
+          min-height: 540px;
+        }
+        .hero-copy {
+          padding: 22px 20px 0;
+        }
+        .hero h1 {
+          font-size: 48px;
+        }
+        .hero p {
+          margin-bottom: 10px;
+        }
+        .room {
+          min-height: 300px;
+        }
+        .swatch-area {
+          grid-template-columns: 1fr;
+          gap: 13px;
+        }
+        .palette-panel,
+        .sim-panel,
+        .calc-panel {
+          padding: 18px;
+        }
+        .swatches {
+          grid-template-columns: repeat(4, 1fr);
+          gap: 12px 8px;
+        }
+        .swatch span {
+          height: 55px;
+        }
+        .swatch b {
+          white-space: normal;
+        }
+        .sim-panel {
+          gap: 0;
+        }
+        .calc-panel {
+          grid-template-columns: 1fr;
+        }
+        .calc-result {
+          border-left: 0;
+          border-top: 1px solid #d0cdc3;
+          padding: 15px 0 0;
+        }
+        .foot {
+          padding: 19px;
+          display: block;
+        }
+        .foot span {
+          display: block;
+          margin: 5px 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *:before,
+        *:after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <a href="../index.html">← Playground</a>
+      <div class="brand">Pigment Lab</div>
+      <span>Paint, mixed to live with</span>
+    </header>
+    <main class="page">
+      <section class="hero">
+        <div class="hero-copy">
+          <h1>See the room in another light.</h1>
+          <p>Color is a material. Try it across a whole wall before it finds its way into your home.</p>
+        </div>
+        <div class="room" id="room" aria-label="Room preview with interactive wall paint">
+          <div class="ceiling"></div>
+          <div class="wall" id="wall"></div>
+          <div class="window"></div>
+          <div class="sofa"></div>
+          <div class="plant"></div>
+          <span class="wall-label" id="wallLabel">Soft limestone · #D4D4C6</span>
+          <div class="floor"></div>
+        </div>
+      </section>
+      <section class="swatch-area">
+        <article class="palette-panel">
+          <h2>Choose a pigment</h2>
+          <p>Each swatch paints the room and shifts the page surface.</p>
+          <div class="swatches" id="swatches"></div>
+        </article>
+        <article class="sim-panel">
+          <h2>Change the light</h2>
+          <p>See the same finish under a different hour.</p>
+          <div class="lights">
+            <button data-light="1.08" aria-pressed="true">Morning sun</button><button data-light=".84" aria-pressed="false">Overcast</button
+            ><button data-light=".72" aria-pressed="false">Warm lamp</button>
+          </div>
+          <p class="light-note" id="lightNote">A clear, warm beam brings the pigment forward.</p>
+        </article>
+      </section>
+      <section class="calc-panel">
+        <div>
+          <h2>Order enough for the work</h2>
+          <p>Estimate paint from wall area and your chosen number of coats.</p>
+          <div class="coverage">
+            <label for="area">Paintable wall area</label><input id="area" type="range" min="80" max="900" step="10" value="320" /><output id="areaValue">320 sq ft</output>
+          </div>
+          <div class="coverage"><label for="coats">Number of coats</label><input id="coats" type="range" min="1" max="3" value="2" /><output id="coatValue">2 coats</output></div>
+        </div>
+        <div class="calc-result">
+          <div><strong id="gallons">2</strong><span>gallons to plan for</span></div>
+          <div><strong id="coverage">640</strong><span>square feet covered</span></div>
+        </div>
+      </section>
+    </main>
+    <details class="craft">
+      <summary>Craft notes</summary>
+      <p>Twelve pigments recolor the entire page, not just the sample. Lighting adjusts the room rendering, and the gallon estimate updates with wall area and coat count.</p>
+    </details>
+    <footer class="foot"><span>Pigment Lab · Finish samples and room studies</span><span>Colors shift with the architecture around them.</span></footer>
+    <script>
+      const colors = [
+        ["Soft limestone", "#D4D4C6"],
+        ["Olive leaf", "#788366"],
+        ["Rainwashed", "#A9C0BC"],
+        ["Terracotta dust", "#B86F52"],
+        ["Deep garden", "#2C5F4F"],
+        ["Cloud plaster", "#E2DDD0"],
+        ["Blue hour", "#536B87"],
+        ["Pollen", "#D7B866"],
+        ["Rose clay", "#C38E83"],
+        ["Charcoal wash", "#454B47"],
+        ["Salt stone", "#B7B9B0"],
+        ["Moss shadow", "#4D604D"],
+      ];
+      let selected = 0;
+      const swatchRoot = document.querySelector("#swatches");
+      colors.forEach((c, i) => {
+        const b = document.createElement("button");
+        b.className = "swatch";
+        b.style.setProperty("--swatch", c[1]);
+        b.setAttribute("aria-pressed", String(i === 0));
+        b.innerHTML = `<span></span><b>${c[0]}</b><small>${c[1]}</small>`;
+        b.onclick = () => paint(i);
+        swatchRoot.append(b);
+      });
+      function paint(i) {
+        selected = i;
+        const [name, color] = colors[i],
+          light = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--light"));
+        document.documentElement.style.setProperty("--paint", color);
+        document.documentElement.style.setProperty("--accent", color);
+        document.documentElement.style.setProperty("--surface", tint(color));
+        document.querySelector("#wallLabel").textContent = name + " · " + color;
+        document.querySelector('meta[name="theme-color"]').content = color;
+        document.querySelectorAll(".swatch").forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
+      }
+      function tint(hex) {
+        const n = parseInt(hex.slice(1), 16),
+          r = (n >> 16) & 255,
+          g = (n >> 8) & 255,
+          b = n & 255;
+        return `rgb(${Math.round(r + (236 - r) * 0.76)} ${Math.round(g + (234 - g) * 0.76)} ${Math.round(b + (228 - b) * 0.76)})`;
+      }
+      const notes = {
+        1.08: "A clear, warm beam brings the pigment forward.",
+        ".84": "Soft sky light mutes contrast and lets undertones show.",
+        ".72": "A warm evening glow settles over the wall and furnishings.",
+      };
+      document.querySelectorAll("[data-light]").forEach(
+        (b) =>
+          (b.onclick = () => {
+            const v = b.dataset.light;
+            document.documentElement.style.setProperty("--light", v);
+            document.querySelectorAll("[data-light]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+            document.querySelector("#lightNote").textContent = notes[v];
+          }),
+      );
+      function calculate() {
+        const area = +document.querySelector("#area").value,
+          coats = +document.querySelector("#coats").value,
+          total = area * coats,
+          gallons = Math.ceil(total / 350);
+        document.querySelector("#areaValue").textContent = area + " sq ft";
+        document.querySelector("#coatValue").textContent = coats + (coats === 1 ? " coat" : " coats");
+        document.querySelector("#gallons").textContent = String(gallons);
+        document.querySelector("#coverage").textContent = String(total);
+      }
+      document.querySelectorAll("#area,#coats").forEach((x) => (x.oninput = calculate));
+      paint(0);
+      calculate();
+    </script>
+  </body>
+</html>

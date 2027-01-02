@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#FBF8F1" />
+    <title>Tin &amp; Spring · A little mechanical joy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #fbf8f1;
+        --surface: #f0e9d8;
+        --ink: #1d222b;
+        --muted: #5b6373;
+        --accent: #d9480f;
+        --blue: #2454d6;
+        --yellow: #e4b93c;
+        --line: #d8d0bc;
+        --display: Fredoka, sans-serif;
+        --body: "DM Sans", sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 15px var(--body);
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      .top {
+        height: 66px;
+        padding: 0 5vw;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .top a {
+        color: var(--muted);
+        text-decoration: none;
+      }
+      .logo {
+        font: 600 22px var(--display);
+        letter-spacing: -0.03em;
+      }
+      .main {
+        max-width: 1200px;
+        margin: auto;
+        padding: 32px 5vw 75px;
+      }
+      .opening {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 35px;
+        align-items: center;
+      }
+      .opening h1 {
+        font: 500 clamp(39px, 5vw, 63px) / 0.98 var(--display);
+        letter-spacing: -0.05em;
+        margin: 0 0 13px;
+      }
+      .opening p {
+        color: var(--muted);
+        line-height: 1.6;
+        max-width: 390px;
+      }
+      .open-gear {
+        background: #e9e1cc;
+        border-radius: 48% 52% 49% 51%;
+        padding: 20px;
+        min-height: 395px;
+        display: grid;
+        place-items: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .open-gear:before {
+        content: "";
+        position: absolute;
+        inset: 20px;
+        border: 1px dashed #b5a887;
+        border-radius: 50%;
+      }
+      .machine {
+        position: relative;
+        width: min(100%, 480px);
+        aspect-ratio: 1;
+        z-index: 1;
+      }
+      .gear {
+        position: absolute;
+        border-radius: 50%;
+        background: repeating-conic-gradient(from 0deg, var(--gear) 0deg 12deg, transparent 12deg 20deg);
+        display: grid;
+        place-items: center;
+        transition: transform 0.2s linear;
+      }
+      .gear:before {
+        content: "";
+        position: absolute;
+        inset: 13%;
+        border-radius: 50%;
+        background: var(--gear);
+        border: 2px solid #fff8;
+      }
+      .gear:after {
+        content: "";
+        position: absolute;
+        inset: 35%;
+        border-radius: 50%;
+        background: #f7f0de;
+        border: 2px solid #6f6c62;
+      }
+      .gear span {
+        position: relative;
+        z-index: 2;
+        font: 500 16px var(--display);
+        color: #fff;
+        text-shadow: 0 1px 2px #000;
+      }
+      .g1 {
+        --gear: #2454d6;
+        width: 58%;
+        aspect-ratio: 1;
+        left: 7%;
+        top: 11%;
+      }
+      .g2 {
+        --gear: #d9480f;
+        width: 46%;
+        aspect-ratio: 1;
+        right: 4%;
+        top: 33%;
+      }
+      .g3 {
+        --gear: #d1a421;
+        width: 35%;
+        aspect-ratio: 1;
+        left: 24%;
+        bottom: 0;
+      }
+      .crank {
+        position: absolute;
+        left: 3%;
+        top: 3%;
+        width: 96px;
+        height: 96px;
+        border: 4px solid #424852;
+        background: #d9480f;
+        border-radius: 50%;
+        z-index: 3;
+        touch-action: none;
+        cursor: grab;
+        box-shadow: 0 4px 8px #0002;
+      }
+      .crank:before {
+        content: "";
+        position: absolute;
+        left: 43px;
+        top: 10px;
+        width: 5px;
+        height: 38px;
+        background: #fff;
+        border-radius: 5px;
+      }
+      .crank:after {
+        content: "";
+        position: absolute;
+        left: 31px;
+        top: 0;
+        width: 29px;
+        height: 18px;
+        background: #f4efe2;
+        border-radius: 5px;
+      }
+      .crank span {
+        position: absolute;
+        left: 34px;
+        top: 58px;
+        font: 500 12px var(--display);
+        color: white;
+      }
+      .machine.turning .g1 {
+        transform: rotate(var(--spin, 0deg));
+      }
+      .machine.turning .g2 {
+        transform: rotate(calc(var(--spin, 0deg) * -1.25));
+      }
+      .machine.turning .g3 {
+        transform: rotate(calc(var(--spin, 0deg) * 0.7));
+      }
+      .instructions {
+        position: absolute;
+        bottom: 18px;
+        right: 23px;
+        color: #665f4f;
+        font-size: 12px;
+      }
+      .tools {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        margin-top: 25px;
+      }
+      .panel {
+        background: var(--surface);
+        padding: 23px 25px;
+        border: 1px solid #ded5c1;
+      }
+      .panel h2 {
+        font: 500 25px var(--display);
+        letter-spacing: -0.03em;
+        margin: 0 0 5px;
+      }
+      .panel p {
+        color: var(--muted);
+        margin: 0;
+      }
+      .range {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 6px 15px;
+        margin-top: 19px;
+      }
+      .range label {
+        grid-column: 1/-1;
+      }
+      .range input {
+        accent-color: var(--blue);
+        width: 100%;
+      }
+      .range output {
+        font-variant-numeric: tabular-nums;
+      }
+      .preview {
+        height: 77px;
+        margin-top: 15px;
+        background: #faf7ee;
+        border: 1px solid #d8d0bc;
+        position: relative;
+        overflow: hidden;
+      }
+      .cam {
+        position: absolute;
+        top: 50%;
+        left: 9%;
+        width: 35px;
+        height: 35px;
+        background: var(--yellow);
+        border: 3px solid #987727;
+        transform: translateY(-50%);
+        border-radius: 50%;
+      }
+      .follower {
+        position: absolute;
+        top: 50%;
+        left: 63%;
+        width: 24px;
+        height: 24px;
+        background: var(--blue);
+        transform: translateY(-50%) rotate(45deg);
+      }
+      .motion-line {
+        position: absolute;
+        top: 50%;
+        left: 25%;
+        width: 40%;
+        border-top: 2px dashed #aaa;
+        transform: translateY(-50%);
+      }
+      .catalog {
+        margin-top: 24px;
+        background: #fffdf8;
+        border: 1px solid var(--line);
+        padding: 24px;
+      }
+      .catalog-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .catalog h2 {
+        font: 500 29px var(--display);
+        margin: 0;
+      }
+      .filters {
+        display: flex;
+        gap: 8px;
+      }
+      .filters button {
+        background: transparent;
+        border: 1px solid #d1c7af;
+        padding: 9px 12px;
+      }
+      .filters button[aria-pressed="true"] {
+        background: var(--blue);
+        border-color: var(--blue);
+        color: white;
+      }
+      .kits {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-top: 17px;
+      }
+      .kit {
+        padding: 16px;
+        border: 1px solid #e3dac8;
+        background: #faf7ef;
+      }
+      .kit h3 {
+        font: 500 19px var(--display);
+        margin: 0 0 7px;
+      }
+      .kit p {
+        color: var(--muted);
+        font-size: 13px;
+        min-height: 38px;
+      }
+      .kit button {
+        margin-top: 10px;
+        background: transparent;
+        border: 0;
+        border-bottom: 1px solid var(--accent);
+        padding: 3px 0;
+        color: var(--accent);
+      }
+      .drawer {
+        position: fixed;
+        inset: 0;
+        background: #15192380;
+        display: none;
+        align-items: end;
+        justify-content: center;
+        z-index: 8;
+      }
+      .drawer.open {
+        display: flex;
+      }
+      .drawer article {
+        background: #fffdf8;
+        width: min(100%, 680px);
+        padding: 26px 30px 32px;
+        border-top: 5px solid var(--accent);
+      }
+      .drawer h2 {
+        font: 500 30px var(--display);
+        margin: 0;
+      }
+      .drawer ul {
+        columns: 2;
+        color: var(--muted);
+        padding-left: 20px;
+      }
+      .drawer button {
+        background: var(--ink);
+        color: white;
+        border: 0;
+        padding: 10px 15px;
+      }
+      .craft {
+        margin: 25px auto;
+        max-width: 1100px;
+        padding: 0 5vw;
+        color: var(--muted);
+      }
+      .craft summary {
+        cursor: pointer;
+      }
+      .craft p {
+        color: var(--ink);
+      }
+      .foot {
+        border-top: 1px solid var(--line);
+        padding: 22px 5vw;
+        display: flex;
+        justify-content: space-between;
+        color: var(--muted);
+      }
+      @media (max-width: 720px) {
+        .top {
+          padding: 0 18px;
+        }
+        .main {
+          padding: 24px 18px 55px;
+        }
+        .opening {
+          grid-template-columns: 1fr;
+          gap: 13px;
+        }
+        .opening h1 {
+          font-size: 46px;
+        }
+        .open-gear {
+          min-height: 330px;
+        }
+        .machine {
+          max-width: 380px;
+        }
+        .crank {
+          width: 78px;
+          height: 78px;
+        }
+        .crank:before {
+          left: 34px;
+          height: 31px;
+        }
+        .crank:after {
+          left: 25px;
+        }
+        .crank span {
+          left: 27px;
+          top: 49px;
+        }
+        .tools {
+          grid-template-columns: 1fr;
+        }
+        .catalog {
+          padding: 18px;
+        }
+        .catalog-head {
+          display: block;
+        }
+        .filters {
+          margin-top: 13px;
+          overflow: auto;
+        }
+        .kits {
+          grid-template-columns: 1fr;
+        }
+        .kit p {
+          min-height: 0;
+        }
+        .foot {
+          padding: 20px;
+          display: block;
+        }
+        .foot span {
+          display: block;
+          margin: 5px 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *:before,
+        *:after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <a href="../index.html">← Playground</a>
+      <div class="logo">Tin &amp; Spring</div>
+      <span>Handmade motion shop</span>
+    </header>
+    <main class="main">
+      <section class="opening">
+        <div>
+          <h1>Turn a little joy into motion.</h1>
+          <p>Wood, wire, and a small amount of mischief. Wind the crank and watch the mechanism find its rhythm.</p>
+          <p>Our tiny machines are made to be handled, admired, and handed down.</p>
+        </div>
+        <div class="open-gear">
+          <div class="machine" id="machine">
+            <div class="gear g1"><span>cedar</span></div>
+            <div class="gear g2"><span>tin</span></div>
+            <div class="gear g3"><span>birch</span></div>
+            <button class="crank" id="crank" aria-label="Wind the gears">
+              <span>wind</span>
+            </button>
+          </div>
+          <span class="instructions">Drag the handle or tap to wind</span>
+        </div>
+      </section>
+      <section class="tools">
+        <article class="panel">
+          <h2>Set the tempo</h2>
+          <p>Try a quick turn or a slow, careful walk.</p>
+          <div class="range">
+            <label for="speed">Crank speed</label><input id="speed" type="range" min="1" max="10" value="5" /><output id="speedValue">5 turns / minute</output>
+          </div>
+          <div class="range"><label for="cam">Cam profile</label><input id="cam" type="range" min="0" max="2" value="1" /><output id="camName">Gentle wave</output></div>
+          <div class="preview"><span class="motion-line"></span><span class="cam" id="camShape"></span><span class="follower" id="follower"></span></div>
+        </article>
+        <article class="panel">
+          <h2>Parts in motion</h2>
+          <p>Each cut part earns its place in the little machine.</p>
+          <div class="range" style="margin-top: 14px">
+            <span>Driven wheel</span><output>24 teeth</output><span>Follower wheel</span><output>19 teeth</output><span>Cam follower travel</span><output id="travel">8 mm</output
+            ><span>Motion character</span><output id="motionName">A rolling lift</output>
+          </div>
+          <p style="margin-top: 17px">The shape of the cam changes the rise and return. Move the profile control to see its small dance.</p>
+        </article>
+      </section>
+      <section class="catalog">
+        <div class="catalog-head">
+          <div>
+            <h2>Build something small</h2>
+            <p style="color: var(--muted); margin: 5px 0 0">Find a kit that fits your afternoon.</p>
+          </div>
+          <div class="filters" aria-label="Kit difficulty">
+            <button data-filter="All" aria-pressed="true">All levels</button><button data-filter="Easy" aria-pressed="false">Easy</button
+            ><button data-filter="Curious" aria-pressed="false">Curious</button><button data-filter="Patient" aria-pressed="false">Patient</button>
+          </div>
+        </div>
+        <div class="kits" id="kits"></div>
+      </section>
+    </main>
+    <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <article>
+        <h2 id="drawerTitle">Kit details</h2>
+        <p id="drawerCopy"></p>
+        <ul id="parts"></ul>
+        <button id="closeDrawer">Close parts drawer</button>
+      </article>
+    </div>
+    <details class="craft">
+      <summary>Craft notes</summary>
+      <p>A draggable crank turns meshed gear forms, the cam preview responds to two sliders, and the kit catalogue filters by difficulty with a parts drawer.</p>
+    </details>
+    <footer class="foot"><span>Tin &amp; Spring · Small things, carefully made</span><span>Workshop open Tuesday through Saturday.</span></footer>
+    <script>
+      const machine = document.querySelector("#machine"),
+        crank = document.querySelector("#crank");
+      let angle = 0,
+        dragging = false,
+        lastX = 0;
+      function wind(delta) {
+        angle += delta;
+        machine.style.setProperty("--spin", angle + "deg");
+        machine.classList.add("turning");
+      }
+      crank.onclick = () => wind(35);
+      crank.onpointerdown = (e) => {
+        dragging = true;
+        lastX = e.clientX;
+        crank.setPointerCapture(e.pointerId);
+      };
+      crank.onpointermove = (e) => {
+        if (dragging) {
+          wind(e.clientX - lastX);
+          lastX = e.clientX;
+        }
+      };
+      crank.onpointerup = () => (dragging = false);
+      const profiles = [
+        ["Round rise", 5, "A soft lift"],
+        ["Gentle wave", 8, "A rolling lift"],
+        ["Quick return", 12, "A brisk rise"],
+      ];
+      function preview() {
+        const speed = +document.querySelector("#speed").value,
+          profile = +document.querySelector("#cam").value;
+        document.querySelector("#speedValue").textContent = speed + " turns / minute";
+        document.querySelector("#camName").textContent = profiles[profile][0];
+        document.querySelector("#travel").textContent = profiles[profile][1] + " mm";
+        document.querySelector("#motionName").textContent = profiles[profile][2];
+        const c = document.querySelector("#camShape");
+        c.style.borderRadius = profile === 0 ? "50%" : profile === 1 ? "50% 50% 45% 45%" : "60% 38% 50% 50%";
+        c.style.transform = `translateY(-50%) rotate(${profile * 18}deg) scaleY(${0.7 + profile * 0.16})`;
+        document.querySelector("#follower").style.left = 58 + profile * 3 + "%";
+      }
+      document.querySelectorAll("#speed,#cam").forEach((x) => (x.oninput = preview));
+      const items = [
+        ["Paper moon automaton", "Easy", "A quiet moonrise with a slow, satisfying lift.", ["Laser cut birch", "Brass pin set", "Printed build map"]],
+        ["Dancing fox", "Curious", "A lively tail and a little nod when the wheel turns.", ["Cedar body", "Steel axle", "Three cam disks"]],
+        ["Clockwork heron", "Patient", "A long leg, a balanced beak, and an elegant stride.", ["Walnut veneer", "Four linkage rods", "Hand finished spring"]],
+      ];
+      let filter = "All";
+      function render() {
+        document.querySelector("#kits").innerHTML = items
+          .filter((x) => filter === "All" || x[1] === filter)
+          .map(
+            (x, i) => `<article class="kit"><h3>${x[0]}</h3><p>${x[2]}</p><span>${x[1]} build</span><br><button data-kit="${items.indexOf(x)}">Open parts list</button></article>`,
+          )
+          .join("");
+        document.querySelectorAll("[data-kit]").forEach(
+          (b) =>
+            (b.onclick = () => {
+              const item = items[+b.dataset.kit];
+              document.querySelector("#drawerTitle").textContent = item[0];
+              document.querySelector("#drawerCopy").textContent = item[2] + " The box includes everything to make the mechanism move.";
+              document.querySelector("#parts").innerHTML = item[3].map((a) => `<li>${a}</li>`).join("");
+              document.querySelector("#drawer").classList.add("open");
+              document.querySelector("#closeDrawer").focus();
+            }),
+        );
+      }
+      document.querySelectorAll("[data-filter]").forEach(
+        (b) =>
+          (b.onclick = () => {
+            filter = b.dataset.filter;
+            document.querySelectorAll("[data-filter]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+            render();
+          }),
+      );
+      document.querySelector("#closeDrawer").onclick = () => document.querySelector("#drawer").classList.remove("open");
+      document.querySelector("#drawer").onclick = (e) => {
+        if (e.target.id === "drawer") e.currentTarget.classList.remove("open");
+      };
+      document.onkeydown = (e) => {
+        if (e.key === "Escape") document.querySelector("#drawer").classList.remove("open");
+      };
+      preview();
+      render();
+    </script>
+  </body>
+</html>
