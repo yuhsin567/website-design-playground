@@ -1,5 +1,799 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prism Blown Glass | Studio</title><meta name="description" content="Explore hand-blown glass in changing light and compose your own table set."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet"><style>
-:root{--bg:#F4F7FB;--surface:#E5ECF5;--ink:#131D2E;--muted:#52637D;--accent:#3A6EA5;--ray:35deg}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 'Plus Jakarta Sans',sans-serif}a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}.nav{position:absolute;z-index:5;left:0;right:0;top:0;height:70px;padding:0 6vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #131d2e18}.brand{font:500 22px 'Cormorant Garamond';letter-spacing:.03em}.navlinks{display:flex;gap:28px;font-size:12px}.hero{min-height:670px;height:90svh;max-height:820px;position:relative;overflow:hidden;padding:130px 7vw 65px;display:grid;grid-template-columns:.82fr 1.18fr;align-items:center}.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 44%,#c3d8ed 0%,transparent 54%),linear-gradient(120deg,#f4f7fb,#e5ecf5 80%)}.hero-copy{position:relative;z-index:2}.hero h1{font:500 clamp(55px,8vw,105px)/.87 'Cormorant Garamond';letter-spacing:-.055em;margin:0}.hero p{max-width:390px;color:#465a78;margin:21px 0 23px}.hero .cta{display:inline-block;border-bottom:1px solid var(--accent);padding-bottom:5px;color:#244f7e}.vessel{height:490px;position:relative;display:grid;place-items:center;filter:drop-shadow(24px 24px 19px #2849691d)}.vessel svg{height:100%;width:min(100%,500px);overflow:visible}.vessel .glass{fill:url(#glass);stroke:#eaf7ff;stroke-width:3;transition:fill .25s cubic-bezier(.22,1,.36,1)}.caustic{position:absolute;width:75%;height:80%;top:8%;left:12%;background:conic-gradient(from var(--ray),transparent 0 19%,#53bce955 23%,#fc9fcb55 30%,#b5adff66 37%,transparent 45% 100%);mix-blend-mode:screen;filter:blur(12px);pointer-events:none;transition:transform .25s cubic-bezier(.22,1,.36,1)}.hero-meta{position:absolute;z-index:2;right:7vw;bottom:27px;font:500 13px 'Cormorant Garamond';color:#52637d}.section{padding:78px 7vw}.head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:25px}.head h2{font:500 clamp(38px,6vw,67px)/.95 'Cormorant Garamond';letter-spacing:-.045em;margin:0}.head p{max-width:390px;color:var(--muted);margin:0}.lightbox{display:grid;grid-template-columns:1fr .8fr;gap:22px;background:#e8eef6;padding:25px}.preview{min-height:290px;background:linear-gradient(140deg,#e4edf7,#b7cce0);display:grid;place-items:center;position:relative;overflow:hidden}.preview:before{content:"";position:absolute;inset:-40%;background:conic-gradient(from var(--ray),transparent,#a4e7f4aa,#ddbefaaa,#f3d3a188,transparent 42%);filter:blur(18px)}.preview svg{position:relative;width:190px;filter:drop-shadow(8px 13px 12px #2c3d5640)}.controls{padding:14px}.controls h3{font:500 32px 'Cormorant Garamond';margin:0}.controls p{color:var(--muted);font-size:13px}.sliderrow{margin:25px 0}.sliderrow label{display:flex;justify-content:space-between}.sliderrow input{width:100%;accent-color:var(--accent);margin-top:13px}.set{background:#f9fbfd;padding:26px;display:grid;grid-template-columns:1fr .9fr;gap:30px}.set h3{font:500 30px 'Cormorant Garamond';margin:0}.set p{color:var(--muted)}.quantity{display:flex;gap:9px;margin:20px 0}.quantity button{background:transparent;border:1px solid #acbbcd;padding:9px 14px;color:var(--ink)}.quantity button.active{background:var(--ink);color:#fff;border-color:var(--ink)}.price{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #d4dce5;padding-top:16px}.price strong{font:500 34px 'Cormorant Garamond';font-variant-numeric:tabular-nums}.price button{border:0;background:var(--accent);color:white;padding:12px 15px}.bundleart{display:flex;align-items:end;justify-content:center;gap:8px;min-height:200px;background:linear-gradient(145deg,#e7eef6,#f9fbfd)}.mini{height:125px;width:66px;position:relative;border:2px solid #ffffffd9;border-radius:7px 7px 20px 20px;background:linear-gradient(100deg,#9ed1e966,#fff9,#779ac544);box-shadow:inset -9px 0 13px #7190b255}.mini.tall{height:175px;width:80px}.care{padding:76px 7vw;background:#17243a;color:#f3f7fb}.care .head p{color:#b3c1d4}.guide{border-top:1px solid #53627a}.guide button{width:100%;border:0;border-bottom:1px solid #53627a;padding:18px 0;background:none;color:#f3f7fb;display:flex;justify-content:space-between;text-align:left;font:500 21px 'Cormorant Garamond'}.guide p{display:none;color:#bdc9da;max-width:700px;margin:0;padding:0 0 18px}.guide.open p{display:block}.guide button span{color:#9cc5ed}.studio{padding:70px 7vw;display:grid;grid-template-columns:1fr 1fr;gap:35px}.studio h2{font:500 43px 'Cormorant Garamond';margin:0}.studio p{color:var(--muted)}footer{padding:25px 6vw;border-top:1px solid #d4dce5;display:flex;justify-content:space-between;color:var(--muted);font-size:12px}summary{cursor:pointer;color:var(--ink)}@media(max-width:760px){.nav{padding:0 5vw}.navlinks a:nth-child(2){display:none}.hero{height:auto;min-height:730px;padding:112px 6vw 40px;grid-template-columns:1fr;align-content:start;gap:0}.hero h1{font-size:clamp(58px,15vw,84px)}.hero p{margin:14px 0}.vessel{height:340px;margin-top:5px}.hero-meta{right:6vw;bottom:17px}.section,.care{padding:58px 6vw}.head{display:block}.head p{margin-top:10px}.lightbox{grid-template-columns:1fr;padding:13px}.preview{min-height:220px}.set{grid-template-columns:1fr;padding:20px}.bundleart{min-height:160px;grid-row:1}.studio{grid-template-columns:1fr}.studio h2{font-size:38px}footer{flex-wrap:wrap;gap:14px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
-</style></head><body><header class="nav"><a class="brand" href="#top">Prism Blown Glass</a><nav class="navlinks"><a href="#light">See the light</a><a href="#sets">Build a set</a><a href="../index.html">← Playground</a></nav></header><main><section class="hero" id="top"><div class="hero-copy"><h1>Light, made<br>tangible.</h1><p>Each piece is shaped by breath, heat, and a practiced hand. Move the light and see every vessel reveal another color.</p><a class="cta" href="#light">Explore the glass</a></div><div class="vessel"><div class="caustic" id="caustic"></div><svg viewBox="0 0 420 500" role="img" aria-label="Sculptural hand-blown glass carafe catching prismatic light"><defs><linearGradient id="glass" x1="0" x2="1"><stop stop-color="#76c0e555"/><stop offset=".25" stop-color="#ffffffb0"/><stop offset=".52" stop-color="#b7a9f277"/><stop offset=".78" stop-color="#c2edf066"/><stop offset="1" stop-color="#4e8eb166"/></linearGradient><linearGradient id="shine" x2="1"><stop stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path class="glass" d="M175 40h70v85q0 28 35 55 50 40 50 105v135q0 28-30 36-57 16-105 16t-105-16q-30-8-30-36V310q0-65 50-105 35-27 35-55z"/><path d="M175 43h70M138 263q72 20 144 0M105 417q105 25 210 0" stroke="url(#shine)" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M205 52v126q0 29-40 72t-39 86v85" fill="none" stroke="#fff" stroke-opacity=".52" stroke-width="5"/><ellipse cx="210" cy="457" rx="99" ry="13" fill="#91b7d540"/></svg></div><span class="hero-meta">Free-blown · Clear with cobalt trace</span></section><section class="section" id="light"><div class="head"><h2>Turn the light</h2><p>Angle the beam across the vessel. A small shift in direction brings a new spectrum through its walls.</p></div><div class="lightbox"><div class="preview" id="preview"><svg viewBox="0 0 180 230" role="img" aria-label="Glass tumbler refraction preview"><defs><linearGradient id="tglass" x2="1"><stop stop-color="#7dd3e566"/><stop offset=".5" stop-color="#fff9"/><stop offset="1" stop-color="#8aabf066"/></linearGradient></defs><path d="M37 22h106l-11 180q-42 17-84 0z" fill="url(#tglass)" stroke="#fff" stroke-width="3"/><path d="M48 50q45 10 90 0M46 175q45 12 84 0" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="4"/></svg></div><div class="controls"><h3>Color held in clear glass</h3><p>The studio's cobalt trace gathers along the rim and base. Move the light to watch the prismatic band travel.</p><div class="sliderrow"><label for="angle">Light angle <output id="angleout">35°</output></label><input id="angle" type="range" min="0" max="180" value="35"></div><p id="refraction">A cool blue edge opens into soft violet.</p></div></div></section><section class="section" id="sets"><div class="head"><h2>Set the table</h2><p>Pair a signature carafe with a number of tumblers. Each additional glass earns a considered set price.</p></div><div class="set"><div><h3>Ripple carafe set</h3><p>Hand-finished rim, a gently weighted base, and a wave of cobalt gathered into each form. Made in small studio batches.</p><div class="quantity" role="group" aria-label="Choose tumbler quantity"><button data-glass="2" class="active">2 tumblers</button><button data-glass="4">4 tumblers</button><button data-glass="6">6 tumblers</button></div><div class="price"><strong id="bundleprice">$168</strong><button id="addset">Add this set</button></div><p id="saving">Carafe plus 2 tumblers · 10% set saving</p></div><div class="bundleart"><span class="mini tall"></span><span class="mini"></span><span class="mini"></span><span class="mini extra" hidden></span><span class="mini extra" hidden></span><span class="mini extra" hidden></span><span class="mini extra" hidden></span></div></div></section><section class="care"><div class="head"><h2>Care for the work</h2><p>Glass is durable when handled with intention. Explore a guide before choosing how you use and clean a piece.</p></div><div class="guide open"><button>Everyday washing <span>−</span></button><p>Hand wash in warm water with a little soap. Support the bowl and base rather than lifting by a narrow stem. Dry with a soft lint-free cloth.</p></div><div class="guide"><button>Thermal shock <span>+</span></button><p>Sudden temperature changes can stress glass. Let a cold vessel warm to room temperature before adding hot liquid, and avoid moving a hot piece onto a cold surface.</p></div><div class="guide"><button>Serving and storage <span>+</span></button><p>Keep pieces separated on the shelf so rims do not touch. Use the carafe for cool or room-temperature drinks; it is not made for direct heat or the freezer.</p></div></section><section class="studio"><div><h2>Made by hand,<br>kept for years.</h2></div><div><p>Every shape starts with a gather of molten glass at the end of a blowpipe. The maker turns, breathes, and listens for the material to settle.</p><p>Small differences in thickness, curve, and color are part of the piece's character. Our studio signs each finished vessel by hand.</p></div></section></main><footer><span>Prism Blown Glass · Studio pieces</span><details><summary>Craft notes</summary><p>A glass studio storefront with interactive light-angle refraction, carafe and tumbler set pricing, and an expandable care and thermal-shock guide.</p></details><span>Formed in light</span></footer><script>
-document.querySelector('#angle').oninput=e=>{let n=+e.target.value;document.documentElement.style.setProperty('--ray',n+'deg');document.querySelector('#angleout').textContent=n+'°';document.querySelector('#caustic').style.transform='rotate('+n+'deg)';document.querySelector('#refraction').textContent=n<50?'A cool blue edge opens into soft violet.':n<115?'Rose and pale gold separate along the curve.':'Cobalt gathers at the rim with a clean silver flare.'};let qty=2;function bundle(){let price=qty===2?168:qty===4?236:298,saving=qty===2?'10%':qty===4?'15%':'20%';document.querySelector('#bundleprice').textContent='$'+price;document.querySelector('#saving').textContent='Carafe plus '+qty+' tumblers · '+saving+' set saving';document.querySelectorAll('.extra').forEach((x,i)=>x.hidden=i>=qty-2)}document.querySelectorAll('[data-glass]').forEach(b=>b.onclick=()=>{qty=+b.dataset.glass;document.querySelectorAll('[data-glass]').forEach(x=>x.classList.toggle('active',x===b));bundle()});document.querySelector('#addset').onclick=e=>e.currentTarget.textContent='Set added to your selection';document.querySelectorAll('.guide button').forEach(b=>b.onclick=()=>{let row=b.parentElement,open=row.classList.toggle('open');b.querySelector('span').textContent=open?'−':'+'});bundle();
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f7fb">
+<title>Prism: Hand-blown glass for changing light</title>
+<meta name="description" content="Small-run, hand-blown glass vessels made in the Pacific Northwest. Explore the Drift collection, tune the light, and build a set.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#f4f7fb;
+--surface:#e5ecf5;
+--deep:#d5e0ef;
+--ink:#131d2e;
+--muted:#52637d;
+--quiet:#77869b;
+--blue:#3a6ea5;
+--blue-dark:#285783;
+--glass:#d9ecf4;
+--line:#cbd6e3;
+--white:#fff;
+--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+--sans:"Plus Jakarta Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+--ease:cubic-bezier(.22,1,.36,1);
+font-synthesis:none;
+color-scheme:light}
+*{box-sizing:border-box}
+html,body{overflow-x:clip;
+max-width:100%;
+margin:0}
+html{scroll-behavior:smooth;
+scroll-padding-top:82px}
+body{background:var(--sky);
+color:var(--ink);
+font-family:var(--sans);
+font-size:14px;
+line-height:1.6;
+-webkit-font-smoothing:antialiased}
+button,input{font:inherit;
+color:inherit}button{cursor:pointer}a{color:inherit;
+text-decoration:none}::selection{background:#b7dbf4;
+color:#102b4d}
+.wrap{width:min(1260px,calc(100% - 72px));
+margin-inline:auto}.numeric{font-variant-numeric:tabular-nums}
+.header{position:absolute;
+top:0;
+left:0;
+right:0;
+height:78px;
+z-index:8;
+color:#fff;
+border-bottom:1px solid #ffffff42}
+.header-inner{height:100%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:28px;
+min-width:0}
+.logo{display:flex;
+align-items:center;
+gap:10px;
+font:600 23px var(--serif);
+letter-spacing:.015em}
+.logo-mark{width:25px;
+height:32px;
+border:1px solid #fff9;
+border-radius:50% 50% 46% 46% / 28% 28% 68% 68%;
+position:relative;
+display:block}
+.logo-mark:before{content:"";
+position:absolute;
+left:6px;
+right:6px;
+top:3px;
+height:16px;
+border-left:1px solid #fff9;
+border-right:1px solid #fff9;
+border-radius:50%;
+transform:rotate(16deg)}
+.nav{display:flex;
+align-items:center;
+gap:28px;
+font-size:12px;
+color:#ffffffdf}.nav a{transition:opacity .25s var(--ease)}.nav a:hover{opacity:.68}
+.header-action{border:1px solid #ffffffa8;
+padding:9px 13px;
+font-size:11px;
+transition:background .25s var(--ease),color .25s var(--ease)}.header-action:hover{background:#fff;
+color:#193149}
+.hero{height:min(920px,100svh);
+min-height:700px;
+position:relative;
+overflow:hidden;
+background:#102038;
+color:#fff;
+display:flex;
+align-items:end}
+.hero::before{content:"";
+position:absolute;
+inset:0;
+background:radial-gradient(ellipse at 48% 40%,#dce9ff22 0,transparent 38%),linear-gradient(180deg,#172c48 0%,#355b82 43%,#829db4 72%,#d2dbe4 100%);
+animation:skyShift 18s ease-in-out infinite alternate}
+.hero-grain{position:absolute;
+inset:0;
+opacity:.14;
+mix-blend-mode:soft-light;
+background-image:radial-gradient(#fff 0.6px,transparent .8px);
+background-size:5px 5px;
+pointer-events:none}
+.hero-light{position:absolute;
+left:50%;
+top:14%;
+width:min(70vw,850px);
+aspect-ratio:1;
+border-radius:50%;
+transform:translateX(-50%);
+background:radial-gradient(circle,#d9f6ff35 0,#a6c6ee12 34%,transparent 65%);
+filter:blur(8px);
+animation:lightBreathe 7s ease-in-out infinite alternate}
+.horizon{position:absolute;
+left:-10%;
+right:-10%;
+bottom:19%;
+height:1px;
+background:linear-gradient(90deg,transparent,#eff8ff8a 22%,#fff 51%,#eff8ff7d 79%,transparent);
+box-shadow:0 0 38px 10px #c9e9ff35}
+.hero-content{position:relative;
+z-index:3;
+width:min(1260px,calc(100% - 72px));
+margin:0 auto 8.2vh;
+display:flex;
+align-items:end;
+justify-content:space-between;
+gap:30px}
+.hero-copy{max-width:560px}.hero h1{font:500 clamp(50px,7.4vw,100px)/.91 var(--serif);
+letter-spacing:-.045em;
+margin:0 0 17px;
+text-wrap:balance}
+.hero-copy p{font-size:14px;
+line-height:1.65;
+color:#fffdf0d9;
+max-width:400px;
+margin:0 0 25px}
+.primary-link{display:inline-flex;
+align-items:center;
+gap:28px;
+border:1px solid #ffffffb8;
+padding:12px 15px;
+font-size:12px;
+transition:background .25s var(--ease),color .25s var(--ease),gap .25s var(--ease)}.primary-link:hover{background:#fff;
+color:#1a3451;
+gap:35px}
+.hero-aside{font:11px/1.7 var(--sans);
+color:#ffffffd4;
+max-width:175px;
+text-align:right;
+padding-bottom:3px}.hero-aside b{display:block;
+font:12px var(--sans);
+font-weight:600;
+color:#fff;
+margin-bottom:5px}
+.vessel-scene{position:absolute;
+width:min(56vw,610px);
+height:min(67vh,690px);
+min-height:460px;
+left:50%;
+top:47%;
+transform:translate(-50%,-50%);
+z-index:2;
+perspective:1000px;
+display:grid;
+place-items:center;
+touch-action:pan-y}
+.vessel-stage{position:relative;
+width:100%;
+height:100%;
+transform-style:preserve-3d;
+transform:rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
+transition:transform .22s ease-out;
+will-change:transform}
+.vessel-svg{position:absolute;
+inset:0;
+width:100%;
+height:100%;
+overflow:visible;
+filter:drop-shadow(26px 38px 22px #132a4238);
+transform:translateZ(22px)}
+.vessel-glow{position:absolute;
+bottom:8%;
+left:21%;
+right:19%;
+height:54px;
+border-radius:50%;
+background:#0b213c5e;
+filter:blur(23px);
+transform:translateZ(-36px)}
+.hero-glint{position:absolute;
+inset:0;
+background:linear-gradient(117deg,transparent 33%,#ffffff18 43%,#b8e1ff45 48%,transparent 58%);
+mix-blend-mode:screen;
+pointer-events:none;
+transform:translateX(var(--glint,0%));
+transition:transform .3s var(--ease)}
+.hero-coordinate{position:absolute;
+right:5.5%;
+top:43%;
+z-index:3;
+font:10px/1.8 ui-monospace,monospace;
+color:#ffffffe0;
+text-align:right;
+letter-spacing:.04em}
+.hero-coordinate span{display:block;
+color:#ffffffa6}.hero-bottom{position:absolute;
+bottom:0;
+left:0;
+right:0;
+z-index:4;
+border-top:1px solid #ffffff4d;
+color:#fff;
+padding:13px 0;
+font:10px ui-monospace,monospace}
+.hero-bottom .wrap{display:flex;
+justify-content:space-between;
+align-items:center;
+gap:14px}.hero-note{display:flex;
+gap:12px;
+align-items:center}.hero-note i{width:5px;
+height:5px;
+background:#c5e8ff;
+border-radius:50%}.light-readout{font-variant-numeric:tabular-nums}
+.intro-band{background:#f4f7fb;
+padding:78px 0 72px;
+position:relative}.intro-band:after{content:"";
+position:absolute;
+top:0;
+right:12%;
+width:1px;
+height:50px;
+background:#99adc3}
+.intro-grid{display:grid;
+grid-template-columns:1fr 1fr;
+gap:90px;
+align-items:end}.intro-kicker{font-size:12px;
+color:var(--blue);
+margin:0 0 13px}.intro-title{font:500 clamp(39px,5.1vw,65px)/.99 var(--serif);
+letter-spacing:-.035em;
+margin:0;
+max-width:560px}
+.intro-copy{padding-bottom:5px}.intro-copy p{font-size:13px;
+color:var(--muted);
+max-width:460px;
+margin:0 0 16px}.intro-copy a{font-size:12px;
+color:var(--blue-dark);
+border-bottom:1px solid #8daac8;
+padding-bottom:3px}
+.collection{padding:76px 0 92px;
+background:#eaf0f7;
+position:relative}.collection-heading{display:flex;
+align-items:end;
+justify-content:space-between;
+gap:30px;
+margin-bottom:34px}
+.collection-heading h2{font:500 clamp(38px,5vw,58px)/1 var(--serif);
+letter-spacing:-.04em;
+margin:0}.collection-heading p{font-size:12px;
+color:var(--muted);
+max-width:310px;
+margin:0}
+.product-grid{display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:13px}
+.product-card{position:relative;
+background:#dce5ef;
+min-width:0;
+overflow:hidden;
+transition:transform .4s var(--ease),box-shadow .4s var(--ease)}.product-card:hover{transform:translateY(-4px);
+box-shadow:0 18px 35px #193b5b14}
+.product-art{height:330px;
+position:relative;
+display:grid;
+place-items:center;
+overflow:hidden;
+background:radial-gradient(ellipse at 50% 63%,#fff9 0,transparent 42%),linear-gradient(155deg,#e8eef5,#d4dfeb)}
+.product-art:before{content:"";
+position:absolute;
+width:210px;
+height:210px;
+border-radius:50%;
+border:1px solid #fff9;
+box-shadow:0 0 0 28px #fff3,0 0 0 29px #ffffff8a;
+transform:translateY(14px)}
+.product-art svg{height:82%;
+width:auto;
+max-width:90%;
+position:relative;
+z-index:1;
+filter:drop-shadow(13px 20px 11px #34506a24)}
+.art-index{position:absolute;
+top:16px;
+left:17px;
+font:10px ui-monospace,monospace;
+color:#71859c}.product-info{padding:17px 18px 19px;
+background:#f5f8fb}
+.product-info-top{display:flex;
+justify-content:space-between;
+align-items:baseline;
+gap:10px}.product-info h3{font:500 24px var(--serif);
+margin:0;
+letter-spacing:-.02em}.price{font:12px ui-monospace,monospace;
+white-space:nowrap;
+font-variant-numeric:tabular-nums}.product-info p{margin:6px 0 13px;
+color:var(--muted);
+font-size:11px;
+line-height:1.6;
+max-width:280px}
+.spec-line{font:10px ui-monospace,monospace;
+color:#64758b;
+border-top:1px solid #d6e0ea;
+padding-top:10px;
+display:flex;
+justify-content:space-between;
+gap:8px}
+.set-section{padding:89px 0 95px;
+background:#f8fafc;
+position:relative;
+overflow:hidden}.set-section:before{content:"";
+position:absolute;
+inset:0;
+opacity:.32;
+background:repeating-linear-gradient(135deg,transparent 0 32px,#e2eaf3 32px 33px);
+mask-image:linear-gradient(90deg,transparent,#000 35%,#000 70%,transparent)}
+.set-section>.wrap{position:relative}.set-layout{display:grid;
+grid-template-columns:.82fr 1.18fr;
+gap:74px;
+align-items:start}
+.set-intro h2{font:500 clamp(39px,5vw,60px)/.96 var(--serif);
+letter-spacing:-.04em;
+margin:0 0 14px}.set-intro>p{font-size:13px;
+line-height:1.7;
+color:var(--muted);
+max-width:390px;
+margin:0 0 26px}
+.set-detail{border-top:1px solid var(--line);
+padding:15px 0;
+display:flex;
+justify-content:space-between;
+gap:15px;
+font-size:11px;
+color:var(--muted)}.set-detail strong{font-weight:600;
+color:var(--ink);
+text-align:right}
+.builder{background:#fff;
+border:1px solid #d4deea;
+box-shadow:0 22px 70px #1b365012;
+padding:25px 26px 23px;
+min-width:0}
+.builder-top{display:flex;
+justify-content:space-between;
+align-items:start;
+gap:15px;
+border-bottom:1px solid #e1e7ee;
+padding-bottom:18px}.builder h3{font:500 25px var(--serif);
+margin:0}.builder-top p{font-size:11px;
+color:var(--muted);
+margin:2px 0 0}.builder-ref{font:10px ui-monospace,monospace;
+color:#75879b}
+.builder-row{padding:17px 0;
+border-bottom:1px solid #e7ebf0}.builder-label{display:flex;
+justify-content:space-between;
+align-items:baseline;
+gap:12px;
+margin-bottom:10px}.builder-label label{font-size:12px;
+font-weight:600}.builder-label span{font-size:10px;
+color:var(--quiet)}
+.count-select{display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:7px}.count-select button{height:45px;
+border:1px solid #ced8e3;
+background:#f9fbfd;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+gap:0;
+transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease)}
+.count-select button strong{font:500 14px ui-monospace,monospace;
+font-variant-numeric:tabular-nums}.count-select button small{font-size:9px;
+color:#75869a}.count-select button[aria-pressed="true"]{border-color:#3a6ea5;
+background:#edf5fc;
+color:#245a8a;
+box-shadow:inset 0 0 0 1px #3a6ea5}
+.finish-select{display:flex;
+gap:8px}.finish-select button{flex:1;
+border:1px solid #d0dae5;
+background:#fff;
+padding:8px 6px 8px 27px;
+text-align:left;
+font-size:10px;
+position:relative;
+transition:border-color .2s var(--ease),background .2s var(--ease)}
+.finish-select button:before{content:"";
+position:absolute;
+left:9px;
+top:50%;
+width:10px;
+height:10px;
+border-radius:50%;
+transform:translateY(-50%);
+background:var(--swatch,#98b9d4);
+box-shadow:0 0 0 1px #657a91}
+.finish-select button[data-finish="smoke"]:before{--swatch:#5f7994}.finish-select button[data-finish="clear"]:before{--swatch:#d9e8ee}.finish-select button[data-finish="blue"]:before{--swatch:#608cb8}
+.finish-select button[aria-pressed="true"]{border-color:var(--blue);
+background:#f1f7fc;
+color:#245a8a}
+.price-summary{padding:19px 0 17px;
+display:grid;
+grid-template-columns:1fr auto;
+gap:7px 14px;
+align-items:baseline}.price-summary span{font-size:11px;
+color:var(--muted)}.price-summary strong{font:12px ui-monospace,monospace;
+text-align:right;
+font-variant-numeric:tabular-nums}.price-summary .total-label{font-size:13px;
+font-weight:600;
+color:var(--ink);
+padding-top:9px;
+border-top:1px solid #dfe6ed}.price-summary .total-price{font-size:22px;
+color:var(--ink);
+padding-top:6px;
+border-top:1px solid #dfe6ed;
+letter-spacing:-.04em}.saving{color:#226b8f!important}.builder-cta{display:flex;
+align-items:center;
+justify-content:space-between;
+gap:15px}.add-button{border:0;
+background:#244f78;
+color:#fff;
+padding:12px 17px;
+font-size:11px;
+transition:background .25s var(--ease)}.add-button:hover{background:#173b5e}.shipping-note{font-size:10px;
+color:var(--quiet);
+text-align:right;
+max-width:175px}
+.story{padding:92px 0 103px;
+background:#dce7f2;
+position:relative;
+overflow:hidden}.story-grid{display:grid;
+grid-template-columns:1.05fr .95fr;
+gap:75px;
+align-items:center}.story-copy h2{font:500 clamp(40px,5vw,63px)/.96 var(--serif);
+letter-spacing:-.04em;
+margin:0 0 17px;
+max-width:510px}.story-copy>p{font-size:13px;
+color:var(--muted);
+max-width:450px;
+margin:0 0 25px}.story-metrics{display:grid;
+grid-template-columns:repeat(3,1fr);
+border-top:1px solid #b8c7d7;
+padding-top:18px;
+gap:13px}.story-metric strong{font:500 25px var(--serif);
+display:block;
+font-variant-numeric:tabular-nums}.story-metric span{font-size:10px;
+color:var(--muted);
+line-height:1.45;
+display:block;
+max-width:100px}
+.field-card{height:410px;
+position:relative;
+background:#17314d;
+overflow:hidden;
+isolation:isolate}.field-card:before{content:"";
+position:absolute;
+inset:0;
+background:radial-gradient(circle at var(--field-x,50%) var(--field-y,46%),#b9e3ff57 0,transparent 23%),radial-gradient(ellipse at 50% 100%,#5687b34a,transparent 52%),linear-gradient(155deg,#193c5e,#111f34);
+z-index:-1}
+.field-card:after{content:"";
+position:absolute;
+inset:0;
+opacity:.23;
+mix-blend-mode:screen;
+background-image:radial-gradient(#fff 0.55px,transparent .75px);
+background-size:4px 4px;
+pointer-events:none}
+#light-field{position:absolute;
+inset:0;
+width:100%;
+height:100%;
+z-index:1;
+touch-action:none}.field-caption{position:absolute;
+z-index:2;
+left:19px;
+right:19px;
+bottom:18px;
+display:flex;
+justify-content:space-between;
+color:#ffffffd7;
+font:10px ui-monospace,monospace;
+pointer-events:none}
+.field-instruction{position:absolute;
+right:17px;
+top:16px;
+z-index:2;
+border:1px solid #ffffff73;
+color:#fff;
+padding:7px 9px;
+font-size:10px;
+background:#ffffff0a}
+.field-prompt{position:absolute;
+left:18px;
+top:17px;
+z-index:2;
+color:#ffffffcd;
+font-size:11px;
+pointer-events:none}
+.process{padding:88px 0 92px;
+background:#f4f7fb}.process-head{display:flex;
+justify-content:space-between;
+align-items:end;
+gap:30px;
+margin-bottom:34px}.process-head h2{font:500 clamp(40px,5vw,60px)/.96 var(--serif);
+letter-spacing:-.04em;
+margin:0}.process-head p{font-size:12px;
+color:var(--muted);
+max-width:310px;
+margin:0}
+.blueprint{height:350px;
+background:#e4edf6;
+border:1px solid #cfdae6;
+position:relative;
+overflow:hidden;
+display:grid;
+place-items:center}.blueprint-grid{position:absolute;
+inset:0;
+background-image:linear-gradient(#c4d2e0 1px,transparent 1px),linear-gradient(90deg,#c4d2e0 1px,transparent 1px);
+background-size:28px 28px;
+opacity:.57}
+.blueprint svg{width:min(770px,90%);
+height:88%;
+position:relative;
+overflow:visible}.blueprint .draw{fill:none;
+stroke:#285f91;
+stroke-width:1.4;
+stroke-linecap:round;
+stroke-linejoin:round;
+stroke-dasharray:1300;
+stroke-dashoffset:1300;
+transition:stroke-dashoffset .2s linear}.blueprint .thin{stroke:#7596b4;
+stroke-width:.8;
+stroke-dasharray:400;
+stroke-dashoffset:400}.blueprint .guide-line{stroke:#8aa7c1;
+stroke-width:.7;
+stroke-dasharray:4 5;
+opacity:.8}
+.blueprint-meta{position:absolute;
+left:16px;
+top:14px;
+font:10px/1.7 ui-monospace,monospace;
+color:#526f8a}.blueprint-meta span{display:block}.blueprint-scale{position:absolute;
+right:18px;
+bottom:16px;
+font:10px ui-monospace,monospace;
+color:#526f8a}
+.process-steps{display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:0;
+border-bottom:1px solid var(--line);
+margin-top:26px}.process-step{padding:15px 18px 16px 0;
+border-top:1px solid #bfcddd;
+position:relative}.process-step:not(:last-child){margin-right:19px}.process-step:after{content:"";
+position:absolute;
+top:-3px;
+left:0;
+width:5px;
+height:5px;
+background:var(--blue);
+border-radius:50%}.process-step span{font:10px ui-monospace,monospace;
+color:var(--blue);
+display:block;
+margin-bottom:8px}.process-step h3{font-size:12px;
+margin:0 0 5px}.process-step p{font-size:10px;
+line-height:1.6;
+color:var(--muted);
+margin:0;
+max-width:210px}
+.care{padding:87px 0 96px;
+background:#e8eff7}.care-grid{display:grid;
+grid-template-columns:.78fr 1.22fr;
+gap:80px;
+align-items:start}.care-intro h2{font:500 clamp(40px,5vw,58px)/.95 var(--serif);
+letter-spacing:-.04em;
+margin:0 0 15px}.care-intro p{font-size:13px;
+color:var(--muted);
+max-width:350px;
+margin:0 0 20px}.care-status{border:1px solid #c2cfdd;
+padding:12px 14px;
+background:#f3f7fb;
+font-size:11px;
+color:var(--muted)}.care-status strong{display:block;
+color:#214f79;
+font-size:12px;
+margin-bottom:3px}
+.care-list{border-top:1px solid #bdcad8}.care-item{border-bottom:1px solid #bdcad8}.care-question{display:flex;
+justify-content:space-between;
+align-items:center;
+gap:18px;
+width:100%;
+background:none;
+border:0;
+text-align:left;
+padding:16px 0;
+font:500 14px var(--sans)}.care-question span:last-child{font:19px var(--serif);
+color:var(--blue);
+transition:transform .25s var(--ease)}.care-item[open] .care-question span:last-child{transform:rotate(45deg)}.care-answer{padding:0 37px 16px 0;
+color:var(--muted);
+font-size:12px;
+max-width:660px}.care-answer p{margin:0 0 8px}.care-answer p:last-child{margin:0}.thermal-line{display:grid;
+grid-template-columns:1fr auto 1fr;
+align-items:center;
+gap:10px;
+margin:12px 0;
+padding:11px;
+background:#f5f8fb;
+border:1px solid #cbd8e5;
+font:10px ui-monospace,monospace}.thermal-line span:nth-child(2){color:var(--blue);
+font-size:14px}
+.studio-note{padding:49px 0;
+background:#213b59;
+color:#fff}.studio-note-inner{display:flex;
+justify-content:space-between;
+align-items:center;
+gap:30px}.studio-note blockquote{font:500 clamp(22px,3vw,34px)/1.2 var(--serif);
+letter-spacing:-.02em;
+margin:0;
+max-width:730px}.studio-note cite{font:11px var(--sans);
+font-style:normal;
+color:#d0dfec;
+white-space:nowrap}
+.footer{background:#152a42;
+color:#fff;
+padding:34px 0 27px}.footer-top{display:flex;
+justify-content:space-between;
+align-items:center;
+gap:25px;
+border-bottom:1px solid #ffffff36;
+padding-bottom:24px}.footer-logo{display:flex;
+align-items:center;
+gap:10px;
+font:600 24px var(--serif)}.footer-links{display:flex;
+gap:21px;
+align-items:center;
+font-size:11px;
+color:#d9e4ef}.footer-links a:hover{color:#fff}.footer-bottom{display:flex;
+justify-content:space-between;
+align-items:start;
+gap:25px;
+padding-top:16px;
+color:#bdccdb;
+font:10px/1.6 ui-monospace,monospace}.craft{max-width:390px}.craft summary{cursor:pointer;
+color:#edf4fa;
+list-style:none}.craft summary::-webkit-details-marker{display:none}.craft summary:after{content:" +";
+color:#9ec5e6}.craft[open] summary:after{content:" −"}.craft p{font:11px/1.6 var(--sans);
+color:#d0deeb;
+margin:6px 0 0}
+.cart-toast{position:fixed;
+right:24px;
+bottom:22px;
+z-index:20;
+background:#fff;
+border:1px solid #a9bacd;
+box-shadow:0 10px 35px #10284022;
+padding:13px 17px;
+display:flex;
+align-items:center;
+gap:13px;
+transform:translateY(14px);
+opacity:0;
+pointer-events:none;
+transition:opacity .25s var(--ease),transform .25s var(--ease);
+font-size:11px}.cart-toast.show{opacity:1;
+transform:translateY(0)}.cart-toast strong{font:500 20px var(--serif);
+color:#245a8a}.cart-toast span{color:var(--muted)}
+@keyframes skyShift{from{filter:hue-rotate(-4deg)}to{filter:hue-rotate(7deg)}}@keyframes lightBreathe{from{opacity:.56;
+transform:translateX(-50%) scale(.9)}to{opacity:1;
+transform:translateX(-50%) scale(1.08)}}
+@media(max-width:980px){.wrap,.hero-content{width:calc(100% - 48px)}.nav{gap:17px}.hero{min-height:670px}.vessel-scene{width:66vw;
+height:61vh}.intro-grid{gap:45px}.set-layout{gap:40px}.story-grid{gap:38px}.care-grid{gap:44px}}
+@media(max-width:720px){html{scroll-padding-top:68px}.wrap,.hero-content{width:calc(100% - 34px)}.header{height:auto;
+min-height:66px}.header-inner{min-height:66px;
+flex-wrap:wrap;
+gap:8px 15px;
+padding:10px 0}.logo{font-size:20px}.logo-mark{width:22px;
+height:28px}.header-action{font-size:10px;
+padding:7px 9px}.nav{order:3;
+width:100%;
+justify-content:space-between;
+gap:8px;
+font-size:11px;
+padding:4px 0 3px}.hero{height:100svh;
+min-height:730px;
+max-height:920px;
+align-items:end}.hero::before{background:radial-gradient(ellipse at 50% 42%,#dce9ff22 0,transparent 38%),linear-gradient(180deg,#172c48 0%,#355b82 48%,#829db4 78%,#d2dbe4 100%)}.vessel-scene{top:40%;
+width:96vw;
+height:55vh;
+min-height:390px}.hero-coordinate{right:18px;
+top:40%;
+font-size:9px}.hero-content{display:block;
+margin-bottom:85px}.hero h1{font-size:clamp(53px,15vw,76px);
+max-width:440px}.hero-copy p{font-size:12px;
+max-width:320px}.hero-aside{display:none}.hero-bottom{font-size:9px}.hero-bottom .wrap{align-items:flex-start}.hero-note{gap:7px}.intro-band{padding:55px 0 52px}.intro-grid{grid-template-columns:1fr;
+gap:19px}.intro-title{font-size:46px}.intro-copy p{font-size:12px}.collection{padding:55px 0 65px}.collection-heading{display:block;
+margin-bottom:22px}.collection-heading h2{font-size:43px}.collection-heading p{margin-top:10px}.product-grid{grid-template-columns:1fr;
+gap:12px}.product-card{display:grid;
+grid-template-columns:minmax(120px,.85fr) minmax(0,1fr)}.product-art{height:218px}.product-art:before{width:130px;
+height:130px}.product-art svg{height:86%}.product-info{display:flex;
+flex-direction:column;
+justify-content:center;
+padding:13px}.product-info-top{display:block}.product-info h3{font-size:21px}.price{display:block;
+margin-top:3px;
+font-size:11px}.product-info p{font-size:10px;
+margin:6px 0 9px}.spec-line{font-size:9px;
+flex-wrap:wrap;
+gap:3px}.set-section{padding:58px 0 66px}.set-layout{grid-template-columns:1fr;
+gap:24px}.set-intro h2{font-size:47px}.set-intro>p{font-size:12px}.builder{padding:17px 15px}.builder h3{font-size:22px}.finish-select{gap:5px}.finish-select button{font-size:9px;
+padding-left:24px}.count-select button{height:42px}.story{padding:59px 0 65px}.story-grid{grid-template-columns:1fr;
+gap:28px}.story-copy h2{font-size:47px}.story-copy>p{font-size:12px}.field-card{height:340px}.story-metrics{gap:7px}.story-metric strong{font-size:22px}.story-metric span{font-size:9px}.process{padding:60px 0 65px}.process-head{display:block;
+margin-bottom:22px}.process-head h2{font-size:45px}.process-head p{margin-top:10px}.blueprint{height:260px}.blueprint svg{width:105%;
+height:78%}.process-steps{grid-template-columns:1fr 1fr;
+gap:0 10px}.process-step:not(:last-child){margin-right:0}.process-step p{max-width:260px}.care{padding:58px 0 65px}.care-grid{grid-template-columns:1fr;
+gap:26px}.care-intro h2{font-size:47px}.care-intro p{font-size:12px}.studio-note{padding:34px 0}.studio-note-inner{display:block}.studio-note blockquote{font-size:25px}.studio-note cite{display:block;
+margin-top:14px}.footer-top{align-items:flex-start;
+flex-direction:column}.footer-links{gap:11px 15px;
+flex-wrap:wrap}.footer-bottom{flex-direction:column}.cart-toast{right:12px;
+bottom:12px;
+left:12px;
+justify-content:space-between}}
+@media(max-width:390px){.wrap,.hero-content{width:calc(100% - 28px)}.nav{font-size:10px}.header-action{font-size:9px}.hero{min-height:700px}.vessel-scene{width:105vw;
+top:39%}.hero h1{font-size:52px}.hero-bottom .wrap{font-size:8px}.product-card{grid-template-columns:.76fr 1fr}.product-art{height:205px}.product-info{padding:10px}.product-info h3{font-size:19px}.spec-line{line-height:1.4}.finish-select button{padding-left:21px;
+font-size:8px}.finish-select button:before{left:6px;
+width:8px;
+height:8px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;
+animation-duration:.01ms!important;
+animation-iteration-count:1!important;
+transition-duration:.01ms!important}.hero::before,.hero-light{animation:none!important}.vessel-stage{transform:none!important}.blueprint .draw,.blueprint .thin{stroke-dashoffset:0!important}}
+</style>
+</head>
+<body>
+<header class="header"><div class="wrap header-inner"><a class="logo" href="#home" aria-label="Prism studio home"><i class="logo-mark" aria-hidden="true"></i>prism</a><nav class="nav" aria-label="Main navigation"><a href="#collection">Collection</a><a href="#set-builder">Build a set</a><a href="#process">Our process</a><a href="#care">Care guide</a></nav><a class="header-action" href="#set-builder">Compose a set <span aria-hidden="true">↗</span></a></div></header>
+<main id="home">
+<section class="hero" aria-label="Drift glass collection introduction"><div class="hero-light"></div><div class="hero-grain"></div><div class="horizon"></div><div class="vessel-scene" id="vessel-scene"><div class="vessel-stage" id="vessel-stage"><div class="vessel-glow"></div><div class="hero-glint" id="hero-glint"></div>
+<svg class="vessel-svg" viewBox="0 0 600 700" role="img" aria-labelledby="hero-vessel-title"><title id="hero-vessel-title">A sculptural cobalt glass carafe with a long neck</title><defs><linearGradient id="glassBody" x1=".12" y1=".05" x2=".89" y2=".92"><stop stop-color="#dff6ff" stop-opacity=".82"/><stop offset=".14" stop-color="#84c7ef" stop-opacity=".62"/><stop offset=".32" stop-color="#3779b6" stop-opacity=".77"/><stop offset=".49" stop-color="#d7efff" stop-opacity=".55"/><stop offset=".64" stop-color="#427dad" stop-opacity=".74"/><stop offset=".85" stop-color="#92d6ec" stop-opacity=".5"/><stop offset="1" stop-color="#174a7a" stop-opacity=".86"/></linearGradient><linearGradient id="neckGlass" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#e9fbff" stop-opacity=".8"/><stop offset=".22" stop-color="#78bfe6" stop-opacity=".58"/><stop offset=".48" stop-color="#effcff" stop-opacity=".7"/><stop offset=".74" stop-color="#4988be" stop-opacity=".7"/><stop offset="1" stop-color="#d1f2fc" stop-opacity=".68"/></linearGradient><radialGradient id="innerWell" cx=".47" cy=".76" r=".52"><stop stop-color="#123e68" stop-opacity=".83"/><stop offset=".65" stop-color="#7fcee9" stop-opacity=".31"/><stop offset="1" stop-color="#d8f7ff" stop-opacity=".07"/></radialGradient><linearGradient id="rim" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#aee4f5"/><stop offset=".5" stop-color="#f2ffff"/><stop offset="1" stop-color="#3980b5"/></linearGradient><filter id="blur"><feGaussianBlur stdDeviation="5"/></filter></defs>
+<path d="M257 65 C258 42 271 28 298 27 C326 26 340 41 341 64 L346 243 C349 270 372 289 402 308 C457 344 487 399 487 467 C487 565 414 633 307 638 C200 643 120 581 116 484 C112 408 148 350 207 312 C239 291 254 271 254 239 Z" fill="url(#glassBody)" stroke="#e0f8ff" stroke-opacity=".75" stroke-width="2"/>
+<path d="M257 65 C258 42 271 28 298 27 C326 26 340 41 341 64 L344 242 C344 269 369 291 400 310 C441 336 468 372 479 414 C443 373 403 357 356 351 C319 346 284 351 247 365 C200 382 163 417 128 465 C131 402 161 350 208 316 C239 293 254 270 254 239 Z" fill="url(#neckGlass)" opacity=".74"/>
+<path d="M135 483 C176 429 216 397 260 387 C304 376 356 383 400 399 C432 411 458 433 477 461 C477 555 411 617 309 621 C208 625 139 570 135 483 Z" fill="url(#innerWell)" opacity=".93"/>
+<path d="M258 64 C280 72 319 72 341 63" fill="none" stroke="url(#rim)" stroke-width="7" stroke-linecap="round"/><path d="M267 83 L268 232 C267 268 246 291 215 314 C171 346 142 393 136 439" fill="none" stroke="#e9fbff" stroke-width="5" stroke-opacity=".58" stroke-linecap="round"/><path d="M329 90 L332 233 C333 270 362 295 394 318 C423 338 444 366 457 393" fill="none" stroke="#dff7ff" stroke-width="2" stroke-opacity=".66"/><path d="M179 541 C224 590 301 606 366 583" fill="none" stroke="#bdeafb" stroke-opacity=".47" stroke-width="3" stroke-linecap="round"/><ellipse cx="300" cy="631" rx="73" ry="8" fill="#c3efff" opacity=".45" filter="url(#blur)"/></svg></div></div>
+<div class="hero-coordinate"><span>Drift / vessel 01</span>Hand blown<br>Bohemia crystal<br>3.8 mm average wall</div>
+<div class="hero-content"><div class="hero-copy"><h1>Light, held<br>in glass.</h1><p>Small-run vessels shaped by hand, made to find a different color in every room.</p><a class="primary-link" href="#collection">Explore Drift collection <span aria-hidden="true">→</span></a></div><div class="hero-aside"><b>Prism Glass Studio</b>Objects for the quiet rituals around a table, a window, and the changing hour.</div></div>
+<div class="hero-bottom"><div class="wrap"><span class="hero-note"><i></i> Portland, Oregon · Formed by hand</span><span class="light-readout" id="light-readout">Light angle 034° · cobalt refractive index 1.52</span></div></div></section>
+<section class="intro-band"><div class="wrap intro-grid"><div><p class="intro-kicker">The Drift collection / 2025</p><h2 class="intro-title">A little movement in the ordinary.</h2></div><div class="intro-copy"><p>Each piece begins as a molten gather and finishes in the hands of one glassworker. The softened profile catches a window, a candle, a passing cloud, then gives the light back in another shade.</p><p>Made in short runs. Finished by hand. No two rims take quite the same line.</p><a href="#process">See how a piece is made <span aria-hidden="true">→</span></a></div></div></section>
+<section class="collection" id="collection"><div class="wrap"><div class="collection-heading"><h2>Objects in the light</h2><p>Three forms, one continuous curve language. Choose a single piece or compose a table set below.</p></div><div class="product-grid">
+<article class="product-card"><div class="product-art"><span class="art-index">P / 01</span><svg viewBox="0 0 200 280" role="img" aria-label="Cobalt Drift carafe illustration"><defs><linearGradient id="carafeFill" x1="0" x2="1"><stop stop-color="#9ce0f4" stop-opacity=".7"/><stop offset=".35" stop-color="#356fa6" stop-opacity=".83"/><stop offset=".57" stop-color="#e8fbff" stop-opacity=".65"/><stop offset="1" stop-color="#4c83b2" stop-opacity=".72"/></linearGradient></defs><path d="M81 32 Q100 25 119 32 L121 96 Q124 112 144 128 Q173 151 174 194 Q175 244 101 250 Q27 247 27 197 Q27 152 59 128 Q78 113 79 96 Z" fill="url(#carafeFill)" stroke="#fff" stroke-opacity=".8" stroke-width="2"/><path d="M86 38 L87 98 Q87 117 65 138 Q43 158 40 190" fill="none" stroke="#f2fdff" stroke-opacity=".75" stroke-width="4" stroke-linecap="round"/><path d="M112 42 L115 98 Q117 117 141 138 Q160 156 164 178" fill="none" stroke="#fff" stroke-opacity=".56" stroke-width="1.5"/></svg></div><div class="product-info"><div class="product-info-top"><h3>Drift carafe</h3><span class="price">$148</span></div><p>750 ml · tapered neck · gently weighted foot</p><div class="spec-line"><span>Clear or cobalt</span><span>1.12 kg</span></div></div></article>
+<article class="product-card"><div class="product-art"><span class="art-index">P / 02</span><svg viewBox="0 0 200 280" role="img" aria-label="Pair of cobalt Drift tumblers"><defs><linearGradient id="tumblerFill" x1="0" x2="1"><stop stop-color="#d6f4fb" stop-opacity=".74"/><stop offset=".3" stop-color="#78bade" stop-opacity=".53"/><stop offset=".55" stop-color="#3977ab" stop-opacity=".76"/><stop offset=".78" stop-color="#d8f8fc" stop-opacity=".65"/><stop offset="1" stop-color="#5a93bb" stop-opacity=".78"/></linearGradient></defs><path d="M34 91 Q58 101 84 91 L79 209 Q77 236 57 238 Q37 237 35 211 Z" fill="url(#tumblerFill)" stroke="#fff" stroke-opacity=".8" stroke-width="2"/><ellipse cx="59" cy="92" rx="25" ry="6" fill="#dff9ff" fill-opacity=".56" stroke="#fff" stroke-opacity=".7"/><path d="M44 109 L42 205" stroke="#fff" stroke-opacity=".72" stroke-width="3" stroke-linecap="round"/><path d="M111 78 Q139 89 168 78 L163 208 Q161 235 140 238 Q117 237 114 210 Z" fill="url(#tumblerFill)" stroke="#fff" stroke-opacity=".8" stroke-width="2"/><ellipse cx="140" cy="79" rx="28" ry="7" fill="#e5faff" fill-opacity=".54" stroke="#fff" stroke-opacity=".7"/><path d="M123 97 L121 204" stroke="#fff" stroke-opacity=".72" stroke-width="3" stroke-linecap="round"/></svg></div><div class="product-info"><div class="product-info-top"><h3>Drift tumbler</h3><span class="price">$54</span></div><p>280 ml · softly flared mouth · sold singly</p><div class="spec-line"><span>Set builder: save up to 18%</span><span>340 g</span></div></div></article>
+<article class="product-card"><div class="product-art"><span class="art-index">P / 03</span><svg viewBox="0 0 200 280" role="img" aria-label="Cobalt Drift bud vase illustration"><defs><linearGradient id="vaseFill" x1="0" x2="1"><stop stop-color="#b5eaf5" stop-opacity=".73"/><stop offset=".43" stop-color="#4f8ab8" stop-opacity=".8"/><stop offset=".62" stop-color="#e0f8fb" stop-opacity=".71"/><stop offset="1" stop-color="#3971a4" stop-opacity=".8"/></linearGradient></defs><path d="M88 36 Q100 30 112 36 L111 122 Q112 138 137 154 Q160 170 160 204 Q158 246 100 249 Q42 247 40 205 Q40 170 64 154 Q88 138 89 122 Z" fill="url(#vaseFill)" stroke="#fff" stroke-opacity=".8" stroke-width="2"/><path d="M91 43 L92 122 Q91 142 69 160 Q49 176 49 198" fill="none" stroke="#effcff" stroke-opacity=".72" stroke-width="3" stroke-linecap="round"/><path d="M108 48 L108 123 Q110 142 134 160 Q149 172 152 190" fill="none" stroke="#effcff" stroke-opacity=".55" stroke-width="1.5"/><path d="M91 37 Q100 42 111 37" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></div><div class="product-info"><div class="product-info-top"><h3>Drift bud vase</h3><span class="price">$96</span></div><p>14 cm · narrow throat · single stem or sculptural alone</p><div class="spec-line"><span>Clear / smoke / cobalt</span><span>610 g</span></div></div></article>
+</div></div></section>
+<section class="set-section" id="set-builder"><div class="wrap set-layout"><div class="set-intro"><p class="intro-kicker">A table, composed</p><h2>Build your<br>own rhythm.</h2><p>Pair one Drift carafe with a considered number of tumblers. Bundle pricing is applied automatically, with the same hand-finished glass in every set.</p><div class="set-detail"><span>Included</span><strong>1 carafe + your choice of tumblers</strong></div><div class="set-detail"><span>Production</span><strong>Small batch, dispatch in 5–7 days</strong></div><div class="set-detail"><span>Shipping</span><strong>Complimentary over $240</strong></div></div>
+<section class="builder" aria-label="Drift table set builder"><div class="builder-top"><div><h3>Compose a set</h3><p>All prices in USD</p></div><span class="builder-ref">SET / D-25</span></div>
+<div class="builder-row"><div class="builder-label"><label>Carafe</label><span>One vessel included</span></div><div class="set-detail" style="padding:0;border:0"><span>Drift carafe / 750 ml</span><strong class="numeric">$148</strong></div></div>
+<div class="builder-row"><div class="builder-label"><label for="tumbler-count">Tumblers</label><span>Choose 2, 4, or 6</span></div><div class="count-select" id="tumbler-count" role="group" aria-label="Number of tumblers"><button type="button" data-count="2" aria-pressed="true"><strong>2</strong><small>pair</small></button><button type="button" data-count="4" aria-pressed="false"><strong>4</strong><small>table</small></button><button type="button" data-count="6" aria-pressed="false"><strong>6</strong><small>gathering</small></button><button type="button" data-count="0" aria-pressed="false"><strong>0</strong><small>carafe</small></button></div></div>
+<div class="builder-row"><div class="builder-label"><label>Glass tint</label><span>Made in the same batch</span></div><div class="finish-select" role="group" aria-label="Glass tint"><button type="button" data-finish="cobalt" aria-pressed="true">Cobalt</button><button type="button" data-finish="smoke" aria-pressed="false">Smoke</button><button type="button" data-finish="clear" aria-pressed="false">Clear</button></div></div>
+<div class="price-summary" aria-live="polite"><span id="unit-line">2 Drift tumblers × $54</span><strong id="unit-price">$108</strong><span>Bundle saving <span id="discount-rate">8%</span></span><strong class="saving" id="discount-price">−$9</strong><span>Carafe</span><strong>$148</strong><span class="total-label">Set total</span><strong class="total-price" id="set-total">$247</strong></div>
+<div class="builder-cta"><button class="add-button" id="add-set" type="button">Add set to studio bag <span aria-hidden="true">→</span></button><span class="shipping-note" id="shipping-note">$7 from complimentary shipping</span></div></section></div></section>
+<section class="story"><div class="wrap story-grid"><div class="story-copy"><p class="intro-kicker">A small studio, a long practice</p><h2>Every vessel remembers the breath.</h2><p>Glass begins as a gather at the end of a blowpipe, pulled from a furnace at 1,120°C. The glassworker turns continuously, shaping the wall with gravity, breath, and a wooden block cooled in water.</p><div class="story-metrics"><div class="story-metric"><strong>1,120°</strong><span>Furnace working temperature</span></div><div class="story-metric"><strong>3.8 mm</strong><span>Average wall thickness</span></div><div class="story-metric"><strong>48 hr</strong><span>Controlled anneal cycle</span></div></div></div>
+<div class="field-card" id="field-card"><span class="field-prompt">Move through the light</span><button class="field-instruction" id="field-reset" type="button">Reset light</button><canvas id="light-field" aria-label="Interactive prismatic light field. Move pointer to refract color, click to send a ripple."></canvas><div class="field-caption"><span>Refractive index / 1.52</span><span id="field-angle">Angle 034°</span></div></div></div></section>
+<section class="process" id="process"><div class="wrap"><div class="process-head"><h2>Heat, breath, patience.</h2><p>A vessel moves through heat several times before it reaches your table. This drawing follows a single shape from gather to cooling.</p></div>
+<div class="blueprint" id="blueprint"><div class="blueprint-grid"></div><div class="blueprint-meta"><span>FORM STUDY / DRIFT CARAFE</span><span>Scale 1:2 · wall section</span></div><svg viewBox="0 0 800 340" role="img" aria-label="Technical contour drawing of a carafe with dimension lines"><path class="draw" d="M345 35 C345 18 355 12 378 12 C401 12 411 19 411 36 L414 123 C415 142 431 157 452 170 C495 197 520 232 520 265 C520 309 466 331 380 331 C294 331 240 307 240 265 C240 229 266 196 309 169 C330 156 344 141 344 122 Z"/><path class="thin" d="M358 44 L359 123 C359 149 340 169 322 182 C282 212 262 237 262 266 C262 294 308 312 380 312 C452 312 498 294 498 266 C498 238 477 211 439 183 C419 168 399 148 398 123 L398 43"/><path class="thin" d="M345 34 Q378 45 411 35 M345 40 Q378 51 411 41 M260 266 Q380 280 500 266"/><path class="guide-line" d="M202 35 H345 M202 331 H280 M211 35 V331 M548 123 H414 M548 331 H481 M557 123 V331 M380 4 V340 M230 266 H530"/><path class="draw" d="M187 36h30 M187 330h30 M542 124h30 M542 330h30 M204 28v16 M204 322v16 M550 116v16 M550 322v16"/><path class="thin" d="M584 265h48 M608 241v48 M625 258l-17 7 17 7"/><text x="165" y="187" fill="#547493" font-size="10" font-family="monospace" transform="rotate(-90 165 187)">312 mm overall</text><text x="568" y="230" fill="#547493" font-size="10" font-family="monospace" transform="rotate(-90 568 230)">750 ml</text><circle class="thin" cx="380" cy="266" r="43"/></svg><div class="blueprint-scale">FORM 04 / PROFILE + SECTION</div></div>
+<div class="process-steps"><article class="process-step"><span>01 / Gather</span><h3>Collect the glass</h3><p>A measured gather is wound onto the pipe from the furnace, then centered by constant turning.</p></article><article class="process-step"><span>02 / Shape</span><h3>Find the curve</h3><p>Breath opens the form. Gravity and wooden tools bring the shoulder into its final contour.</p></article><article class="process-step"><span>03 / Anneal</span><h3>Cool without stress</h3><p>The vessel rests in a temperature-controlled kiln for 48 hours so tension leaves the wall.</p></article><article class="process-step"><span>04 / Finish</span><h3>Fire polish and inspect</h3><p>Each rim is reheated, checked for a clean edge, and inspected under directional light.</p></article></div></div></section>
+<section class="care" id="care"><div class="wrap care-grid"><div class="care-intro"><p class="intro-kicker">Use, care, keep</p><h2>Good glass likes a gentle change.</h2><p>Hand-blown borosilicate and crystal are durable in everyday use, but sudden temperature shifts put stress through the whole vessel.</p><div class="care-status"><strong>Best practice</strong>Let the vessel settle near room temperature before adding hot or cold liquid.</div></div><div class="care-list">
+<details class="care-item" open><summary class="care-question"><span>Can I pour boiling water into the carafe?</span><span aria-hidden="true">+</span></summary><div class="care-answer"><p>We recommend serving between 5°C and 65°C. The carafe is not designed for boiling water or direct stovetop heat. A slow temperature change helps protect hand-finished walls and the foot.</p><div class="thermal-line"><span>Room temperature glass</span><span>→</span><span>65°C serving liquid maximum</span></div></div></details>
+<details class="care-item"><summary class="care-question"><span>What counts as thermal shock?</span><span aria-hidden="true">+</span></summary><div class="care-answer"><p>Thermal shock happens when one part of the glass expands or contracts much faster than another. Avoid moving a chilled vessel directly into hot water, setting a warm piece on a wet stone surface, or adding ice to a vessel that has just held a hot drink.</p><p>As a simple rule, avoid temperature changes greater than 40°C over a short interval.</p></div></details>
+<details class="care-item"><summary class="care-question"><span>Is the Drift collection dishwasher safe?</span><span aria-hidden="true">+</span></summary><div class="care-answer"><p>Hand washing is preferred. Place the vessel in warm water with a small amount of gentle detergent, then rinse and dry with a lint-free cloth. Dishwasher racks can cause contact knocks, and repeated high-heat cycles may soften the clarity of a hand-polished finish.</p></div></details>
+<details class="care-item"><summary class="care-question"><span>How should I lift and store the carafe?</span><span aria-hidden="true">+</span></summary><div class="care-answer"><p>Support the body with one hand and the base with the other when full. Leave a little room between pieces in a cabinet. For mineral marks, soak with diluted white vinegar for 10 minutes, rinse thoroughly, and dry right away.</p></div></details>
+<details class="care-item"><summary class="care-question"><span>Are small bubbles or asymmetries defects?</span><span aria-hidden="true">+</span></summary><div class="care-answer"><p>Fine seed bubbles, a subtle lean, and slight variation in wall thickness are normal traces of hand forming. Every rim and base is inspected; chips, cracks, and sharp edges do not pass the studio check.</p></div></details>
+</div></div></section>
+<section class="studio-note"><div class="wrap studio-note-inner"><blockquote>“The best piece is the one that changes when you move it from the shelf to the table.”</blockquote><cite>Mara Lin · founding glassworker</cite></div></section>
+</main>
+<footer class="footer"><div class="wrap"><div class="footer-top"><a class="footer-logo" href="#home"><i class="logo-mark" aria-hidden="true"></i>prism</a><nav class="footer-links" aria-label="Footer navigation"><a href="#collection">Collection</a><a href="#care">Care guide</a><a href="#process">Studio</a><a href="../index.html">← Playground</a></nav></div><div class="footer-bottom"><span>© 2025 Prism Glass Studio · Portland, Oregon</span><details class="craft"><summary>Craft notes</summary><p>The hero vessel and collection objects are original inline SVG studies. Pointer light, canvas particles, the set builder, and the scroll-drawn profile run without external libraries or image assets.</p></details></div></div></footer>
+<div class="cart-toast" id="cart-toast" role="status" aria-live="polite"><strong>Added</strong><span id="cart-message">Drift set · Cobalt</span></div>
+<script>
+const vesselScene=document.getElementById('vessel-scene');const vesselStage=document.getElementById('vessel-stage');const heroGlint=document.getElementById('hero-glint');const lightReadout=document.getElementById('light-readout');let lightX=.55;let lightY=.35;function updateVesselLight(event){const rect=vesselScene.getBoundingClientRect();lightX=(event.clientX-rect.left)/rect.width;lightY=(event.clientY-rect.top)/rect.height;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;vesselStage.style.setProperty('--tilt-y',`${(lightX-.5)*11}deg`);vesselStage.style.setProperty('--tilt-x',`${(.5-lightY)*7}deg`);heroGlint.style.setProperty('--glint',`${(lightX-.5)*55}%`);const angle=Math.round((lightX*78+lightY*19)%360);lightReadout.textContent=`Light angle ${String(angle).padStart(3,'0')}° · cobalt refractive index 1.52`;}vesselScene.addEventListener('pointermove',updateVesselLight);vesselScene.addEventListener('pointerleave',()=>{vesselStage.style.setProperty('--tilt-y','0deg');vesselStage.style.setProperty('--tilt-x','0deg');heroGlint.style.setProperty('--glint','0%')});
+const countButtons=[...document.querySelectorAll('.count-select button')];const finishButtons=[...document.querySelectorAll('.finish-select button')];let tumblerCount=2;let finish='cobalt';const formatUSD=value=>`$${Math.round(value).toLocaleString('en-US')}`;function updatePrice(){const tumblerUnit=54;const raw=tumblerCount*tumblerUnit;const rate=tumblerCount>=6?.18:tumblerCount>=4?.14:tumblerCount>=2?.08:0;const discount=Math.round(raw*rate);const total=148+raw-discount;document.getElementById('unit-line').textContent=`${tumblerCount} Drift ${tumblerCount===1?'tumbler':'tumblers'} × $54`;document.getElementById('unit-price').textContent=formatUSD(raw);document.getElementById('discount-rate').textContent=`${Math.round(rate*100)}%`;document.getElementById('discount-price').textContent=`−${formatUSD(discount)}`;document.getElementById('set-total').textContent=formatUSD(total);const gap=Math.max(0,240-total);document.getElementById('shipping-note').textContent=gap?`${formatUSD(gap)} from complimentary shipping`:'Complimentary shipping included';}
+countButtons.forEach(button=>button.addEventListener('click',()=>{tumblerCount=Number(button.dataset.count);countButtons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));updatePrice()}));finishButtons.forEach(button=>button.addEventListener('click',()=>{finish=button.dataset.finish;finishButtons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)))}));updatePrice();
+const cartToast=document.getElementById('cart-toast');let cartTimer;document.getElementById('add-set').addEventListener('click',()=>{document.getElementById('cart-message').textContent=`1 carafe + ${tumblerCount} tumblers · ${finish[0].toUpperCase()+finish.slice(1)} · ${document.getElementById('set-total').textContent}`;cartToast.classList.add('show');clearTimeout(cartTimer);cartTimer=setTimeout(()=>cartToast.classList.remove('show'),2600)});
+const canvas=document.getElementById('light-field');const context=canvas.getContext('2d');const fieldCard=document.getElementById('field-card');const fieldAngle=document.getElementById('field-angle');const resetLight=document.getElementById('field-reset');let width=0;let height=0;let dpr=1;let pointer={x:.5,y:.45,px:.5,py:.45,vx:0,vy:0,active:false};let particles=[];let ripples=[];let raf=0;const reduced=matchMedia('(prefers-reduced-motion: reduce)');function resizeCanvas(){const box=canvas.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,2);width=box.width;height=box.height;canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);context.setTransform(dpr,0,0,dpr,0,0);particles=Array.from({length:Math.max(18,Math.floor(width/19))},(_,i)=>({x:(i*67)%width,y:(i*131)%height,vx:0,vy:0,r:1+(i%3)*.48,phase:i*.41,hue:190+i%72}));drawField();}function addRipple(x,y){ripples.push({x,y,r:2,alpha:.7})}function drawField(){raf=0;context.clearRect(0,0,width,height);const cx=pointer.x*width;const cy=pointer.y*height;const energy=Math.min(1.6,Math.hypot(pointer.vx,pointer.vy)*.025);for(const p of particles){const dx=cx-p.x;const dy=cy-p.y;const dist=Math.max(20,Math.hypot(dx,dy));const force=(pointer.active?1:0)*Math.min(1.1,2200/(dist*dist));const tx=-dy/dist*force*1.7+pointer.vx*.009;const ty=dx/dist*force*1.7+pointer.vy*.009;p.vx=(p.vx+tx)*.94;p.vy=(p.vy+ty)*.94;p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x+=width;if(p.x>width)p.x-=width;if(p.y<0)p.y+=height;if(p.y>height)p.y-=height;const near=Math.max(0,1-dist/170);const hue=(p.hue+near*72+energy*36)%360;context.beginPath();context.fillStyle=`hsla(${hue},82%,${68+near*17}%,${.28+near*.58})`;context.arc(p.x,p.y,p.r+near*1.2,0,Math.PI*2);context.fill();if(near>.12){context.beginPath();context.strokeStyle=`hsla(${hue},78%,81%,${near*.11})`;context.lineWidth=.65;context.moveTo(p.x,p.y);context.lineTo(cx,cy);context.stroke();}}for(const ripple of ripples){ripple.r+=1.7;ripple.alpha*=.965;context.beginPath();context.strokeStyle=`rgba(196,233,255,${ripple.alpha})`;context.lineWidth=1.2;context.arc(ripple.x,ripple.y,ripple.r,0,Math.PI*2);context.stroke();}ripples=ripples.filter(r=>r.alpha>.04&&r.r<260);if(pointer.active||ripples.length)raf=requestAnimationFrame(drawField);}
+function wakeField(){if(!raf)raf=requestAnimationFrame(drawField)}function moveField(event){const rect=canvas.getBoundingClientRect();const x=event.clientX-rect.left;const y=event.clientY-rect.top;pointer.vx=x-pointer.px*width;pointer.vy=y-pointer.py*height;pointer.px=pointer.x;pointer.py=pointer.y;pointer.x=x/width;pointer.y=y/height;pointer.active=true;const angle=Math.round((Math.atan2(y-height/2,x-width/2)*180/Math.PI+360)%360);fieldAngle.textContent=`Angle ${String(angle).padStart(3,'0')}°`;fieldCard.style.setProperty('--field-x',`${pointer.x*100}%`);fieldCard.style.setProperty('--field-y',`${pointer.y*100}%`);wakeField();}canvas.addEventListener('pointermove',moveField);canvas.addEventListener('pointerleave',()=>{pointer.active=false;pointer.vx*=.2;pointer.vy*=.2;wakeField()});canvas.addEventListener('pointerdown',event=>{const rect=canvas.getBoundingClientRect();addRipple(event.clientX-rect.left,event.clientY-rect.top);pointer.active=true;moveField(event);wakeField()});resetLight.addEventListener('click',()=>{pointer.x=.5;pointer.y=.45;pointer.vx=0;pointer.vy=0;pointer.active=false;fieldCard.style.setProperty('--field-x','50%');fieldCard.style.setProperty('--field-y','45%');fieldAngle.textContent='Angle 034°';addRipple(width*.5,height*.45);wakeField()});window.addEventListener('resize',resizeCanvas);resizeCanvas();
+const blueprint=document.getElementById('blueprint');const drawPaths=[...blueprint.querySelectorAll('.draw,.thin')];let scrollQueued=false;function updateBlueprint(){const rect=blueprint.getBoundingClientRect();const vh=window.innerHeight;const progress=Math.max(0,Math.min(1,(vh*.84-rect.top)/(rect.height+vh*.46)));drawPaths.forEach(path=>{const length=path.classList.contains('thin')?400:1300;path.style.strokeDashoffset=String(length*(1-progress))});scrollQueued=false;}window.addEventListener('scroll',()=>{if(!scrollQueued){scrollQueued=true;requestAnimationFrame(updateBlueprint)}},{passive:true});updateBlueprint();
+document.querySelectorAll('.care-item').forEach(item=>item.addEventListener('toggle',()=>{if(item.open){document.querySelectorAll('.care-item').forEach(other=>{if(other!==item)other.open=false})}}));
+</script>
+</body>
+</html>
