@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Bitcraft Museum · living history of play</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #090e0a;
+        --surface: #111b13;
+        --ink: #d5ffd9;
+        --muted: #6fb878;
+        --accent: #39ff14;
+        --glow: #39ff1455;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          14px "IBM Plex Mono",
+          monospace;
+      }
+      a {
+        color: inherit;
+      }
+      header {
+        padding: 17px 4vw;
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 1px solid #29432c;
+      }
+      .brand {
+        font: 14px Silkscreen;
+      }
+      .lobby {
+        padding: 27px 4vw 50px;
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        gap: 35px;
+        align-items: center;
+      }
+      .lobby h1 {
+        font: clamp(25px, 4vw, 46px)/1.35 Silkscreen;
+        letter-spacing: -0.04em;
+        margin: 0;
+        color: var(--accent);
+        text-shadow: 0 0 13px var(--glow);
+      }
+      .lobby p {
+        color: var(--muted);
+        line-height: 1.7;
+        max-width: 430px;
+      }
+      .cabinet {
+        border: 8px solid #263b29;
+        border-radius: 18px;
+        padding: 14px;
+        background: #131c15;
+        box-shadow:
+          0 18px 55px #0009,
+          0 0 30px #39ff1414;
+        position: relative;
+      }
+      .screen {
+        position: relative;
+        background: #020803;
+        border: 3px solid #436747;
+        overflow: hidden;
+        aspect-ratio: 1.7;
+      }
+      .screen:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+        background: repeating-linear-gradient(0deg, #0000 0 3px, #0006 4px 5px);
+        box-shadow: inset 0 0 55px #000;
+      }
+      .screen canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .cabcontrols {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 5px 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .cabcontrols button,
+      .toggle button {
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid #446047;
+        padding: 8px 10px;
+        font: inherit;
+      }
+      .score {
+        color: var(--accent);
+        font-variant-numeric: tabular-nums;
+      }
+      .history {
+        padding: 43px 4vw;
+        background: #111811;
+        border-block: 1px solid #29432c;
+      }
+      .history h2,
+      .exhibit h2 {
+        font: 18px Silkscreen;
+        color: var(--accent);
+        margin: 0 0 20px;
+      }
+      .timeline {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        border-top: 1px solid #456149;
+      }
+      .era {
+        position: relative;
+        padding: 20px 12px 10px 0;
+        border: 0;
+        background: none;
+        text-align: left;
+        color: var(--muted);
+        font: inherit;
+        cursor: pointer;
+      }
+      .era:before {
+        content: "";
+        position: absolute;
+        top: -5px;
+        left: 0;
+        width: 9px;
+        height: 9px;
+        background: var(--muted);
+        border-radius: 50%;
+      }
+      .era[aria-pressed="true"] {
+        color: var(--ink);
+      }
+      .era[aria-pressed="true"]:before {
+        background: var(--accent);
+        box-shadow: 0 0 10px var(--accent);
+      }
+      .era b {
+        display: block;
+        color: inherit;
+        font: 12px Silkscreen;
+        margin-bottom: 8px;
+      }
+      .artifact {
+        min-height: 120px;
+        padding: 23px;
+        border: 1px solid #34553a;
+        background: #0a120c;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+      .artifact strong {
+        font: 14px Silkscreen;
+        color: var(--ink);
+      }
+      .toggle {
+        display: flex;
+        gap: 8px;
+      }
+      .toggle button[aria-pressed="true"] {
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+      .exhibit {
+        padding: 52px 4vw;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+      .exhibit p {
+        line-height: 1.7;
+        color: var(--muted);
+      }
+      .pieces {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 9px;
+      }
+      .piece {
+        aspect-ratio: 1;
+        background: var(--surface);
+        border: 1px solid #29432c;
+        display: grid;
+        place-items: center;
+        color: var(--accent);
+        font: 10px Silkscreen;
+        text-align: center;
+        padding: 8px;
+      }
+      .craft {
+        padding: 20px 4vw;
+        border-top: 1px solid #29432c;
+        color: var(--muted);
+      }
+      footer {
+        padding: 18px 4vw;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      @media (max-width: 700px) {
+        .lobby,
+        .exhibit {
+          grid-template-columns: 1fr;
+        }
+        .lobby {
+          padding-top: 30px;
+          gap: 20px;
+        }
+        .timeline {
+          grid-template-columns: 1fr 1fr;
+        }
+        .era {
+          padding-top: 16px;
+        }
+        .pieces {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *:before,
+        *:after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="../index.html">Bitcraft Museum</a
+      ><span>Room 04 · Playable history</span
+      ><a href="../index.html">← Playground</a>
+    </header>
+    <main>
+      <section class="lobby">
+        <div>
+          <h1>PIXELS<br />HAVE A<br />PAST.</h1>
+          <p>
+            Step into the machines that taught a generation to play. This
+            cabinet is ready when you are.
+          </p>
+          <div class="toggle" aria-label="Display phosphor">
+            <button aria-pressed="true" data-mode="green">Green phosphor</button
+            ><button data-mode="amber">Amber phosphor</button>
+          </div>
+        </div>
+        <div class="cabinet">
+          <div class="screen">
+            <canvas id="game" aria-label="Playable breakout game"></canvas>
+          </div>
+          <div class="cabcontrols">
+            <span>Move: ← → or mouse</span
+            ><span class="score">Score <b id="score">000</b></span
+            ><button id="start">Start game</button>
+          </div>
+        </div>
+      </section>
+      <section class="history">
+        <h2>Machine lineage</h2>
+        <div class="timeline">
+          <button
+            class="era"
+            aria-pressed="true"
+            data-year="1977"
+            data-title="The first home console"
+            data-copy="A wood-grain box brings the arcade into the living room. One game, six switches, endless afternoons."
+          >
+            <b>1977</b>Living room</button
+          ><button
+            class="era"
+            data-year="1982"
+            data-title="The cartridge era"
+            data-copy="Color, sound, and a cartridge library made the console a platform for a new kind of imagination."
+          >
+            <b>1982</b>Cartridges</button
+          ><button
+            class="era"
+            data-year="1985"
+            data-title="The 8-bit reset"
+            data-copy="A precise controller and a little robot revive the home console after the great market crash."
+          >
+            <b>1985</b>8-bit</button
+          ><button
+            class="era"
+            data-year="1991"
+            data-title="A brighter screen"
+            data-copy="Portable play comes alive in four shades of green, with a battery that lasts longer than the trip."
+          >
+            <b>1991</b>Handheld</button
+          ><button
+            class="era"
+            data-year="1998"
+            data-title="Into the third dimension"
+            data-copy="Analog sticks and polygon worlds invite players to explore a deeper kind of space."
+          >
+            <b>1998</b>3D worlds
+          </button>
+        </div>
+        <div class="artifact" id="artifact">
+          <strong>The first home console · 1977</strong><br />A wood-grain box
+          brings the arcade into the living room. One game, six switches,
+          endless afternoons.
+        </div>
+      </section>
+      <section class="exhibit">
+        <div>
+          <h2>Preservation is a practice</h2>
+          <p>
+            Every object in this room works. Our collection pairs original
+            hardware with careful repair notes, oral histories, and the games
+            that made each machine matter.
+          </p>
+          <p>
+            Play a round, pick a year, then follow the trail through the
+            collection. The interface takes its cues from the phosphor glow of
+            an old cathode-ray tube.
+          </p>
+        </div>
+        <div class="pieces">
+          <div class="piece">HOME<br />CONSOLE</div>
+          <div class="piece">8 BIT<br />CARTRIDGE</div>
+          <div class="piece">HAND<br />HELD</div>
+          <div class="piece">PIXEL<br />ART</div>
+          <div class="piece">ARCADE<br />BOARD</div>
+          <div class="piece">CRT<br />GLASS</div>
+        </div>
+      </section>
+      <details class="craft">
+        <summary>Craft notes</summary>
+        <p>
+          A canvas breakout cabinet, selectable phosphor color, and a five-stop
+          hardware timeline make this lobby playable.
+        </p>
+      </details>
+    </main>
+    <footer>Bitcraft Museum · Care for the machines that made us</footer>
+    <script>
+      const canvas = document.querySelector("#game"),
+        c = canvas.getContext("2d");
+      let W = 680,
+        H = 400,
+        paddle = 300,
+        ball = { x: 330, y: 330, vx: 3, vy: -3 },
+        bricks = [],
+        active = false,
+        score = 0;
+      function reset() {
+        bricks = [];
+        for (let r = 0; r < 4; r++)
+          for (let x = 0; x < 9; x++)
+            bricks.push({ x: 28 + x * 69, y: 32 + r * 25, on: true });
+        ball = { x: W / 2, y: H - 55, vx: 3, vy: -3 };
+        paddle = W / 2 - 45;
+        active = true;
+      }
+      function frame() {
+        let box = canvas.getBoundingClientRect(),
+          dpr = devicePixelRatio || 1;
+        if (
+          canvas.width !== Math.round(box.width * dpr) ||
+          canvas.height !== Math.round(box.height * dpr)
+        ) {
+          canvas.width = box.width * dpr;
+          canvas.height = box.height * dpr;
+        }
+        c.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
+        c.fillStyle = "#030904";
+        c.fillRect(0, 0, W, H);
+        c.fillStyle = getComputedStyle(
+          document.documentElement,
+        ).getPropertyValue("--accent");
+        bricks.forEach((b) => {
+          if (b.on) c.fillRect(b.x, b.y, 58, 14);
+        });
+        c.fillRect(paddle, H - 25, 90, 8);
+        c.beginPath();
+        c.arc(ball.x, ball.y, 6, 0, 7);
+        c.fill();
+        if (active) {
+          ball.x += ball.vx;
+          ball.y += ball.vy;
+          if (ball.x < 6 || ball.x > W - 6) ball.vx *= -1;
+          if (ball.y < 6) ball.vy *= -1;
+          if (ball.y > H - 35 && ball.x > paddle && ball.x < paddle + 90)
+            ball.vy = -Math.abs(ball.vy);
+          bricks.forEach((b) => {
+            if (
+              b.on &&
+              ball.x > b.x &&
+              ball.x < b.x + 58 &&
+              ball.y > b.y &&
+              ball.y < b.y + 14
+            ) {
+              b.on = false;
+              ball.vy *= -1;
+              score += 10;
+              document.querySelector("#score").textContent = String(
+                score,
+              ).padStart(3, "0");
+            }
+          });
+          if (ball.y > H) active = false;
+        }
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+      function move(e) {
+        let rect = canvas.getBoundingClientRect();
+        paddle = Math.max(
+          0,
+          Math.min(W - 90, ((e.clientX - rect.left) / rect.width) * W - 45),
+        );
+      }
+      canvas.addEventListener("pointermove", move);
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") paddle = Math.max(0, paddle - 24);
+        if (e.key === "ArrowRight") paddle = Math.min(W - 90, paddle + 24);
+      });
+      document.querySelector("#start").onclick = () => {
+        score = 0;
+        document.querySelector("#score").textContent = "000";
+        reset();
+      };
+      document.querySelectorAll(".toggle button").forEach(
+        (b) =>
+          (b.onclick = () => {
+            document
+              .querySelectorAll(".toggle button")
+              .forEach((x) => x.setAttribute("aria-pressed", x === b));
+            document.documentElement.style.setProperty(
+              "--accent",
+              b.dataset.mode === "amber" ? "#ffb52e" : "#39FF14",
+            );
+            document.documentElement.style.setProperty(
+              "--ink",
+              b.dataset.mode === "amber" ? "#ffe2a5" : "#D5FFD9",
+            );
+            document.documentElement.style.setProperty(
+              "--muted",
+              b.dataset.mode === "amber" ? "#bd8841" : "#6FB878",
+            );
+          }),
+      );
+      document.querySelectorAll(".era").forEach(
+        (b) =>
+          (b.onclick = () => {
+            document
+              .querySelectorAll(".era")
+              .forEach((x) => x.setAttribute("aria-pressed", x === b));
+            document.querySelector("#artifact").innerHTML =
+              `<strong>${b.dataset.title} · ${b.dataset.year}</strong><br>${b.dataset.copy}`;
+          }),
+      );
+    </script>
+  </body>
+</html>

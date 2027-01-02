@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Kojima Loom · denim with a future past</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0e1a2b;
+        --surface: #172842;
+        --ink: #f0f4f8;
+        --muted: #9bb0cc;
+        --accent: #d97b43;
+        --denim: #1e3e68;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          15px "Plus Jakarta Sans",
+          sans-serif;
+      }
+      a {
+        color: inherit;
+      }
+      header {
+        height: 61px;
+        padding: 0 4vw;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #344966;
+      }
+      .logo {
+        font: 22px "Bebas Neue";
+        letter-spacing: 0.08em;
+      }
+      .loom {
+        position: relative;
+        padding: 38px 5vw 45px;
+        background:
+          repeating-linear-gradient(0deg, #172842 0 1px, #1a2c47 1px 3px),
+          repeating-linear-gradient(90deg, #b8c7d20d 0 1px, transparent 1px 4px);
+        overflow: hidden;
+      }
+      .loom:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(
+          45deg,
+          transparent 0 3px,
+          #d7e1ed09 4px 5px
+        );
+        pointer-events: none;
+      }
+      .loomtop {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        justify-content: space-between;
+        align-items: start;
+      }
+      .loom h1 {
+        font: clamp(62px, 11vw, 140px)/0.76 "Bebas Neue";
+        letter-spacing: 0.015em;
+        margin: 0;
+        max-width: 740px;
+      }
+      .loom p {
+        max-width: 250px;
+        line-height: 1.6;
+        color: #d2deed;
+      }
+      .slider {
+        position: relative;
+        z-index: 1;
+        margin-top: 44px;
+        max-width: 620px;
+      }
+      .slider label {
+        display: flex;
+        justify-content: space-between;
+      }
+      .slider input {
+        width: 100%;
+        accent-color: var(--accent);
+        margin-top: 13px;
+      }
+      .month {
+        font: 24px "Bebas Neue";
+        color: #efaa79;
+      }
+      .swatch {
+        height: 190px;
+        margin-top: 25px;
+        background-color: var(--denim);
+        background-image:
+          repeating-linear-gradient(0deg, #ffffff08 0 1px, transparent 1px 3px),
+          repeating-linear-gradient(90deg, #0714274a 0 1px, transparent 1px 5px);
+        position: relative;
+        border: 1px solid #6e89aa;
+      }
+      .swatch:before,
+      .swatch:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(ellipse at 35% 80%, #c0b09a88, transparent 20%),
+          radial-gradient(ellipse at 70% 30%, #c2b9a888, transparent 18%);
+        mix-blend-mode: screen;
+        opacity: var(--wear, 0.1);
+        transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .swatch:after {
+        background: linear-gradient(
+          90deg,
+          transparent 48%,
+          #d97b43 49% 52%,
+          transparent 53%
+        );
+        opacity: 0.85;
+      }
+      .age {
+        position: absolute;
+        right: 14px;
+        bottom: 10px;
+        color: #eef4f8;
+        font-size: 12px;
+      }
+      .specs {
+        padding: 42px 5vw;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 55px;
+      }
+      .specs h2,
+      .hem h2 {
+        font: 36px "Bebas Neue";
+        letter-spacing: 0.03em;
+        margin: 0 0 15px;
+      }
+      .specs p {
+        color: var(--muted);
+        line-height: 1.7;
+      }
+      .table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      .table th,
+      .table td {
+        padding: 11px 7px;
+        text-align: left;
+        border-bottom: 1px solid #344966;
+      }
+      .table th {
+        font-size: 13px;
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .table td:first-child {
+        color: var(--accent);
+      }
+      .fits {
+        display: flex;
+        gap: 8px;
+        margin: 14px 0;
+      }
+      .fits button {
+        border: 1px solid #526985;
+        background: none;
+        color: var(--ink);
+        padding: 10px 13px;
+      }
+      .fits button[aria-pressed="true"] {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #171b22;
+      }
+      .hem {
+        padding: 36px 5vw;
+        background: var(--surface);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 45px;
+      }
+      .measure {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .measure input {
+        padding: 11px;
+        background: #101e31;
+        border: 1px solid #526985;
+        color: white;
+        width: 130px;
+      }
+      .measure button {
+        padding: 11px 14px;
+        background: var(--accent);
+        border: 0;
+      }
+      .roll {
+        height: 90px;
+        position: relative;
+        margin-top: 18px;
+        background: repeating-linear-gradient(
+          0deg,
+          transparent 0 18px,
+          #8299b254 19px 20px
+        );
+        border-bottom: 3px solid #a7b7c9;
+      }
+      .roll:before {
+        content: "";
+        position: absolute;
+        height: 100%;
+        width: 4px;
+        left: 45%;
+        background: var(--accent);
+      }
+      .roll span {
+        position: absolute;
+        left: 47%;
+        top: 12px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      details {
+        padding: 20px 5vw;
+        color: var(--muted);
+      }
+      summary {
+        cursor: pointer;
+      }
+      footer {
+        padding: 18px 4vw;
+        border-top: 1px solid #344966;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      @media (max-width: 700px) {
+        .loomtop,
+        .specs,
+        .hem {
+          display: block;
+        }
+        .loomtop p {
+          margin-top: 20px;
+        }
+        .specs > div + div,
+        .hem > div + div {
+          margin-top: 30px;
+        }
+        .swatch {
+          height: 150px;
+        }
+        .table {
+          font-size: 13px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *:before,
+        *:after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="logo" href="../index.html">Kojima Loom</a
+      ><span>Okayama, Japan · since 1974</span
+      ><a href="../index.html">← Playground</a>
+    </header>
+    <section class="loom">
+      <div class="loomtop">
+        <h1>WEAR<br />THE<br />YEARS.</h1>
+        <p>Raw denim woven slowly, cut cleanly, and left to become yours.</p>
+      </div>
+      <div class="slider">
+        <label for="age"
+          >Wear and fade <span class="month" id="month">New cloth</span></label
+        ><input id="age" type="range" min="0" max="36" value="0" />
+        <div class="swatch" id="swatch">
+          <span class="age" id="ageText">Month 0 · loom state</span>
+        </div>
+      </div>
+    </section>
+    <section class="specs">
+      <div>
+        <h2>Find your cloth</h2>
+        <p>
+          Weight changes the way a jean moves. Compare the loom weights and
+          choose a cut with room for your own creases to arrive.
+        </p>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Weight</th>
+              <th>Hand</th>
+              <th>Best for</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>12 oz</td>
+              <td>Soft, open</td>
+              <td>Warm days</td>
+            </tr>
+            <tr>
+              <td>14 oz</td>
+              <td>Balanced</td>
+              <td>Everyday wear</td>
+            </tr>
+            <tr>
+              <td>16 oz</td>
+              <td>Dense, steady</td>
+              <td>Year round</td>
+            </tr>
+            <tr>
+              <td>21 oz</td>
+              <td>Firm, sculptural</td>
+              <td>Slow breaking in</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h2>Select a fit</h2>
+        <div class="fits">
+          <button aria-pressed="true" data-fit="Straight">Straight</button
+          ><button data-fit="Tapered">Tapered</button
+          ><button data-fit="Relaxed">Relaxed</button>
+        </div>
+        <p id="fitnote">
+          Straight · an honest leg from hip to hem, with a little ease.
+        </p>
+        <p>
+          Our denim is rope-dyed in deep indigo so the surface fades while the
+          core stays blue. Selvedge edges are woven on vintage shuttle looms in
+          narrow widths.
+        </p>
+        <p>
+          Every pair is cut and sewn in Kojima. We keep the construction
+          repairable, from the copper rivets to the chain-stitched hem.
+        </p>
+      </div>
+    </section>
+    <section class="hem">
+      <div>
+        <h2>Mark your hem.</h2>
+        <p>
+          Measure from the crotch seam to the point where you want the cuff to
+          finish. We will chain stitch to your inseam before dispatch.
+        </p>
+        <div class="measure">
+          <label for="inseam">Inseam cm</label
+          ><input
+            id="inseam"
+            type="number"
+            min="65"
+            max="100"
+            value="80"
+          /><button id="hemBtn">Set my length</button>
+        </div>
+        <p id="hemout" aria-live="polite">Standard hem · 80 cm</p>
+      </div>
+      <div>
+        <div class="roll"><span>chain stitch line</span></div>
+        <p style="color: var(--muted); line-height: 1.7">
+          A small roll of the cuff reveals the selvedge ID. The orange thread is
+          the signature of the house and a quiet reminder that the cloth came
+          from a real loom.
+        </p>
+      </div>
+    </section>
+    <details>
+      <summary>Craft notes</summary>
+      <p>
+        The fade simulator blends a denim swatch from raw indigo to high-wear
+        contrast. Weight comparisons, fit selection, and hem measurement reflect
+        the workshop spec.
+      </p>
+    </details>
+    <footer>Kojima Loom · Cloth with a life after the loom</footer>
+    <script>
+      const age = document.querySelector("#age"),
+        labels = [
+          "New cloth",
+          "First creases",
+          "Softening",
+          "Blue in motion",
+          "A personal map",
+        ];
+      age.oninput = () => {
+        let n = +age.value;
+        document.querySelector("#month").textContent =
+          n === 0 ? labels[0] : labels[Math.min(4, Math.ceil(n / 8))];
+        document.querySelector("#ageText").textContent =
+          `Month ${n} · ${n < 8 ? "loom state" : n < 18 ? "crease lines emerging" : n < 28 ? "high points brightening" : "well travelled"}`;
+        document
+          .querySelector("#swatch")
+          .style.setProperty("--wear", String(0.08 + n / 44));
+        document.querySelector("#swatch").style.backgroundColor =
+          `hsl(214 ${Math.max(24, 57 - n * 0.7)}% ${Math.min(43, 25 + n * 0.42)}%)`;
+      };
+      const fits = {
+        Straight:
+          "Straight · an honest leg from hip to hem, with a little ease.",
+        Tapered:
+          "Tapered · extra room at the thigh, a clean narrowing to the ankle.",
+        Relaxed: "Relaxed · a generous seat and leg for easy movement.",
+      };
+      document.querySelectorAll(".fits button").forEach(
+        (b) =>
+          (b.onclick = () => {
+            document
+              .querySelectorAll(".fits button")
+              .forEach((x) => x.setAttribute("aria-pressed", x === b));
+            document.querySelector("#fitnote").textContent =
+              fits[b.dataset.fit];
+          }),
+      );
+      document.querySelector("#hemBtn").onclick = () => {
+        let n = Math.max(
+          65,
+          Math.min(100, +document.querySelector("#inseam").value || 80),
+        );
+        document.querySelector("#hemout").textContent =
+          `Custom chain stitch · ${n} cm inseam`;
+      };
+    </script>
+  </body>
+</html>

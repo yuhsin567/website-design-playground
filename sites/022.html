@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Alder &amp; Spruce · instruments with a voice</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Source+Sans+3:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #18120e;
+        --surface: #261d17;
+        --ink: #f5eee6;
+        --muted: #b8a695;
+        --accent: #d98a36;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px "Source Sans 3",
+          sans-serif;
+      }
+      header {
+        padding: 17px 5vw;
+        border-bottom: 1px solid #534339;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 14px;
+      }
+      a {
+        color: inherit;
+      }
+      .wordmark {
+        font:
+          600 17px "Playfair Display",
+          serif;
+      }
+      main {
+        max-width: 1150px;
+        margin: auto;
+        padding: 42px 5vw 80px;
+      }
+      .intro {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 24px;
+      }
+      .intro h1 {
+        font:
+          500 clamp(38px, 6vw, 72px)/0.96 "Playfair Display",
+          serif;
+        letter-spacing: -0.04em;
+        margin: 0;
+        max-width: 650px;
+      }
+      .intro p {
+        max-width: 255px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+      .instrument {
+        margin: 32px auto 20px;
+        position: relative;
+        min-height: 420px;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        background: radial-gradient(
+          ellipse at center,
+          #49301a 0,
+          #241910 40%,
+          #18120e 72%
+        );
+      }
+      .soundhole {
+        width: min(52vw, 390px);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          #080706 0 22%,
+          #4b2b16 22.5% 24%,
+          #b7712a 24.4% 26%,
+          #55351d 27% 48%,
+          #9f5e24 49% 50%,
+          #322014 51% 60%,
+          #17110d 61%
+        );
+        box-shadow:
+          0 0 0 14px #8c5428,
+          0 0 0 19px #d18a3e,
+          0 0 0 26px #3e2819,
+          0 25px 65px #0009;
+        position: relative;
+      }
+      .soundhole:before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: -20%;
+        height: 140%;
+        width: 2px;
+        background: linear-gradient(transparent, #e9bf81, #7c512b, transparent);
+        box-shadow:
+          -25px 0 #c79c65,
+          -50px 0 #c79c65,
+          25px 0 #c79c65,
+          50px 0 #c79c65,
+          -75px 0 #a57a4b,
+          75px 0 #a57a4b;
+      }
+      .soundhole:after {
+        content: "A  D  G  C  E  A";
+        position: absolute;
+        bottom: -45px;
+        left: 50%;
+        transform: translateX(-50%);
+        font: 12px monospace;
+        color: var(--muted);
+        white-space: nowrap;
+        letter-spacing: 7px;
+      }
+      .pluck {
+        position: absolute;
+        inset: 0;
+        display: block;
+        background: transparent;
+        border: 0;
+      }
+      .pluck:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: -7px;
+      }
+      .playhint {
+        position: absolute;
+        bottom: 18px;
+        left: 20px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .controls {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr 1fr;
+        gap: 22px;
+        border-top: 1px solid #534339;
+        border-bottom: 1px solid #534339;
+        padding: 22px 0;
+      }
+      .controls h2 {
+        font:
+          500 21px "Playfair Display",
+          serif;
+        margin: 0 0 13px;
+      }
+      .woodrow {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .woodrow button,
+      .neck button {
+        border: 1px solid #70533e;
+        background: transparent;
+        color: var(--ink);
+        padding: 9px 12px;
+      }
+      .woodrow button[aria-pressed="true"],
+      .neck button[aria-pressed="true"] {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #17100b;
+      }
+      .tone {
+        font-size: 14px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+      .readout {
+        font-variant-numeric: tabular-nums;
+        color: var(--accent);
+        font-size: 23px;
+      }
+      .neck {
+        display: flex;
+        gap: 5px;
+      }
+      .neck button {
+        padding: 8px 10px;
+      }
+      .specs {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 35px;
+        padding-top: 48px;
+      }
+      .specs h2 {
+        font:
+          500 34px "Playfair Display",
+          serif;
+        letter-spacing: -0.03em;
+        margin: 0 0 10px;
+      }
+      .specs p {
+        color: var(--muted);
+        line-height: 1.65;
+      }
+      .quote {
+        background: var(--surface);
+        padding: 24px;
+      }
+      .quote label {
+        display: block;
+        margin: 13px 0 6px;
+      }
+      .quote input {
+        width: 100%;
+        accent-color: var(--accent);
+      }
+      .quote button {
+        background: var(--accent);
+        border: 0;
+        padding: 12px 16px;
+        color: #1b130e;
+        margin-top: 18px;
+      }
+      .quoteoutput {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      details {
+        margin-top: 42px;
+        border-top: 1px solid #534339;
+        padding-top: 15px;
+        color: var(--muted);
+      }
+      summary {
+        cursor: pointer;
+        color: var(--ink);
+      }
+      footer {
+        padding: 20px 5vw;
+        border-top: 1px solid #534339;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      @media (max-width: 700px) {
+        .intro {
+          display: block;
+        }
+        .intro p {
+          max-width: 430px;
+        }
+        .instrument {
+          min-height: 330px;
+        }
+        .controls,
+        .specs {
+          grid-template-columns: 1fr;
+        }
+        .controls {
+          gap: 18px;
+        }
+        .soundhole {
+          width: min(67vw, 320px);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *:before,
+        *:after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="wordmark" href="../index.html">Alder &amp; Spruce</a
+      ><span>Handmade in the foothills</span
+      ><a href="../index.html">← Playground</a>
+    </header>
+    <main>
+      <div class="intro">
+        <h1>Wood that sings.<br />Hands that listen.</h1>
+        <p>
+          Small-batch acoustics, voiced one instrument at a time in our
+          cedar-lined workshop.
+        </p>
+      </div>
+      <section class="instrument" aria-label="Playable guitar soundhole">
+        <div class="soundhole" id="rosette"></div>
+        <button
+          class="pluck"
+          id="pluck"
+          aria-label="Play an A major chord"
+        ></button
+        ><span class="playhint"
+          >Tap the soundhole or use the strings below</span
+        >
+      </section>
+      <section class="controls">
+        <div>
+          <h2>Hear the strings</h2>
+          <div class="woodrow" id="strings">
+            <button data-f="110" data-note="A" aria-label="Pluck A string">
+              A</button
+            ><button data-f="147" data-note="D">D</button
+            ><button data-f="196" data-note="G">G</button
+            ><button data-f="247" data-note="C">C</button
+            ><button data-f="330" data-note="E">E</button
+            ><button data-f="440" data-note="A">A</button>
+          </div>
+          <p class="tone" id="heard">A warm room, one note at a time.</p>
+        </div>
+        <div>
+          <h2>Choose a top</h2>
+          <div class="woodrow" id="wood">
+            <button aria-pressed="true" data-wood="Sitka spruce">Spruce</button
+            ><button data-wood="Western red cedar">Cedar</button
+            ><button data-wood="East Indian rosewood">Rosewood</button
+            ><button data-wood="Mahogany">Mahogany</button>
+          </div>
+          <p class="tone" id="woodnote">
+            Sitka spruce · clear attack, long sustain
+          </p>
+        </div>
+        <div>
+          <h2>Neck profile</h2>
+          <div class="neck">
+            <button aria-pressed="true" data-neck="C">C</button
+            ><button data-neck="V">V</button
+            ><button data-neck="Soft V">Soft V</button>
+          </div>
+          <p class="tone">Select the carve that meets your hand.</p>
+        </div>
+      </section>
+      <section class="specs">
+        <div>
+          <h2>Built slowly, built to stay</h2>
+          <p>
+            Each body begins with a matched pair of book-ended tonewood plates.
+            We graduate the top by hand, then brace it to respond to a light
+            touch without losing its center.
+          </p>
+          <p>
+            Choose a voice before we cut the first joint. We will pair your
+            soundboard with a back and side set, then keep you close through the
+            build.
+          </p>
+        </div>
+        <form class="quote" id="build">
+          <h2>Build notes</h2>
+          <label for="scale"
+            >Scale length <output id="scaleout">25.4 in</output></label
+          ><input
+            id="scale"
+            type="range"
+            min="24"
+            max="26"
+            step=".1"
+            value="25.4"
+          /><label for="budget">Build range</label
+          ><select id="budget">
+            <option value="3200">Studio · from $3,200</option>
+            <option value="4600">Concert · from $4,600</option>
+            <option value="6100">Heirloom · from $6,100</option></select
+          ><button type="submit">Join the build list</button>
+          <p class="quoteoutput" id="message" aria-live="polite">
+            Current wait: about 8 months
+          </p>
+        </form>
+      </section>
+      <details>
+        <summary>Craft notes</summary>
+        <p>
+          The opening soundhole is a playable six-string chord tester. Tonewood
+          selection changes the voice notes, and the build sheet captures scale,
+          budget, and neck carve.
+        </p>
+      </details>
+    </main>
+    <footer>Alder &amp; Spruce · A small shop for a long life of songs</footer>
+    <script>
+      let ctx;
+      function play(freq, duration = 0.9) {
+        ctx ??= new AudioContext();
+        let o = ctx.createOscillator(),
+          g = ctx.createGain(),
+          f = ctx.createBiquadFilter();
+        o.type = "triangle";
+        o.frequency.value = freq;
+        f.type = "lowpass";
+        f.frequency.value = 1700;
+        g.gain.setValueAtTime(0.0001, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.22, ctx.currentTime + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+        o.connect(f).connect(g).connect(ctx.destination);
+        o.start();
+        o.stop(ctx.currentTime + duration);
+      }
+      document.querySelectorAll("#strings button").forEach(
+        (b) =>
+          (b.onclick = () => {
+            play(+b.dataset.f);
+            document.querySelector("#heard").textContent =
+              `${b.dataset.note} string · plucked at concert pitch`;
+          }),
+      );
+      document.querySelector("#pluck").onclick = () =>
+        [196, 247, 294, 330, 392].forEach((f, i) =>
+          setTimeout(() => play(f, 1.3), i * 42),
+        );
+      const woods = {
+        "Sitka spruce": "clear attack, long sustain",
+        "Western red cedar": "soft touch, broad warmth",
+        "East Indian rosewood": "deep bass, glassy overtone",
+        Mahogany: "dry midrange, quick bloom",
+      };
+      document.querySelectorAll("#wood button").forEach(
+        (b) =>
+          (b.onclick = () => {
+            document
+              .querySelectorAll("#wood button")
+              .forEach((x) => x.setAttribute("aria-pressed", x === b));
+            document.querySelector("#woodnote").textContent =
+              `${b.dataset.wood} · ${woods[b.dataset.wood]}`;
+          }),
+      );
+      document.querySelectorAll(".neck button").forEach(
+        (b) =>
+          (b.onclick = () => {
+            document
+              .querySelectorAll(".neck button")
+              .forEach((x) => x.setAttribute("aria-pressed", x === b));
+            document.querySelector("#heard").textContent =
+              `${b.dataset.neck} carve selected · workshop spec updated`;
+          }),
+      );
+      document.querySelector("#scale").oninput = (e) =>
+        (document.querySelector("#scaleout").textContent =
+          `${(+e.target.value).toFixed(1)} in`);
+      document.querySelector("#build").onsubmit = (e) => {
+        e.preventDefault();
+        document.querySelector("#message").textContent =
+          `Build request noted · ${document.querySelector("#budget").selectedOptions[0].text} · ${document.querySelector("#scaleout").textContent} scale`;
+      };
+    </script>
+  </body>
+</html>

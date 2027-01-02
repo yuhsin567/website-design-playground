@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Stride Lab · find your line</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0e0f0f;
+        --surface: #1a1c1c;
+        --ink: #f5f5f0;
+        --muted: #9ea3a3;
+        --accent: #e6ff00;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          15px Inter,
+          sans-serif;
+      }
+      a {
+        color: inherit;
+      }
+      header {
+        height: 60px;
+        padding: 0 4vw;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid #373a37;
+      }
+      .brand {
+        font: 17px Anton;
+        letter-spacing: 0.02em;
+      }
+      .poster {
+        position: relative;
+        min-height: 460px;
+        padding: 40px 4vw 22px;
+        overflow: hidden;
+      }
+      .poster canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0.48;
+      }
+      .postercopy {
+        position: relative;
+        z-index: 1;
+        pointer-events: none;
+      }
+      .poster h1 {
+        font:
+          clamp(76px, 15vw, 190px)/0.76 Anton,
+          sans-serif;
+        letter-spacing: -0.035em;
+        margin: 0;
+        color: var(--accent);
+        max-width: 900px;
+      }
+      .poster p {
+        font-size: 16px;
+        max-width: 290px;
+        line-height: 1.5;
+        color: var(--ink);
+        margin: 28px 0 0;
+      }
+      .poster .join {
+        pointer-events: auto;
+        display: inline-block;
+        margin-top: 18px;
+        padding: 12px 16px;
+        background: var(--accent);
+        color: #10110e;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .tools {
+        padding: 30px 4vw;
+        background: var(--surface);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+      }
+      .tools h2 {
+        font: 36px Anton;
+        letter-spacing: 0.01em;
+        margin: 0 0 18px;
+      }
+      .calc label {
+        display: block;
+        margin: 13px 0 6px;
+      }
+      .calc input {
+        accent-color: var(--accent);
+        width: 100%;
+      }
+      .value {
+        font-variant-numeric: tabular-nums;
+        color: var(--accent);
+        font-size: 22px;
+      }
+      .splits {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin-top: 17px;
+      }
+      .split {
+        border-top: 1px solid #515650;
+        padding-top: 9px;
+      }
+      .split strong {
+        display: block;
+        font-size: 17px;
+        font-variant-numeric: tabular-nums;
+      }
+      .split span {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .routes {
+        padding: 45px 4vw;
+      }
+      .routes h2 {
+        font: 42px Anton;
+        margin: 0 0 17px;
+      }
+      .filters {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 18px;
+      }
+      .filters button {
+        border: 1px solid #575a53;
+        background: none;
+        color: var(--ink);
+        padding: 9px 14px;
+      }
+      .filters button[aria-pressed="true"] {
+        background: var(--accent);
+        color: #0f100d;
+        border-color: var(--accent);
+      }
+      .routegrid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 11px;
+      }
+      .route {
+        border: 1px solid #373c37;
+        padding: 17px;
+        min-height: 155px;
+        background: linear-gradient(145deg, #171a17, #111312);
+      }
+      .route h3 {
+        font: 25px Anton;
+        margin: 0 0 9px;
+      }
+      .route p {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      .route button {
+        border: 0;
+        background: none;
+        color: var(--accent);
+        padding: 0;
+        text-decoration: underline;
+        cursor: pointer;
+      }
+      .rsvp {
+        padding: 35px 4vw;
+        background: var(--accent);
+        color: #11120d;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 25px;
+      }
+      .rsvp h2 {
+        font: 38px Anton;
+        margin: 0;
+      }
+      .rsvp form {
+        display: flex;
+        gap: 8px;
+      }
+      .rsvp input {
+        min-width: 210px;
+        padding: 12px;
+        border: 1px solid #111;
+        background: #f7f7e9;
+      }
+      .rsvp button {
+        padding: 12px 17px;
+        border: 0;
+        background: #111;
+        color: white;
+      }
+      .foot {
+        padding: 20px 4vw;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      details {
+        padding: 20px 4vw;
+        color: var(--muted);
+      }
+      summary {
+        cursor: pointer;
+      }
+      @media (max-width: 720px) {
+        .poster {
+          min-height: 390px;
+          padding-top: 35px;
+        }
+        .tools {
+          grid-template-columns: 1fr;
+          gap: 30px;
+        }
+        .routegrid {
+          grid-template-columns: 1fr;
+        }
+        .rsvp {
+          display: block;
+        }
+        .rsvp form {
+          margin-top: 18px;
+        }
+        .rsvp input {
+          min-width: 0;
+          width: 100%;
+        }
+        .splits {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *:before,
+        *:after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="../index.html">Stride Lab</a
+      ><span>Trail collective · Pacific Northwest</span
+      ><a href="../index.html">← Playground</a>
+    </header>
+    <section class="poster">
+      <canvas id="topo" aria-label="Animated topographic map"></canvas>
+      <div class="postercopy">
+        <h1>FIND<br />YOUR<br />LINE.</h1>
+        <p>
+          Long climbs, loose rock, good company. Find a route worth getting up
+          for.
+        </p>
+        <a class="join" href="#runs">See this week’s runs</a>
+      </div>
+    </section>
+    <section class="tools">
+      <div class="calc">
+        <h2>Turn pace into a plan.</h2>
+        <label for="pace"
+          >Target pace <span class="value" id="paceText">6:00 / km</span></label
+        ><input id="pace" type="range" min="240" max="540" value="360" /><label
+          for="distance"
+          >Distance <span class="value" id="distText">25 km</span></label
+        ><input id="distance" type="range" min="5" max="50" value="25" />
+        <div class="splits" id="splits"></div>
+      </div>
+      <div>
+        <h2>Run the terrain.</h2>
+        <p style="color: var(--muted); line-height: 1.75">
+          Pace is only part of the story. We share route notes for the rocky
+          descents, steep grades, and muddy turns that make a trail day
+          memorable.
+        </p>
+        <p style="color: var(--muted); line-height: 1.75">
+          Use the split tool to make a rough plan. Easy miles start and end
+          every group run, and nobody gets left behind on a climb.
+        </p>
+        <p class="value">Effort first. Watch second.</p>
+      </div>
+    </section>
+    <section class="routes" id="runs">
+      <h2>Choose your ground.</h2>
+      <div class="filters">
+        <button aria-pressed="true" data-filter="all">All routes</button
+        ><button data-filter="easy">Easy</button
+        ><button data-filter="steady">Steady</button
+        ><button data-filter="rugged">Rugged</button>
+      </div>
+      <div class="routegrid">
+        <article class="route" data-grade="easy">
+          <h3>Fern loop</h3>
+          <p>
+            8 km · 240 m climb<br />Soft forest path with a clear ridge view.
+          </p>
+          <button data-run="Fern loop · Saturday 8:00">Join Saturday</button>
+        </article>
+        <article class="route" data-grade="steady">
+          <h3>Switchback ridge</h3>
+          <p>
+            16 km · 780 m climb<br />Long grade and a rolling descent to the
+            creek.
+          </p>
+          <button data-run="Switchback ridge · Sunday 7:30">Join Sunday</button>
+        </article>
+        <article class="route" data-grade="rugged">
+          <h3>Granite teeth</h3>
+          <p>
+            24 km · 1,460 m climb<br />Scramble, scree, and exposed high
+            country.
+          </p>
+          <button data-run="Granite teeth · Sunday 6:30">Join Sunday</button>
+        </article>
+      </div>
+    </section>
+    <section class="rsvp">
+      <h2>Meet at the trailhead.</h2>
+      <form id="signup">
+        <input
+          id="email"
+          type="email"
+          placeholder="Email address"
+          aria-label="Email address"
+          required
+        /><button>Get the route note</button>
+      </form>
+    </section>
+    <details>
+      <summary>Craft notes</summary>
+      <p>
+        The contour canvas drifts gently behind the title. Pace and distance
+        update route splits; grade filters and RSVP controls work without
+        leaving the page.
+      </p>
+    </details>
+    <footer class="foot" id="rsvpout">
+      Stride Lab · Leave the trail better than you found it
+    </footer>
+    <script>
+      const cv = document.querySelector("#topo"),
+        cx = cv.getContext("2d");
+      let tick = 0;
+      function terrain() {
+        let r = cv.getBoundingClientRect(),
+          d = devicePixelRatio || 1;
+        cv.width = r.width * d;
+        cv.height = r.height * d;
+        cx.setTransform(d, 0, 0, d, 0, 0);
+        cx.clearRect(0, 0, r.width, r.height);
+        cx.strokeStyle = "#dfff0060";
+        cx.lineWidth = 1;
+        for (let k = 0; k < 18; k++) {
+          cx.beginPath();
+          for (let x = 0; x <= r.width; x += 8) {
+            let y =
+              r.height * 0.52 +
+              k * 8 +
+              Math.sin(x * 0.013 + k * 0.42 + tick * 0.008) * 24 +
+              Math.cos(x * 0.006 - k * 0.3) * 31;
+            if (x === 0) cx.moveTo(x, y);
+            else cx.lineTo(x, y);
+          }
+          cx.stroke();
+        }
+        tick++;
+        requestAnimationFrame(terrain);
+      }
+      terrain();
+      const pace = document.querySelector("#pace"),
+        dist = document.querySelector("#distance");
+      function splits() {
+        let sec = +pace.value,
+          km = +dist.value,
+          min = Math.floor(sec / 60),
+          ss = String(sec % 60).padStart(2, "0");
+        document.querySelector("#paceText").textContent = `${min}:${ss} / km`;
+        document.querySelector("#distText").textContent = `${km} km`;
+        document.querySelector("#splits").innerHTML = [5, 10, 15, 20]
+          .map((n) => {
+            let d = Math.min(n, km),
+              t = d * sec;
+            return `<div class="split"><span>${d} km</span><strong>${Math.floor(t / 3600)}:${String(Math.floor(t / 60) % 60).padStart(2, "0")}</strong></div>`;
+          })
+          .join("");
+      }
+      pace.oninput = splits;
+      dist.oninput = splits;
+      splits();
+      document.querySelectorAll(".filters button").forEach(
+        (b) =>
+          (b.onclick = () => {
+            document
+              .querySelectorAll(".filters button")
+              .forEach((x) => x.setAttribute("aria-pressed", x === b));
+            document
+              .querySelectorAll(".route")
+              .forEach(
+                (c) =>
+                  (c.hidden =
+                    b.dataset.filter !== "all" &&
+                    c.dataset.grade !== b.dataset.filter),
+              );
+          }),
+      );
+      document.querySelectorAll(".route button").forEach(
+        (b) =>
+          (b.onclick = () => {
+            document.querySelector("#rsvpout").textContent =
+              `You’re on the list for ${b.dataset.run}. Add your email above to receive the route note.`;
+            document.querySelector("#email").focus();
+          }),
+      );
+      document.querySelector("#signup").onsubmit = (e) => {
+        e.preventDefault();
+        document.querySelector("#rsvpout").textContent =
+          `Route note reserved for ${document.querySelector("#email").value}.`;
+      };
+    </script>
+  </body>
+</html>
