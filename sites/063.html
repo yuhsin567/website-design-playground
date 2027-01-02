@@ -24,6 +24,7 @@
 .craft{padding:24px 4.5vw;border-top:1px solid rgba(244,236,228,.16);display:flex;justify-content:space-between;align-items:flex-start;gap:20px;color:var(--muted);font-size:13px}.craft details{max-width:620px}.craft summary{cursor:pointer}.craft .back{color:var(--muted)}.footer-meta{margin-top:8px}
 @media(max-width:780px){.mast{height:auto;min-height:68px;padding:14px 5vw;flex-wrap:wrap;gap:10px}.mastnav{gap:10px}.mastnav a:not(.back){display:none}.hero{grid-template-columns:1fr;min-height:auto}.hero-copy{padding:90px 5vw 50px}.hero h1{font-size:clamp(58px,18vw,86px)}.hero:before{left:5vw;right:5vw}.showcase{min-height:420px}.wallet-stage{width:82%}.section{padding:72px 5vw}.section-head{grid-template-columns:1fr;gap:18px}.section-head p{justify-self:start}.builder{grid-template-columns:1fr}.builder-preview{height:360px}.controls{padding-bottom:10px}.story-grid{grid-template-columns:1fr}.reviews{grid-template-columns:1fr}.review-score{border-left:0;padding-left:0}.shop-grid{grid-template-columns:1fr}.rail-section{padding:72px 0}.rail-track{padding:0 5vw}.product-card{width:min(330px,82vw)}.section h2{font-size:clamp(48px,14vw,70px)}.craft{padding:20px 5vw;flex-direction:column}.cart{padding:20px}.cta-row{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.marquee-track,.rail-track{transform:none!important}}
+.hero-photo{width:100%;height:100%;object-fit:cover;display:block}.showcase{isolation:isolate}.showcase:before,.showcase:after{display:none!important}.showcase .wallet-stage{display:none!important}@media(max-width:780px){.hero{grid-template-columns:1fr}.showcase{min-height:420px}.hero-photo{object-position:center}}
 </style>
 </head>
 <body>
@@ -40,9 +41,7 @@
 <p class="lede">Small-batch vegetable-tanned goods cut, stitched, and burnished by hand for a lifetime of useful wear.</p>
 <div class="cta-row"><a class="primary" href="#collection">Shop the collection</a><button class="secondary" id="customizeBtn">Create a wallet</button></div>
 </div>
-<div class="showcase">
-<div class="wallet-stage" id="heroStage"><div class="wallet" id="heroWallet"><div class="grain"></div><div class="foil" id="heroFoil">SA</div><div class="hide-label" id="heroHide">CHESTNUT · FULL GRAIN</div></div></div>
-</div>
+<div class="showcase"><img class="hero-photo" src="../assets/photos/063-hero.jpg" alt="Heritage leathercraft workbench with cognac leather weekender bag, brass hardware, and steel awl" loading="eager" decoding="async" width="100%" height="100%"><div class="wallet-stage" id="heroStage" hidden><div class="wallet" id="heroWallet"><div class="grain"></div><div class="foil" id="heroFoil">SA</div><div class="hide-label" id="heroHide">CHESTNUT · FULL GRAIN</div></div></div></div>
 </section>
 <div class="marquee" aria-label="Workshop qualities"><div class="marquee-track" id="marquee"><span>Vegetable-tanned hide</span><span>Saddle stitched</span><span>Edge burnished</span><span>Lifetime repair</span><span>Vegetable-tanned hide</span><span>Saddle stitched</span><span>Edge burnished</span><span>Lifetime repair</span></div></div>
 

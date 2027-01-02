@@ -200,6 +200,7 @@
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
       .stage { transform: none !important; }
     }
+  .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.hero-art{overflow:hidden;background:#eae8e2}.hero-art .stage,.hero-art .hero-note{display:none!important}.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--paper) 0%,var(--paper) 24%,rgba(250,250,250,.62) 43%,transparent 66%);pointer-events:none}.hero-copy{z-index:3}.hero-index{z-index:3}@media(max-width:800px){.hero:before{background:linear-gradient(180deg,rgba(250,250,250,.9) 0%,rgba(250,250,250,.7) 50%,transparent 72%)}.hero-art{position:absolute;width:92%;height:44%;right:0;bottom:48px}.hero-photo{object-position:58% center}}
   </style>
 </head>
 <body>
@@ -220,19 +221,7 @@
         <p>Seasonal stems, gathered into a living line. Each arrangement begins with space to breathe.</p>
         <a class="primary" href="#composer">Build your bouquet <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="hero-art" id="sculpture" aria-label="A dimensional sculptural arrangement of garden stems in a pale ceramic vessel">
-        <div class="stage">
-          <div class="shadow"></div>
-          <i class="stem"><i class="flower"></i></i>
-          <i class="stem"><i class="flower"></i></i>
-          <i class="stem"><i class="flower"></i></i>
-          <i class="stem"><i class="flower"></i></i>
-          <i class="stem"><i class="flower"></i></i>
-          <i class="stem"><i class="flower"></i></i>
-          <div class="vessel"></div>
-        </div>
-        <span class="hero-note">A little wild, held in balance</span>
-      </div>
+      <div class="hero-art" id="sculpture" aria-label="Ikebana studio hero photograph"><img class="hero-photo" src="../assets/photos/061-hero.jpg" alt="Serene Japanese ikebana studio with flowering quince branch and moss in a stoneware kenzan bowl" loading="eager" decoding="async" width="100%" height="100%"></div>
       <span class="hero-index">Made slowly in the studio · 47° 36′ N</span>
     </section>
     <section class="section composer" id="composer">
@@ -465,17 +454,6 @@
       if (event.key === 'End') renderDial(100);
     });
     renderDial(46);
-    const sculpture = document.querySelector('#sculpture');
-    const stage = sculpture.querySelector('.stage');
-    sculpture.addEventListener('pointermove', event => {
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const rect = sculpture.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width - .5;
-      const y = (event.clientY - rect.top) / rect.height - .5;
-      stage.style.setProperty('--tilt-x', `${x * 5}deg`);
-      stage.style.setProperty('--tilt-y', `${y * -4}deg`);
-    });
-    sculpture.addEventListener('pointerleave', () => { stage.style.setProperty('--tilt-x','0deg'); stage.style.setProperty('--tilt-y','0deg'); });
     let scrollQueued = false;
     function updateScroll() {
       const max = document.documentElement.scrollHeight - innerHeight;
