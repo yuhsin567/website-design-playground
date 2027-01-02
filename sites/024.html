@@ -70,6 +70,9 @@
         height: 90%;
         opacity: 0.84;
       }
+      .poster-photo { position:absolute; z-index:1; right:6%; top:18%; width:min(38%,500px); aspect-ratio:16/10; overflow:hidden; border-radius:18px; border:1px solid #7a8b1e55; box-shadow:0 24px 50px #1e22162b; transition:transform .55s cubic-bezier(.22,1,.36,1); }
+      .poster-photo img { width:100%; height:100%; object-fit:cover; display:block; }
+      .poster-photo:hover { transform:translateY(-5px) rotate(.4deg); }
       .copy {
         position: relative;
         z-index: 1;
@@ -278,6 +281,7 @@
           min-height: 540px;
           padding: 34px 6vw;
         }
+        .poster-photo { right:6%; top:auto; bottom:105px; width:88%; max-height:220px; }
         .olive-branch {
           width: 70%;
           right: -10%;
@@ -388,6 +392,9 @@
           <circle cx="304" cy="200" r="9" />
         </g>
       </svg>
+      <figure class="poster-photo">
+        <img src="../assets/photos/024-hero.jpg" alt="Sunlit rolling Tuscan vineyard estate hills at Tenuta Luce" loading="eager" decoding="async">
+      </figure>
       <div class="copy">
         <div class="place">Contrada Luce · Noto, Sicilia</div>
         <h1>Harvest<br />in the<br />sun.</h1>
