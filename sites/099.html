@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbital Patch | Mission telemetry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+--bg:#090d12;
+--surface:#121a24;
+--ink:#ecf4fa;
+--muted:#889eb3;
+--accent:#10b981;
+--amber:#fbbf24;
+--line:#263746}
+*{
+box-sizing:border-box}
+body{
+margin:0;
+background:var(--bg);
+color:var(--ink);
+font:13px 'IBM Plex Mono',monospace}
+a{
+color:inherit;
+text-decoration:none}
+header{
+height:62px;
+padding:0 4vw;
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid var(--line)}
+.logo{
+font:600 16px Orbitron;
+letter-spacing:-.03em}
+.logo span{
+color:var(--accent)}
+nav{
+display:flex;
+gap:22px;
+color:var(--muted)}
+.telemetry{
+padding:18px 4vw 50px;
+max-width:1500px;
+margin:auto}
+.topline{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin:0 0 13px;
+color:var(--muted)}
+.topline b{
+color:var(--accent);
+font-weight:500}
+.topline time{
+font-variant-numeric:tabular-nums;
+color:var(--ink)}
+.dashboard{
+display:grid;
+grid-template-columns:1.35fr .65fr;
+gap:10px}
+.panel{
+background:var(--surface);
+border:1px solid var(--line)}
+.orbitPanel{
+position:relative;
+min-height:420px;
+overflow:hidden}
+.panelHead{
+display:flex;
+justify-content:space-between;
+padding:14px 16px;
+border-bottom:1px solid var(--line);
+font:500 11px Orbitron}
+.panelHead span:last-child{
+color:var(--muted);
+font:13px 'IBM Plex Mono'}
+.orbital{
+display:block;
+width:100%;
+height:365px}
+.canvasInfo{
+position:absolute;
+left:16px;
+bottom:12px;
+color:var(--muted);
+font-size:13px}
+.teleSide{
+display:grid;
+grid-template-rows:auto 1fr}
+.phasebar{
+padding:15px;
+border-bottom:1px solid var(--line)}
+.phasebar h2,.systems h2{
+font:500 12px Orbitron;
+margin:0 0 11px;
+color:var(--muted)}
+.phaseList{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:5px}
+.phase{
+padding:9px 8px;
+background:#0b1119;
+border:1px solid #2b3b4a;
+color:#becbd7;
+text-align:left;
+font:13px 'IBM Plex Mono'}
+.phase[aria-pressed=true]{
+border-color:var(--accent);
+color:var(--accent);
+background:#10251f}
+.systems{
+padding:15px}
+.system{
+padding:10px 0;
+border-top:1px solid #253544}
+.systemTop{
+display:flex;
+justify-content:space-between}
+.systemTop span{
+color:var(--muted)}
+.system meter{
+width:100%;
+height:8px;
+accent-color:var(--accent);
+margin-top:7px}
+.system output{
+font-variant-numeric:tabular-nums}
+.orbitControls{
+display:flex;
+align-items:center;
+gap:12px;
+margin-top:13px}
+.orbitControls label{
+color:var(--muted)}
+.orbitControls input{
+accent-color:var(--accent);
+flex:1}
+.orbitControls output{
+color:var(--amber);
+font-variant-numeric:tabular-nums}
+.metrics{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:8px;
+margin-top:10px}
+.metric{
+background:var(--surface);
+border:1px solid var(--line);
+padding:13px}
+.metric small{
+color:var(--muted);
+font-size:13px}
+.metric strong{
+font:500 21px Orbitron;
+display:block;
+margin-top:7px;
+font-variant-numeric:tabular-nums}
+.metric em{
+font-style:normal;
+color:var(--accent);
+font-size:13px}
+.timeline{
+margin-top:30px;
+border-top:1px solid var(--line);
+padding-top:14px}
+.timeline h2{
+font:500 14px Orbitron;
+margin:0 0 12px}
+.phases{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+position:relative}
+.phases:before{
+content:'';
+height:1px;
+background:#395064;
+position:absolute;
+top:10px;
+left:4%;
+right:4%}
+.phaseStep{
+position:relative;
+padding-top:27px;
+color:var(--muted);
+font-size:13px}
+.phaseStep:before{
+content:'';
+position:absolute;
+top:5px;
+left:0;
+width:11px;
+height:11px;
+border:1px solid var(--muted);
+background:var(--bg);
+border-radius:50%}
+.phaseStep.active{
+color:var(--accent)}
+.phaseStep.active:before{
+background:var(--accent);
+border-color:var(--accent);
+box-shadow:0 0 13px #10b9818a}
+.phaseStep strong{
+display:block;
+color:var(--ink);
+font:500 12px Orbitron;
+margin-bottom:5px}
+.craft{
+border-top:1px solid var(--line);
+margin-top:30px;
+padding-top:12px;
+color:var(--muted)}
+.craft summary{
+cursor:pointer;
+color:var(--ink)}
+.craft p{
+max-width:760px;
+line-height:1.6}
+footer{
+display:flex;
+justify-content:space-between;
+color:var(--muted);
+margin-top:22px;
+font-size:13px}
+button{
+font:inherit;
+cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{
+outline:2px solid var(--accent);
+outline-offset:3px}
+@media(max-width:760px){
+header{
+height:56px;
+padding:0 14px}
+.logo{
+font-size:13px}
+nav{
+gap:10px;
+font-size:13px}
+.telemetry{
+padding:15px 11px 35px}
+.topline{
+font-size:13px}
+.dashboard{
+grid-template-columns:1fr}
+.orbitPanel{
+min-height:340px}
+.orbital{
+height:290px}
+.metrics{
+grid-template-columns:1fr 1fr}
+.phases{
+grid-template-columns:1fr 1fr;
+row-gap:14px}
+.phases:before{
+display:none}
+.phaseStep{
+padding-top:20px}
+.phaseStep:before{
+top:0}
+footer{
+display:block}
+footer span{
+display:block;
+margin-top:10px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*:before,*:after{
+scroll-behavior:auto!important}
+}
+
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="#home">ORBITAL <span>PATCH</span>
+</a>
+<nav>
+<a href="#telemetry">Telemetry</a>
+<a href="#mission">Mission</a>
+<a href="../index.html">??Playground</a>
+</nav>
+</header>
+<main class="telemetry" id="home">
+<div class="topline">
+<span>MISSION CONTROL / PATCH 07</span>
+<b id="phaseLabel">ORBITAL INSERTION</b>
+<time id="elapsed">MET 00:00:00</time>
+</div>
+<section class="dashboard" id="telemetry">
+<article class="panel orbitPanel">
+<div class="panelHead">
+<span>EARTH-MOON TRANSFER / TRAJECTORY MODEL</span>
+<span>SIMULATION · LOCAL</span>
+</div>
+<canvas class="orbital" id="orbit" aria-label="Animated elliptical spacecraft orbit simulation">
+</canvas>
+<div class="canvasInfo">Elliptical transfer · drag speed to alter the path cadence</div>
+</article>
+<aside class="panel teleSide">
+<section class="phasebar">
+<h2>Mission phase</h2>
+<div class="phaseList">
+<button class="phase" aria-pressed="false" data-phase="Launch">Launch</button>
+<button class="phase" aria-pressed="false" data-phase="Trans-lunar injection">TLI</button>
+<button class="phase" aria-pressed="true" data-phase="Orbit insertion">Orbit insertion</button>
+<button class="phase" aria-pressed="false" data-phase="Landing">Landing</button>
+</div>
+<div class="orbitControls">
+<label for="speed">Time scale</label>
+<input id="speed" type="range" min="1" max="8" value="3">
+<output id="speedOut">3?</output>
+</div>
+</section>
+<section class="systems">
+<h2>Spacecraft subsystems</h2>
+<div class="system">
+<div class="systemTop">
+<span>Propulsion manifold</span>
+<output>Nominal · 82%</output>
+</div>
+<meter min="0" max="100" value="82">
+</meter>
+</div>
+<div class="system">
+<div class="systemTop">
+<span>Thermal envelope</span>
+<output>Stable · 68%</output>
+</div>
+<meter min="0" max="100" value="68">
+</meter>
+</div>
+<div class="system">
+<div class="systemTop">
+<span>Navigation array</span>
+<output>Tracking · 94%</output>
+</div>
+<meter min="0" max="100" value="94">
+</meter>
+</div>
+<div class="system">
+<div class="systemTop">
+<span>Cabin reserve</span>
+<output>Reserve · 71%</output>
+</div>
+<meter min="0" max="100" value="71">
+</meter>
+</div>
+</section>
+</aside>
+</section>
+<section class="metrics">
+<article class="metric">
+<small>Altitude</small>
+<strong id="alt">384,400</strong>
+<em>km · mean transfer</em>
+</article>
+<article class="metric">
+<small>Velocity</small>
+<strong id="vel">10.9</strong>
+<em>km/s · inertial</em>
+</article>
+<article class="metric">
+<small>Range to target</small>
+<strong id="range">41,200</strong>
+<em>km · closing</em>
+</article>
+<article class="metric">
+<small>Power bus</small>
+<strong>28.4</strong>
+<em>V · nominal</em>
+</article>
+</section>
+<section class="timeline" id="mission">
+<h2>Mission sequence</h2>
+<div class="phases">
+<div class="phaseStep">
+<strong>Launch</strong>Vehicle ascent</div>
+<div class="phaseStep">
+<strong>Trans-lunar injection</strong>Departure burn</div>
+<div class="phaseStep active">
+<strong>Orbit insertion</strong>Target approach</div>
+<div class="phaseStep">
+<strong>Landing</strong>Surface operations</div>
+</div>
+</section>
+<aside class="craft">
+<details>
+<summary>Craft notes</summary>
+<p>The trajectory is a locally drawn elliptical model, with a body that advances faster or slower using the time-scale control. Phase buttons select simulated telemetry context. Readouts are illustrative interface values, not a live mission feed.</p>
+</details>
+</aside>
+<footer>
+<a href="../index.html">??Playground</a>
+<span>Local orbital model · no telemetry connection</span>
+</footer>
+</main>
+<script>
+
+const canvas=document.querySelector('#orbit'),ctx=canvas.getContext('2d'),speed=document.querySelector('#speed');
+let tick=0,phase='Orbit insertion';
+function resize(){
+let r=canvas.getBoundingClientRect(),d=devicePixelRatio||1;
+canvas.width=r.width*d;
+canvas.height=r.height*d;
+ctx.setTransform(d,0,0,d,0,0)}
+window.addEventListener('resize',resize);
+resize();
+function paint(){
+let w=canvas.clientWidth,h=canvas.clientHeight,cx=w*.49,cy=h*.54,rx=Math.min(w*.34,290),ry=Math.min(h*.34,125),s=+speed.value;
+ctx.clearRect(0,0,w,h);
+ctx.strokeStyle='#294052';
+ctx.lineWidth=1;
+for(let i=0;
+i<5;
+i++){
+ctx.beginPath();
+ctx.ellipse(cx,cy,rx*(.55+i*.12),ry*(.55+i*.12),-.14,0,Math.PI*2);
+ctx.stroke()}
+ctx.beginPath();
+ctx.ellipse(cx,cy,rx,ry,-.14,0,Math.PI*2);
+ctx.strokeStyle='#10b981';
+ctx.lineWidth=1.5;
+ctx.stroke();
+let earthX=cx-rx*.42,earthY=cy;
+let g=ctx.createRadialGradient(earthX-8,earthY-10,4,earthX,earthY,43);
+g.addColorStop(0,'#96d7e4');
+g.addColorStop(.55,'#347999');
+g.addColorStop(1,'#102536');
+ctx.fillStyle=g;
+ctx.beginPath();
+ctx.arc(earthX,earthY,43,0,Math.PI*2);
+ctx.fill();
+ctx.strokeStyle='#71c9cc44';
+ctx.beginPath();
+ctx.ellipse(earthX,earthY,53,16,-.35,0,Math.PI*2);
+ctx.stroke();
+let a=tick*.012*s,px=cx+Math.cos(a)*rx,py=cy+Math.sin(a)*ry;
+ctx.fillStyle='#fbbf24';
+ctx.shadowColor='#fbbf24';
+ctx.shadowBlur=18;
+ctx.beginPath();
+ctx.arc(px,py,5,0,Math.PI*2);
+ctx.fill();
+ctx.shadowBlur=0;
+ctx.fillStyle='#ecf4fa';
+ctx.font='11px IBM Plex Mono';
+ctx.fillText('EARTH',earthX-19,earthY+61);
+ctx.fillStyle='#10b981';
+ctx.fillText('TRANSFER ORBIT',cx-rx*.48,cy-ry-14);
+tick++;
+if(tick%12===0){
+let n=384400+Math.round(Math.sin(a)*8600);
+document.querySelector('#alt').textContent=n.toLocaleString();
+document.querySelector('#range').textContent=Math.round(41200+Math.cos(a)*1300).toLocaleString();
+document.querySelector('#vel').textContent=(10.9+Math.cos(a)*.4).toFixed(1)}
+document.querySelector('#elapsed').textContent='MET '+new Date(tick*1000).toISOString().slice(11,19);
+requestAnimationFrame(paint)}
+paint();
+speed.oninput=()=>document.querySelector('#speedOut').textContent=speed.value+'?';
+document.querySelectorAll('.phase').forEach(b=>b.onclick=()=>{
+phase=b.dataset.phase;
+document.querySelectorAll('.phase').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+document.querySelector('#phaseLabel').textContent=phase.toUpperCase();
+document.querySelectorAll('.phaseStep').forEach((x,i)=>x.classList.toggle('active',i===[...document.querySelectorAll('.phase')].indexOf(b)))}
+);
+
+</script>
+</body>
+</html>

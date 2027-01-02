@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rooftop Reel | Summer film nights</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+--bg:#0c1526;
+--surface:#162440;
+--ink:#f5f7fa;
+--muted:#9bb0ce;
+--accent:#ffb703;
+--line:#30405e}
+*{
+box-sizing:border-box}
+body{
+margin:0;
+background:var(--bg);
+color:var(--ink);
+font:14px 'DM Sans',Arial,sans-serif}
+a{
+color:inherit;
+text-decoration:none}
+header{
+height:68px;
+padding:0 5vw;
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid #ffffff20}
+.brand{
+font:500 20px Oswald;
+letter-spacing:.015em}
+nav{
+display:flex;
+gap:24px;
+color:var(--muted);
+font-size:13px}
+.sky{
+position:relative;
+min-height:450px;
+overflow:hidden;
+padding:26px 5vw;
+background:linear-gradient(180deg,#182b4b 0%,#30466d 52%,#d18b67 100%)}
+.sky:after{
+content:'';
+position:absolute;
+inset:0;
+background:linear-gradient(90deg,#0c1526aa,transparent 68%);
+pointer-events:none}
+.sun{
+position:absolute;
+right:16%;
+bottom:99px;
+width:80px;
+height:80px;
+border-radius:50%;
+background:#ffcf8a;
+box-shadow:0 0 72px 31px #ffbd73a6}
+.rooftops{
+position:absolute;
+bottom:0;
+left:0;
+right:0;
+height:126px;
+background:linear-gradient(0deg,#101621,#1e2c40);
+clip-path:polygon(0 42%,12% 42%,12% 24%,20% 24%,20% 48%,33% 48%,33% 10%,38% 10%,38% 42%,54% 42%,54% 31%,64% 31%,64% 50%,74% 50%,74% 14%,82% 14%,82% 38%,92% 38%,92% 28%,100% 28%,100% 100%,0 100%)}
+.beam{
+position:absolute;
+width:300px;
+height:290px;
+left:45%;
+bottom:66px;
+background:linear-gradient(180deg,#ffe4ad40,#ffe4ad04);
+clip-path:polygon(47% 100%,53% 100%,100% 0,0 0);
+mix-blend-mode:screen;
+animation:sweep 11s ease-in-out infinite alternate}
+.projector{
+position:absolute;
+bottom:80px;
+left:46%;
+width:28px;
+height:18px;
+border-radius:4px;
+background:#e3d9c5;
+box-shadow:18px 1px 0 #968d7f}
+.heroText{
+position:relative;
+z-index:2;
+max-width:690px}
+.heroText h1{
+font:600 clamp(55px,9.4vw,115px)/.88 Oswald;
+letter-spacing:-.025em;
+text-transform:none;
+margin:22px 0 13px}
+.heroText p{
+margin:0;
+max-width:380px;
+line-height:1.55;
+color:#e4e8f0}
+.heroText button{
+background:var(--accent);
+border:0;
+color:#1b1a18;
+padding:12px 18px;
+margin-top:19px;
+font-weight:700}
+.sunset{
+position:absolute;
+z-index:2;
+right:5vw;
+top:30px;
+text-align:right;
+color:#e6e9ef;
+font-size:13px}
+.sunset strong{
+display:block;
+font:500 27px Oswald;
+color:var(--accent);
+font-variant-numeric:tabular-nums}
+.content{
+margin:0 5vw}
+.timeline{
+margin-top:27px;
+border:1px solid var(--line);
+background:#101c32;
+display:grid;
+grid-template-columns:repeat(4,1fr)}
+.time{
+padding:16px 19px;
+border-right:1px solid var(--line)}
+.time:last-child{
+border:0}
+.time small{
+color:var(--muted);
+display:block;
+font-size:13px}
+.time b{
+display:block;
+font:500 19px Oswald;
+margin:5px 0}
+.time span{
+font-size:13px;
+color:#d3dbe8}
+.split{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:30px;
+margin:39px 0}
+.block{
+border-top:1px solid var(--line);
+padding-top:14px}
+.block h2{
+font:500 24px Oswald;
+margin:0 0 12px}
+.block p{
+color:var(--muted);
+line-height:1.55}
+.seats{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+margin-top:15px}
+.seats button{
+background:transparent;
+border:1px solid #53647d;
+color:var(--ink);
+padding:9px 11px}
+.seats button[aria-pressed=true]{
+border-color:var(--accent);
+background:#ffb7031c;
+color:var(--accent)}
+.reservation{
+margin-top:12px;
+font-size:13px;
+color:var(--muted)}
+.films{
+display:flex;
+gap:8px;
+flex-wrap:wrap}
+.film{
+background:#1b2a46;
+border:1px solid #344667;
+color:white;
+padding:10px 12px}
+.film[aria-pressed=true]{
+background:var(--accent);
+color:#121a27;
+border-color:var(--accent)}
+.film span{
+display:block;
+font-size:13px;
+opacity:.75}
+.vote{
+font-size:13px;
+color:var(--muted);
+margin-top:12px}
+.vote strong{
+color:var(--accent);
+font-variant-numeric:tabular-nums}
+.craft{
+margin:0 5vw 28px;
+color:var(--muted);
+font-size:13px}
+.craft details{
+border-top:1px solid var(--line);
+padding-top:13px}
+.craft summary{
+cursor:pointer;
+color:var(--ink)}
+.craft p{
+max-width:690px;
+line-height:1.6}
+footer{
+margin:10px 5vw 20px;
+color:var(--muted);
+font-size:13px;
+display:flex;
+justify-content:space-between}
+@keyframes sweep{
+from{
+transform:translateX(-25px);
+opacity:.55}
+to{
+transform:translateX(36px);
+opacity:.9}
+}
+button{
+font:inherit;
+cursor:pointer}
+button:focus-visible,a:focus-visible{
+outline:2px solid var(--accent);
+outline-offset:3px}
+@media(max-width:700px){
+header{
+height:60px;
+padding:0 17px}
+nav{
+gap:11px;
+font-size:13px}
+.sky{
+min-height:420px;
+padding:24px 17px}
+.heroText h1{
+font-size:72px}
+.sunset{
+right:17px;
+top:20px}
+.beam{
+left:40%}
+.content{
+margin:0 15px}
+.timeline{
+grid-template-columns:1fr 1fr}
+.time:nth-child(2){
+border-right:0}
+.time:nth-child(-n+2){
+border-bottom:1px solid var(--line)}
+.split{
+grid-template-columns:1fr;
+gap:23px}
+.craft{
+margin:0 16px 20px}
+footer{
+margin:10px 16px 20px;
+display:block}
+footer span{
+display:block;
+margin-top:9px}
+}
+@media(prefers-reduced-motion:reduce){
+.beam{
+animation:none}
+}
+
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="#top">Rooftop Reel</a>
+<nav>
+<a href="#tonight">Tonight</a>
+<a href="#vote">Choose a film</a>
+<a href="../index.html">??Playground</a>
+</nav>
+</header>
+<main id="top">
+<section class="sky">
+<div class="sunset">Gates open<strong id="sunset">7:18 PM</strong>
+</div>
+<div class="sun">
+</div>
+<div class="beam">
+</div>
+<div class="projector">
+</div>
+<div class="rooftops">
+</div>
+<div class="heroText">
+<h1>Films above<br>the city.</h1>
+<p>Warm evenings, borrowed blankets, and a big old screen under the open sky.</p>
+<button onclick="document.querySelector('#tonight').scrollIntoView({behavior:'smooth'})">Find your seat</button>
+</div>
+</section>
+<div class="content">
+<section class="timeline" id="tonight">
+<div class="time">
+<small>Doors</small>
+<b>7:18 pm</b>
+<span>Sunset, settle in</span>
+</div>
+<div class="time">
+<small>Short film</small>
+<b>8:02 pm</b>
+<span>Local filmmaker showcase</span>
+</div>
+<div class="time">
+<small>Feature</small>
+<b>8:30 pm</b>
+<span>Tonight's rooftop pick</span>
+</div>
+<div class="time">
+<small>Rain plan</small>
+<b>9:00 pm</b>
+<span>Covered hall downstairs</span>
+</div>
+</section>
+<section class="split">
+<article class="block">
+<h2>Choose your place</h2>
+<p>Bring a blanket or borrow one at the door. Headphones are available for clear sound in the city breeze.</p>
+<div class="seats" role="group" aria-label="Seat reservation">
+<button aria-pressed="false" data-seat="Blanket lawn">Blanket lawn</button>
+<button aria-pressed="false" data-seat="Chair row">Chair row</button>
+<button aria-pressed="false" data-seat="Quiet edge">Quiet edge</button>
+<button aria-pressed="false" data-seat="Headphone set">Headphone set</button>
+</div>
+<div class="reservation" id="reserve" aria-live="polite">No seat selected yet.</div>
+</article>
+<article class="block" id="vote">
+<h2>Vote for next month</h2>
+<p>One local vote in this browser. We tally suggestions at the end of the season and carry the most requested titles into the next month.</p>
+<div class="films">
+<button class="film" data-film="Moonrise Kingdom">Moonrise Kingdom<span>Adventure · 2012</span>
+</button>
+<button class="film" data-film="The Red Balloon">The Red Balloon<span>Fantasy · 1956</span>
+</button>
+<button class="film" data-film="Chungking Express">Chungking Express<span>Romance · 1994</span>
+</button>
+</div>
+<div class="vote" id="votes">Moonrise Kingdom 24 · The Red Balloon 18 · Chungking Express 31</div>
+</article>
+</section>
+</div>
+<section class="split" aria-label="What to bring">
+<article class="block">
+<h2>Settle in for the evening</h2>
+<p>Doors open as the sun drops behind the west side. Check in at the stairwell, grab a blanket, and follow the small amber lights to the screen. There is a water station and a few cushions available to borrow.</p>
+<p>Our screenings are designed for a shared rooftop, so please keep phone screens dim and leave space for neighbors to pass.</p>
+</article>
+<article class="block">
+<h2>Weather stays part of the plan</h2>
+<p>A light breeze is part of the fun. If rain or high wind makes the roof unsuitable, we move to the covered hall downstairs and keep the same start time. The rain plan is decided by 5 pm on screening day.</p>
+<p>Headphones help keep the sound clear without carrying into nearby homes. Our volunteers check the seats, screen, and access route before doors open, then keep a quiet path clear through the center of the roof. The film begins after the last of the sunset, with a short local work to settle into the night before the feature. We welcome conversation before the show and a little quiet once the projector starts. If you need an accessible seat or extra time on the stairs, let the door team know when you arrive. The chair row is closest to the clear walking route, and the quiet edge has a little more room between blankets.</p>
+</article>
+</section>
+</main>
+<footer>
+<a href="../index.html">??Playground</a>
+<span>Meet us on the roof when the light turns gold.</span>
+</footer>
+<aside class="craft">
+<details>
+<summary>Craft notes</summary>
+<p>The evening gradient, skyline silhouette, and projector beam make the schedule feel tied to the hour. A seat picker and film poll respond locally, while the timeline gives guests a useful plan for a rooftop screening that includes a rain fallback.</p>
+</details>
+</aside>
+<script>
+
+let seat='';
+document.querySelectorAll('.seats button').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('.seats button').forEach(x=>x.setAttribute('aria-pressed','false'));
+b.setAttribute('aria-pressed','true');
+seat=b.dataset.seat;
+document.querySelector('#reserve').textContent=seat+' selected · 2 places held in this preview'}
+);
+let tally={
+'Moonrise Kingdom':24,'The Red Balloon':18,'Chungking Express':31}
+,voted=false;
+document.querySelectorAll('.film').forEach(b=>b.onclick=()=>{
+if(voted){
+document.querySelector('#votes').textContent='Your local vote is already counted for '+document.querySelector('.film[aria-pressed=true]')?.dataset.film;
+return}
+voted=true;
+tally[b.dataset.film]++;
+document.querySelectorAll('.film').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+document.querySelector('#votes').textContent=Object.entries(tally).map(([n,v])=>n+' '+v).join(' · ')+' · vote recorded here'}
+);
+const now=new Date();
+document.querySelector('#sunset').textContent=now.getHours()<19?'7:18 PM':'Doors open · 7:18 PM';
+
+</script>
+</body>
+</html>
