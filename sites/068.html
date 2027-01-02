@@ -1,3 +1,531 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#F7F8F7"><title>Paperline | Instant Freelance Invoice Builder Tool</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
-:root{--display:'Inter',Georgia,serif;--body:'IBM Plex Mono',Arial,sans-serif}*{box-sizing:border-box}body{margin:0;font-family:var(--body);background:#F7F8F7;color:#141C17}button,input,select{font:inherit}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1B6B46;outline-offset:3px}.paperline{background:#f7f8f7;color:#141c17;min-height:100vh}.mast{height:64px;padding:0 4vw;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d9dfda}.mast a{color:inherit;text-decoration:none}.hero{padding:19px 4vw 12px}.hero h1{font:650 clamp(32px,4vw,48px)/1 var(--display);letter-spacing:-.04em;margin:0 0 6px}.hero p{margin:0;color:#59665e}.compose{display:grid;grid-template-columns:minmax(300px,.9fr) minmax(350px,1.1fr);gap:24px;padding:8px 4vw 40px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}.fields>label{display:grid;gap:5px;font-size:13px}.fields input,.fields select{min-width:0;font:14px var(--body);padding:10px;border:1px solid #c8d0ca;background:#fff;color:#141c17}.fields>#items,.fields>.button-row{grid-column:1/-1}.line{display:grid;grid-template-columns:1fr 72px 100px 34px;gap:6px;margin:9px 0}.line input{min-width:0}.remove{border:0;background:#eef2ef;font-size:20px;cursor:pointer;color:#49544d}.action{border:0;padding:11px 14px;background:#1b6b46;color:white;font:600 13px var(--body);cursor:pointer}.secondary{background:#fff;color:#1b6b46;border:1px solid #1b6b46}.button-row{display:flex;gap:8px}.invoice{background:#fff;box-shadow:0 4px 22px #18281c12;padding:32px 36px;min-height:540px;font:14px var(--body)}.invoice-head{display:flex;justify-content:space-between;border-bottom:2px solid #1b6b46;padding-bottom:20px}.invoice h2{font:600 30px var(--display);margin:0}.invoice h3{font-size:12px;color:#59665e;letter-spacing:.04em}.invoice p{margin:10px 0}.totals{margin:26px 0 0 auto;width:220px}.totals p{display:flex;justify-content:space-between}.grand{border-top:1px solid #cfd8d1;padding-top:12px;font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}.num{font-variant-numeric:tabular-nums}.extra{padding:35px 4vw;border-top:1px solid #d9dfda}.extra h2{font:28px var(--display)}.privacy{color:#59665e}@media print{.mast,.hero,.fields,.extra,.craft,.back{display:none!important}.compose{display:block;padding:0}.invoice{box-shadow:none;padding:0}}.craft{padding:22px 6vw;border-top:1px solid currentColor;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:13px;color:#59665E}.craft button{font:inherit;background:transparent;border:0;border-bottom:1px solid currentColor;color:inherit;cursor:pointer;padding:5px}.craft details{max-width:620px}.craft summary{cursor:pointer;color:inherit}.back{color:inherit;text-decoration:none}.muted{color:#59665E}output,.num{font-variant-numeric:tabular-nums}dialog{color:#141C17}@media(max-width:720px){.hero{grid-template-columns:1fr;min-height:auto;padding:30px 6vw 20px;gap:18px}.hero h1{font-size:clamp(56px,16vw,90px)}.art{min-height:260px}.compose{grid-template-columns:1fr;padding:35px 6vw;gap:25px}.fields{grid-template-columns:1fr 1fr}.extra{padding:42px 6vw}.season-grid,.process,.course-grid,.matrix,.conditions{grid-template-columns:1fr 1fr}.mast{padding-left:6vw;padding-right:6vw}.route{height:135px}.route-labels{font-size:11px;gap:8px;flex-wrap:wrap}.drink{grid-template-columns:110px 1fr}.drink svg{width:110px}.plot{height:270px}.invoice{padding:22px 18px}.line{grid-template-columns:1fr 55px 78px 30px;gap:4px}.fields>label{min-width:0}.fields input,.fields select{max-width:100%}.refuge .hero{padding-top:28px}.gear{grid-template-columns:1fr 1fr}.craft{padding:18px 6vw;align-items:flex-start;flex-direction:column}}@media(max-width:400px){.fields{grid-template-columns:1fr}.conditions{grid-template-columns:1fr 1fr}.fields>#items,.fields>.button-row,.booking,.gear{grid-column:1}.invoice-head{gap:12px}.invoice h2{font-size:23px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-+.field-notes{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,76px);padding:54px 6vw;border-top:1px solid #8994}.field-notes article{max-width:620px}.field-notes h2{font:500 clamp(24px,3vw,38px)/1.1 var(--display);letter-spacing:-.035em;margin:0 0 16px}.field-notes p{font:16px/1.75 var(--body);color:inherit;opacity:.82;margin:0}@media(max-width:700px){.field-notes{grid-template-columns:1fr;padding:38px 6vw;gap:30px}}</style></head><body><main class="paperline"><header class="mast"><a href="../index.html" class="back">← Playground</a><span>Paperline</span><a href="#work">Explore the work</a></header><section class="hero"><div class="copy"><h1>Paperline</h1><p>A clear invoice, ready when you are.</p></div><div class="art"></div></section><section id="work" class="compose"><div class="fields"><label>From <input id="from" value="Mara Chen Studio"></label><label>Client <input id="client" value="Northline Editions"></label><label>Invoice number <input id="number" value="PL-2027-014"></label><label>Currency<select id="currency"><option value="$">USD · $</option><option value="€">EUR · €</option><option value="£">GBP · £</option><option value="¥">JPY · ¥</option></select></label><div id="items"><div class="line"><input aria-label="Item description" value="Identity design"><input aria-label="Quantity" type="number" min="0" value="1"><input aria-label="Unit price" type="number" min="0" value="1800"><button class="remove" aria-label="Remove line">?</button></div><div class="line"><input aria-label="Item description" value="Production files"><input aria-label="Quantity" type="number" min="0" value="2"><input aria-label="Unit price" type="number" min="0" value="240"><button class="remove" aria-label="Remove line">?</button></div></div><button id="add" class="action">Add line item</button><label>Tax rate <input id="tax" type="number" min="0" max="100" value="8.5"> %</label><label>Due date <input id="due" type="date" value="2027-02-01"></label><div class="button-row"><button id="print" class="action">Print invoice</button><button id="export" class="action secondary">Export draft JSON</button></div></div><div class="result"><article class="invoice" aria-label="Invoice preview"><div class="invoice-head"><div><h2 id="seller">Mara Chen Studio</h2><p>INVOICE</p></div><div><b id="invoiceNo">PL-2027-014</b><p>Due <span id="dateDue">2027-02-01</span></p></div></div><h3>BILL TO</h3><p id="buyer">Northline Editions</p><div id="invoiceItems"></div><div class="totals"><p><span>Subtotal</span><b id="subtotal" class="num"></b></p><p><span>Tax</span><b id="vat" class="num"></b></p><p class="grand"><span>Total due</span><b id="total"></b></p></div><p>Thank you for the thoughtful collaboration.</p></article></div></section><section class="extra"><h2>Made for work that moves</h2><p class="intro">Paperline keeps your draft in this browser session. Add the work, check the totals, then print or save a portable JSON copy.</p><p class="privacy">Your invoice details stay on this page and are not sent to a service.</p></section><section class="field-notes"><article><h2>A clear record of the work</h2><p>Each line separates the service description, amount, and unit rate so a client can scan the scope before looking at the total. Tax is applied to the subtotal at the entered rate. Currency changes the symbol and formatting; for international work, confirm the agreed tax treatment and payment terms with your client.</p></article><article><h2>Portable by design</h2><p>The print action opens the browser print flow so a paper copy or PDF can be created locally. Export saves the current draft as a JSON file for safekeeping or later processing. No invoice values leave the page, and the draft remains in the current browser tab.</p></article></section><footer class="craft"><a class="back" href="../index.html">← Playground</a><details><summary>Craft notes</summary><p>Browser-only freelance invoice generator with live line-item editing and print-ready document preview. Web techniques: Real-time editable line items, tax rate, and currency switcher; Live instant subtotal/tax/total computation with tabular-nums; One-click print/PDF view and JSON draft export.</p></details></footer></main><script>const root=document.querySelector('#items'),cur=document.querySelector('#currency'),tax=document.querySelector('#tax');function money(v){return cur.value+Number(v).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}function calc(){let sub=0;root.querySelectorAll('.line').forEach(row=>{sub+=(+row.children[1].value||0)*(+row.children[2].value||0)});let vat=sub*(+tax.value||0)/100;document.querySelector('#subtotal').textContent=money(sub);document.querySelector('#vat').textContent=money(vat);document.querySelector('#total').textContent=money(sub+vat)}function bind(){root.querySelectorAll('input').forEach(i=>i.oninput=()=>{let row=i.closest('.line'),dest=document.querySelector('[data-row="'+[...root.children].indexOf(row)+'"]');if(dest)dest.textContent=row.children[0].value+' · '+row.children[1].value+' ? '+money(row.children[2].value);calc()});root.querySelectorAll('.remove').forEach(b=>b.onclick=()=>{b.closest('.line').remove();render();calc()})}function render(){document.querySelector('#invoiceItems').innerHTML=[...root.children].map((r,i)=>`<p data-row="${i}">${r.children[0].value} · ${r.children[1].value} ? ${money(r.children[2].value)}</p>`).join('');document.querySelector('#seller').textContent=document.querySelector('#from').value;document.querySelector('#buyer').textContent=document.querySelector('#client').value;document.querySelector('#invoiceNo').textContent=document.querySelector('#number').value;document.querySelector('#dateDue').textContent=document.querySelector('#due').value}root.oninput=()=>{render();calc()};[cur,tax,...document.querySelectorAll('#from,#client,#number,#due')].forEach(x=>x.oninput=()=>{render();calc()});document.querySelector('#add').onclick=()=>{let d=document.createElement('div');d.className='line';d.innerHTML='<input aria-label="Item description" value="New service"><input aria-label="Quantity" type="number" min="0" value="1"><input aria-label="Unit price" type="number" min="0" value="0"><button class="remove" aria-label="Remove line">?</button>';root.append(d);bind();render();calc()};document.querySelector('#print').onclick=()=>window.print();document.querySelector('#export').onclick=()=>{let payload={from:document.querySelector('#from').value,client:document.querySelector('#client').value,number:document.querySelector('#number').value,items:[...root.children].map(r=>({description:r.children[0].value,quantity:+r.children[1].value,unit:+r.children[2].value})),tax:+tax.value};let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));a.download='paperline-draft.json';a.click();URL.revokeObjectURL(a.href)};bind();render();calc();</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#F7F8F7">
+  <title>Paperline | Instant Freelance Invoice Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#F7F8F7;
+      --surface:#FFFFFF;
+      --ink:#141C17;
+      --muted:#59665E;
+      --accent:#1B6B46;
+      --line:#DDE4DF;
+      --display:'Inter', Arial, sans-serif;
+      --body:'IBM Plex Mono', Consolas, monospace;
+    }
+    * { box-sizing:border-box; }
+    html, body { overflow-x:clip; max-width:100%; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--body); }
+    button, input, select { font:inherit; }
+    button, a { -webkit-tap-highlight-color:transparent; }
+    a { color:inherit; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+      outline:3px solid var(--accent); outline-offset:3px;
+    }
+    .num, output, input[type=number], .metric, .money { font-variant-numeric:tabular-nums; }
+    .mast {
+      height:68px; display:flex; align-items:center; justify-content:space-between;
+      padding:0 3.5vw; border-bottom:1px solid var(--line); background:rgba(247,248,247,.96);
+      position:sticky; top:0; z-index:30;
+    }
+    .mast a { text-decoration:none; }
+    .brand { font:700 18px var(--display); }
+    .mast-right { display:flex; align-items:center; gap:12px; }
+    .status { color:var(--muted); font-size:12px; }
+    .top-actions { display:flex; gap:8px; }
+    .button {
+      min-height:42px; border:1px solid var(--accent); background:var(--accent);
+      color:white; padding:9px 13px; cursor:pointer;
+      transition:background-color .35s cubic-bezier(.22,1,.36,1),color .35s cubic-bezier(.22,1,.36,1);
+    }
+    .button.secondary { background:white; color:var(--accent); }
+    .hero {
+      min-height:720px; display:grid; grid-template-columns:minmax(360px,.85fr) minmax(420px,1.15fr);
+      gap:28px; padding:28px 3.5vw 44px;
+    }
+    .editor {
+      min-width:0; background:var(--surface); border:1px solid var(--line);
+      padding:24px; align-self:start;
+    }
+    .editor h1 { margin:0 0 6px; font:650 28px var(--display); letter-spacing:-.04em; }
+    .editor-lead { margin:0 0 20px; color:var(--muted); font-size:12px; }
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .field { min-width:0; display:grid; gap:6px; color:var(--muted); font-size:11px; }
+    .field input, .field select {
+      min-width:0; width:100%; min-height:44px; border:1px solid var(--line);
+      background:var(--bg); color:var(--ink); padding:9px 10px;
+    }
+    .items { grid-column:1/-1; margin-top:4px; }
+    .items-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+    .items-head strong { font-size:12px; }
+    .add-line { min-height:36px; border:1px solid var(--line); background:white; color:var(--accent); cursor:pointer; }
+    .line {
+      display:grid; grid-template-columns:minmax(120px,1fr) 62px 94px 36px;
+      gap:6px; margin:6px 0;
+    }
+    .line input { min-width:0; min-height:42px; border:1px solid var(--line); background:var(--bg); padding:8px; color:var(--ink); }
+    .remove { border:1px solid var(--line); background:white; color:var(--muted); cursor:pointer; }
+    .totals-editor { grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .editor-actions { grid-column:1/-1; display:flex; flex-wrap:wrap; gap:8px; }
+    .preview-wrap { min-width:0; perspective:1200px; align-self:start; position:sticky; top:96px; }
+    .invoice {
+      min-height:620px; background:white; border:1px solid var(--line);
+      box-shadow:0 24px 70px rgba(20,28,23,.10);
+      padding:46px 48px; transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));
+      transform-style:preserve-3d; transition:transform .12s linear;
+    }
+    .invoice-head { display:flex; justify-content:space-between; gap:20px; padding-bottom:24px; border-bottom:2px solid var(--accent); }
+    .invoice h1 { margin:0; font:700 32px var(--display); letter-spacing:-.04em; }
+    .invoice-meta { text-align:right; font-size:11px; }
+    .bill { margin:24px 0 30px; }
+    .bill small { color:var(--muted); }
+    .invoice-table { width:100%; border-collapse:collapse; font-size:12px; }
+    .invoice-table th { text-align:left; color:var(--muted); border-bottom:1px solid var(--line); padding:10px 0; }
+    .invoice-table td { border-bottom:1px solid var(--line); padding:13px 0; vertical-align:top; }
+    .invoice-table th:last-child, .invoice-table td:last-child { text-align:right; }
+    .invoice-totals { width:260px; margin:26px 0 0 auto; }
+    .invoice-totals p { display:flex; justify-content:space-between; margin:8px 0; font-size:12px; }
+    .invoice-totals .grand { border-top:1px solid var(--line); padding-top:14px; font:700 18px var(--display); }
+    .invoice-foot { margin-top:42px; color:var(--muted); font-size:10px; }
+    .section { padding:92px 3.5vw; border-top:1px solid var(--line); }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:30px; margin-bottom:38px; }
+    .section h2 { margin:0; max-width:760px; font:650 clamp(38px,5vw,68px)/1 var(--display); letter-spacing:-.05em; }
+    .section-head p { max-width:430px; color:var(--muted); line-height:1.7; }
+    .rail-shell {
+      min-height:620px; background:var(--ink); color:var(--bg); overflow:hidden;
+      position:relative;
+    }
+    .rail-track {
+      display:flex; width:max-content; height:620px; will-change:transform;
+      transform:translate3d(var(--tx,0),0,0);
+    }
+    .rail-card {
+      width:520px; height:620px; flex:0 0 520px; border-right:1px solid rgba(247,248,247,.16);
+      padding:42px; display:grid; grid-template-rows:auto 1fr auto;
+    }
+    .rail-card h3 { margin:0; font:650 44px/1 var(--display); letter-spacing:-.04em; }
+    .rail-card p { max-width:360px; color:#C3CDC6; line-height:1.7; align-self:end; }
+    .rail-card svg { width:100%; height:330px; align-self:center; }
+    .rail-progress { position:absolute; left:42px; right:42px; bottom:24px; height:3px; background:rgba(255,255,255,.18); z-index:3; }
+    .rail-progress i { display:block; height:100%; width:0; background:#9BC4AA; }
+    .rail-count { position:absolute; top:24px; right:32px; font-size:12px; }
+    .cutaway { display:grid; grid-template-columns:1.15fr .85fr; gap:18px; min-height:620px; }
+    .cutaway-stage {
+      min-width:0; background:#EAF0EC; border:1px solid var(--line); position:relative;
+      display:grid; place-items:center; overflow:hidden;
+    }
+    .cutaway-stage input { position:absolute; z-index:5; left:24px; right:24px; bottom:24px; width:calc(100% - 48px); accent-color:var(--accent); }
+    .exploded-svg { width:min(760px,90%); height:78%; }
+    .exploded-svg .layer { transition:transform .12s linear; transform-origin:center; }
+    .cutaway-panel { background:var(--surface); border:1px solid var(--line); padding:32px; display:grid; align-content:start; gap:18px; }
+    .cutaway-panel h3 { margin:0; font:650 38px var(--display); }
+    .cutaway-panel p { color:var(--muted); line-height:1.7; }
+    .specs { display:grid; gap:1px; background:var(--line); border:1px solid var(--line); }
+    .spec { display:flex; justify-content:space-between; background:var(--surface); padding:12px; font-size:12px; }
+    .export-row { display:flex; gap:8px; }
+    .review-grid { display:grid; grid-template-columns:1.2fr 1fr 1fr; gap:14px; }
+    .review { min-height:250px; border:1px solid var(--line); background:var(--surface); padding:26px; }
+    .review.featured { background:var(--accent); color:white; }
+    .review blockquote { margin:0 0 28px; font:600 24px/1.45 var(--display); }
+    .review cite { font-style:normal; color:inherit; opacity:.78; font-size:12px; }
+    .faq { display:grid; grid-template-columns:.7fr 1.3fr; gap:6vw; }
+    .faq h2 { margin:0; }
+    details.faq-item { border-top:1px solid var(--line); }
+    details.faq-item:last-child { border-bottom:1px solid var(--line); }
+    details summary { cursor:pointer; list-style:none; padding:20px 0; font-weight:600; }
+    details summary:after { content:"+"; float:right; }
+    details[open] summary:after { content:"-"; }
+    details p { color:var(--muted); line-height:1.7; padding:0 30px 18px 0; }
+    .contact { display:grid; grid-template-columns:1fr 1fr; background:var(--ink); color:var(--bg); }
+    .contact-copy { padding:70px 3.5vw; }
+    .contact-copy h2 { margin:0 0 20px; }
+    .contact-copy p { color:#C3CDC6; line-height:1.8; }
+    .contact-copy .button { margin-top:18px; background:white; color:var(--ink); border-color:white; }
+    .policy { min-height:420px; padding:70px 3.5vw; background:#EAF0EC; color:var(--ink); }
+    .policy h3 { font:650 36px var(--display); }
+    .policy p { max-width:520px; line-height:1.8; color:var(--muted); }
+    .footer { padding:28px 3.5vw; display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--line); }
+    .footer details { max-width:600px; color:var(--muted); }
+    .footer summary { cursor:pointer; }
+    .toast {
+      position:fixed; z-index:60; left:50%; bottom:24px; transform:translate(-50%,120px);
+      background:var(--ink); color:white; padding:12px 16px; font-size:12px;
+      transition:transform .35s cubic-bezier(.22,1,.36,1);
+    }
+    .toast.show { transform:translate(-50%,0); }
+    @media print {
+      .mast, .editor, .section, .contact, .policy, .footer, .toast { display:none!important; }
+      .hero { display:block; min-height:0; padding:0; }
+      .preview-wrap { position:static; }
+      .invoice { box-shadow:none; border:0; transform:none; width:100%; min-height:0; }
+    }
+    @media (max-width:900px) {
+      .mast { height:64px; }
+      .status { display:none; }
+      .hero { grid-template-columns:1fr; min-height:auto; padding:24px 5vw 44px; }
+      .preview-wrap { position:relative; top:0; }
+      .invoice { min-height:540px; padding:32px 26px; }
+      .section { padding:70px 5vw; }
+      .section-head { align-items:start; flex-direction:column; }
+      .rail-shell, .rail-track { height:520px; min-height:520px; }
+      .rail-card { width:390px; flex-basis:390px; height:520px; padding:28px; }
+      .rail-card h3 { font-size:36px; }
+      .cutaway { grid-template-columns:1fr; }
+      .review-grid { grid-template-columns:1fr; }
+      .faq { grid-template-columns:1fr; }
+      .contact { grid-template-columns:1fr; }
+      .policy { min-height:auto; }
+    }
+    @media (max-width:480px) {
+      .mast { padding:0 4vw; }
+      .brand { font-size:15px; }
+      .top-actions .secondary { display:none; }
+      .hero { padding-left:4vw; padding-right:4vw; }
+      .editor { padding:16px; }
+      .form-grid { grid-template-columns:1fr; }
+      .items, .totals-editor, .editor-actions { grid-column:1; }
+      .totals-editor { grid-template-columns:1fr; }
+      .line { grid-template-columns:minmax(100px,1fr) 52px 76px 34px; gap:4px; }
+      .invoice { padding:24px 18px; min-height:500px; }
+      .invoice h1 { font-size:23px; }
+      .invoice-head { gap:10px; }
+      .invoice-totals { width:220px; }
+      .section { padding:54px 4vw; }
+      .section h2 { font-size:38px; }
+      .rail-card { width:330px; flex-basis:330px; }
+      .rail-card h3 { font-size:32px; }
+      .rail-progress { left:24px; right:24px; }
+      .cutaway-stage { min-height:380px; }
+      .cutaway-panel { padding:22px; }
+      .export-row { flex-direction:column; }
+      .contact-copy, .policy { padding:54px 4vw; }
+      .footer { align-items:flex-start; flex-direction:column; gap:16px; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      *, *:before, *:after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="mast">
+    <a class="brand" href="../index.html">← Playground / Paperline</a>
+    <div class="mast-right">
+      <span class="status">Draft stays on this device</span>
+      <div class="top-actions">
+        <button class="button secondary" id="topExport">Export JSON</button>
+        <button class="button" id="topPrint">Print / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="invoice-builder">
+      <div class="editor">
+        <h1 id="invoice-builder">New invoice</h1>
+        <p class="editor-lead">Freelance invoice builder · no account needed</p>
+        <div class="form-grid">
+          <label class="field">From
+            <input id="from" value="Mara Chen Studio">
+          </label>
+          <label class="field">Client
+            <input id="client" value="Northline Editions">
+          </label>
+          <label class="field">Invoice number
+            <input id="number" value="PL-2027-014">
+          </label>
+          <label class="field">Currency
+            <select id="currency">
+              <option value="$">USD · $</option>
+              <option value="€">EUR · €</option>
+              <option value="£">GBP · £</option>
+              <option value="¥">JPY · ¥</option>
+            </select>
+          </label>
+          <div class="items" id="items">
+            <div class="items-head"><strong>Line items</strong><button class="add-line" id="add">Add line</button></div>
+            <div class="line" data-row="0">
+              <input aria-label="Item description" value="Identity design">
+              <input aria-label="Quantity" type="number" min="0" value="1">
+              <input aria-label="Unit price" type="number" min="0" value="1800">
+              <button class="remove" aria-label="Remove line">×</button>
+            </div>
+            <div class="line" data-row="1">
+              <input aria-label="Item description" value="Production files">
+              <input aria-label="Quantity" type="number" min="0" value="2">
+              <input aria-label="Unit price" type="number" min="0" value="240">
+              <button class="remove" aria-label="Remove line">×</button>
+            </div>
+          </div>
+          <div class="totals-editor">
+            <label class="field">Tax rate
+              <input id="tax" type="number" min="0" max="100" value="8.5">
+            </label>
+            <label class="field">Due date
+              <input id="due" type="date" value="2027-02-01">
+            </label>
+          </div>
+          <div class="editor-actions">
+            <button class="button" id="print">Print invoice</button>
+            <button class="button secondary" id="export">Export draft JSON</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="preview-wrap" id="preview">
+        <article class="invoice" aria-label="Live invoice preview">
+          <div class="invoice-head">
+            <div><h1 id="seller">Mara Chen Studio</h1><p>Invoice</p></div>
+            <div class="invoice-meta"><strong id="invoiceNo">PL-2027-014</strong><p>Due <span id="dateDue">2027-02-01</span></p></div>
+          </div>
+          <div class="bill"><small>Bill to</small><p id="buyer">Northline Editions</p></div>
+          <table class="invoice-table">
+            <thead><tr><th>Service</th><th>Qty</th><th>Unit</th><th>Amount</th></tr></thead>
+            <tbody id="invoiceRows"></tbody>
+          </table>
+          <div class="invoice-totals">
+            <p><span>Subtotal</span><b id="subtotal" class="money">$0.00</b></p>
+            <p><span>Tax</span><b id="vat" class="money">$0.00</b></p>
+            <p class="grand"><span>Total due</span><b id="total" class="money">$0.00</b></p>
+          </div>
+          <p class="invoice-foot">Payment terms: due by the date above. Thank you for the collaboration.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="rail-title">
+      <div class="section-head">
+        <h2 id="rail-title">A clear record of every project.</h2>
+        <p>Designed for independent studios and the client conversations that fund them.</p>
+      </div>
+      <div class="rail-shell" id="railShell">
+        <div class="rail-count" id="railCount">01 / 04</div>
+        <div class="rail-track" id="railTrack">
+          <article class="rail-card">
+            <h3>Scope<br>at a glance</h3>
+            <svg viewBox="0 0 440 300" aria-label="Invoice scope diagram"><rect x="62" y="36" width="316" height="220" rx="4" fill="none" stroke="#9BC4AA" stroke-width="2"/><line x1="62" y1="102" x2="378" y2="102" stroke="#9BC4AA"/><line x1="62" y1="168" x2="378" y2="168" stroke="#9BC4AA"/><circle cx="94" cy="69" r="8" fill="#9BC4AA"/><rect x="118" y="64" width="150" height="10" fill="#9BC4AA"/><rect x="118" y="130" width="210" height="10" fill="#59665E"/><rect x="118" y="196" width="180" height="10" fill="#59665E"/></svg>
+            <p>Line items keep services, quantities, and unit rates readable before the total.</p>
+          </article>
+          <article class="rail-card">
+            <h3>Tax,<br>handled live</h3>
+            <svg viewBox="0 0 440 300" aria-label="Live tax calculation diagram"><circle cx="220" cy="150" r="112" fill="none" stroke="#9BC4AA" stroke-width="2"/><circle cx="220" cy="150" r="76" fill="none" stroke="#59665E" stroke-width="18" stroke-dasharray="300 180"/><path d="M220 150V38" stroke="#F7F8F7" stroke-width="3"/><text x="220" y="158" text-anchor="middle" fill="#F7F8F7" font-size="38">8.5%</text></svg>
+            <p>Change the tax rate once and every visible total stays in sync.</p>
+          </article>
+          <article class="rail-card">
+            <h3>Currency,<br>ready</h3>
+            <svg viewBox="0 0 440 300" aria-label="Currency switch diagram"><rect x="70" y="82" width="300" height="136" rx="68" fill="#EAF0EC"/><circle cx="151" cy="150" r="48" fill="#1B6B46"/><circle cx="289" cy="150" r="48" fill="#59665E"/><text x="151" y="162" text-anchor="middle" fill="#fff" font-size="38">$</text><text x="289" y="162" text-anchor="middle" fill="#fff" font-size="38">€</text></svg>
+            <p>Switch between common invoice currencies without rebuilding the document.</p>
+          </article>
+          <article class="rail-card">
+            <h3>Print<br>or export</h3>
+            <svg viewBox="0 0 440 300" aria-label="Print and export diagram"><rect x="128" y="32" width="184" height="236" rx="4" fill="none" stroke="#9BC4AA" stroke-width="2"/><rect x="150" y="62" width="140" height="12" fill="#9BC4AA"/><rect x="150" y="96" width="140" height="8" fill="#59665E"/><rect x="150" y="124" width="140" height="8" fill="#59665E"/><rect x="150" y="168" width="140" height="38" fill="#1B6B46"/><path d="M220 214v56M194 244l26 26 26-26" fill="none" stroke="#F7F8F7" stroke-width="4"/></svg>
+            <p>Save a print-ready PDF or keep a structured JSON draft for later work.</p>
+          </article>
+        </div>
+        <div class="rail-progress"><i id="railBar"></i></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="cutaway-title">
+      <div class="section-head">
+        <h2 id="cutaway-title">See what a quote contains.</h2>
+        <p>Scrub the project cutaway to inspect the work layers behind an instant estimate.</p>
+      </div>
+      <div class="cutaway">
+        <div class="cutaway-stage">
+          <svg class="exploded-svg" id="exploded" viewBox="0 0 700 480" aria-label="Exploded invoice product view">
+            <g class="layer" data-layer="1"><rect x="125" y="58" width="450" height="310" rx="8" fill="#1B6B46" opacity=".16" stroke="#1B6B46" stroke-width="3"/></g>
+            <g class="layer" data-layer="2"><rect x="160" y="94" width="380" height="240" rx="6" fill="#FFFFFF" stroke="#A8B4AD" stroke-width="3"/><line x1="190" y1="130" x2="510" y2="130" stroke="#DDE4DF" stroke-width="12"/><line x1="190" y1="175" x2="510" y2="175" stroke="#DDE4DF" stroke-width="12"/><line x1="190" y1="220" x2="510" y2="220" stroke="#DDE4DF" stroke-width="12"/></g>
+            <g class="layer" data-layer="3"><rect x="200" y="250" width="300" height="108" rx="6" fill="#EAF0EC" stroke="#59665E" stroke-width="3"/><circle cx="252" cy="304" r="28" fill="#1B6B46"/><line x1="300" y1="286" x2="458" y2="286" stroke="#59665E" stroke-width="10"/><line x1="300" y1="316" x2="420" y2="316" stroke="#59665E" stroke-width="10"/></g>
+          </svg>
+          <input id="cutawayRange" type="range" min="0" max="100" value="0" aria-label="Exploded view scrubber">
+        </div>
+        <aside class="cutaway-panel">
+          <p class="num">Instant project summary</p>
+          <h3 id="quoteTitle">Identity sprint</h3>
+          <div class="specs">
+            <div class="spec"><span>Scope</span><b>Brand &amp; production</b></div>
+            <div class="spec"><span>Layers</span><b id="layerCount" class="num">1 of 3</b></div>
+            <div class="spec"><span>Tax included</span><b id="quoteTax">8.5%</b></div>
+            <div class="spec"><span>Total</span><b id="quoteTotal" class="num">$2282.70</b></div>
+          </div>
+          <div class="export-row">
+            <button class="button" id="copySummary">Copy summary</button>
+            <button class="button secondary" id="exportQuote">Export order JSON</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="reviews-title">
+      <div class="section-head"><h2 id="reviews-title">Clear paper. Faster payment.</h2></div>
+      <div class="review-grid">
+        <article class="review featured"><blockquote>“My invoices used to take twenty minutes. Now I send the PDF before a client call ends.”</blockquote><cite>Rowan Lee · independent strategist</cite></article>
+        <article class="review"><blockquote>“The totals are exact and the file feels considered. It gives a small studio the finish of a larger firm.”</blockquote><cite>Mina P. · editorial designer</cite></article>
+        <article class="review"><blockquote>“JSON export gives our bookkeeping a clean draft, while keeping the client-facing PDF simple.”</blockquote><cite>Northline · creative studio</cite></article>
+      </div>
+    </section>
+
+    <section class="section faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Invoice details</h2>
+      <div>
+        <details class="faq-item"><summary>Where is my draft stored?</summary><p>Your draft remains in this browser tab. Paperline does not send or store the entered invoice data on a server.</p></details>
+        <details class="faq-item"><summary>Can I print a PDF?</summary><p>Choose Print / PDF, then use your browser print dialog and select Save as PDF in the printer menu.</p></details>
+        <details class="faq-item"><summary>Does export include calculations?</summary><p>The JSON export includes invoice details, line items, tax rate, and the current calculated totals.</p></details>
+        <details class="faq-item"><summary>Can I use this for international work?</summary><p>Yes. Select a supported currency and confirm tax treatment and payment terms with your client.</p></details>
+      </div>
+    </section>
+
+    <section class="contact" aria-labelledby="support-title">
+      <div class="contact-copy">
+        <h2 id="support-title">Built for the next project.</h2>
+        <p>Browser-only invoicing for independent designers, developers, writers, and studios. No login. No upload. No account to maintain.</p>
+        <button class="button" id="contactPrint">Create printable invoice</button>
+      </div>
+      <div class="policy">
+        <h3>Local privacy</h3>
+        <p>No tracking, no analytics, and no invoice details leave this page. Print locally, export JSON, or copy a quote summary only when you choose.</p>
+        <p>Support hours: Monday to Friday, 09:00 to 17:00 UTC.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a href="../index.html">← Playground</a>
+    <details><summary>Craft notes</summary><p>Paperline is a browser-only freelance invoice builder with live line items, tax, currency, print/PDF, JSON export, horizontal scroll rail, exploded SVG cutaway, quote summary, reviews, and policy FAQ.</p></details>
+  </footer>
+  <div class="toast" id="toast" role="status">Summary copied</div>
+
+  <script>
+    (() => {
+      const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const root=document.querySelector('#items');
+      const cur=document.querySelector('#currency');
+      const tax=document.querySelector('#tax');
+      const preview=document.querySelector('#preview');
+
+      function money(value) {
+        return cur.value+Number(value||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+      }
+      function getLines() {
+        return [...root.querySelectorAll('.line')].map(row=>({
+          description:row.children[0].value,
+          quantity:+row.children[1].value||0,
+          unit:+row.children[2].value||0
+        }));
+      }
+      function calc() {
+        const lines=getLines();
+        let subtotal=lines.reduce((sum,line)=>sum+line.quantity*line.unit,0);
+        const vat=subtotal*(+tax.value||0)/100;
+        document.querySelector('#subtotal').textContent=money(subtotal);
+        document.querySelector('#vat').textContent=money(vat);
+        document.querySelector('#total').textContent=money(subtotal+vat);
+        document.querySelector('#quoteTax').textContent=(+tax.value||0)+'%';
+        document.querySelector('#quoteTotal').textContent=money(subtotal+vat);
+        document.querySelector('#seller').textContent=document.querySelector('#from').value;
+        document.querySelector('#buyer').textContent=document.querySelector('#client').value;
+        document.querySelector('#invoiceNo').textContent=document.querySelector('#number').value;
+        document.querySelector('#dateDue').textContent=document.querySelector('#due').value;
+        document.querySelector('#invoiceRows').innerHTML=lines.map(line=>'<tr><td>'+escapeHtml(line.description)+'</td><td class="num">'+line.quantity+'</td><td class="num">'+money(line.unit)+'</td><td class="num">'+money(line.quantity*line.unit)+'</td></tr>').join('');
+      }
+      function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"}[c]));
+      }
+      function bind() {
+        root.querySelectorAll('.line').forEach(row=>{
+          row.querySelectorAll('input').forEach(input=>input.addEventListener('input',calc));
+          const remove=row.querySelector('.remove');
+          remove.onclick=()=>{row.remove();calc();bind();};
+        });
+      }
+      document.querySelector('#add').addEventListener('click',()=>{
+        const row=document.createElement('div');
+        row.className='line';
+        row.innerHTML='<input aria-label="Item description" value="New service"><input aria-label="Quantity" type="number" min="0" value="1"><input aria-label="Unit price" type="number" min="0" value="0"><button class="remove" aria-label="Remove line">×</button>';
+        root.append(row);bind();calc();
+      });
+      [cur,tax,...document.querySelectorAll('#from,#client,#number,#due')].forEach(el=>el.addEventListener('input',calc));
+      bind();calc();
+
+      function printInvoice(){window.print();}
+      ['print','topPrint','contactPrint'].forEach(id=>document.querySelector('#'+id).addEventListener('click',printInvoice));
+
+      function draft() {
+        const lines=getLines();
+        const subtotal=lines.reduce((sum,line)=>sum+line.quantity*line.unit,0);
+        const vat=subtotal*(+tax.value||0)/100;
+        return {from:document.querySelector('#from').value,client:document.querySelector('#client').value,number:document.querySelector('#invoiceNo').textContent,due:document.querySelector('#due').value,currency:cur.value,items:lines,taxRate:+tax.value,subtotal,vat,total:subtotal+vat};
+      }
+      function exportJSON() {
+        const blob=new Blob([JSON.stringify(draft(),null,2)],{type:'application/json'});
+        const url=URL.createObjectURL(blob);
+        const a=document.createElement('a');
+        a.href=url;a.download='paperline-draft.json';a.click();
+        setTimeout(()=>URL.revokeObjectURL(url),1000);
+      }
+      ['export','topExport','exportQuote'].forEach(id=>document.querySelector('#'+id).addEventListener('click',exportJSON));
+
+      if (!reduce) {
+        preview.addEventListener('pointermove',e=>{
+          const invoice=preview.querySelector('.invoice');
+          const r=invoice.getBoundingClientRect();
+          const x=(e.clientX-r.left)/r.width-.5;
+          const y=(e.clientY-r.top)/r.height-.5;
+          invoice.style.setProperty('--ry',(x*5)+'deg');
+          invoice.style.setProperty('--rx',(y*-4)+'deg');
+        });
+        preview.addEventListener('pointerleave',()=>{
+          const invoice=preview.querySelector('.invoice');
+          invoice.style.setProperty('--ry','0deg');invoice.style.setProperty('--rx','0deg');
+        });
+      }
+
+      const railShell=document.querySelector('#railShell');
+      const railTrack=document.querySelector('#railTrack');
+      const railBar=document.querySelector('#railBar');
+      const railCount=document.querySelector('#railCount');
+      function updateRail(){
+        if (reduce) return;
+        const rect=railShell.getBoundingClientRect();
+        const start=window.innerHeight-rect.top;
+        const span=rect.height+window.innerHeight;
+        const progress=Math.max(0,Math.min(1,start/span));
+        const cardWidth=window.innerWidth<=480?330:window.innerWidth<=900?390:520;
+        const distance=cardWidth*4-window.innerWidth*.55;
+        railTrack.style.setProperty('--tx',(-progress*distance)+'px');
+        railBar.style.width=(progress*100)+'%';
+        const index=Math.min(3,Math.floor(progress*4)+1);
+        railCount.textContent='0'+index+' / 04';
+      }
+      window.addEventListener('scroll',()=>requestAnimationFrame(updateRail),{passive:true});
+      updateRail();
+
+      const cut=document.querySelector('#cutawayRange');
+      function cutaway(){
+        const pct=+cut.value;
+        document.querySelectorAll('.exploded-svg .layer').forEach((layer,i)=>{
+          const shift=(pct/100)*(i+1)*42;
+          layer.style.transform='translateX('+shift+'px) translateY('+((pct/100)*(i-1)*-18)+'px)';
+        });
+        document.querySelector('#layerCount').textContent=(pct<34?'1':pct<67?'2':'3')+' of 3';
+      }
+      cut.addEventListener('input',cutaway);cutaway();
+
+      const toast=document.querySelector('#toast');
+      document.querySelector('#copySummary').addEventListener('click',async()=>{
+        const data=draft();
+        const summary='Paperline quote '+data.number+' for '+data.client+': '+data.items.length+' line items, subtotal '+money(data.subtotal)+', tax '+money(data.vat)+', total '+money(data.total)+'.';
+        try {await navigator.clipboard.writeText(summary);} catch (_) {}
+        toast.textContent='Summary copied';
+        toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1800);
+      });
+    })();
+  </script>
+</body>
+</html>

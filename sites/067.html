@@ -1,3 +1,615 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#F5EFEA"><title>Tokoname Clay | Japanese Kyusu Teapot Craft Archive</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
-:root{--display:'Shippori Mincho',Georgia,serif;--body:'Work Sans',Arial,sans-serif}*{box-sizing:border-box}body{margin:0;font-family:var(--body);background:#F5EFEA;color:#261914}button,input,select{font:inherit}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #A63A24;outline-offset:3px}.archive{min-height:100vh;background:#f5efea;color:#261914}.mast{height:68px;padding:0 6vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #d4c6bc}.mast a{color:inherit;text-decoration:none}.hero{padding:30px 6vw 18px;max-width:1400px;margin:auto}.hero h1{font:500 clamp(48px,7vw,92px)/.9 var(--display);letter-spacing:-.04em;margin:12px 0}.hero p{font-size:18px;max-width:650px;line-height:1.5}.art{display:flex;gap:22px;overflow-x:auto;padding:14px 0 22px}.pot{min-width:220px;height:230px;background:#e8ddd5;border:1px solid #c9b8ac;display:grid;place-items:center;cursor:pointer}.pot.selected{outline:2px solid #a63a24;outline-offset:3px}.pot svg{width:175px;fill:#a94930;stroke:#6d3023;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.pot:nth-child(2) svg{fill:#b96548}.pot:nth-child(3) svg{fill:#873b2a}.compose{display:grid;grid-template-columns:.75fr 1.25fr;gap:5vw;padding:30px 6vw 55px;background:#e8ddd5}.fields{display:grid;gap:18px;align-content:start}.fields label{display:grid;gap:7px}.fields input,.fields select{font:inherit;padding:12px;background:#fafafa;color:#261914;border:1px solid #ad998b}.fields input[type=range]{padding:0;accent-color:#a63a24}.action{background:#a63a24;color:#fff;padding:12px 17px;border:0;cursor:pointer}.tea-note{border-left:1px solid #a63a24;padding:24px 32px;align-self:center}.tea-note h3{font:42px var(--display);margin:5px 0}.tea-note span{color:#6e584f}.extra{padding:58px 6vw}.extra h2{font:42px var(--display)}.intro{font-size:20px;line-height:1.6;max-width:700px}.matrix{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.matrix div{display:grid;gap:12px;padding:20px;background:#fff}.matrix span{font-size:14px;color:#6e584f}.dialog{border:0;max-width:420px;padding:32px;background:#fafafa;color:#261914}.dialog::backdrop{background:#261914aa}.close{float:right;background:none;border:0;font-size:25px}.seal{font:52px var(--display);color:#a63a24}.craft{padding:22px 6vw;border-top:1px solid currentColor;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:13px;color:#6E584F}.craft button{font:inherit;background:transparent;border:0;border-bottom:1px solid currentColor;color:inherit;cursor:pointer;padding:5px}.craft details{max-width:620px}.craft summary{cursor:pointer;color:inherit}.back{color:inherit;text-decoration:none}.muted{color:#6E584F}output,.num{font-variant-numeric:tabular-nums}dialog{color:#261914}@media(max-width:720px){.hero{grid-template-columns:1fr;min-height:auto;padding:30px 6vw 20px;gap:18px}.hero h1{font-size:clamp(56px,16vw,90px)}.art{min-height:260px}.compose{grid-template-columns:1fr;padding:35px 6vw;gap:25px}.fields{grid-template-columns:1fr 1fr}.extra{padding:42px 6vw}.season-grid,.process,.course-grid,.matrix,.conditions{grid-template-columns:1fr 1fr}.mast{padding-left:6vw;padding-right:6vw}.route{height:135px}.route-labels{font-size:11px;gap:8px;flex-wrap:wrap}.drink{grid-template-columns:110px 1fr}.drink svg{width:110px}.plot{height:270px}.invoice{padding:22px 18px}.line{grid-template-columns:1fr 55px 78px 30px;gap:4px}.fields>label{min-width:0}.fields input,.fields select{max-width:100%}.refuge .hero{padding-top:28px}.gear{grid-template-columns:1fr 1fr}.craft{padding:18px 6vw;align-items:flex-start;flex-direction:column}}@media(max-width:400px){.fields{grid-template-columns:1fr}.conditions{grid-template-columns:1fr 1fr}.fields>#items,.fields>.button-row,.booking,.gear{grid-column:1}.invoice-head{gap:12px}.invoice h2{font-size:23px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-+.field-notes{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,76px);padding:54px 6vw;border-top:1px solid #8994}.field-notes article{max-width:620px}.field-notes h2{font:500 clamp(24px,3vw,38px)/1.1 var(--display);letter-spacing:-.035em;margin:0 0 16px}.field-notes p{font:16px/1.75 var(--body);color:inherit;opacity:.82;margin:0}@media(max-width:700px){.field-notes{grid-template-columns:1fr;padding:38px 6vw;gap:30px}}.field-followup{grid-column:1/-1;max-width:900px;margin:4px 0 0;font:15px/1.7 var(--body);opacity:.8}</style></head><body><main class="archive"><header class="mast"><a href="../index.html" class="back">← Playground</a><span>Tokoname Clay</span><a href="#work">Explore the work</a></header><section class="hero"><div class="copy"><h1>Tokoname Clay</h1><p>Clay, water, and a patient pour. An archive of useful forms.</p></div><div class="art"><div class="pots"><button class="pot selected" data-name="Shudei bellied kyusu"><svg viewBox="0 0 180 150"><path d="M42 58Q90 28 138 58L129 111Q90 137 51 111Z"/><path d="M42 65 9 87l4 15 38-8M138 67q36 1 29 34t-39 7M66 57V45h49v13"/></svg></button><button class="pot" data-name="Hohin side handle"><svg viewBox="0 0 180 150"><path d="M48 64q42-35 84 0l-8 50H56zM51 67H18v28h37M75 56v-9h29v10"/></svg></button><button class="pot" data-name="Flat travel kyusu"><svg viewBox="0 0 180 150"><path d="M36 68q54-29 108 0l-8 39q-46 25-92 0zM37 71 8 87v12l35-3M143 71q29 0 27 25t-31 6M70 62V50h40v12"/></svg></button></div></div></section><section id="work" class="compose"><div class="fields"><label>Capacity <output id="capacity">180 ml</output><input id="cap" type="range" min="120" max="360" step="30" value="180"></label><label>Strainer<select id="mesh"><option>Clay pinhole</option><option>Steel mesh</option><option>Open ceramic</option></select></label><button id="stamp" class="action">Open artisan mark glossary</button></div><div class="result"><div class="tea-note"><h3 id="potName">Shudei bellied kyusu</h3><p id="pour">A measured pour, about 9 seconds at this capacity.</p><span>Tokoname · iron-rich red clay</span></div></div></section><section class="extra"><h2>Read the vessel before the tea</h2><p class="intro">Tokoname clay carries its own mineral color and texture. Shape and strainer change the pour as much as the leaf does.</p><div class="matrix"><div><b>Clay body</b><span>Shudei · red iron clay</span><span>Kyusu · high fired stoneware</span></div><div><b>Mesh</b><span>Pinholes · fine leaf tea</span><span>Open ceramic · larger leaf</span></div><div><b>Pour pace</b><span>Short spout · brisk stream</span><span>Long spout · measured stream</span></div></div><dialog id="mark"><button class="close" aria-label="Close">?</button><h2>Maker marks</h2><p>Each seal records a workshop, kiln, or family line. Marks are pressed into the base before firing and darken with the clay.</p><div class="seal">常滑</div></dialog></section><section class="field-notes"><article><h2>A vessel is a brewing tool</h2><p>Capacity changes the balance between leaf, water, and the pace of a pour. A compact pot suits a short round with friends, while a larger vessel makes room for a table to share. The comparison lets you consider form and strainer together instead of treating the pot as decoration alone.</p></article><article><h2>Reading the clay</h2><p>Iron-rich Tokoname clay can deepen in color through use and develops a quiet surface sheen over time. Fine pinholes help hold smaller leaves; a more open strainer gives broad leaves space to unfurl. Maker marks at the foot connect a vessel to a workshop and its firing tradition.</p><p class="field-followup">A teapot becomes more personal through repeated use. Rinse it with hot water, avoid detergents that can remain in the porous clay, and let it dry fully with the lid removed. Different teas may gradually leave aroma in an unglazed body, so some makers reserve one pot for a particular family of leaves. The form, filter, and capacity selections here help narrow the choices before handling a vessel in person.</p></article><p class="field-followup">Capacity is measured to support real brewing rather than a display label. A smaller pot can make several focused rounds, while a larger one supports a shared serving. Pour pace depends on leaf shape and how freely water moves through the filter, not capacity alone. Comparing strainer styles beside the profile helps you think about what you brew most often before choosing a form to handle and live with.</p></section><footer class="craft"><a class="back" href="../index.html">← Playground</a><details><summary>Craft notes</summary><p>Japanese teapot archive comparing Tokoname clay bodies, strainer meshes, and artisan signatures. Web techniques: Interactive teapot clay &amp; strainer mesh comparison matrix; Pour-speed &amp; capacity interactive selector (120ml to 360ml); Artisan stamp mark visual glossary modal.</p></details></footer></main><script>let cap=document.querySelector('#cap');function update(){document.querySelector('#capacity').value=cap.value+' ml';document.querySelector('#pour').textContent='A measured pour, about '+Math.round(+cap.value/20)+' seconds at this capacity. '+document.querySelector('#mesh').value+' selected.'}cap.oninput=update;document.querySelector('#mesh').onchange=update;document.querySelectorAll('.pot').forEach(b=>b.onclick=()=>{document.querySelectorAll('.pot').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');document.querySelector('#potName').textContent=b.dataset.name});let d=document.querySelector('#mark');document.querySelector('#stamp').onclick=()=>d.showModal();d.querySelector('.close').onclick=()=>d.close();update();</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#F5EFEA">
+  <title>Tokoname Clay | Japanese Kyusu Craft Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#F5EFEA;
+      --surface:#E8DDD5;
+      --ink:#261914;
+      --muted:#6E584F;
+      --accent:#A63A24;
+      --display:'Shippori Mincho', Georgia, serif;
+      --body:'Work Sans', Arial, sans-serif;
+    }
+    * { box-sizing:border-box; }
+    html, body { overflow-x:clip; max-width:100%; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--body); }
+    button, input, select { font:inherit; }
+    button, a { -webkit-tap-highlight-color:transparent; }
+    a { color:inherit; }
+    a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
+      outline:3px solid var(--accent); outline-offset:3px;
+    }
+    .num, output, .metric, .price { font-variant-numeric:tabular-nums; }
+    .mast {
+      position:absolute; z-index:20; top:0; left:0; width:100%; height:76px;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:0 4.5vw; border-bottom:1px solid rgba(38,25,20,.12);
+    }
+    .brand { font:600 21px var(--display); text-decoration:none; }
+    .mast nav { display:flex; align-items:center; gap:22px; }
+    .mast nav a { font-size:14px; text-decoration:none; }
+    .bag-button {
+      min-height:42px; border:1px solid var(--ink); background:transparent;
+      color:var(--ink); padding:9px 14px; cursor:pointer;
+    }
+    .hero {
+      min-height:720px; display:grid; grid-template-columns:minmax(0,.85fr) minmax(420px,1.15fr);
+      align-items:end; padding:120px 4.5vw 54px; position:relative;
+      background:linear-gradient(120deg, #F5EFEA 0 46%, #E7DACF 46% 100%);
+    }
+    .hero-copy { max-width:650px; align-self:center; position:relative; z-index:3; }
+    .kicker { color:var(--muted); font-size:14px; letter-spacing:.04em; margin:0 0 16px; }
+    h1, h2, h3 { font-family:var(--display); }
+    h1 { margin:0; font-size:clamp(58px,8.2vw,118px); line-height:.86; letter-spacing:-.055em; font-weight:500; }
+    .dek { max-width:520px; margin:28px 0 28px; font-size:18px; line-height:1.7; color:var(--muted); }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:10px; }
+    .primary, .secondary {
+      min-height:48px; border:1px solid var(--accent); padding:12px 18px;
+      cursor:pointer; transition:background-color .35s cubic-bezier(.22,1,.36,1),color .35s cubic-bezier(.22,1,.36,1);
+    }
+    .primary { background:var(--accent); color:white; }
+    .secondary { background:transparent; color:var(--accent); }
+    .gallery {
+      height:min(570px,62vw); min-height:430px; position:relative;
+      perspective:1000px; overflow:hidden;
+    }
+    .ring {
+      position:absolute; inset:8% 5% 4% 8%; transform-style:preserve-3d;
+      transform:rotateX(2deg) rotateY(var(--ry,-8deg)); transition:transform .12s linear;
+      border-radius:50%;
+    }
+    .pot-3d {
+      position:absolute; left:50%; bottom:9%; width:min(420px,70%);
+      height:min(390px,66%); transform:translateX(-50%) translateZ(44px);
+      filter:drop-shadow(0 38px 24px rgba(78,44,32,.18));
+    }
+    .pot-body {
+      position:absolute; left:20%; bottom:4%; width:60%; height:68%;
+      border-radius:44% 44% 28% 28%; background:
+        radial-gradient(circle at 32% 25%, rgba(255,255,255,.22), transparent 18%),
+        linear-gradient(145deg,#C8694D 0,#9E492F 42%,#71301F 100%);
+      box-shadow:inset -22px -18px 38px rgba(70,28,18,.24), inset 12px 8px 22px rgba(255,220,190,.12);
+    }
+    .pot-body:before {
+      content:""; position:absolute; left:-2%; top:-8%; width:104%; height:20%;
+      border-radius:50%; background:#A74F37; border:8px solid #80351F;
+      box-shadow:inset 0 7px 10px rgba(50,20,12,.38);
+    }
+    .pot-body:after {
+      content:"常 滑"; position:absolute; right:8%; bottom:18%; font:18px var(--display);
+      writing-mode:vertical-rl; color:#68291B;
+    }
+    .spout {
+      position:absolute; right:-11%; top:39%; width:31%; height:20%;
+      background:linear-gradient(135deg,#B85D43,#7F3927);
+      clip-path:polygon(0 20%,100% 0,82% 100%,8% 76%);
+    }
+    .handle {
+      position:absolute; left:-12%; top:35%; width:27%; height:38%;
+      border:18px solid #994630; border-right:0; border-radius:70% 0 0 70%;
+      box-shadow:-5px 5px 10px rgba(61,29,19,.12);
+    }
+    .lid {
+      position:absolute; z-index:3; left:29%; top:13%; width:42%; height:13%;
+      border-radius:50%; background:linear-gradient(180deg,#BB674D,#7F3825);
+      box-shadow:0 8px 12px rgba(80,34,23,.18);
+    }
+    .lid:after {
+      content:""; position:absolute; left:43%; top:-35%; width:14%; height:50%;
+      border-radius:50% 50% 30% 30%; background:#87412C;
+    }
+    .gallery-meta {
+      position:absolute; left:0; bottom:0; display:grid; grid-template-columns:repeat(3,auto);
+      gap:28px; border-top:1px solid rgba(38,25,20,.18); padding-top:14px;
+    }
+    .gallery-meta span { display:block; color:var(--muted); font-size:12px; margin-top:4px; }
+    .strip-section { border-top:1px solid rgba(38,25,20,.12); overflow:hidden; background:#EFE5DC; }
+    .strip-head { display:flex; justify-content:space-between; align-items:end; padding:28px 4.5vw 16px; }
+    .strip-head h2 { font-size:42px; margin:0; }
+    .profile-strip {
+      display:flex; gap:12px; width:max-content; padding:12px 4.5vw 38px;
+      animation:galleryFloat 18s linear infinite alternate;
+    }
+    .profile {
+      width:260px; min-height:270px; border:1px solid rgba(38,25,20,.16);
+      background:#F7F2EC; padding:18px; cursor:pointer; transition:transform .35s cubic-bezier(.22,1,.36,1),background-color .35s cubic-bezier(.22,1,.36,1);
+    }
+    .profile:hover { transform:translateY(-8px); background:#FFF; }
+    .profile svg { width:100%; height:170px; fill:none; stroke:var(--accent); stroke-width:3; }
+    .profile strong { display:block; font:600 20px var(--display); }
+    .profile small { color:var(--muted); }
+    @keyframes galleryFloat { to { transform:translateX(-170px); } }
+    .section { padding:92px 4.5vw; }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:30px; margin-bottom:38px; }
+    .section-head h2 { margin:0; max-width:700px; font-size:clamp(42px,6vw,78px); line-height:.98; letter-spacing:-.04em; }
+    .section-head p { max-width:420px; color:var(--muted); line-height:1.7; }
+    .compare {
+      display:grid; grid-template-columns:1.05fr .95fr; gap:18px;
+    }
+    .comparison-card { background:var(--surface); min-height:520px; padding:32px; position:relative; overflow:hidden; }
+    .veiler {
+      position:absolute; inset:32px; overflow:hidden; cursor:ew-resize;
+      border:1px solid rgba(38,25,20,.2); background:#F5EFEA;
+    }
+    .veil-side { position:absolute; inset:0; display:grid; place-items:center; }
+    .veil-side.before { background:#A34731; clip-path:inset(0 50% 0 0); color:white; z-index:2; }
+    .veil-side.after { background:#D9C7B7; }
+    .teapot-outline { width:78%; max-height:330px; fill:none; stroke:currentColor; stroke-width:4; }
+    .split-line { position:absolute; z-index:4; top:0; bottom:0; left:50%; width:2px; background:white; pointer-events:none; }
+    .split-line:after {
+      content:"↔"; position:absolute; width:46px; height:46px; left:-22px; top:45%;
+      display:grid; place-items:center; border-radius:50%; background:white; color:var(--ink);
+      box-shadow:0 8px 20px rgba(38,25,20,.18);
+    }
+    .mesh-card { background:var(--ink); color:var(--bg); padding:32px; }
+    .mesh-card h3 { font-size:38px; margin:0 0 10px; }
+    .matrix { display:grid; grid-template-columns:120px repeat(3,1fr); gap:1px; margin-top:28px; }
+    .matrix div { min-height:92px; background:#3B2B25; padding:14px; font-size:13px; }
+    .matrix .head { background:#E8DDD5; color:var(--ink); font-weight:700; }
+    .matrix .corner { background:transparent; }
+    .configurator { display:grid; grid-template-columns:1fr 1fr; gap:42px; margin-top:18px; }
+    .control-stack { display:grid; gap:18px; align-content:start; }
+    .control-stack label { display:grid; gap:8px; font-size:14px; }
+    input[type=range] { width:100%; accent-color:var(--accent); }
+    select, .control-stack input[type=text], .control-stack input[type=number] {
+      min-width:0; min-height:46px; border:1px solid rgba(38,25,20,.24);
+      background:#FFFBF7; color:var(--ink); padding:10px 12px;
+    }
+    .pour-result { background:var(--surface); border:1px solid rgba(38,25,20,.12); padding:28px; }
+    .pour-result h3 { font-size:42px; margin:0 0 10px; }
+    .pour-result .metric { display:block; font-size:54px; color:var(--accent); }
+    .blueprint-section { background:#261914; color:#F5EFEA; }
+    .blueprint-section .section-head p { color:#C5B3A7; }
+    .blueprint { width:100%; min-height:440px; border:1px solid rgba(245,239,234,.22); }
+    .blueprint path, .blueprint circle, .blueprint line {
+      fill:none; stroke:#E0A28F; stroke-width:2; vector-effect:non-scaling-stroke;
+      stroke-dasharray:1; stroke-dashoffset:1;
+    }
+    .product-section { background:#E8DDD5; }
+    .product-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+    .product-card { min-width:0; background:#F7F1EC; padding:18px; border:1px solid rgba(38,25,20,.12); }
+    .product-card svg { width:100%; height:250px; }
+    .product-card h3 { margin:12px 0 4px; font-size:25px; }
+    .product-card p { color:var(--muted); min-height:48px; }
+    .product-card footer { display:flex; align-items:center; justify-content:space-between; }
+    .price { font-weight:700; }
+    .reviews { display:grid; grid-template-columns:1.2fr repeat(2,1fr); gap:14px; }
+    .review { padding:26px; border:1px solid rgba(38,25,20,.15); min-height:230px; }
+    .review:first-child { background:var(--accent); color:white; }
+    .review blockquote { margin:0 0 24px; font:500 24px/1.45 var(--display); }
+    .review cite { font-style:normal; color:inherit; opacity:.78; }
+    .faq { display:grid; grid-template-columns:.7fr 1.3fr; gap:6vw; }
+    .faq h2 { margin:0; font-size:52px; }
+    details.faq-item { border-top:1px solid rgba(38,25,20,.18); }
+    details.faq-item:last-child { border-bottom:1px solid rgba(38,25,20,.18); }
+    details summary { cursor:pointer; list-style:none; padding:20px 0; font-weight:600; }
+    details summary:after { content:"+"; float:right; }
+    details[open] summary:after { content:"-"; }
+    details p { color:var(--muted); line-height:1.7; padding:0 30px 18px 0; }
+    .visit { background:var(--surface); display:grid; grid-template-columns:1fr 1fr; }
+    .visit-copy { padding:80px 4.5vw; }
+    .visit-copy h2 { margin:0 0 20px; font-size:64px; }
+    .map {
+      min-height:380px; background:
+        linear-gradient(30deg, transparent 49%, rgba(38,25,20,.08) 50% 51%, transparent 52%),
+        linear-gradient(-30deg, transparent 49%, rgba(38,25,20,.08) 50% 51%, transparent 52%),
+        #D3C2B4;
+      display:grid; place-items:center;
+    }
+    .map-pin { width:100px; height:100px; border-radius:50%; background:var(--accent); color:white; display:grid; place-items:center; text-align:center; }
+    .footer { padding:32px 4.5vw; display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(38,25,20,.15); }
+    .footer details { max-width:520px; color:var(--muted); }
+    .back { text-decoration:none; }
+    .bag {
+      position:fixed; z-index:50; right:0; top:0; height:100dvh; width:min(430px,94vw);
+      background:#FFF9F4; color:var(--ink); transform:translateX(100%);
+      transition:transform .45s cubic-bezier(.22,1,.36,1); box-shadow:-20px 0 50px rgba(38,25,20,.12);
+      padding:24px; display:grid; grid-template-rows:auto 1fr auto;
+    }
+    .bag.open { transform:translateX(0); }
+    .bag-head { display:flex; justify-content:space-between; align-items:center; }
+    .bag-head h2 { margin:0; }
+    .close-bag { border:0; background:transparent; font-size:28px; cursor:pointer; }
+    .bag-items { overflow:auto; padding:18px 0; }
+    .bag-line { display:grid; grid-template-columns:1fr auto auto; gap:10px; align-items:center; border-bottom:1px solid var(--surface); padding:12px 0; }
+    .bag-line input { width:58px; }
+    .bag-foot { border-top:1px solid var(--surface); padding-top:16px; }
+    .bag-foot p { display:flex; justify-content:space-between; }
+    dialog.modal { border:0; width:min(520px,92vw); background:#FFFAF5; color:var(--ink); padding:32px; }
+    dialog.modal::backdrop { background:rgba(38,25,20,.72); }
+    .modal-head { display:flex; justify-content:space-between; }
+    .modal button { cursor:pointer; }
+    .stamp-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:20px; }
+    .stamp { min-height:120px; border:1px solid var(--surface); display:grid; place-items:center; font:34px var(--display); color:var(--accent); }
+    @media (max-width:900px) {
+      .mast { height:68px; }
+      .mast nav a:not(.bag-button) { display:none; }
+      .hero { grid-template-columns:1fr; min-height:760px; align-content:center; padding-top:100px; }
+      .hero-copy { align-self:end; }
+      .gallery { height:430px; min-height:380px; width:100%; }
+      .gallery-meta { grid-template-columns:repeat(3,1fr); width:100%; gap:10px; }
+      .compare, .configurator, .faq, .visit { grid-template-columns:1fr; }
+      .matrix { grid-template-columns:96px repeat(3,1fr); }
+      .product-grid, .reviews { grid-template-columns:1fr; }
+      .product-card svg { height:220px; }
+      .section { padding:70px 6vw; }
+      .section-head { align-items:start; flex-direction:column; }
+      .strip-head { padding-left:6vw; padding-right:6vw; }
+      .profile-strip { padding-left:6vw; padding-right:6vw; }
+      .footer { align-items:flex-start; gap:20px; }
+    }
+    @media (max-width:480px) {
+      .mast { padding:0 5vw; }
+      .brand { font-size:18px; }
+      .hero { padding-left:5vw; padding-right:5vw; min-height:720px; }
+      h1 { font-size:58px; }
+      .gallery { min-height:340px; height:340px; }
+      .gallery-meta { font-size:12px; }
+      .section { padding:54px 5vw; }
+      .comparison-card { padding:18px; min-height:390px; }
+      .veiler { inset:18px; }
+      .mesh-card { padding:20px; }
+      .matrix { grid-template-columns:74px repeat(3,1fr); }
+      .matrix div { min-height:74px; padding:8px; font-size:11px; }
+      .pour-result .metric { font-size:42px; }
+      .visit-copy { padding:54px 5vw; }
+      .visit-copy h2 { font-size:48px; }
+      .footer { padding:24px 5vw; flex-direction:column; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      *, *:before, *:after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="mast">
+    <a class="brand" href="../index.html">← Playground / Tokoname Clay</a>
+    <nav>
+      <a href="#archive">Archive</a>
+      <a href="#compare">Compare</a>
+      <button class="bag-button" id="openBag">Bag <span id="bagCount" class="num">0</span></button>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="kicker">Japanese kyusu teapot craft archive</p>
+        <h1 id="hero-title">Clay with a memory.</h1>
+        <p class="dek">Compare Tokoname clay bodies, strainer meshes, and the hands behind each vessel. Curated by ceramicists for tea people.</p>
+        <div class="hero-actions">
+          <a class="primary" href="#archive" style="text-decoration:none">Explore the archive</a>
+          <button class="secondary" id="openMarks">Read the marks</button>
+        </div>
+      </div>
+      <div class="gallery" id="gallery" aria-label="Interactive red clay teapot sculpture">
+        <div class="ring" id="potRing">
+          <div class="pot-3d">
+            <div class="handle"></div>
+            <div class="spout"></div>
+            <div class="lid"></div>
+            <div class="pot-body"></div>
+          </div>
+        </div>
+        <div class="gallery-meta">
+          <b>Shudei 180 ml<span>Red clay body</span></b>
+          <b>5.2 mm<span>Spout opening</span></b>
+          <b>12 sec<span>Average pour</span></b>
+        </div>
+      </div>
+    </section>
+
+    <section class="strip-section" id="archive" aria-labelledby="strip-title">
+      <div class="strip-head">
+        <h2 id="strip-title">Profiles in clay</h2>
+        <p class="kicker">Mineral and form index</p>
+      </div>
+      <div class="profile-strip">
+        <article class="profile" data-name="Shudei bellied kyusu">
+          <svg viewBox="0 0 240 170" aria-hidden="true"><path d="M55 55Q120 12 185 55l-12 72q-53 34-106 0z"/><path d="M55 62L20 94l6 19 40-13M185 62l38 20-12 25-29-11M88 45V27h64v18"/><circle cx="120" cy="104" r="38"/></svg>
+          <strong>Shudei Bellied</strong><small>Fe-rich clay · 180 ml · 12 sec</small>
+        </article>
+        <article class="profile" data-name="Hohin side handle">
+          <svg viewBox="0 0 240 170" aria-hidden="true"><path d="M58 74q62-48 124 0l-10 62H68z"/><path d="M58 82H20v42h48M92 59V38h56v21"/><path d="M85 136q35 16 70 0"/></svg>
+          <strong>Hohin Side Handle</strong><small>Unglazed stoneware · 90 ml · 7 sec</small>
+        </article>
+        <article class="profile" data-name="Flat travel kyusu">
+          <svg viewBox="0 0 240 170" aria-hidden="true"><path d="M38 72q82-42 164 0l-12 66q-70 28-140 0z"/><path d="M38 78L8 98l5 20 38-8M202 79l30 14-8 27-29-12M90 58V40h64v18"/></svg>
+          <strong>Flat Travel</strong><small>Gray clay · 220 ml · 15 sec</small>
+        </article>
+        <article class="profile" data-name="Asymmetrical artist's cup">
+          <svg viewBox="0 0 240 170" aria-hidden="true"><path d="M64 50q52-25 104 16l-18 78H78z"/><path d="M82 50v-16h65M168 68l31 18-12 34-25-11"/></svg>
+          <strong>Asymmetrical Series</strong><small>Workshop clay · 150 ml · 10 sec</small>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <div class="section-head">
+        <h2 id="compare-title">Compare the surface and the pour.</h2>
+        <p>See how an unglazed body changes from raw clay to mature patina, then tune capacity and mesh for the leaf you serve.</p>
+      </div>
+      <div class="compare">
+        <article class="comparison-card" aria-label="Before and after clay surface comparison">
+          <div class="veiler" id="veiler">
+            <div class="veil-side after">
+              <svg class="teapot-outline" viewBox="0 0 500 400" aria-hidden="true"><path d="M120 160q130-86 260 0l-25 145q-100 62-210 0z"/><path d="M120 168L22 225l18 42 92-24M380 168l78 42-28 52-67-20M170 150V94h160v56"/><circle cx="250" cy="236" r="72"/></svg>
+            </div>
+            <div class="veil-side before">
+              <svg class="teapot-outline" viewBox="0 0 500 400" aria-hidden="true"><path d="M120 160q130-86 260 0l-25 145q-100 62-210 0z"/><path d="M120 168L22 225l18 42 92-24M380 168l78 42-28 52-67-20M170 150V94h160v56"/><circle cx="250" cy="236" r="72"/></svg>
+            </div>
+            <div class="split-line" id="splitLine"></div>
+          </div>
+        </article>
+        <article class="mesh-card">
+          <p class="kicker" style="color:#CDBDB1">Strainer matrix</p>
+          <h3>Match the mesh to the leaf.</h3>
+          <div class="matrix" aria-label="Clay and strainer comparison">
+            <div class="corner"></div><div class="head">Fine leaf</div><div class="head">Sencha</div><div class="head">Broad leaf</div>
+            <div class="head">Clay pinhole</div><div>Clean</div><div>Balanced</div><div>Restrained</div>
+            <div class="head">Steel mesh</div><div>Very clean</div><div>Fast</div><div>Not ideal</div>
+            <div class="head">Open ceramic</div><div>Leaves pass</div><div>Expressive</div><div>Excellent</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="selector-title">
+      <div class="section-head">
+        <h2 id="selector-title">Tune the serving size.</h2>
+      </div>
+      <div class="configurator">
+        <div class="control-stack">
+          <label>Capacity <input id="capacity" type="range" min="120" max="360" step="30" value="180"></label>
+          <label>Strainer
+            <select id="strainer">
+              <option>Clay pinhole</option>
+              <option>Steel mesh</option>
+              <option>Open ceramic</option>
+            </select>
+          </label>
+          <label>Vessel finish
+            <select id="finish">
+              <option>Shudei red</option>
+              <option>Shiboridashi gray</option>
+              <option>Unburnished stone</option>
+            </select>
+          </label>
+        </div>
+        <div class="pour-result">
+          <p class="kicker">Your pour</p>
+          <h3 id="vesselName">Shudei bellied kyusu</h3>
+          <span class="metric" id="capacityMetric">180 ml</span>
+          <p id="pourNote">A measured 12 second pour for sencha and fine leaf tea.</p>
+          <button class="primary" id="addVessel">Add vessel to bag · <span class="num" id="vesselPrice">¥18,600</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section blueprint-section" aria-labelledby="blueprint-title">
+      <div class="section-head">
+        <h2 id="blueprint-title">How the vessel is made.</h2>
+        <p>The archive follows form from clay block to final firing. Scroll to trace the kyusu drawing.</p>
+      </div>
+      <svg class="blueprint" id="blueprint" viewBox="0 0 1000 520" aria-label="Architectural cross section of a kyusu teapot">
+        <path data-draw d="M170 370Q500 85 830 370"/>
+        <path data-draw d="M170 370q330 165 660 0"/>
+        <path data-draw d="M170 370Q74 270 42 338l16 56 112-24"/>
+        <path data-draw d="M830 370q120-82 138 10l-18 55-120-65"/>
+        <line data-draw x1="500" y1="98" x2="500" y2="536"/>
+        <circle data-draw cx="500" cy="300" r="150"/>
+        <circle data-draw cx="500" cy="300" r="96"/>
+        <path data-draw d="M388 225q112-76 224 0v78H388z"/>
+        <path data-draw d="M388 303h224"/>
+      </svg>
+    </section>
+
+    <section class="section product-section" aria-labelledby="workshop-title">
+      <div class="section-head">
+        <h2 id="workshop-title">From the workshop shelf.</h2>
+        <p>Small runs, signed after firing, shipped with a care card from the archive.</p>
+      </div>
+      <div class="product-grid">
+        <article class="product-card">
+          <svg viewBox="0 0 300 250" aria-hidden="true"><ellipse cx="150" cy="208" rx="82" ry="18" fill="#CBB8A8"/><path d="M72 105q78-62 156 0l-16 92q-62 44-124 0z" fill="#A54A32"/><path d="M72 112L18 142l12 24 58-17M228 112l54 25-18 38-52-24" fill="#9A4230"/><ellipse cx="150" cy="107" rx="78" ry="22" fill="#7A3524"/><ellipse cx="150" cy="107" rx="58" ry="12" fill="#C36B50"/></svg>
+          <h3>Shudei Bellied</h3><p>Red clay, clay pinhole filter, 180 ml.</p>
+          <footer><span class="price">¥18,600</span><button class="secondary add-product" data-name="Shudei Bellied" data-price="18600">Add</button></footer>
+        </article>
+        <article class="product-card">
+          <svg viewBox="0 0 300 250" aria-hidden="true"><ellipse cx="150" cy="208" rx="82" ry="18" fill="#CBB8A8"/><path d="M76 118q74-52 148 0l-12 78H88z" fill="#8B5D4A"/><path d="M76 126H30v50h52M224 126l42 18-16 38-38-18" fill="#7F503F"/><ellipse cx="150" cy="118" rx="74" ry="16" fill="#664136"/></svg>
+          <h3>Hohin Side Handle</h3><p>Stone-fired clay, open ceramic filter, 90 ml.</p>
+          <footer><span class="price">¥24,800</span><button class="secondary add-product" data-name="Hohin Side Handle" data-price="24800">Add</button></footer>
+        </article>
+        <article class="product-card">
+          <svg viewBox="0 0 300 250" aria-hidden="true"><ellipse cx="150" cy="208" rx="82" ry="18" fill="#CBB8A8"/><path d="M58 136q92-48 184 0l-15 62q-77 28-154 0z" fill="#B48C78"/><path d="M58 141L10 162l8 22 50-10M242 141l48 18-12 27-47-16" fill="#9A745F"/><ellipse cx="150" cy="136" rx="92" ry="18" fill="#80624F"/></svg>
+          <h3>Flat Travel Kyusu</h3><p>Warm gray clay, steel mesh, 220 ml.</p>
+          <footer><span class="price">¥21,200</span><button class="secondary add-product" data-name="Flat Travel Kyusu" data-price="21200">Add</button></footer>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="reviews-title">
+      <div class="section-head">
+        <h2 id="reviews-title">Notes from daily tea tables.</h2>
+      </div>
+      <div class="reviews">
+        <article class="review"><blockquote>“The comparison made the difference feel tangible. Our shudei pot is balanced from first pour to last.”</blockquote><cite>Akiko M. · tea room director</cite></article>
+        <article class="review"><blockquote>“The clay mark and firing notes are clear without flattening the craft. A useful archive, not just a shop.”</blockquote><cite>Leon Hart · private collector</cite></article>
+        <article class="review"><blockquote>“The side handle arrived carefully packed, with a short care card and no wasteful presentation.”</blockquote><cite>Marin S. · Copenhagen</cite></article>
+      </div>
+    </section>
+
+    <section class="section faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Before you pour.</h2>
+      <div>
+        <details class="faq-item"><summary>How should I season an unglazed teapot?</summary><p>Rinse the vessel with hot water, fill it without detergent, and discard the water. Use the pot with one tea family at first so the clay develops an even patina.</p></details>
+        <details class="faq-item"><summary>Do you ship outside Japan?</summary><p>Yes. Tracked international shipping is available at checkout. Duties and import fees are paid by the recipient according to local rules.</p></details>
+        <details class="faq-item"><summary>Can I visit the archive?</summary><p>Private viewing appointments are available Thursday through Saturday. The archive also holds one monthly open table for a small group.</p></details>
+        <details class="faq-item"><summary>What does signed mean?</summary><p>The maker's impressed mark and workshop stamp are present at the base. The archive card documents clay body, firing batch, and capacity.</p></details>
+      </div>
+    </section>
+
+    <section class="visit" aria-labelledby="visit-title">
+      <div class="visit-copy">
+        <p class="kicker">Archive hours</p>
+        <h2 id="visit-title">Tokoname, Aichi</h2>
+        <p>Thursday to Saturday<br>10:00 to 17:00<br>By appointment on Sunday</p>
+        <p>3-21 Yakusa-cho, Tokoname<br>Rail: 12 minutes from Tokoname Station</p>
+        <button class="secondary" id="reserve">Request a viewing</button>
+      </div>
+      <div class="map" aria-label="Stylized local map"><div class="map-pin">Archive<br>3-21</div></div>
+    </section>
+  </main>
+
+  <aside class="bag" id="bag" aria-label="Shopping bag" aria-hidden="true">
+    <header class="bag-head"><h2>Your bag</h2><button class="close-bag" id="closeBag" aria-label="Close bag">×</button></header>
+    <div class="bag-items" id="bagItems"></div>
+    <footer class="bag-foot">
+      <p><span>Subtotal</span><strong id="bagSubtotal" class="num">¥0</strong></p>
+      <p><span>Shipping threshold</span><strong class="num">¥30,000</strong></p>
+      <button class="primary" id="checkout" style="width:100%">Reserve for local confirmation</button>
+    </footer>
+  </aside>
+
+  <dialog class="modal" id="marksDialog">
+    <div class="modal-head"><h2>Artisan stamp glossary</h2><button id="closeMarks" aria-label="Close">×</button></div>
+    <p>Pressed into the base before firing, marks record a maker, workshop, or kiln lineage.</p>
+    <div class="stamp-grid"><div class="stamp">常<br>滑</div><div class="stamp">和<br>泉</div><div class="stamp">山<br>田</div></div>
+  </dialog>
+
+  <footer class="footer">
+    <a class="back" href="../index.html">← Playground</a>
+    <details><summary>Craft notes</summary><p>Tokoname Clay is a Japanese kyusu teapot archive comparing red clay bodies, strainer meshes, artisan signatures, and capacity. It includes a 3D pointer showcase, draggable surface veil, Web Audio gesture chime, scroll-drawn vessel blueprint, bag, reviews, and viewing FAQ.</p></details>
+  </footer>
+
+  <script>
+    (() => {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const gallery = document.querySelector('#gallery');
+      const ring = document.querySelector('#potRing');
+      if (!reduce) {
+        gallery.addEventListener('pointermove', e => {
+          const r = gallery.getBoundingClientRect();
+          const x = (e.clientX-r.left)/r.width-.5;
+          ring.style.setProperty('--ry', (x*18)+'deg');
+        });
+        gallery.addEventListener('pointerleave', () => ring.style.setProperty('--ry','-8deg'));
+      }
+
+      let audio;
+      function chime() {
+        if (reduce) return;
+        try {
+          audio ||= new AudioContext();
+          const o = audio.createOscillator(), g = audio.createGain();
+          o.type='sine'; o.frequency.value=520;
+          g.gain.setValueAtTime(.025,audio.currentTime);
+          g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.12);
+          o.connect(g).connect(audio.destination); o.start(); o.stop(audio.currentTime+.12);
+        } catch (_) {}
+      }
+      document.querySelectorAll('button,a,.profile').forEach(el => el.addEventListener('pointerenter',chime));
+
+      const veiler = document.querySelector('#veiler');
+      const split = document.querySelector('#splitLine');
+      const before = veiler.querySelector('.before');
+      function veil(e) {
+        const r=veiler.getBoundingClientRect();
+        const x=Math.max(0,Math.min(r.width,e.clientX-r.left));
+        const pct=x/r.width*100;
+        before.style.clipPath='inset(0 '+(100-pct)+'% 0 0)';
+        split.style.left=pct+'%';
+      }
+      veiler.addEventListener('pointerdown', e => { veiler.setPointerCapture(e.pointerId); veil(e); });
+      veiler.addEventListener('pointermove', e => { if (e.buttons) veil(e); });
+
+      const capacity=document.querySelector('#capacity');
+      const strainer=document.querySelector('#strainer');
+      const finish=document.querySelector('#finish');
+      function updateConfig() {
+        const ml=Number(capacity.value);
+        document.querySelector('#capacityMetric').textContent=ml+' ml';
+        const sec=Math.round(ml/15);
+        document.querySelector('#pourNote').textContent='A measured '+sec+' second pour using '+strainer.value.toLowerCase()+'. Finish: '+finish.value.toLowerCase()+'.';
+        document.querySelector('#vesselPrice').textContent='¥'+(16400+(ml-120)*20).toLocaleString('ja-JP');
+      }
+      [capacity,strainer,finish].forEach(el=>el.addEventListener('input',updateConfig));
+      updateConfig();
+
+      const marks=document.querySelector('#marksDialog');
+      document.querySelector('#openMarks').addEventListener('click',()=>marks.showModal());
+      document.querySelector('#closeMarks').addEventListener('click',()=>marks.close());
+
+      const drawPaths=[...document.querySelectorAll('[data-draw]')];
+      function drawBlueprint() {
+        if (reduce) { drawPaths.forEach(p=>p.style.strokeDashoffset='0'); return; }
+        const rect=document.querySelector('#blueprint').getBoundingClientRect();
+        const y=window.scrollY;
+        const vh=window.innerHeight;
+        const progress=Math.max(0,Math.min(1,(y+vh-rect.top)/(rect.height+vh)));
+        drawPaths.forEach(p=>{
+          const length=p.getTotalLength ? p.getTotalLength() : 600;
+          p.style.strokeDasharray=length;
+          p.style.strokeDashoffset=length*(1-progress);
+        });
+      }
+      window.addEventListener('scroll',()=>requestAnimationFrame(drawBlueprint),{passive:true});
+      drawBlueprint();
+
+      const bag=document.querySelector('#bag');
+      const bagItems=document.querySelector('#bagItems');
+      let items=[];
+      function openBag(){bag.classList.add('open');bag.setAttribute('aria-hidden','false');chime();}
+      function closeBag(){bag.classList.remove('open');bag.setAttribute('aria-hidden','true');}
+      document.querySelector('#openBag').addEventListener('click',openBag);
+      document.querySelector('#closeBag').addEventListener('click',closeBag);
+      function renderBag(){
+        bagItems.innerHTML='';
+        let subtotal=0;
+        items.forEach((item,i)=>{
+          subtotal+=item.price*item.qty;
+          const line=document.createElement('div');
+          line.className='bag-line';
+          line.innerHTML='<span></span><input type="number" min="1" max="9" value=""><strong class="num"></strong>';
+          line.children[0].textContent=item.name;
+          line.children[1].value=item.qty;
+          line.children[1].addEventListener('change',e=>{item.qty=Math.max(1,+e.target.value||1);renderBag();});
+          line.children[2].textContent='¥'+(item.price*item.qty).toLocaleString('ja-JP');
+          bagItems.append(line);
+        });
+        document.querySelector('#bagSubtotal').textContent='¥'+subtotal.toLocaleString('ja-JP');
+        document.querySelector('#bagCount').textContent=items.reduce((n,x)=>n+x.qty,0);
+        if(!items.length) bagItems.innerHTML='<p>Your bag is ready for a vessel.</p>';
+      }
+      function addItem(name,price){
+        const found=items.find(x=>x.name===name);
+        if(found) found.qty++; else items.push({name,price,qty:1});
+        renderBag();openBag();
+      }
+      document.querySelectorAll('.add-product').forEach(b=>b.addEventListener('click',()=>addItem(b.dataset.name,+b.dataset.price)));
+      document.querySelector('#addVessel').addEventListener('click',()=>{
+        addItem(document.querySelector('#vesselName').textContent,Number(document.querySelector('#vesselPrice').textContent.replace(/[^\d]/g,'')));
+      });
+      document.querySelector('#checkout').addEventListener('click',()=>{
+        if(!items.length) return;
+        document.querySelector('#bagItems').insertAdjacentHTML('beforeend','<p>Your local reservation has been recorded for this session.</p>');
+      });
+      document.querySelector('#reserve').addEventListener('click',()=>openBag());
+      renderBag();
+
+      document.querySelectorAll('.profile').forEach(p=>p.addEventListener('click',()=>{
+        document.querySelector('#vesselName').textContent=p.dataset.name;
+        document.querySelector('#addVessel').scrollIntoView({behavior:reduce?'auto':'smooth'});
+        chime();
+      }));
+    })();
+  </script>
+</body>
+</html>
