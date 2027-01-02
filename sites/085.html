@@ -157,6 +157,9 @@
       user-select: none;
       touch-action: pan-y;
     }
+    .editorial-photo { position:absolute; inset:8% 4% 4% 8%; z-index:0; width:88%; height:88%; object-fit:cover; display:block; border-radius:24px; box-shadow:0 34px 80px rgba(18,18,18,.16); transition:transform .55s cubic-bezier(.22,1,.36,1); }
+    .hero-stage:hover .editorial-photo { transform:scale(1.018) }
+    .frame-stage { z-index:2; }
     .frame-stage {
       position: absolute;
       inset: 0;
@@ -669,6 +672,7 @@
         </div>
       </div>
       <div class="hero-stage" id="heroStage" aria-label="Interactive 3D frame preview">
+        <img class="editorial-photo" src="../assets/photos/085-hero.jpg" alt="Amber acetate and brushed titanium eyeglasses on travertine limestone in Mediterranean light" loading="eager" decoding="async">
         <div class="frame-stage" id="frameStage">
           <div class="frame-shadow"></div>
           <div class="glasses" id="glasses">
