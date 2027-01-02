@@ -20,6 +20,8 @@
           14px "DM Sans",
           sans-serif;
       }
+      html, body { overflow-x: clip; max-width: 100%; }
+      body { font-variant-numeric: tabular-nums; }
       * {
         box-sizing: border-box;
       }
@@ -54,7 +56,7 @@
         color: var(--muted);
       }
       .plate {
-        padding: 34px 5vw 63px;
+        padding: 28px 5vw 63px;
       }
       .plate-top {
         display: flex;
@@ -85,6 +87,17 @@
         overflow: hidden;
         padding: 15px;
       }
+      .venation { position:absolute; width:72%; height:76%; left:14%; top:7%; overflow:visible; transform-origin:center; animation: plate-in 1.1s cubic-bezier(.22,1,.36,1) both; }
+      .specimen:nth-child(2) .venation { animation-delay:.14s; }
+      .specimen:nth-child(3) .venation { animation-delay:.26s; }
+      .specimen:nth-child(4) .venation { animation-delay:.38s; }
+      @keyframes plate-in { from { opacity:0; transform:translateY(14px) rotate(-5deg); } to { opacity:1; transform:translateY(0) rotate(0); } }
+      .specimen svg { position:absolute; inset:8% 10% 15%; width:80%; height:78%; overflow:visible; }
+      .leaf-drawing { transform-origin:center; animation: leaf-arrive 1.2s cubic-bezier(.22,1,.36,1) both; }
+      .specimen:nth-child(2) .leaf-drawing { animation-delay:.12s; }
+      .specimen:nth-child(3) .leaf-drawing { animation-delay:.22s; }
+      .specimen:nth-child(4) .leaf-drawing { animation-delay:.32s; }
+      @keyframes leaf-arrive { from { opacity:0; transform:translateY(15px) rotate(-7deg); } to { opacity:1; transform:translateY(0) rotate(0); } }
       .specimen:nth-child(1) {
         grid-row: span 2;
       }
@@ -177,6 +190,50 @@
         padding: 68px 7vw;
         background: #eaf1ec;
       }
+      .lightline, .care, .collection-notes, .field-guide, .dispatch { min-width:0; }
+      .section-kicker { color:var(--accent); margin:0 0 12px; font-size:13px; letter-spacing:.02em; }
+      .plate-top h1 { max-width:720px; }
+      .plate-stage { position:relative; }
+      .plate-stage:before { content:""; position:absolute; width:31vw; height:31vw; max-width:400px; max-height:400px; border-radius:50%; right:3%; top:-8%; background:radial-gradient(circle,#dceee2 0,#eff6f1 55%,transparent 70%); pointer-events:none; }
+      .specimens { position:relative; }
+      .matcher-summary { margin-top:18px; color:var(--muted); font-size:13px; }
+      .match-result { transition: opacity .35s cubic-bezier(.22,1,.36,1), transform .35s cubic-bezier(.22,1,.36,1); }
+      .match-result[hidden] { display:none; }
+      .match-result strong { font-size:17px; }
+      .plant-meta { color:var(--muted); font-size:13px; }
+      .guide { padding:78px 7vw; background:#fff; }
+      .guide-head { display:grid; grid-template-columns:1fr 1fr; align-items:end; gap:5vw; margin-bottom:30px; }
+      .guide h2 { font:clamp(38px,5vw,62px)/.96 "Cormorant Garamond",Georgia,serif; letter-spacing:-.035em; margin:0; }
+      .guide-head p { color:var(--muted); line-height:1.7; max-width:470px; margin:0; }
+      .plant-table { border-top:1px solid #cbd9d0; }
+      .plant-row { display:grid; grid-template-columns:1.3fr .9fr .9fr 1.5fr; gap:20px; padding:17px 0; border-bottom:1px solid #dce7df; align-items:baseline; }
+      .plant-row.header { font-size:13px; color:var(--muted); }
+      .plant-row strong { font:22px "Cormorant Garamond",Georgia,serif; }
+      .plant-row span { min-width:0; }
+      .field-guide { background:#eaf1ec; padding:74px 7vw; display:grid; grid-template-columns:.85fr 1.15fr; gap:7vw; }
+      .field-guide h2 { font:clamp(38px,5vw,62px)/.96 "Cormorant Garamond",Georgia,serif; letter-spacing:-.035em; margin:0; }
+      .field-guide p { color:var(--muted); line-height:1.7; }
+      .protocols { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+      .protocol { background:white; padding:22px; min-width:0; }
+      .protocol h3 { font:23px "Cormorant Garamond",Georgia,serif; margin:0 0 8px; }
+      .protocol p { margin:0; font-size:14px; }
+      .care-tools { min-width:0; }
+      .calendar-toolbar { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:18px; }
+      .calendar-toolbar button, .export-button { border:1px solid #789181; padding:9px 12px; color:var(--ink); background:transparent; cursor:pointer; font:inherit; }
+      .calendar { grid-template-rows:repeat(4,auto); }
+      .day { min-width:0; }
+      .day span { display:block; font-size:11px; }
+      .day.water::after { content:"Water"; display:block; font-size:10px; color:#164c34; margin-top:3px; }
+      .day.feed::after { content:"Feed"; display:block; font-size:10px; color:#143b28; margin-top:3px; }
+      .calendar-key { line-height:1.7; }
+      .care-summary { padding:12px 0 0; color:var(--muted); min-height:48px; line-height:1.55; }
+      .dispatch { padding:74px 7vw; color:white; background:#10261c; display:grid; grid-template-columns:.85fr 1.15fr; gap:6vw; }
+      .dispatch h2 { font:clamp(40px,5vw,64px)/.94 "Cormorant Garamond",Georgia,serif; letter-spacing:-.03em; margin:0; }
+      .dispatch p { color:#c3d5c9; line-height:1.7; }
+      .dispatch-card { border:1px solid #698675; padding:24px; display:grid; grid-template-columns:1fr auto; gap:14px; align-content:start; }
+      .dispatch-card strong { font:25px "Cormorant Garamond",Georgia,serif; }
+      .dispatch-card button { grid-column:1/-1; justify-self:start; background:#d7ecde; color:#10261c; border:0; padding:12px 16px; font:inherit; cursor:pointer; }
+      .dispatch-note { grid-column:1/-1; min-height:24px; color:#c3d5c9; }
       .lightline h2,
       .care h2 {
         font: clamp(35px, 5vw, 58px) / 0.98 "Cormorant Garamond";
@@ -299,6 +356,31 @@
       .calendar-key span:last-child {
         background: #b4dbc0;
       }
+      .guide { padding:78px 7vw; background:#fff; }
+      .guide-head { display:grid; grid-template-columns:1fr 1fr; align-items:end; gap:5vw; margin-bottom:30px; }
+      .guide h2,.field-guide h2,.dispatch h2 { font:clamp(38px,5vw,62px)/.96 "Cormorant Garamond",Georgia,serif; letter-spacing:-.035em; margin:0; }
+      .guide-head p,.field-guide p,.dispatch p { color:var(--muted); line-height:1.7; max-width:490px; }
+      .plant-row { display:grid; grid-template-columns:1.3fr .9fr .9fr 1.5fr; gap:20px; padding:17px 0; border-top:1px solid #dce7df; align-items:baseline; }
+      .plant-row.header { color:var(--muted); font-size:13px; border-color:#9db3a4; }
+      .plant-row strong,.protocol h3,.dispatch-card strong { font:22px "Cormorant Garamond",Georgia,serif; }
+      .plant-row span { min-width:0; }
+      .field-guide { background:#eaf1ec; padding:74px 7vw; display:grid; grid-template-columns:.85fr 1.15fr; gap:7vw; }
+      .field-guide p { max-width:440px; }
+      .protocols { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+      .protocol { background:white; padding:22px; min-width:0; }
+      .protocol h3 { margin:0 0 8px; }
+      .protocol p { margin:0; font-size:14px; }
+      .calendar-toolbar { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:18px; }
+      .calendar-toolbar button,.dispatch-card button { border:1px solid #789181; padding:9px 12px; color:var(--ink); background:transparent; cursor:pointer; font:inherit; }
+      .day { min-width:0; }
+      .care-summary { padding:12px 0 0; color:var(--muted); min-height:48px; line-height:1.55; }
+      .dispatch { padding:74px 7vw; background:#10261c; color:white; display:grid; grid-template-columns:.85fr 1.15fr; gap:6vw; }
+      .dispatch .section-kicker { color:#9ed5ad; }
+      .dispatch p { color:#c3d5c9; }
+      .dispatch-card { border:1px solid #698675; padding:24px; display:grid; grid-template-columns:1fr auto; gap:14px; align-content:start; }
+      .dispatch-card strong { font-size:25px; }
+      .dispatch-card button { grid-column:1/-1; justify-self:start; background:#d7ecde; color:#10261c; border:0; padding:12px 16px; }
+      .dispatch-note { grid-column:1/-1; min-height:24px; color:#c3d5c9; }
       .craft {
         margin: 0 7vw 24px;
         border-top: 1px solid #cbd9d0;
@@ -323,9 +405,10 @@
         outline: 2px solid var(--accent);
         outline-offset: 3px;
       }
-      @media (max-width: 700px) {
+      @media (max-width: 720px) {
+        .head { height:auto; min-height:64px; align-items:flex-start; gap:10px; padding:12px 5vw; flex-wrap:wrap; }
         .head nav {
-          gap: 12px;
+          gap: 12px; flex-wrap:wrap;
         }
         .head nav a:nth-child(2) {
           display: none;
@@ -350,6 +433,10 @@
         .care {
           grid-template-columns: 1fr;
         }
+        .guide-head, .field-guide, .dispatch { grid-template-columns:1fr; }
+        .plant-row { grid-template-columns:1fr 1fr; gap:8px 14px; }
+        .plant-row.header { display:none; }
+        .protocols { grid-template-columns:1fr; }
         .lightline {
           gap: 20px;
         }
@@ -381,21 +468,31 @@
         </div>
         <div class="specimens">
           <figure class="specimen">
-            <span class="leaf"></span><span class="stem"></span>
+            <svg class="venation" viewBox="0 0 200 260" role="img" aria-label="Botanical venation plate for Monstera obliqua"><path d="M100 240C27 195 36 90 92 20c75 47 94 145 8 220Z" fill="#327f56" stroke="#174f35" stroke-width="2"/><path d="M100 240Q96 132 92 20M98 207 50 154m48 21 48-54m-51-11-33-51m37 98 52 4m-58-25-37 28" fill="none" stroke="#d9efd5" stroke-width="2"/><ellipse cx="62" cy="139" rx="8" ry="15" fill="#f1f6f3"/><ellipse cx="133" cy="130" rx="7" ry="14" fill="#f1f6f3"/></svg>
             <figcaption>Monstera obliqua</figcaption>
           </figure>
           <figure class="specimen">
-            <span class="leaf"></span><span class="stem"></span>
+            <svg class="venation" viewBox="0 0 200 260" role="img" aria-label="Botanical venation plate for Anthurium veitchii"><path d="M100 244C34 174 45 72 94 18c72 50 81 152 6 226Z" fill="#57864b" stroke="#174f35" stroke-width="2"/><path d="M100 244Q96 125 94 18M99 207 54 165m46 13 45-55m-49-14-28-54m32 96 47 9m-52-19-38 26" fill="none" stroke="#e2efcf" stroke-width="2"/></svg>
             <figcaption>Anthurium veitchii</figcaption>
           </figure>
           <figure class="specimen">
-            <span class="leaf"></span><span class="stem"></span>
+            <svg class="venation" viewBox="0 0 200 260" role="img" aria-label="Botanical venation plate for Alocasia azlanii"><path d="M100 244 25 110 82 80 100 20l20 60 57 30Z" fill="#789b54" stroke="#315b37" stroke-width="2"/><path d="M100 244 100 20m0 180L49 112m51 60 57-60m-57 20L82 80m18 52 38-52" fill="none" stroke="#edf2d6" stroke-width="2"/></svg>
             <figcaption>Alocasia azlanii</figcaption>
           </figure>
           <figure class="specimen">
-            <span class="leaf"></span><span class="stem"></span>
+            <svg class="venation" viewBox="0 0 280 200" role="img" aria-label="Botanical venation plate for Philodendron spiritus-sancti"><path d="M135 180C78 132 73 52 121 18c69 30 88 101 19 162Z" fill="#3e815d" stroke="#174f35" stroke-width="2"/><path d="M135 180 121 18m12 130-43-43m45 20 39-47m-46 19-20-54" fill="none" stroke="#d9efd5" stroke-width="2"/><path d="M143 177Q185 92 257 61c0 72-42 114-114 116Z" fill="#6c9a64" stroke="#174f35" stroke-width="2"/><path d="M143 177 257 61m-73 75 39 4m-62 22 12-39" fill="none" stroke="#e2efcf" stroke-width="2"/></svg>
             <figcaption>Philodendron spiritus-sancti</figcaption>
           </figure>
+        </div>
+      </section>
+      <section class="guide" aria-labelledby="guide-title">
+        <div class="guide-head"><h2 id="guide-title">A collection with provenance.</h2><p>Each accession is recorded at intake, quarantined, then moved through a gradual acclimation bench. Availability changes with propagation cycles, not a warehouse feed.</p></div>
+        <div class="plant-table" role="table" aria-label="Current specimen collection details">
+          <div class="plant-row header"><span>Specimen</span><span>Origin record</span><span>Light range</span><span>Glasshouse notes</span></div>
+          <div class="plant-row"><strong>Monstera obliqua</strong><span>Peruvian Amazon basin</span><span>2,000–8,000 lux</span><span>High humidity, airy bark mix, careful acclimation</span></div>
+          <div class="plant-row"><strong>Anthurium veitchii</strong><span>Colombian cloud forest</span><span>1,500–5,000 lux</span><span>Cool nights and steady airflow around roots</span></div>
+          <div class="plant-row"><strong>Alocasia azlanii</strong><span>Sarawak, Borneo</span><span>800–3,000 lux</span><span>Warm root zone, evenly moist substrate</span></div>
+          <div class="plant-row"><strong>Philodendron spiritus-sancti</strong><span>Espírito Santo, Brazil</span><span>2,000–7,000 lux</span><span>Climbing support and a dry-down between drinks</span></div>
         </div>
       </section>
       <section class="lightline">
@@ -436,6 +533,7 @@
           </article>
         </div>
       </section>
+      <section class="guide" aria-labelledby="substrate-title"><div class="guide-head"><h2 id="substrate-title">Mixes built for breathing roots.</h2><p>Our substrate blends hold moisture without staying airless. Choose a texture by root habit, then observe how quickly your own pot dries at home.</p></div><div class="protocols"><article class="protocol"><h3>Open aroid blend</h3><p>Two parts medium orchid bark, one part coco chips, one part coarse perlite and a light measure of buffered coir. Best for climbing and epiphytic roots.</p></article><article class="protocol"><h3>Fine root blend</h3><p>Equal parts fine bark, pumice and buffered coir with a small amount of compost. Use a slotted pot and avoid compressing the surface.</p></article><article class="protocol"><h3>Humidity tray</h3><p>Keep the pot above the water line on a clean pebble tray. The tray softens nearby air; it does not replace a moisture check.</p></article><article class="protocol"><h3>Repot window</h3><p>Move up one pot size when roots circle the container or fresh growth slows despite stable conditions. Spring growth gives the plant time to settle.</p></article></div></section>
       <section class="care" id="care">
         <div>
           <h2>Care that<br />keeps time.</h2>
@@ -452,6 +550,12 @@
           <div class="calendar-key"><span></span>Water <span></span>Feed</div>
         </div>
       </section>
+      <section class="guide" aria-labelledby="bench-title">
+        <div class="guide-head"><h2 id="bench-title">The conservatory, in seasons.</h2><p>We grow for conditions that can be repeated at home. Each bench is tuned for temperature, light duration and airflow before new stock arrives.</p></div>
+        <div class="protocols"><article class="protocol"><h3>Warm house</h3><p>22 to 26 °C days, with a modest night drop. Used for aroids with active root growth and fresh cuttings.</p></article><article class="protocol"><h3>Cloud bench</h3><p>Bright shade under 70 percent cloth. Air moves above the canopy, while mist is reserved for the morning window.</p></article><article class="protocol"><h3>Quarantine bay</h3><p>New accessions stay separate for three weeks. We check leaf undersides, stems and the top layer of the substrate.</p></article><article class="protocol"><h3>Propagation table</h3><p>Cuttings are labeled with accession, parent plant and date. Rooted starts move only when they can hold a stable leaf.</p></article></div>
+      </section>
+      <section class="guide" aria-labelledby="visit-title"><div class="guide-head"><h2 id="visit-title">Visit the growing rooms.</h2><p>Our open glasshouse days give visitors a chance to compare root systems, leaf texture and the humidity conditions behind each bench. Access is limited so the plants stay calm.</p></div><div class="plant-table"><div class="plant-row header"><span>Session</span><span>Duration</span><span>Group size</span><span>What you will learn</span></div><div class="plant-row"><strong>Propagation walk</strong><span>45 minutes</span><span>Up to 8</span><span>Reading nodes, choosing a cutting and labeling an accession</span></div><div class="plant-row"><strong>Room conditions clinic</strong><span>30 minutes</span><span>Up to 6</span><span>Measuring window light and setting a stable humidity zone</span></div><div class="plant-row"><strong>Repotting bench</strong><span>60 minutes</span><span>Up to 4</span><span>Root inspection, substrate choice and safe pot sizing</span></div><div class="plant-row"><strong>Quiet collection hour</strong><span>50 minutes</span><span>Up to 10</span><span>Self-guided viewing with a printed specimen field sheet</span></div></div></section>
+      <section class="field-guide"><div><h2>Care in a small, clear rhythm.</h2><p>Use reminders as a prompt to look, not a command to pour. The calendar offers a useful cadence, while the root ball remains the final authority.</p></div><div class="protocols"><article class="protocol"><h3>Check the pot</h3><p>Feel the surface and lift the container. A lighter pot and a dry upper layer usually signal that the next watering is near.</p></article><article class="protocol"><h3>Water thoroughly</h3><p>Pour slowly until water drains freely. Empty the saucer so the roots do not sit in standing water.</p></article><article class="protocol"><h3>Watch new leaves</h3><p>New growth may arrive smaller after a move. Stable warmth and patient acclimation usually help the next leaf regain its size.</p></article><article class="protocol"><h3>Record the change</h3><p>Note the date, weather and plant response. A few observations reveal a room-specific routine better than a universal schedule.</p></article></div></section>
       <details class="craft">
         <summary>Craft notes</summary>
         <p>The botanical plates are drawn in CSS with branching veins. Adjust window light and humidity to see matching plants, then choose a specimen to make a care calendar.</p>
