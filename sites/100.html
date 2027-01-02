@@ -3,456 +3,491 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Seed 100 | Generative garden</title>
+<meta name="theme-color" content="#f9f8f6">
+<title>Forma Home | Modern Modular Sofas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+:root{--bg:#f9f8f6;--surface:#eceae4;--ink:#15171a;--muted:#5b6068;--accent:#1d4ed8;--walnut:#6e4a32;--line:#d4d1c8;--sans:'Plus Jakarta Sans',Inter,Arial,sans-serif}
+html,body{overflow-x:clip;max-width:100%;margin:0}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans)}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+button{cursor:pointer}
+img{display:block;width:100%}
+.wrap{width:min(1180px,calc(100% - 48px));margin-inline:auto}
+.grid{display:grid}
+.header{height:76px;display:flex;align-items:center;border-bottom:1px solid var(--line);background:#f9f8f6dd;position:sticky;z-index:40;top:0;backdrop-filter:blur(12px)}
+.nav{display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:20px;font-weight:700;letter-spacing:-.04em}
+.navlinks{display:flex;align-items:center;gap:24px;color:var(--muted);font-size:14px}
+.bagBtn{border:1px solid var(--ink);background:transparent;padding:10px 14px;color:var(--ink)}
+.hero{height:min(720px,82vh);min-height:620px;position:relative;overflow:hidden}
+.hero img{height:108%;object-fit:cover;object-position:center;transform:scale(1.02);will-change:transform}
+.heroShade{position:absolute;inset:0;background:linear-gradient(90deg,#f9f8f6 0%,#f9f8f6cc 24%,transparent 68%)}
+.heroCopy{position:absolute;z-index:3;left:max(24px,calc((100% - 1180px)/2));top:50%;transform:translateY(-50%);width:min(520px,calc(100% - 48px))}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.06em;margin:0 0 15px;color:var(--accent)}
+.hero h1{font-size:clamp(58px,7vw,88px);line-height:.94;letter-spacing:-.065em;margin:0 0 24px}
+.hero p{max-width:430px;color:var(--muted);margin:0 0 28px}
+.heroActions{display:flex;gap:10px}
+.btn{min-height:50px;border:1px solid var(--accent);background:var(--accent);color:white;padding:0 18px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s cubic-bezier(.22,1,.36,1)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 28px #1d4ed82b}
+.btn.ghost{border-color:var(--ink);background:#f9f8f6cc;color:var(--ink)}
+.section{padding:100px 0}
+.sectionHead{display:flex;align-items:end;justify-content:space-between;gap:40px;margin-bottom:38px}
+.sectionHead h2{font-size:clamp(44px,6vw,68px);line-height:.95;letter-spacing:-.06em;margin:0}
+.sectionHead p{max-width:420px;color:var(--muted);margin:0}
+.config{background:var(--surface)}
+.configGrid{grid-template-columns:1fr 390px;gap:18px}
+.studio{position:relative;min-height:560px;overflow:hidden;background:linear-gradient(145deg,#f8f7f3,#dcd9cf);perspective:900px}
+.studioCanvas{position:absolute;inset:0;width:100%;height:100%}
+.sofaScene{position:absolute;left:50%;top:55%;width:520px;height:300px;transform:translate(-50%,-50%) rotateX(58deg) rotateZ(-20deg);transform-style:preserve-3d;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.sofaScene:hover{transform:translate(-50%,-50%) rotateX(52deg) rotateZ(-16deg) translateZ(20px)}
+.seat{position:absolute;height:110px;border:2px solid #5b606870;border-radius:8px;box-shadow:inset 0 -24px 20px #0001,0 24px 25px #0003;background:var(--fabric,#c9c5b9);transition:background .35s cubic-bezier(.22,1,.36,1),width .55s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1)}
+.seat.back{top:20px;left:50px;width:420px;height:160px;transform:translateZ(70px)}
+.seat.base{top:150px;left:50px;width:420px;transform:translateZ(20px)}
+.seat.armL{top:70px;left:10px;width:80px;height:180px;transform:translateZ(55px)}
+.seat.armR{top:70px;right:10px;width:80px;height:180px;transform:translateZ(55px)}
+.seat.chaise{top:150px;right:-70px;width:170px;transform:translateZ(20px)}
+.studio[data-model="2-seat"] .seat.back,.studio[data-model="2-seat"] .seat.base{width:310px}
+.studio[data-model="2-seat"] .seat.chaise{display:none}
+.studio[data-model="l-chaise"] .seat.chaise{display:block}
+.studio[data-model="u-sectional"] .seat.chaise{display:block;transform:translateZ(20px) translateX(-70px)}
+.studio[data-model="u-sectional"] .seat.back{width:420px}
+.fabricTag{position:absolute;left:18px;top:18px;background:#f9f8f6dd;border:1px solid var(--line);padding:10px 12px;font-size:13px}
+.dimensionTag{position:absolute;right:18px;bottom:18px;display:grid;gap:4px;text-align:right;font-size:13px}
+.dimensionTag b{font-variant-numeric:tabular-nums;font-size:18px}
+.controlPanel{background:var(--bg);border:1px solid var(--line);padding:22px}
+.controlPanel h3{font-size:24px;letter-spacing:-.04em;margin:0 0 18px}
+.controlGroup{border-top:1px solid var(--line);padding:16px 0}
+.controlGroup label{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:10px}
+.controlGroup output{font-variant-numeric:tabular-nums;color:var(--accent)}
+.options{display:flex;gap:8px;flex-wrap:wrap}
+.option{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:9px 10px;font-size:13px}
+.option.active{border-color:var(--accent);color:var(--accent);background:#1d4ed80b}
+.swatches{display:flex;gap:9px}
+.swatch{width:38px;height:38px;border:1px solid #aaa;background:var(--swatch);border-radius:50%;padding:0}
+.swatch.active{outline:2px solid var(--ink);outline-offset:3px}
+.controlRow{display:flex;gap:8px}
+.controlRow input{width:100%;height:46px;border:1px solid var(--line);padding:0 10px;background:var(--bg)}
+.priceLine{display:flex;justify-content:space-between;align-items:end;margin-top:16px}
+.priceLine span{color:var(--muted);font-size:13px}
+.priceLine strong{font-size:31px;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.priceLine .btn{min-width:150px}
+.fabricStudio{background:var(--ink);color:var(--bg)}
+.fabricStudio .sectionHead p{color:#b6bac1}
+.fabricGrid{grid-template-columns:1.3fr .7fr;gap:18px}
+.cutaway{position:relative;height:500px;border:1px solid #ffffff25;overflow:hidden;background:#202328}
+.cutaway img{height:100%;object-fit:cover;filter:grayscale(.2) brightness(.62)}
+.cutawaySvg{position:absolute;inset:0;width:100%;height:100%}
+.cutawaySvg path,.cutawaySvg line,.cutawaySvg circle{fill:none;stroke:#7fa1ff;stroke-width:2;stroke-dasharray:8 7}
+.scrub{position:absolute;left:24px;right:24px;bottom:22px}
+.scrub input{width:100%;accent-color:#6f94ff}
+.railSpecs{display:grid;align-content:center}
+.spec{border-top:1px solid #ffffff25;padding:18px 0;display:flex;justify-content:space-between}
+.spec span{color:#b6bac1}
+.spec b{font-variant-numeric:tabular-nums}
+.waveSection{position:relative;min-height:560px;overflow:hidden;background:#e4e1d8}
+.waveCanvas{position:absolute;inset:0;width:100%;height:100%}
+.waveCopy{position:relative;z-index:3;width:min(520px,calc(100% - 48px));padding:150px 0 0;margin-left:max(24px,calc((100% - 1180px)/2))}
+.waveCopy h2{font-size:68px;line-height:.92;letter-spacing:-.07em;margin:0 0 20px}
+.waveCopy p{max-width:390px;color:var(--muted)}
+.exhibit{height:520px;overflow:hidden;background:var(--bg)}
+.exhibitSticky{position:sticky;top:76px;height:444px;overflow:hidden}
+.exhibitTrack{display:flex;width:max-content;height:100%;will-change:transform}
+.exhibitCard{width:430px;height:100%;border-right:1px solid var(--line);padding:26px;display:flex;flex-direction:column}
+.exhibitCard.featured{width:720px}
+.exhibitCard img{height:340px;object-fit:cover}
+.exhibitCard h3{font-size:27px;margin:12px 0 2px;letter-spacing:-.04em}
+.exhibitCard p{color:var(--muted);font-size:14px;margin:0}
+.scrubber{height:76px;border-top:1px solid var(--line);display:grid;grid-template-columns:90px 1fr 70px;align-items:center;gap:16px}
+.scrubber .bar{height:3px;background:var(--line);position:relative}
+.scrubber .bar i{position:absolute;left:0;top:-2px;width:var(--progress,0);height:7px;background:var(--accent)}
+.scrubber span{font-variant-numeric:tabular-nums}
+.fitGrid{grid-template-columns:1fr 1fr;gap:18px}
+.fitPanel,.deliveryPanel{border:1px solid var(--line);padding:28px}
+.fitPanel h3,.deliveryPanel h3{font-size:29px;margin:0 0 18px;letter-spacing:-.04em}
+.fitGauge{height:180px;border:1px solid var(--line);position:relative;background:repeating-linear-gradient(90deg,transparent 0 59px,#d4d1c8 60px)}
+.fitGauge:before{content:'';position:absolute;left:var(--room,50%);bottom:18px;width:var(--sofa-width,36%);height:80px;background:var(--accent);opacity:.82;transform:translateX(-50%)}
+.fitStatus{margin-top:14px;font-weight:700}
+.deliveryOptions{display:grid;gap:8px}
+.deliveryOptions button{height:52px;text-align:left;padding:0 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.deliveryOptions button.active{border-color:var(--accent);background:#1d4ed80b}
+.reviews{background:var(--surface)}
+.reviewGrid{grid-template-columns:repeat(3,1fr);gap:14px}
+.review{border:1px solid var(--line);background:var(--bg);padding:24px}
+.review blockquote{font-size:25px;line-height:1.15;letter-spacing:-.04em;margin:0 0 24px}
+.review p{color:var(--muted);font-size:13px}
+.faqList{border-top:1px solid var(--line)}
+.faqItem{border-bottom:1px solid var(--line)}
+.faqItem summary{display:flex;justify-content:space-between;padding:21px 0;font-weight:700}
+.faqItem summary:after{content:'+';color:var(--accent)}
+.faqItem[open] summary:after{content:'-'}
+.faqItem p{color:var(--muted);max-width:760px;margin:0 0 22px}
+.footer{border-top:1px solid var(--line);padding:44px 0 24px}
+.footerGrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
+.footer h3{margin:0 0 10px;font-size:26px}
+.footer a,.footer p,.footer summary{color:var(--muted);font-size:14px}
+.footerLinks{display:grid;gap:8px}
+.craft{margin-top:32px;border-top:1px solid var(--line);padding-top:14px}
+.drawer{position:fixed;z-index:100;right:0;top:0;width:min(430px,100%);height:100%;background:var(--bg);transform:translateX(100%);transition:transform .5s cubic-bezier(.22,1,.36,1);box-shadow:-20px 0 60px #15171a20;padding:24px}
+.drawer.open{transform:translateX(0)}
+.drawerHead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:16px}
+.drawerHead h2{margin:0}.drawerHead button{border:0;background:transparent;font-size:24px}
+.cartList{padding:18px 0}.cartItem{border-bottom:1px solid var(--line);padding:14px 0}.cartItem strong{display:block}.cartItem span{color:var(--muted);font-size:13px}
+.quantity{display:flex;gap:8px;margin-top:10px}.quantity button{width:34px;height:34px;border:1px solid var(--line);background:var(--bg)}
+.cartTotal{display:flex;justify-content:space-between;border-top:1px solid var(--ink);padding:18px 0;font-size:20px;font-weight:700}
+.quoteActions{display:grid;gap:8px}.quoteActions button{min-height:48px}
+.toast{position:fixed;z-index:110;left:50%;bottom:24px;transform:translate(-50%,100px);background:var(--ink);color:white;padding:12px 18px;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:800px){
+.wrap{width:min(100% - 30px,1180px)}.header{height:68px}.navlinks a:not(.bagBtn){display:none}.navlinks{gap:8px}.bagBtn{padding:8px 10px}
+.hero{height:760px}.heroShade{background:linear-gradient(180deg,#f9f8f6aa 0%,#f9f8f688 30%,transparent 74%)}.heroCopy{top:auto;bottom:38px;transform:none}.hero h1{font-size:58px}.heroActions{flex-wrap:wrap}
+.section{padding:72px 0}.sectionHead{display:block}.sectionHead h2{margin-bottom:18px}.configGrid,.fabricGrid,.fitGrid,.footerGrid,.reviewGrid{grid-template-columns:1fr}.studio{min-height:430px}.sofaScene{width:390px;transform:translate(-50%,-50%) rotateX(58deg) rotateZ(-20deg) scale(.72)}.controlPanel{padding:18px}
+.exhibitCard{width:310px}.exhibitCard.featured{width:520px}.exhibitCard img{height:300px}.waveCopy{padding-top:100px}.waveCopy h2{font-size:54px}.scrubber{grid-template-columns:70px 1fr 58px}.footerGrid{gap:24px}.reviewGrid{gap:10px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
-:root{
---bg:#0c100e;
---surface:#161e1a;
---ink:#f2f7f4;
---muted:#95a89e;
---accent:#74c69d;
---line:#304138}
-*{
-box-sizing:border-box}
-body{
-margin:0;
-background:var(--bg);
-color:var(--ink);
-font:13px 'Plus Jakarta Sans',Arial,sans-serif}
-a{
-color:inherit;
-text-decoration:none}
-header{
-height:67px;
-padding:0 4vw;
-display:flex;
-align-items:center;
-justify-content:space-between;
-border-bottom:1px solid #ffffff16}
-.wordmark{
-font:400 24px 'Instrument Serif';
-letter-spacing:-.025em}
-.wordmark span{
-color:var(--accent)}
-nav{
-display:flex;
-gap:22px;
-color:var(--muted);
-font-size:13px}
-.opening{
-padding:20px 4vw 15px;
-display:flex;
-align-items:end;
-justify-content:space-between}
-.opening h1{
-font:400 clamp(32px,4vw,49px)/.98 'Instrument Serif';
-letter-spacing:-.035em;
-margin:0}
-.opening p{
-max-width:345px;
-color:var(--muted);
-line-height:1.55;
-margin:0 0 3px}
-.garden{
-margin:0 4vw;
-display:grid;
-grid-template-columns:1fr 290px;
-min-height:475px;
-border:1px solid #3b5045;
-background:#101713}
-.canvasWrap{
-position:relative;
-min-height:475px;
-overflow:hidden;
-background:radial-gradient(ellipse at 50% 100%,#182a21,#0c100e 69%)}
-canvas{
-display:block;
-width:100%;
-height:100%;
-min-height:475px;
-cursor:crosshair;
-touch-action:none}
-.canvasHint{
-position:absolute;
-left:15px;
-bottom:12px;
-font-size:13px;
-color:#9bb4a5;
-pointer-events:none}
-.canvasTools{
-position:absolute;
-right:14px;
-top:13px;
-display:flex;
-gap:7px}
-.canvasTools button{
-background:#0c100eaa;
-border:1px solid #678372;
-color:var(--ink);
-padding:8px 10px;
-font-size:13px}
-.panel{
-padding:19px 17px;
-border-left:1px solid #3b5045;
-display:flex;
-flex-direction:column}
-.panel h2{
-font:400 24px 'Instrument Serif';
-letter-spacing:-.02em;
-margin:0 0 3px}
-.panel>p{
-color:var(--muted);
-line-height:1.5;
-font-size:13px;
-margin:0 0 16px}
-.control{
-border-top:1px solid #ffffff19;
-padding:12px 0}
-.control label{
-display:flex;
-justify-content:space-between;
-color:#dae5df;
-font-size:13px}
-.control output{
-color:var(--accent);
-font-variant-numeric:tabular-nums}
-.control input{
-width:100%;
-accent-color:var(--accent);
-margin-top:10px}
-.palette{
-display:flex;
-gap:7px;
-margin-top:10px}
-.palette button{
-height:25px;
-flex:1;
-border:1px solid #8ea99a;
-background:var(--swatch);
-padding:0}
-.palette button[aria-pressed=true]{
-outline:2px solid #fff;
-outline-offset:2px}
-.actions{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:7px;
-margin-top:auto;
-padding-top:13px}
-.actions button{
-border:1px solid #71917d;
-background:transparent;
-color:var(--ink);
-padding:10px 7px;
-font-size:13px}
-.actions button.primary{
-background:var(--accent);
-border-color:var(--accent);
-color:#0b1710;
-font-weight:700}
-.description{
-margin:32px 4vw 40px;
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:30px}
-.description h2{
-font:400 26px 'Instrument Serif';
-margin:0 0 7px}
-.description p{
-color:var(--muted);
-line-height:1.65;
-margin:0}
-.seedBook{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:8px}
-.seedCard{
-border-top:1px solid #62806d;
-padding-top:10px}
-.seedCard strong{
-font:400 17px 'Instrument Serif';
-display:block}
-.seedCard span{
-font-size:13px;
-color:var(--muted)}
-.craft{
-margin:0 4vw 22px;
-color:var(--muted);
-font-size:13px}
-.craft details{
-border-top:1px solid #ffffff1f;
-padding-top:12px}
-.craft summary{
-cursor:pointer;
-color:var(--ink)}
-.craft p{
-max-width:680px;
-line-height:1.6}
-footer{
-margin:0 4vw 18px;
-color:var(--muted);
-font-size:13px;
-display:flex;
-justify-content:space-between}
-button{
-font:inherit;
-cursor:pointer}
-button:focus-visible,a:focus-visible,input:focus-visible{
-outline:2px solid var(--accent);
-outline-offset:3px}
-@media(max-width:740px){
-header{
-height:58px;
-padding:0 14px}
-.wordmark{
-font-size:21px}
-nav{
-gap:10px;
-font-size:13px}
-.opening{
-padding:22px 15px 16px;
-display:block}
-.opening h1{
-font-size:39px;
-margin-bottom:7px}
-.garden{
-margin:0 10px;
-grid-template-columns:1fr}
-.canvasWrap,canvas{
-min-height:390px}
-.panel{
-border-left:0;
-border-top:1px solid #3b5045}
-.actions{
-margin-top:3px}
-.description{
-margin:28px 15px;
-grid-template-columns:1fr;
-gap:17px}
-.seedBook{
-grid-template-columns:1fr 1fr 1fr}
-.craft{
-margin:0 15px 20px}
-footer{
-margin:0 15px 18px;
-display:block}
-footer span{
-display:block;
-margin-top:9px}
-}
-@media(prefers-reduced-motion:reduce){
-*,*:before,*:after{
-scroll-behavior:auto!important}
-}
+.commercialDetails{padding:72px 0;background:var(--surface)}
+.detailGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.detailRow{display:grid;grid-template-columns:1fr auto;align-items:center;min-height:58px;border-bottom:1px solid var(--line)}
+.detailRow span{color:var(--muted)}
+.detailRow b{font-variant-numeric:tabular-nums;text-align:right}
+.policyGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
+.policyCard{border:1px solid var(--line);padding:22px}
+.policyCard h3{font-size:20px;margin:0 0 8px}
+.policyCard p{color:var(--muted);font-size:14px;margin:0}
 
 </style>
 </head>
 <body>
-<header>
-<a class="wordmark" href="#top">seed <span>100</span>
-</a>
-<nav>
-<a href="#garden">Garden canvas</a>
-<a href="#seeds">Seed notes</a>
-<a href="../index.html">← Playground</a>
-</nav>
-</header>
-<main id="top">
-<section class="opening">
-<h1>Plant a small imagined world.</h1>
-<p>Tap the soil to grow a new line of leaves. Every mark branches from a different seed.</p>
-</section>
-<section class="garden" id="garden">
-<div class="canvasWrap">
-<canvas id="botany" aria-label="Generative botanical garden. Click or tap to plant a recursive stem.">
-</canvas>
-<div class="canvasTools">
-<button id="clear">Clear garden</button>
-<button id="export">Export PNG poster</button>
-</div>
-<div class="canvasHint" id="hint">Click or tap anywhere in the soil to plant</div>
-</div>
-<aside class="panel">
-<h2>Shape the season</h2>
-<p>Give each seed a little more room, turn the wind, and try a new palette.</p>
-<div class="control">
-<label for="wind">Wind drift <output id="windOut">12°</output>
-</label>
-<input id="wind" type="range" min="-35" max="35" value="12">
-</div>
-<div class="control">
-<label for="branch">Branching angle <output id="branchOut">27°</output>
-</label>
-<input id="branch" type="range" min="12" max="48" value="27">
-</div>
-<div class="control">
-<label for="season">Season palette</label>
-<div class="palette">
-<button style="--swatch:#74c69d" aria-label="Spring palette" aria-pressed="true" data-palette="spring">
-</button>
-<button style="--swatch:#e9a857" aria-label="Autumn palette" aria-pressed="false" data-palette="autumn">
-</button>
-<button style="--swatch:#bbd4e6" aria-label="Winter palette" aria-pressed="false" data-palette="winter">
-</button>
-<button style="--swatch:#d889a8" aria-label="Bloom palette" aria-pressed="false" data-palette="bloom">
-</button>
-</div>
-</div>
-<div class="actions">
-<button id="seed">Plant a seed</button>
-<button class="primary" id="download">Save poster</button>
-</div>
-</aside>
-</section>
-<section class="description" id="seeds">
-<div>
-<h2>Each stem remembers its own weather.</h2>
-<p>The garden draws a recursive family of branches, then gives every leaf a small variation in angle, length, and color. A handful of plants can become a thicket; one can stand alone like a specimen.</p>
-</div>
-<div class="seedBook">
-<article class="seedCard">
-<strong>River mint</strong>
-<span>Open leaves · low branching</span>
-</article>
-<article class="seedCard">
-<strong>Night fern</strong>
-<span>Fine stems · many turns</span>
-</article>
-<article class="seedCard">
-<strong>Glass sage</strong>
-<span>Broad leaves · slow growth</span>
-</article>
-</div>
-</section>
+<header class="header"><nav class="nav wrap"><a class="brand" href="../index.html">Forma Home</a><div class="navlinks"><a href="#configurator">Sofas</a><a href="#fabrics">Fabrics</a><a href="#delivery">Delivery</a><button class="bagBtn" id="bagBtn">Bag <span id="bagCount">0</span></button></div></nav></header>
+<main>
+<section class="hero"><img id="heroImage" src="../assets/photos/100-hero.jpg" alt="Sunlit modern living room showroom"><div class="heroShade"></div><div class="heroCopy"><p class="eyebrow">Made for modern rooms</p><h1>Settle into form.</h1><p>Architectural modular sofas, Italian fabrics and a fit-first configuration service, delivered to your room.</p><div class="heroActions"><a class="btn" href="#configurator">Configure a sofa</a><a class="btn ghost" href="#exhibition">View the collection</a></div></div></section>
+<section class="section config" id="configurator"><div class="wrap">
+<div class="sectionHead"><h2>Build your room.</h2><p>Choose a silhouette, upholstery and leg finish. Your dimensions and price update live.</p></div>
+<div class="configGrid grid">
+<div class="studio" id="studio" data-model="3-seat"><canvas class="studioCanvas" id="studioCanvas"></canvas><div class="fabricTag" id="fabricTag">Oat bouclé</div><div class="sofaScene" id="sofaScene"><div class="seat back"></div><div class="seat armL"></div><div class="seat armR"></div><div class="seat base"></div><div class="seat chaise"></div></div><div class="dimensionTag"><span>Width</span><b id="widthMetric">228 cm</b><span>Depth · 96 cm</span></div></div>
+<aside class="controlPanel"><h3>Your Forma</h3>
+<div class="controlGroup"><label>Silhouette</label><div class="options" id="modelOptions"><button class="option" data-model="2-seat">2-seat</button><button class="option active" data-model="3-seat">3-seat</button><button class="option" data-model="l-chaise">L-chaise</button><button class="option" data-model="u-sectional">U-sectional</button></div></div>
+<div class="controlGroup"><label>Fabric <output id="fabricName">Oat bouclé</output></label><div class="swatches" id="fabricOptions"><button class="swatch active" style="--swatch:#c9c5b9" data-fabric="Oat bouclé" data-price="0" data-color="#c9c5b9" aria-label="Oat bouclé"></button><button class="swatch" style="--swatch:#68745f" data-fabric="Moss velvet" data-price="260" data-color="#68745f" aria-label="Moss velvet"></button><button class="swatch" style="--swatch:#24344d" data-fabric="Ink weave" data-price="340" data-color="#24344d" aria-label="Ink weave"></button><button class="swatch" style="--swatch:#d2a079" data-fabric="Terra linen" data-price="180" data-color="#d2a079" aria-label="Terra linen"></button></div></div>
+<div class="controlGroup"><label>Leg finish <output id="legName">Walnut</output></label><div class="swatches" id="legOptions"><button class="swatch active" style="--swatch:#6e4a32" data-leg="Walnut" data-price="0" aria-label="Walnut legs"></button><button class="swatch" style="--swatch:#17191b" data-leg="Black oak" data-price="80" aria-label="Black oak legs"></button><button class="swatch" style="--swatch:#bbb3a5" data-leg="Brushed steel" data-price="140" aria-label="Brushed steel legs"></button></div></div>
+<div class="controlGroup"><label for="roomWidth">Room width</label><div class="controlRow"><input id="roomWidth" type="number" min="200" max="700" value="300"><span>cm</span></div></div>
+<div class="priceLine"><div><span>Configured from</span><strong id="price">$3,480</strong></div><button class="btn" id="addBag">Add to bag</button></div>
+</aside></div></div></section>
+<section class="section fabricStudio" id="fabrics"><div class="wrap">
+<div class="sectionHead"><h2>Made to be lived in.</h2><p>Trace the construction: kiln-dried frame, rebound foam and removable performance covers.</p></div>
+<div class="fabricGrid grid"><div class="cutaway" id="cutaway"><img src="../assets/photos/100-hero.jpg" alt="Exploded sofa construction view"><svg class="cutawaySvg" viewBox="0 0 800 500"><path d="M120 360H680V390H120Z"/><path d="M170 240H630V360H170Z"/><line x1="400" y1="240" x2="400" y2="70"/><circle cx="400" cy="70" r="12"/><path d="M120 390L80 440M680 390L720 440"/></svg><div class="scrub"><input id="cutScrub" type="range" min="0" max="100" value="20" aria-label="Exploded view position"></div></div><div class="railSpecs"><div class="spec"><span>Frame</span><b>FSC oak</b></div><div class="spec"><span>Seat core</span><b>Rebound foam</b></div><div class="spec"><span>Cover</span><b id="coverSpec">Oat bouclé</b></div><div class="spec"><span>Warranty</span><b>10 years</b></div></div></div></div></section>
+<section class="waveSection"><canvas class="waveCanvas" id="waveCanvas"></canvas><div class="waveCopy"><p class="eyebrow">Rhythm for real rooms</p><h2>Move. Relax. Repeat.</h2><p>Your sofa should respond to the way a room moves. Every Forma module can shift, slide and settle into place.</p></div></section>
+<section class="exhibit" id="exhibition"><div class="exhibitSticky"><div class="exhibitTrack" id="exhibitTrack">
+<article class="exhibitCard featured"><img src="../assets/photos/100-hero.jpg" alt="Forma flagship living room"><h3>The Forma 3</h3><p>228 cm · Deep comfort · Oat bouclé</p></article>
+<article class="exhibitCard"><img src="../assets/photos/100-hero.jpg" alt="Modern lounge seating"><h3>Cloud module</h3><p>102 cm · Independent ottoman</p></article>
+<article class="exhibitCard"><img src="../assets/photos/100-hero.jpg" alt="Architectural sofa detail"><h3>Corner 90</h3><p>90 degree geometry · Oak frame</p></article>
+<article class="exhibitCard"><img src="../assets/photos/100-hero.jpg" alt="Low profile sofa"><h3>Forma Low</h3><p>38 cm seat · Lounge profile</p></article>
+</div></div><div class="scrubber wrap"><span>01</span><div class="bar"><i id="railProgress"></i></div><span id="railCounter">04</span></div></section>
+<section class="section" id="delivery"><div class="wrap">
+<div class="sectionHead"><h2>Ready for the room.</h2><p>Check the fit before your sofa arrives. Delivery is calculated instantly.</p></div>
+<div class="fitGrid grid"><div class="fitPanel"><h3>Room-width fit checker</h3><div class="fitGauge" id="fitGauge"></div><div class="fitStatus" id="fitStatus">Fits with 72 cm clearance</div></div><div class="deliveryPanel"><h3>White-glove delivery</h3><div class="deliveryOptions" id="deliveryOptions"><button data-days="In 2 weeks" data-fee="0" class="active">Threshold delivery · Complimentary</button><button data-days="In 7 days" data-fee="249">Room placement · 249 USD</button><button data-days="In 5 days" data-fee="399">Placement and assembly · 399 USD</button></div><div class="priceLine"><div><span>Estimated arrival</span><strong id="arrival" style="font-size:21px">In 2 weeks</strong></div></div></div></div></div></section>
+<section class="section reviews"><div class="wrap"><div class="sectionHead"><h2>Homes, already softened.</h2><p>Verified notes from living rooms across the city.</p></div><div class="reviewGrid grid"><article class="review"><blockquote>It is rare for a sofa to feel this composed and this comfortable.</blockquote><p>Amelia R. · Copenhagen · Verified order</p></article><article class="review"><blockquote>The fit tool prevented a costly mistake. The delivery team was excellent.</blockquote><p>Marco and Jo · London · Verified order</p></article><article class="review"><blockquote>The moss velvet deepens the room without taking over.</blockquote><p>Nadia S. · Rotterdam · Verified order</p></article></div></div></section>
+<section class="section" id="faq"><div class="wrap"><div class="sectionHead"><h2>Useful details.</h2><p>Samples, care and delivery, answered plainly.</p></div><div class="faqList"><details class="faqItem"><summary>Can I order fabric samples?</summary><p>Yes. A curated six-swatch pack is complimentary and ships within two business days.</p></details><details class="faqItem"><summary>How does room fit checking work?</summary><p>Enter the usable wall width. The preview compares the sofa width and leaves a visual clearance allowance.</p></details><details class="faqItem"><summary>What is the return policy?</summary><p>Standard fabrics may be returned within 30 days. Made-to-order modular pieces include a 14-day change window.</p></details></div></div></section>
 </main>
-<aside class="craft">
-<details>
-<summary>Craft notes</summary>
-<p>Each click creates an independent procedural plant. Its branching angle responds to the controls, with a deterministic seeded variation so the result stays stable after drawing. The canvas exports directly as a PNG poster generated in this browser.</p>
-</details>
-</aside>
-<footer>
-<a href="../index.html">← Playground</a>
-<span>Seed 100 · a garden made of a few lines</span>
-</footer>
+<section class="commercialDetails">
+<div class="wrap">
+<div class="sectionHead">
+<h2>Build sheet.</h2>
+<p>Technical dimensions, fabric options and delivery terms in one transparent view.</p>
+</div>
+<div class="detailGrid">
+<div class="detailRow">
+<span>2-seat width</span>
+<b>180 cm</b>
+</div>
+<div class="detailRow">
+<span>2-seat depth</span>
+<b>96 cm</b>
+</div>
+<div class="detailRow">
+<span>2-seat seat height</span>
+<b>43 cm</b>
+</div>
+<div class="detailRow">
+<span>3-seat width</span>
+<b>228 cm</b>
+</div>
+<div class="detailRow">
+<span>3-seat depth</span>
+<b>96 cm</b>
+</div>
+<div class="detailRow">
+<span>3-seat seat height</span>
+<b>43 cm</b>
+</div>
+<div class="detailRow">
+<span>L-chaise width</span>
+<b>286 cm</b>
+</div>
+<div class="detailRow">
+<span>L-chaise depth</span>
+<b>96 cm</b>
+</div>
+<div class="detailRow">
+<span>L-chaise seat height</span>
+<b>43 cm</b>
+</div>
+<div class="detailRow">
+<span>U-sectional width</span>
+<b>390 cm</b>
+</div>
+<div class="detailRow">
+<span>U-sectional depth</span>
+<b>96 cm</b>
+</div>
+<div class="detailRow">
+<span>U-sectional seat height</span>
+<b>43 cm</b>
+</div>
+<div class="detailRow">
+<span>Leg height</span>
+<b>12 cm</b>
+</div>
+<div class="detailRow">
+<span>Frame</span>
+<b>FSC oak</b>
+</div>
+<div class="detailRow">
+<span>Suspension</span>
+<b>Sinuous springs</b>
+</div>
+<div class="detailRow">
+<span>Seat core</span>
+<b>Rebound foam</b>
+</div>
+<div class="detailRow">
+<span>Back fill</span>
+<b>Mixed fiber</b>
+</div>
+<div class="detailRow">
+<span>Cover</span>
+<b>Removable</b>
+</div>
+<div class="detailRow">
+<span>Oat bouclé</span>
+<b>Included</b>
+</div>
+<div class="detailRow">
+<span>Moss velvet</span>
+<b>260 USD</b>
+</div>
+<div class="detailRow">
+<span>Ink weave</span>
+<b>340 USD</b>
+</div>
+<div class="detailRow">
+<span>Terra linen</span>
+<b>180 USD</b>
+</div>
+<div class="detailRow">
+<span>Walnut legs</span>
+<b>Included</b>
+</div>
+<div class="detailRow">
+<span>Black oak legs</span>
+<b>80 USD</b>
+</div>
+<div class="detailRow">
+<span>Brushed steel legs</span>
+<b>140 USD</b>
+</div>
+<div class="detailRow">
+<span>Under-seat clearance</span>
+<b>12 cm</b>
+</div>
+<div class="detailRow">
+<span>Arm height</span>
+<b>64 cm</b>
+</div>
+<div class="detailRow">
+<span>Frame warranty</span>
+<b>10 years</b>
+</div>
+<div class="detailRow">
+<span>Fabric warranty</span>
+<b>3 years</b>
+</div>
+<div class="detailRow">
+<span>Production time</span>
+<b>4 to 6 weeks</b>
+</div>
+<div class="detailRow">
+<span>Modular connection</span>
+<b>Hidden link</b>
+</div>
+<div class="detailRow">
+<span>Corner module</span>
+<b>90 degree</b>
+</div>
+<div class="detailRow">
+<span>Ottoman module</span>
+<b>102 cm</b>
+</div>
+<div class="detailRow">
+<span>Chaise module</span>
+<b>170 cm</b>
+</div>
+<div class="detailRow">
+<span>Fabric samples</span>
+<b>Complimentary</b>
+</div>
+<div class="detailRow">
+<span>Return window</span>
+<b>30 days</b>
+</div>
+<div class="detailRow">
+<span>Made-to-order window</span>
+<b>14 days</b>
+</div>
+<div class="detailRow">
+<span>White-glove threshold</span>
+<b>Complimentary</b>
+</div>
+<div class="detailRow">
+<span>Room placement</span>
+<b>249 USD</b>
+</div>
+<div class="detailRow">
+<span>Placement and assembly</span>
+<b>399 USD</b>
+</div>
+<div class="detailRow">
+<span>Packaging removal</span>
+<b>Included</b>
+</div>
+<div class="detailRow">
+<span>Stair charge</span>
+<b>Quoted first</b>
+</div>
+<div class="detailRow">
+<span>Elevator required width</span>
+<b>80 cm</b>
+</div>
+<div class="detailRow">
+<span>Doorway fit</span>
+<b>Measured before dispatch</b>
+</div>
+<div class="detailRow">
+<span>Care kit</span>
+<b>Included</b>
+</div>
+<div class="detailRow">
+<span>Cleaning cloth</span>
+<b>Included</b>
+</div>
+<div class="detailRow">
+<span>Re-upholstery</span>
+<b>Available</b>
+</div>
+<div class="detailRow">
+<span>Replacement covers</span>
+<b>Available</b>
+</div>
+<div class="detailRow">
+<span>Showroom address</span>
+<b>18 Mercer Street</b>
+</div>
+<div class="detailRow">
+<span>Showroom hours</span>
+<b>10:00 to 18:00</b>
+</div>
+<div class="detailRow">
+<span>Quiet fitting hour</span>
+<b>Tuesday 09:00</b>
+</div>
+<div class="detailRow">
+<span>Quote validity</span>
+<b>14 days</b>
+</div>
+<div class="detailRow">
+<span>Payment hold</span>
+<b>No charge</b>
+</div>
+<div class="detailRow">
+<span>Card payment</span>
+<b>At order</b>
+</div>
+<div class="detailRow">
+<span>Delivery tracking</span>
+<b>Included</b>
+</div>
+<div class="detailRow">
+<span>Assembly time</span>
+<b>30 to 60 minutes</b>
+</div>
+<div class="detailRow">
+<span>Pet-resistant fabric</span>
+<b>Available</b>
+</div>
+<div class="detailRow">
+<span>Commercial order</span>
+<b>Quote first</b>
+</div>
+<div class="detailRow">
+<span>Trade discount</span>
+<b>Available</b>
+</div>
+<div class="detailRow">
+<span>Made in</span>
+<b>European workshop</b>
+</div>
+</div>
+<div class="policyGrid">
+<article class="policyCard">
+<h3>Delivery check</h3>
+<p>We verify doorways, elevators and the planned sofa path before dispatch.</p>
+</article>
+<article class="policyCard">
+<h3>Care</h3>
+<p>Vacuum with a soft brush and follow the care label for each selected textile.</p>
+</article>
+<article class="policyCard">
+<h3>Made to live</h3>
+<p>Removable covers, replaceable modules and ten-year frame coverage keep your sofa adaptable.</p>
+</article>
+</div>
+</div>
+</section>
+<footer class="footer"><div class="wrap"><div class="footerGrid"><div><h3>Forma Home</h3><p>18 Mercer Street · Copenhagen</p><p>Showroom · Monday to Saturday, 10:00 to 18:00</p></div><div class="footerLinks"><a href="#configurator">Configure</a><a href="#fabrics">Materials</a><a href="../index.html">← Playground</a></div><div class="footerLinks"><a href="#delivery">Delivery</a><a href="#faq">Care</a><a href="mailto:studio@forma.example">Contact</a></div></div><details class="craft"><summary>Craft notes</summary><p>Commercial concept for a direct-to-consumer modular furniture brand. All prices and orders are simulated locally.</p></details></div></footer>
+<aside class="drawer" id="drawer" aria-label="Shopping bag"><div class="drawerHead"><h2>Your bag</h2><button id="closeBag" aria-label="Close bag">×</button></div><div class="cartList" id="cartList"><div class="cartItem"><strong>Your Forma sofa</strong><span>No variant selected</span></div></div><div class="cartTotal"><span>Subtotal</span><b id="cartTotal">$0</b></div><div class="quoteActions"><button class="btn" id="copyQuote">Copy quote summary</button><button class="btn ghost" id="printQuote">Print quote</button></div></aside><div class="toast" id="toast">Quote copied</div>
 <script>
-
-const canvas=document.querySelector('#botany'),ctx=canvas.getContext('2d'),wrap=document.querySelector('.canvasWrap');
-let plants=[],palette='spring',seedNum=0;
-const colors={
-spring:['#74c69d','#95d5b2','#52b788','#b7e4c7'],autumn:['#e9a857','#c86f3c','#efc078','#824d32'],winter:['#bbd4e6','#8fb8c9','#d7e8e2','#7597ad'],bloom:['#d889a8','#f0b6c8','#b38cc7','#f3d5df']}
-;
-function resize(){
-let rect=wrap.getBoundingClientRect(),d=window.devicePixelRatio||1,w=rect.width,h=rect.height;
-canvas.width=w*d;
-canvas.height=h*d;
-ctx.setTransform(d,0,0,d,0,0);
-draw()}
-window.addEventListener('resize',resize);
-function rng(seed){
-let x=seed;
-return()=>{
-x=(x*1664525+1013904223)>>>0;
-return x/4294967296}
-}
-function plant(x,y,id){
-plants.push({
-x,y,id,p:palette,angle:+document.querySelector('#branch').value,wind:+document.querySelector('#wind').value}
-);
-draw();
-document.querySelector('#hint').textContent=plants.length+' '+(plants.length===1?'plant':'plants')+' growing in this garden'}
-function branch(x,y,len,ang,depth,random,c,cols,wind){
-if(depth<=0||len<3)return;
-let drift=wind*Math.PI/180*.14;
-let nx=x+Math.cos(ang+drift)*len,ny=y+Math.sin(ang+drift)*len;
-c.lineWidth=Math.max(.6,depth*.66);
-c.strokeStyle=depth>3?'#a9c29c':cols[Math.floor((len+depth*7)%cols.length)];
-c.beginPath();
-c.moveTo(x,y);
-c.quadraticCurveTo((x+nx)/2+Math.sin(ang)*len*.07,(y+ny)/2,nx,ny);
-c.stroke();
-if(depth<5){
-let leafW=5+depth*1.25;
-c.save();
-c.translate(nx,ny);
-c.rotate(ang+.4);
-c.fillStyle=cols[depth%cols.length];
-c.beginPath();
-c.moveTo(0,0);
-c.quadraticCurveTo(leafW,-leafW*1.8,leafW*2,-leafW*.8);
-c.quadraticCurveTo(leafW,leafW*.3,0,0);
-c.fill();
-c.restore()}
-let nextLen=len*(.69+random()*.08),a=+document.querySelector('#branch').value*Math.PI/180;
-branch(nx,ny,nextLen,ang-a,depth-1,random,c,cols,wind);
-branch(nx,ny,nextLen*.91,ang+a,depth-1,random,c,cols,wind);
-if(depth>5&&random()<.42)branch(nx,ny,nextLen*.76,ang+(random()-.5)*a,depth-2,random,c,cols,wind)}
-function draw(){
-if(!canvas.width)return;
-let d=devicePixelRatio||1,w=canvas.width/d,h=canvas.height/d;
-ctx.clearRect(0,0,w,h);
-let floor=h*.93;
-ctx.strokeStyle='#52665a';
-ctx.lineWidth=1;
-ctx.beginPath();
-ctx.moveTo(0,floor);
-ctx.lineTo(w,floor);
-ctx.stroke();
-ctx.strokeStyle='#708277';
-ctx.globalAlpha=.18;
-for(let i=1;
-i<12;
-i++){
-ctx.beginPath();
-ctx.moveTo(w*i/12,floor);
-ctx.lineTo(w*i/12,floor+8);
-ctx.stroke()}
-ctx.globalAlpha=1;
-for(let p of plants){
-let r=rng(p.id),cols=colors[p.p];
-ctx.strokeStyle=cols[0];
-ctx.lineWidth=2;
-branch(p.x,p.y,70+Math.min(85,h*.2),-Math.PI/2+(p.wind/100),8,rng(p.id),ctx,cols,p.wind)}
-}
-function at(e){
-let r=canvas.getBoundingClientRect();
-plant(e.clientX-r.left,e.clientY-r.top,++seedNum)}
-canvas.addEventListener('pointerdown',at);
-document.querySelector('#seed').onclick=()=>{
-let w=canvas.clientWidth,h=canvas.clientHeight;
-plant(w*(.2+Math.random()*.6),h*.92,++seedNum)}
-;
-document.querySelector('#clear').onclick=()=>{
-plants=[];
-draw();
-document.querySelector('#hint').textContent='Click or tap anywhere in the soil to plant'}
-;
-document.querySelector('#wind').oninput=e=>{
-document.querySelector('#windOut').value=e.target.value+'°';
-draw()}
-;
-document.querySelector('#branch').oninput=e=>{
-document.querySelector('#branchOut').value=e.target.value+'°';
-draw()}
-;
-document.querySelectorAll('.palette button').forEach(b=>b.onclick=()=>{
-palette=b.dataset.palette;
-document.querySelectorAll('.palette button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-plants.forEach(p=>p.p=palette);
-draw()}
-);
-function save(){
-let a=document.createElement('a');
-a.download='seed-100-garden.png';
-a.href=canvas.toDataURL('image/png');
-a.click()}
-document.querySelector('#export').onclick=document.querySelector('#download').onclick=save;
-resize();
-
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const hero=$('#heroImage');addEventListener('scroll',()=>{hero.style.transform=`translate3d(0,${Math.min(scrollY*.06,30)}px,0) scale(1.03)`},{passive:true});
+let model='3-seat',base=3480,fabricPrice=0,legPrice=0,fabric='Oat bouclé',fabricColor='#c9c5b9',leg='Walnut',delivery=0;
+function modelData(name){return name==='2-seat'?{base:2480,width:180}:name==='l-chaise'?{base:4290,width:286}:name==='u-sectional'?{base:5680,width:390}:{base:3480,width:228}}
+function update(){const d=modelData(model);base=d.base;const price=base+fabricPrice+legPrice;$('#price').textContent='$'+price.toLocaleString();$('#widthMetric').textContent=d.width+' cm';$('#fabricTag').textContent=fabric;$('#fabricName').textContent=fabric;$('#legName').textContent=leg;$('#coverSpec').textContent=fabric;$('#studio').dataset.model=model;$('#studio').style.setProperty('--fabric',fabricColor);$('#sofaScene').style.setProperty('--fabric',fabricColor);$('#fitGauge').style.setProperty('--sofa-width',Math.min(70,d.width/4)+'%');const room=Number($('#roomWidth').value)||300;$('#fitGauge').style.setProperty('--room',Math.min(90,50+(room-300)/8)+'%');const fit=room>=d.width+36;$('#fitStatus').textContent=fit?'Fits with '+(room-d.width)+' cm clearance':'Not wide enough by '+(d.width-room)+' cm'}
+$$('#modelOptions .option').forEach(b=>b.addEventListener('click',()=>{$$('#modelOptions .option').forEach(x=>x.classList.remove('active'));b.classList.add('active');model=b.dataset.model;update()}));
+$$('#fabricOptions .swatch').forEach(b=>b.addEventListener('click',()=>{$$('#fabricOptions .swatch').forEach(x=>x.classList.remove('active'));b.classList.add('active');fabric=b.dataset.fabric;fabricPrice=Number(b.dataset.price);fabricColor=b.dataset.color;update()}));
+$$('#legOptions .swatch').forEach(b=>b.addEventListener('click',()=>{$$('#legOptions .swatch').forEach(x=>x.classList.remove('active'));b.classList.add('active');leg=b.dataset.leg;legPrice=Number(b.dataset.price);update()}));
+$('#roomWidth').addEventListener('input',update);update();
+let quantity=0;
+function toast(text){const t=$('#toast');t.textContent=text;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
+$('#addBag').addEventListener('click',()=>{quantity++;$('#bagCount').textContent=quantity;const d=modelData(model);const price=d.base+fabricPrice+legPrice;$('#cartList').innerHTML=`<div class="cartItem"><strong>Forma ${model}</strong><span>${fabric} · ${leg} legs · ${d.width} cm</span><div class="quantity"><button id="minus">-</button><b id="qty">${quantity}</b><button id="plus">+</button></div></div>`;$('#cartTotal').textContent='$'+(price*quantity+delivery).toLocaleString();$('#drawer').classList.add('open');bindQty();toast('Added to your bag')});
+function bindQty(){const q=$('#qty');if(!q)return;$('#plus').onclick=()=>{quantity++;q.textContent=quantity;$('#bagCount').textContent=quantity;syncCart()};$('#minus').onclick=()=>{quantity=Math.max(0,quantity-1);q.textContent=quantity;$('#bagCount').textContent=quantity;syncCart()}}
+function syncCart(){const d=modelData(model),price=d.base+fabricPrice+legPrice;$('#cartTotal').textContent='$'+(price*quantity+delivery).toLocaleString()}
+$('#bagBtn').onclick=()=>$('#drawer').classList.add('open');$('#closeBag').onclick=()=>$('#drawer').classList.remove('open');
+$$('#deliveryOptions button').forEach(b=>b.addEventListener('click',()=>{$$('#deliveryOptions button').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('#arrival').textContent=b.dataset.days;delivery=Number(b.dataset.fee);syncCart()}));
+function quote(){const d=modelData(model);return `Forma Home quote: Forma ${model}; ${fabric}; ${leg} legs; ${d.width} cm wide; room width ${$('#roomWidth').value} cm; estimated $${(d.base+fabricPrice+legPrice).toLocaleString()}.`}
+$('#copyQuote').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText(quote()).then(()=>toast('Quote copied')).catch(()=>toast('Quote ready'));});
+$('#printQuote').addEventListener('click',()=>print());
+$('#cutScrub').addEventListener('input',e=>{const v=Number(e.target.value)/100;$('#cutaway img').style.transform=`scale(${1+v*.12}) translateY(${-v*12}px)`;$('#cutawaySvg').style.transform=`translateY(${-v*18}px)`});
+const exhibit=$('#exhibitTrack'),progress=$('#railProgress');
+function rail(){const section=$('#exhibition'),r=section.getBoundingClientRect(),travel=section.offsetHeight-innerHeight*.55;const p=Math.max(0,Math.min(1,(-r.top+76)/travel));const max=Math.max(0,exhibit.scrollWidth-innerWidth);exhibit.style.transform=`translate3d(${-p*max}px,0,0)`;progress.style.width=(p*100)+'%';$('#railCounter').textContent=String(Math.min(4,Math.floor(p*4)+1)).padStart(2,'0')}
+addEventListener('scroll',rail,{passive:true});rail();
+const canvas=$('#waveCanvas'),ctx=canvas.getContext('2d');let t=0,pointer={x:.5,y:.5};
+canvas.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();pointer.x=(e.clientX-r.left)/r.width;pointer.y=(e.clientY-r.top)/r.height});
+function wave(){const dpr=Math.min(devicePixelRatio||1,2),r=canvas.getBoundingClientRect();if(canvas.width!==r.width*dpr||canvas.height!==r.height*dpr){canvas.width=r.width*dpr;canvas.height=r.height*dpr}ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,r.width,r.height);t+=.018;const bars=54,gap=r.width/bars;for(let i=0;i<bars;i++){const x=i*gap+gap/2;const dist=Math.abs(i/bars-pointer.x);const amp=44*(1-dist*.8)+Math.sin(i*.36+t)*18;const h=80+amp*(.6+pointer.y);ctx.fillStyle=i%2?'#1d4ed8':'#6f91ef';ctx.fillRect(x,r.height*.66-h*.25,gap*.58,h)}requestAnimationFrame(wave)}if(!matchMedia('(prefers-reduced-motion: reduce)').matches)wave();
+})();
 </script>
 </body>
 </html>
