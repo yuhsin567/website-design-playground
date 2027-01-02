@@ -239,6 +239,7 @@
         line-height: 1.7;
         color: var(--muted);
       }
+      html, body { overflow-x: clip; max-width: 100%; }
       details {
         padding: 22px 7vw;
       }
@@ -251,7 +252,28 @@
         font-size: 13px;
         color: var(--muted);
       }
+      .estate { padding: 70px 7vw; background: var(--surface); }
+      .estate h2, .dispatch h2, .fieldnotes h2, .faq h2 { font: 400 clamp(36px,5vw,66px)/.96 Fraunces,serif; letter-spacing: -.045em; margin: 0; }
+      .estate-head, .dispatch-head { display:flex; justify-content:space-between; align-items:end; gap:28px; margin-bottom:34px; }
+      .estate-head p, .dispatch-head p { max-width:390px; line-height:1.65; color:var(--muted); }
+      .estate-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:7vw; align-items:center; }
+      .vessel-stage { height:470px; display:grid; place-items:center; position:relative; overflow:hidden; perspective:900px; background:radial-gradient(ellipse,#d3cea9 0,#eee9d5 43%,#d2cdb5 100%); border:1px solid #c4be9e; touch-action:pan-y; }
+      .vessel { width:190px; height:340px; position:relative; transform-style:preserve-3d; transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,-18deg)); transition:transform 420ms cubic-bezier(.22,1,.36,1); filter:drop-shadow(16px 26px 16px #34351b44); }
+      .vbody { position:absolute; left:25px; bottom:0; width:140px; height:250px; border-radius:32px 32px 24px 24px; background:linear-gradient(90deg,#28351d,#89924b 20%,#596b32 45%,#34421e 75%,#182117); border:1px solid #b6be7a66; transform:translateZ(20px); box-shadow:inset 11px 0 12px #d8dd9b29,inset -14px 0 18px #050b08aa; }
+      .vneck { position:absolute; left:68px; bottom:240px; width:54px; height:77px; background:linear-gradient(90deg,#29371e,#7b8844 34%,#26341c); border:1px solid #a7b07066; transform:translateZ(20px); }
+      .vcap { position:absolute; left:65px; bottom:310px; width:60px; height:24px; background:repeating-linear-gradient(90deg,#b9a85d 0 3px,#877839 3px 5px); border-radius:3px 3px 0 0; transform:translateZ(23px); }
+      .vlabel { position:absolute; left:42px; bottom:78px; width:106px; height:112px; background:#e5dfc1; border:1px solid #c4bd98; color:#30391d; display:grid; place-content:center; text-align:center; gap:5px; transform:translateZ(40px); }
+      .vlabel strong { font:500 20px Fraunces,serif; } .vlabel small { font-size:10px; letter-spacing:.06em; }
+      .turn-note { position:absolute; bottom:18px; left:20px; color:var(--muted); font-size:13px; }
+      .specs { margin:25px 0 0; border-top:1px solid #bdb89e; } .specs div { display:grid; grid-template-columns:1fr 1fr; gap:14px; padding:13px 0; border-bottom:1px solid #bdb89e; } .specs dt { color:var(--muted); } .specs dd { margin:0; font-variant-numeric:tabular-nums; }
+      .dispatch, .fieldnotes { padding:76px 7vw; } .dispatch table { width:100%; border-collapse:collapse; min-width:650px; } .dispatch th,.dispatch td { text-align:left; padding:16px 11px; border-bottom:1px solid #c9c4aa; } .dispatch th { color:var(--muted); font-weight:500; } .dispatch td:first-child { font:20px Fraunces,serif; } .dispatch td:not(:first-child),.dispatch th:not(:first-child) { font-variant-numeric:tabular-nums; } .table-scroll { overflow-x:auto; }
+      .fieldnotes { background:#dad5b9; } .fieldgrid { display:grid; grid-template-columns:1fr 1fr; gap:28px 40px; margin-top:30px; } .fieldgrid p { color:var(--muted); line-height:1.75; margin:0; }
+      .faq { padding:62px 7vw; background:#1e2216; color:#f6f2df; } .faq details { padding:17px 0; border-top:1px solid #69704b; } .faq summary { font-size:17px; } .faq p { max-width:700px; color:#c7c9b7; line-height:1.7; }
       @media (max-width: 700px) {
+        header { height:auto; min-height:62px; padding-block:12px; flex-wrap:wrap; gap:8px 16px; }
+        .estate-grid, .fieldgrid { grid-template-columns:minmax(0,1fr); }
+        .estate-head, .dispatch-head { display:block; }
+        .vessel-stage { height:390px; }
         .poster {
           min-height: 540px;
           padding: 34px 6vw;
@@ -280,6 +302,7 @@
         }
       }
       @media (prefers-reduced-motion: reduce) {
+        .vessel { transition:none; }
         *,
         *:before,
         *:after {
@@ -477,6 +500,38 @@
         press each harvest separately so its character stays intact.
       </p>
     </section>
+    <section class="estate" aria-labelledby="estate-title">
+      <div class="estate-head"><h2 id="estate-title">A bottle shaped by its place.</h2><p>Turn the glass with your pointer. Its deep olive tint protects a single November lot from light, and a low shoulder makes a clean pour for the table.</p></div>
+      <div class="estate-grid">
+        <div class="vessel-stage" id="vessel-stage" aria-label="Interactive three dimensional olive oil bottle"><div class="vessel" id="vessel" aria-hidden="true"><div class="vbody"></div><div class="vneck"></div><div class="vcap"></div><div class="vlabel"><strong>Tenuta<br />Luce</strong><small>NOTO · 2026</small><small>EXTRA VIRGIN</small></div></div><span class="turn-note">Drag to turn the glass</span></div>
+        <div><h3>November lot 26-N</h3><p>Fruit from the upper limestone terraces is milled below 25°C and stored under nitrogen. A short, fast extraction holds onto the green aromatic edge without making the oil taste severe.</p><dl class="specs"><div><dt>Harvest window</dt><dd>12–18 November 2026</dd></div><div><dt>Blend</dt><dd>65% Nocellara · 35% Biancolilla</dd></div><div><dt>Free acidity</dt><dd>0.18% oleic acid</dd></div><div><dt>Peroxide value</dt><dd>5.6 meq O₂/kg</dd></div><div><dt>Polyphenols at bottling</dt><dd>365 mg/kg</dd></div><div><dt>Best before</dt><dd>November 2028</dd></div></dl></div>
+      </div>
+    </section>
+    <section class="dispatch"><div class="dispatch-head"><h2>From grove to pantry.</h2><p>Each format is filled at the estate. Choose the vessel that fits the rhythm of your kitchen.</p></div><div class="table-scroll"><table><thead><tr><th>Format</th><th>Net volume</th><th>15 ml servings</th><th>Price</th><th>Made for</th></tr></thead><tbody><tr><td>Table bottle</td><td>250 ml</td><td>16</td><td>$18</td><td>Finishing and tasting</td></tr><tr><td>Daily bottle</td><td>500 ml</td><td>33</td><td>$30</td><td>Cooking and dressing</td></tr><tr><td>Pantry tin</td><td>1,000 ml</td><td>66</td><td>$46</td><td>Refilling the table bottle</td></tr><tr><td>Harvest case</td><td>3 × 500 ml</td><td>100</td><td>$84</td><td>Shared tables and gifting</td></tr></tbody></table></div><p>Orders leave the mill on Tuesdays and Thursdays. Glass travels in molded paper pulp, tins ship in a double-wall carton, and orders above $75 ship free within the contiguous United States.</p></section>
+    <section class="fieldnotes"><h2>Ground, weather, and patient hands.</h2><div class="fieldgrid"><p>The grove sits on a limestone shelf above the Ionian coast. Roots work through shallow, stony soil; the trees receive no routine irrigation, so fruit size and ripening speed follow the autumn rain. We pick each block by hand when the fruit is still mostly green, then move crates to the mill before the afternoon heat settles in.</p><p>Nocellara contributes a broad, fresh body and a hint of green tomato. Biancolilla lifts the blend with leaf and almond. A harvest separated by a few days can taste noticeably different, which is why each lot is pressed and stored on its own before the final blend is settled.</p><p>At the mill, olives are washed, leaves removed, and fruit crushed into a paste. Malaxation lasts about 22 minutes with the paste kept below 25°C. The horizontal centrifuge separates oil from vegetation water, then a vertical separator clears the last fine particles.</p><p>Filtered oil rests in stainless steel under nitrogen. We bottle in small runs, record the lot code on every case, and keep a sample from each tank through the best-before date. The tasting notes on this page follow the harvest window rather than a fixed house recipe.</p></div></section>
+    <section class="faq"><h2>Care for the oil.</h2><details><summary>How should I store an opened bottle?</summary><p>Close the cap after each pour and keep the bottle in a cool cupboard away from the oven. Heat and light flatten fresh aromas first. Refrigeration is not needed for everyday use.</p></details><details><summary>Why does early oil feel peppery?</summary><p>Green fruit holds more phenolic compounds and aromatic precursors. A throat-catching finish is common in young oil, and it softens naturally as the harvest season moves on.</p></details><details><summary>Can I refill the original bottle?</summary><p>Yes. Rinse it with warm water and let it dry completely before filling from the one litre tin. Water left inside shortens the oil's useful life.</p></details></section>
+    <section class="fieldnotes"><h2>The year around the trees.</h2><div class="fieldgrid">
+      <p><strong>January to March: rest and pruning.</strong> The harvest is finished and the grove settles into its wet season. Pruning removes crossing branches and opens the canopy for air and light. Cuttings are chipped and returned beneath the rows to protect the soil surface. The crew walks every terrace after heavy rain to clear channels and check retaining walls.</p>
+      <p><strong>April to May: flower and set.</strong> Small, pale flowers appear on the previous season's growth. Wind carries most of the pollen. We walk the blocks for signs of fruit set and note where blossom is sparse before planning the year's pick crews. A good set does not guarantee a large harvest, since summer heat and dry winds change the crop as it develops.</p>
+      <p><strong>June to August: dry heat.</strong> Fruit develops slowly through the Sicilian summer. The farm watches soil moisture and canopy stress. A dry-farmed tree can carry fewer, smaller olives, but the crop is picked by block rather than pushed toward a single uniform date. Ground cover remains beneath the trees wherever it can survive the summer.</p>
+      <p><strong>September to December: pick and press.</strong> The team samples fruit twice a week as color changes from deep green to violet. Nets are placed beneath the branches, crates are kept shallow, and each load is weighed and milled on arrival to limit bruising and heat. Fruit is not left overnight in sacks or deep bins.</p>
+    </div></section>
+    <section class="dispatch"><div class="dispatch-head"><h2>What freshness means here.</h2><p>Oil quality begins with sound fruit and careful handling. These are the checks recorded for each tank before it is released for bottling.</p></div><div class="table-scroll"><table><thead><tr><th>Check</th><th>Lot 26-N</th><th>Estate target</th><th>Why we record it</th></tr></thead><tbody>
+      <tr><td>Free acidity</td><td>0.18%</td><td>Below 0.30%</td><td>Fruit condition and handling</td></tr><tr><td>Peroxide value</td><td>5.6 meq O2/kg</td><td>Below 10</td><td>Primary oxidation</td></tr><tr><td>K232</td><td>1.62</td><td>Below 2.0</td><td>Early oxidation markers</td></tr><tr><td>K270</td><td>0.13</td><td>Below 0.22</td><td>Secondary oxidation markers</td></tr><tr><td>Harvest to mill</td><td>2 h 18 min</td><td>Under 4 hours</td><td>Time in field crates</td></tr>
+    </tbody></table></div><p>Laboratory values are lot records, not tasting scores. The harvest guide describes the changing sensory profile of fruit through the season, while chemical checks help us understand storage stability and processing quality. Each tank is sampled after settling and again before bottling.</p></section>
+    <section class="fieldnotes"><h2>Three ways to taste the season.</h2><div class="fieldgrid">
+      <p><strong>First press on warm bread.</strong> Pour a small measure into a shallow dish and taste it without salt. Look for a fresh fruit aroma before judging bitterness or pungency. Young oil can have a green, bitter edge that feels sharper on its own than it does with food.</p>
+      <p><strong>Raw with beans.</strong> Spoon the November oil over warm cannellini beans, parsley, lemon zest, and a pinch of sea salt. The warm beans lift the aroma while their soft texture makes the oil's green finish easy to notice.</p>
+      <p><strong>At the stove.</strong> Use the daily bottle for onions, greens, or a low simmer. Extra virgin olive oil is a kitchen ingredient as much as a finishing oil. Keep the pan below its smoking point and choose a neutral oil only when a recipe specifically needs one.</p>
+      <p><strong>Build a tasting flight.</strong> Compare a September sample, the October lot, and the November blend at room temperature. Use plain glasses, cover them briefly with a hand, then uncover and smell. Water and a piece of apple reset the palate between samples.</p>
+    </div></section>
+    <section class="fieldnotes"><h2>Harvest is a moving target.</h2><div class="fieldgrid">
+      <p>Picking begins with a sample, not a date on a calendar. The team takes fruit from sunny and shaded sides of a tree, checks its color and firmness, then tastes a small batch after milling. A block is ready when fruit maturity, field access, crew availability, and mill capacity meet at once.</p>
+      <p>Each picking crew carries shallow vented crates. Leaves and small twigs are removed in the field, but fruit is not washed until it reaches the mill. This keeps the crates clean and lets the mill log the weight and arrival time for each block before the fruit moves through the line.</p>
+      <p>The sensory panel smells first, then tastes at a steady room temperature. Panelists record fruitiness, bitterness, and pungency, then add their own descriptors for herbs, green fruit, or ripe fruit. Notes are compared before a blend is proposed, so one person's preference cannot set the whole lot's profile.</p>
+      <p>Lot code 26-N refers to the November harvest window and the tank filled from that day's pressing. It is printed on the back label and repeated on the shipping carton. If a customer asks about a bottle, the code connects it to the field ledger, mill record, lab sample, and bottling date.</p>
+    </div></section>
+    <section class="dispatch"><div class="dispatch-head"><h2>How we pack a harvest.</h2><p>Small details help a fresh oil arrive ready to use.</p></div><div class="fieldgrid"><p>Every glass bottle is inspected for a clean rim and a secure closure. The bottle is wrapped in molded pulp with space around the shoulder and base, then tested against the movement a parcel sees in transit. The packing slip repeats the lot number so a pantry case stays traceable after it is opened.</p><p>Refill tins are filled under controlled conditions and sealed immediately. Their wide base makes them stable while pouring into a clean, dry glass bottle. After opening, close the lid firmly and keep the tin out of direct sun. A little care protects aroma through the last serving.</p><p>We use paper cushioning that can be recycled with ordinary corrugated packaging. Glass and tins are packed in separate formats because their weight and shape need different protection. The carton is sized around the order rather than padded with loose filler.</p><p>If a parcel arrives damaged, keep the lot label and contact the farm with the order number. We can use both to identify the packing run and arrange a replacement. This feedback helps us find repeated issues in a route or carton size.</p></div></section>
     <details>
       <summary>Craft notes</summary>
       <p>
@@ -486,6 +541,7 @@
       </p>
     </details>
     <footer>
+      <a href="../index.html">&#8592; Playground</a> · Tenuta Luce · Contrada Luce, Noto · Grown, picked, pressed here
       Tenuta Luce · Contrada Luce, Noto · Grown, picked, pressed here
     </footer>
     <script>
@@ -528,6 +584,11 @@
           "Pantry selection saved for this visit.";
       };
       calc();
+      const stage = document.querySelector("#vessel-stage"), bottle = document.querySelector("#vessel");
+      let turning = false;
+      stage.addEventListener("pointerdown", e => { turning = true; stage.setPointerCapture(e.pointerId); });
+      stage.addEventListener("pointerup", () => { turning = false; });
+      stage.addEventListener("pointermove", e => { if (!turning) return; const r = stage.getBoundingClientRect(); bottle.style.setProperty("--ry", ((e.clientX-r.left)/r.width-.5)*55+"deg"); bottle.style.setProperty("--rx", (.5-(e.clientY-r.top)/r.height)*22+"deg"); });
     </script>
   </body>
 </html>
