@@ -17,7 +17,7 @@
 --accent:#111}
 *{
 box-sizing:border-box}
-body{
+html,body{overflow-x:clip;}body{
 margin:0;
 background:var(--bg);
 color:var(--ink);
@@ -266,7 +266,7 @@ transition:none}
 <nav>
 <a href="#approach">Studio</a>
 <a href="#flash">Flash sheet</a>
-<a href="../index.html">??Playground</a>
+<a href="../index.html">← Playground</a>
 </nav>
 </header>
 <main id="top">
@@ -320,7 +320,7 @@ transition:none}
 </label>
 <div class="estimate">
 <span>Studio estimate</span>
-<strong id="quote">$160??220</strong>
+<strong id="quote">$160 to $220</strong>
 </div>
 </div>
 </section>
@@ -375,7 +375,7 @@ const cm=document.querySelector('#cm'),placement=document.querySelector('#placem
 function estimate(){
 let size=+cm.value,m=+placement.value,low=Math.round((75+size*10)*m/10)*10;
 document.querySelector('#cmOut').value=size+' cm';
-document.querySelector('#quote').textContent='$'+low+'??'+(low+60)}
+document.querySelector('#quote').textContent='$'+low+' to $'+(low+60)}
 cm.oninput=placement.oninput=estimate;
 let selected=null;
 document.querySelectorAll('.flash').forEach(b=>b.onclick=()=>{

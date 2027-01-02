@@ -383,16 +383,16 @@
   <body>
     <header class="bar">
       <a class="logo" href="#top">Swell &amp; Shoal</a>
-      <nav><a href="#chart">Tide chart</a><a href="#breaks">Surf breaks</a><a href="../index.html">??Playground</a></nav>
+      <nav><a href="#chart">Tide chart</a><a href="#breaks">Surf breaks</a><a href="../index.html">← Playground</a></nav>
     </header>
     <main id="top" class="dash">
       <div class="dashhead">
         <h1>Coast conditions</h1>
-        <p>North shore observatory 繚 Today, 02 January</p>
+        <p>North shore observatory · Today, 02 January</p>
       </div>
       <section class="telemetry" id="chart">
         <div class="tidebox">
-          <div class="charthead"><strong>Twenty-four hour tide</strong><span>Harbor datum 繚 metres</span></div>
+          <div class="charthead"><strong>Twenty-four hour tide</strong><span>Harbor datum · metres</span></div>
           <svg id="tideChart" viewBox="0 0 900 320" role="img" aria-label="Tide height across the day">
             <g class="gridline">
               <path d="M30 40H880M30 100H880M30 160H880M30 220H880M30 280H880" />
@@ -405,17 +405,17 @@
             <text id="chartLabel" x="370" y="24" text-anchor="middle" fill="#ebf8fa" font-size="13">10:00</text></svg
           ><canvas id="surfCanvas" width="900" height="100" style="display: block; width: 100%; height: 76px; margin: 0 0 10px" aria-label="Animated wave height and wind direction"></canvas
           ><input class="scrub" id="hour" type="range" min="0" max="23" value="10" aria-label="Scrub tide hour" />
-          <div class="scrubread"><span>00:00</span><span id="scrubout">10:00 繚 1.4 m</span><span>23:00</span></div>
+          <div class="scrubread"><span>00:00</span><span id="scrubout">10:00 · 1.4 m</span><span>23:00</span></div>
         </div>
         <aside class="conditions">
           <h2>Now at Shoal Point</h2>
           <div class="bigwave" id="waveheight">1.2 m</div>
           <div class="metric"><span>Period</span><strong>9.4 s</strong></div>
-          <div class="metric"><span>Water</span><strong>16簞 C</strong></div>
+          <div class="metric"><span>Water</span><strong>16°C</strong></div>
           <div class="wind">
             <div class="compass">N<span class="needle" id="needle"></span></div>
             <div>
-              <div class="metric"><span>Wind</span><strong>ENE 繚 12 km/h</strong></div>
+              <div class="metric"><span>Wind</span><strong>ENE · 12 km/h</strong></div>
               <div class="metric"><span>Gust</span><strong>18 km/h</strong></div>
             </div>
           </div>
@@ -436,17 +436,17 @@
           <article class="spot" data-band="mid" data-height="1.2">
             <h3>Shoal Point</h3>
             <p>Long left over sand. Best on a rising mid tide with a light offshore breeze.</p>
-            <div class="score"><b>1.2 m 繚 clean</b><button data-board="mid">Board advice</button></div>
+            <div class="score"><b>1.2 m · clean</b><button data-board="mid">Board advice</button></div>
           </article>
           <article class="spot" data-band="small" data-height=".8">
             <h3>Glass Cove</h3>
             <p>Protected pocket for a mellow session. A little more push arrives after noon.</p>
-            <div class="score"><b>0.8 m 繚 glassy</b><button data-board="small">Board advice</button></div>
+            <div class="score"><b>0.8 m · glassy</b><button data-board="small">Board advice</button></div>
           </article>
           <article class="spot" data-band="large" data-height="2.3">
             <h3>North Shelf</h3>
             <p>Fast reef takeoff with room to run. Experienced surfers only at this size.</p>
-            <div class="score"><b>2.3 m 繚 brisk</b><button data-board="large">Board advice</button></div>
+            <div class="score"><b>2.3 m · brisk</b><button data-board="large">Board advice</button></div>
           </article>
         </div>
       </section>
@@ -465,7 +465,7 @@
         <p>Scrub the 24-hour tide curve to inspect the water level. Filter surf breaks by size, open a board recommendation, and watch the animated wind heading respond on the compass.</p>
       </details>
     </main>
-    <footer><span>Swell &amp; Shoal 繚 North shore</span><a href="../index.html">??Playground</a></footer>
+    <footer><span>Swell &amp; Shoal · North shore</span><a href="../index.html">← Playground</a></footer>
     <script>
       const surf = document.querySelector("#surfCanvas"),
         sctx = surf.getContext("2d");
@@ -502,7 +502,7 @@
         document.querySelector("#dot").setAttribute("cy", y);
         document.querySelector("#chartLabel").setAttribute("x", x);
         document.querySelector("#chartLabel").textContent = `${String(t).padStart(2, "0")}:00`;
-        document.querySelector("#scrubout").textContent = `${String(t).padStart(2, "0")}:00 繚 ${level.toFixed(1)} m`;
+        document.querySelector("#scrubout").textContent = `${String(t).padStart(2, "0")}:00 · ${level.toFixed(1)} m`;
         document.querySelector("#waveheight").textContent = `${(1 + Math.sin(t * 0.4) * 0.5).toFixed(1)} m`;
         document.querySelector("#needle").style.transform = `rotate(${35 + Math.sin(t / 4) * 28}deg)`;
       }
