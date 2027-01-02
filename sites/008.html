@@ -195,7 +195,14 @@ h2{font-size:clamp(2.8rem,11vw,4.2rem);}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto !important;animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;}
 }
-</style>
+
+      html, body { overflow-x: clip; max-width: 100%; }
+      main, section, .panel, .profile-panel { min-width: 0; max-width: 100%; }
+      @media (max-width: 720px) {
+        header, .topbar, nav { flex-wrap: wrap; height: auto; gap: 8px 14px; }
+        .bench-grid, .acoustic-grid, .config-grid, .exploded-grid { grid-template-columns: minmax(0, 1fr) !important; }
+      }
+    </style>
 </head>
 <body>
 <header class="site-header">
