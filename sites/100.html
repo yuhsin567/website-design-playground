@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seed 100 | Generative garden</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+--bg:#0c100e;
+--surface:#161e1a;
+--ink:#f2f7f4;
+--muted:#95a89e;
+--accent:#74c69d;
+--line:#304138}
+*{
+box-sizing:border-box}
+body{
+margin:0;
+background:var(--bg);
+color:var(--ink);
+font:13px 'Plus Jakarta Sans',Arial,sans-serif}
+a{
+color:inherit;
+text-decoration:none}
+header{
+height:67px;
+padding:0 4vw;
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid #ffffff16}
+.wordmark{
+font:400 24px 'Instrument Serif';
+letter-spacing:-.025em}
+.wordmark span{
+color:var(--accent)}
+nav{
+display:flex;
+gap:22px;
+color:var(--muted);
+font-size:13px}
+.opening{
+padding:20px 4vw 15px;
+display:flex;
+align-items:end;
+justify-content:space-between}
+.opening h1{
+font:400 clamp(32px,4vw,49px)/.98 'Instrument Serif';
+letter-spacing:-.035em;
+margin:0}
+.opening p{
+max-width:345px;
+color:var(--muted);
+line-height:1.55;
+margin:0 0 3px}
+.garden{
+margin:0 4vw;
+display:grid;
+grid-template-columns:1fr 290px;
+min-height:475px;
+border:1px solid #3b5045;
+background:#101713}
+.canvasWrap{
+position:relative;
+min-height:475px;
+overflow:hidden;
+background:radial-gradient(ellipse at 50% 100%,#182a21,#0c100e 69%)}
+canvas{
+display:block;
+width:100%;
+height:100%;
+min-height:475px;
+cursor:crosshair;
+touch-action:none}
+.canvasHint{
+position:absolute;
+left:15px;
+bottom:12px;
+font-size:13px;
+color:#9bb4a5;
+pointer-events:none}
+.canvasTools{
+position:absolute;
+right:14px;
+top:13px;
+display:flex;
+gap:7px}
+.canvasTools button{
+background:#0c100eaa;
+border:1px solid #678372;
+color:var(--ink);
+padding:8px 10px;
+font-size:13px}
+.panel{
+padding:19px 17px;
+border-left:1px solid #3b5045;
+display:flex;
+flex-direction:column}
+.panel h2{
+font:400 24px 'Instrument Serif';
+letter-spacing:-.02em;
+margin:0 0 3px}
+.panel>p{
+color:var(--muted);
+line-height:1.5;
+font-size:13px;
+margin:0 0 16px}
+.control{
+border-top:1px solid #ffffff19;
+padding:12px 0}
+.control label{
+display:flex;
+justify-content:space-between;
+color:#dae5df;
+font-size:13px}
+.control output{
+color:var(--accent);
+font-variant-numeric:tabular-nums}
+.control input{
+width:100%;
+accent-color:var(--accent);
+margin-top:10px}
+.palette{
+display:flex;
+gap:7px;
+margin-top:10px}
+.palette button{
+height:25px;
+flex:1;
+border:1px solid #8ea99a;
+background:var(--swatch);
+padding:0}
+.palette button[aria-pressed=true]{
+outline:2px solid #fff;
+outline-offset:2px}
+.actions{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:7px;
+margin-top:auto;
+padding-top:13px}
+.actions button{
+border:1px solid #71917d;
+background:transparent;
+color:var(--ink);
+padding:10px 7px;
+font-size:13px}
+.actions button.primary{
+background:var(--accent);
+border-color:var(--accent);
+color:#0b1710;
+font-weight:700}
+.description{
+margin:32px 4vw 40px;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:30px}
+.description h2{
+font:400 26px 'Instrument Serif';
+margin:0 0 7px}
+.description p{
+color:var(--muted);
+line-height:1.65;
+margin:0}
+.seedBook{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:8px}
+.seedCard{
+border-top:1px solid #62806d;
+padding-top:10px}
+.seedCard strong{
+font:400 17px 'Instrument Serif';
+display:block}
+.seedCard span{
+font-size:13px;
+color:var(--muted)}
+.craft{
+margin:0 4vw 22px;
+color:var(--muted);
+font-size:13px}
+.craft details{
+border-top:1px solid #ffffff1f;
+padding-top:12px}
+.craft summary{
+cursor:pointer;
+color:var(--ink)}
+.craft p{
+max-width:680px;
+line-height:1.6}
+footer{
+margin:0 4vw 18px;
+color:var(--muted);
+font-size:13px;
+display:flex;
+justify-content:space-between}
+button{
+font:inherit;
+cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{
+outline:2px solid var(--accent);
+outline-offset:3px}
+@media(max-width:740px){
+header{
+height:58px;
+padding:0 14px}
+.wordmark{
+font-size:21px}
+nav{
+gap:10px;
+font-size:13px}
+.opening{
+padding:22px 15px 16px;
+display:block}
+.opening h1{
+font-size:39px;
+margin-bottom:7px}
+.garden{
+margin:0 10px;
+grid-template-columns:1fr}
+.canvasWrap,canvas{
+min-height:390px}
+.panel{
+border-left:0;
+border-top:1px solid #3b5045}
+.actions{
+margin-top:3px}
+.description{
+margin:28px 15px;
+grid-template-columns:1fr;
+gap:17px}
+.seedBook{
+grid-template-columns:1fr 1fr 1fr}
+.craft{
+margin:0 15px 20px}
+footer{
+margin:0 15px 18px;
+display:block}
+footer span{
+display:block;
+margin-top:9px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*:before,*:after{
+scroll-behavior:auto!important}
+}
+
+</style>
+</head>
+<body>
+<header>
+<a class="wordmark" href="#top">seed <span>100</span>
+</a>
+<nav>
+<a href="#garden">Garden canvas</a>
+<a href="#seeds">Seed notes</a>
+<a href="../index.html">??Playground</a>
+</nav>
+</header>
+<main id="top">
+<section class="opening">
+<h1>Plant a small imagined world.</h1>
+<p>Tap the soil to grow a new line of leaves. Every mark branches from a different seed.</p>
+</section>
+<section class="garden" id="garden">
+<div class="canvasWrap">
+<canvas id="botany" aria-label="Generative botanical garden. Click or tap to plant a recursive stem.">
+</canvas>
+<div class="canvasTools">
+<button id="clear">Clear garden</button>
+<button id="export">Export PNG poster</button>
+</div>
+<div class="canvasHint" id="hint">Click or tap anywhere in the soil to plant</div>
+</div>
+<aside class="panel">
+<h2>Shape the season</h2>
+<p>Give each seed a little more room, turn the wind, and try a new palette.</p>
+<div class="control">
+<label for="wind">Wind drift <output id="windOut">12°</output>
+</label>
+<input id="wind" type="range" min="-35" max="35" value="12">
+</div>
+<div class="control">
+<label for="branch">Branching angle <output id="branchOut">27°</output>
+</label>
+<input id="branch" type="range" min="12" max="48" value="27">
+</div>
+<div class="control">
+<label for="season">Season palette</label>
+<div class="palette">
+<button style="--swatch:#74c69d" aria-label="Spring palette" aria-pressed="true" data-palette="spring">
+</button>
+<button style="--swatch:#e9a857" aria-label="Autumn palette" aria-pressed="false" data-palette="autumn">
+</button>
+<button style="--swatch:#bbd4e6" aria-label="Winter palette" aria-pressed="false" data-palette="winter">
+</button>
+<button style="--swatch:#d889a8" aria-label="Bloom palette" aria-pressed="false" data-palette="bloom">
+</button>
+</div>
+</div>
+<div class="actions">
+<button id="seed">Plant a seed</button>
+<button class="primary" id="download">Save poster</button>
+</div>
+</aside>
+</section>
+<section class="description" id="seeds">
+<div>
+<h2>Each stem remembers its own weather.</h2>
+<p>The garden draws a recursive family of branches, then gives every leaf a small variation in angle, length, and color. A handful of plants can become a thicket; one can stand alone like a specimen.</p>
+</div>
+<div class="seedBook">
+<article class="seedCard">
+<strong>River mint</strong>
+<span>Open leaves · low branching</span>
+</article>
+<article class="seedCard">
+<strong>Night fern</strong>
+<span>Fine stems · many turns</span>
+</article>
+<article class="seedCard">
+<strong>Glass sage</strong>
+<span>Broad leaves · slow growth</span>
+</article>
+</div>
+</section>
+</main>
+<aside class="craft">
+<details>
+<summary>Craft notes</summary>
+<p>Each click creates an independent procedural plant. Its branching angle responds to the controls, with a deterministic seeded variation so the result stays stable after drawing. The canvas exports directly as a PNG poster generated in this browser.</p>
+</details>
+</aside>
+<footer>
+<a href="../index.html">??Playground</a>
+<span>Seed 100 · a garden made of a few lines</span>
+</footer>
+<script>
+
+const canvas=document.querySelector('#botany'),ctx=canvas.getContext('2d'),wrap=document.querySelector('.canvasWrap');
+let plants=[],palette='spring',seedNum=0;
+const colors={
+spring:['#74c69d','#95d5b2','#52b788','#b7e4c7'],autumn:['#e9a857','#c86f3c','#efc078','#824d32'],winter:['#bbd4e6','#8fb8c9','#d7e8e2','#7597ad'],bloom:['#d889a8','#f0b6c8','#b38cc7','#f3d5df']}
+;
+function resize(){
+let rect=wrap.getBoundingClientRect(),d=window.devicePixelRatio||1,w=rect.width,h=rect.height;
+canvas.width=w*d;
+canvas.height=h*d;
+ctx.setTransform(d,0,0,d,0,0);
+draw()}
+window.addEventListener('resize',resize);
+function rng(seed){
+let x=seed;
+return()=>{
+x=(x*1664525+1013904223)>>>0;
+return x/4294967296}
+}
+function plant(x,y,id){
+plants.push({
+x,y,id,p:palette,angle:+document.querySelector('#branch').value,wind:+document.querySelector('#wind').value}
+);
+draw();
+document.querySelector('#hint').textContent=plants.length+' '+(plants.length===1?'plant':'plants')+' growing in this garden'}
+function branch(x,y,len,ang,depth,random,c,cols,wind){
+if(depth<=0||len<3)return;
+let drift=wind*Math.PI/180*.14;
+let nx=x+Math.cos(ang+drift)*len,ny=y+Math.sin(ang+drift)*len;
+c.lineWidth=Math.max(.6,depth*.66);
+c.strokeStyle=depth>3?'#a9c29c':cols[Math.floor((len+depth*7)%cols.length)];
+c.beginPath();
+c.moveTo(x,y);
+c.quadraticCurveTo((x+nx)/2+Math.sin(ang)*len*.07,(y+ny)/2,nx,ny);
+c.stroke();
+if(depth<5){
+let leafW=5+depth*1.25;
+c.save();
+c.translate(nx,ny);
+c.rotate(ang+.4);
+c.fillStyle=cols[depth%cols.length];
+c.beginPath();
+c.moveTo(0,0);
+c.quadraticCurveTo(leafW,-leafW*1.8,leafW*2,-leafW*.8);
+c.quadraticCurveTo(leafW,leafW*.3,0,0);
+c.fill();
+c.restore()}
+let nextLen=len*(.69+random()*.08),a=+document.querySelector('#branch').value*Math.PI/180;
+branch(nx,ny,nextLen,ang-a,depth-1,random,c,cols,wind);
+branch(nx,ny,nextLen*.91,ang+a,depth-1,random,c,cols,wind);
+if(depth>5&&random()<.42)branch(nx,ny,nextLen*.76,ang+(random()-.5)*a,depth-2,random,c,cols,wind)}
+function draw(){
+if(!canvas.width)return;
+let d=devicePixelRatio||1,w=canvas.width/d,h=canvas.height/d;
+ctx.clearRect(0,0,w,h);
+let floor=h*.93;
+ctx.strokeStyle='#52665a';
+ctx.lineWidth=1;
+ctx.beginPath();
+ctx.moveTo(0,floor);
+ctx.lineTo(w,floor);
+ctx.stroke();
+ctx.strokeStyle='#708277';
+ctx.globalAlpha=.18;
+for(let i=1;
+i<12;
+i++){
+ctx.beginPath();
+ctx.moveTo(w*i/12,floor);
+ctx.lineTo(w*i/12,floor+8);
+ctx.stroke()}
+ctx.globalAlpha=1;
+for(let p of plants){
+let r=rng(p.id),cols=colors[p.p];
+ctx.strokeStyle=cols[0];
+ctx.lineWidth=2;
+branch(p.x,p.y,70+Math.min(85,h*.2),-Math.PI/2+(p.wind/100),8,rng(p.id),ctx,cols,p.wind)}
+}
+function at(e){
+let r=canvas.getBoundingClientRect();
+plant(e.clientX-r.left,e.clientY-r.top,++seedNum)}
+canvas.addEventListener('pointerdown',at);
+document.querySelector('#seed').onclick=()=>{
+let w=canvas.clientWidth,h=canvas.clientHeight;
+plant(w*(.2+Math.random()*.6),h*.92,++seedNum)}
+;
+document.querySelector('#clear').onclick=()=>{
+plants=[];
+draw();
+document.querySelector('#hint').textContent='Click or tap anywhere in the soil to plant'}
+;
+document.querySelector('#wind').oninput=e=>{
+document.querySelector('#windOut').value=e.target.value+'°';
+draw()}
+;
+document.querySelector('#branch').oninput=e=>{
+document.querySelector('#branchOut').value=e.target.value+'°';
+draw()}
+;
+document.querySelectorAll('.palette button').forEach(b=>b.onclick=()=>{
+palette=b.dataset.palette;
+document.querySelectorAll('.palette button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+plants.forEach(p=>p.p=palette);
+draw()}
+);
+function save(){
+let a=document.createElement('a');
+a.download='seed-100-garden.png';
+a.href=canvas.toDataURL('image/png');
+a.click()}
+document.querySelector('#export').onclick=document.querySelector('#download').onclick=save;
+resize();
+
+</script>
+</body>
+</html>

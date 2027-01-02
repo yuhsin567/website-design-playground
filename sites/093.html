@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FM 88.9 Static | Community radio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+--bg:#111;
+--surface:#1c1c1c;
+--ink:#f5f5f0;
+--muted:#9c9c94;
+--accent:#ffd600;
+--line:#44433d}
+*{
+box-sizing:border-box}
+body{
+margin:0;
+background:var(--bg);
+color:var(--ink);
+font:14px 'IBM Plex Mono',monospace}
+a{
+color:inherit;
+text-decoration:none}
+header{
+height:70px;
+border-bottom:1px solid var(--line);
+padding:0 5vw;
+display:flex;
+justify-content:space-between;
+align-items:center}
+.logo{
+font:700 19px 'Space Grotesk';
+letter-spacing:-.04em}
+.logo span{
+color:var(--accent)}
+nav{
+display:flex;
+gap:24px;
+color:var(--muted);
+font-size:13px}
+.hero{
+padding:24px 5vw 12px}
+.hero h1{
+font:600 clamp(26px,3.2vw,40px)/1.1 'Space Grotesk';
+letter-spacing:-.04em;
+margin:0 0 6px}
+.hero p{
+margin:0;
+color:var(--muted);
+font-size:13px}
+.console{
+margin:17px 5vw 0;
+border:1px solid #59584f;
+background:#1a1a19;
+box-shadow:9px 9px 0 #090909;
+display:grid;
+grid-template-columns:1.3fr .7fr;
+min-height:400px}
+.dialPanel{
+padding:25px 5vw 25px 4vw;
+border-right:1px solid var(--line);
+position:relative;
+overflow:hidden;
+background:radial-gradient(ellipse at 50% 52%,#282722,#171716 72%)}
+.dialPanel:before{
+content:'';
+position:absolute;
+inset:0;
+background:repeating-linear-gradient(0deg,transparent 0 3px,#fff 4px);
+opacity:.025;
+pointer-events:none}
+.dialTitle{
+display:flex;
+justify-content:space-between;
+font-size:13px;
+color:var(--muted)}
+.freq{
+font:600 clamp(51px,8vw,104px)/1 'Space Grotesk';
+letter-spacing:-.055em;
+color:var(--accent);
+margin:20px 0 2px;
+font-variant-numeric:tabular-nums;
+text-shadow:0 0 25px #ffd60028}
+.freq small{
+font:400 20px 'IBM Plex Mono';
+letter-spacing:0;
+color:var(--ink)}
+.station{
+font-size:13px;
+min-height:20px}
+.dial{
+height:105px;
+position:relative;
+margin:18px 0 4px;
+touch-action:none;
+cursor:ew-resize}
+.ticks{
+height:51px;
+position:absolute;
+inset:0;
+display:flex;
+justify-content:space-between;
+border-top:1px solid #a6a397;
+padding-top:0}
+.ticks i{
+height:12px;
+border-left:1px solid #b5b2a8;
+position:relative}
+.ticks i:nth-child(5n+1){
+height:24px}
+.ticks i span{
+position:absolute;
+top:28px;
+left:0;
+transform:translateX(-50%);
+font:13px 'IBM Plex Mono';
+color:var(--muted)}
+.needle{
+position:absolute;
+height:52px;
+top:-2px;
+left:50%;
+width:2px;
+background:var(--accent);
+box-shadow:0 0 15px #ffd60077}
+.dialControls{
+display:flex;
+justify-content:space-between;
+align-items:center}
+.dialControls button{
+background:var(--accent);
+border:0;
+color:#161616;
+padding:11px 15px;
+font:600 12px 'IBM Plex Mono'}
+.dialControls .fine{
+background:transparent;
+border:1px solid #605d50;
+color:var(--ink)}
+.side{
+padding:25px 25px 18px;
+display:flex;
+flex-direction:column}
+.now{
+font-size:13px;
+color:var(--accent);
+margin-bottom:12px}
+.side h2{
+font:600 18px 'Space Grotesk';
+margin:0 0 14px;
+letter-spacing:-.03em}
+.track{
+border-top:1px solid #393936;
+padding:12px 0;
+display:grid;
+grid-template-columns:44px 1fr;
+gap:12px;
+font-size:13px}
+.track time{
+color:var(--muted)}
+.track strong{
+display:block;
+font:500 13px 'Space Grotesk';
+margin-bottom:3px}
+.track span{
+color:var(--muted)}
+.archive{
+margin:45px 5vw 0}
+.sectionHead{
+display:flex;
+align-items:end;
+justify-content:space-between;
+border-bottom:1px solid var(--line);
+padding-bottom:11px}
+.sectionHead h2{
+font:600 23px 'Space Grotesk';
+letter-spacing:-.04em;
+margin:0}
+.filters{
+display:flex;
+gap:7px}
+.filters button{
+font:13px 'IBM Plex Mono';
+color:var(--muted);
+border:1px solid #504e47;
+background:none;
+padding:7px 9px}
+.filters button[aria-pressed=true]{
+color:#111;
+background:var(--accent);
+border-color:var(--accent)}
+.tapes{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:1px;
+background:#383832;
+margin-top:18px}
+.tape{
+background:var(--bg);
+padding:16px;
+min-height:128px;
+display:flex;
+flex-direction:column;
+justify-content:space-between}
+.tape .stripe{
+height:24px;
+background:linear-gradient(90deg,var(--accent) 0 12%,#333 12% 14%,transparent 14% 100%);
+border-top:1px solid #57564f;
+border-bottom:1px solid #57564f}
+.tape b{
+font:500 14px 'Space Grotesk'}
+.tape small{
+color:var(--muted)}
+.hidden{
+display:none}
+.foot{
+margin:50px 5vw 20px;
+display:flex;
+justify-content:space-between;
+color:var(--muted);
+font-size:13px}
+.craft{
+margin:0 5vw 30px;
+color:var(--muted);
+font-size:13px}
+.craft details{
+border-top:1px solid var(--line);
+padding:13px 0}
+.craft summary{
+cursor:pointer;
+color:var(--ink)}
+.craft p{
+max-width:680px;
+line-height:1.6}
+button:focus-visible,a:focus-visible,input:focus-visible{
+outline:2px solid var(--accent);
+outline-offset:3px}
+@media(max-width:720px){
+header{
+height:60px;
+padding:0 17px}
+nav{
+gap:12px;
+font-size:13px}
+.hero{
+padding:22px 17px 7px}
+.console{
+margin:15px 12px 0;
+grid-template-columns:1fr}
+.dialPanel{
+border-right:0;
+border-bottom:1px solid var(--line);
+padding:22px 20px}
+.freq{
+font-size:72px}
+.side{
+padding:20px}
+.archive{
+margin:36px 15px 0}
+.sectionHead{
+display:block}
+.filters{
+margin-top:13px}
+.tapes{
+grid-template-columns:1fr 1fr}
+.foot{
+margin:35px 16px;
+display:block}
+.foot span{
+display:block;
+margin-top:12px}
+.craft{
+margin:0 16px 22px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*:before,*:after{
+animation-duration:.01ms!important;
+transition-duration:.01ms!important}
+}
+
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="#home">FM <span>88.9</span> Static</a>
+<nav>
+<a href="#schedule">Broadcasts</a>
+<a href="#archive">Tape archive</a>
+<a href="../index.html">??Playground</a>
+</nav>
+</header>
+<main id="home">
+<section class="hero">
+<h1>A little noise between the stations.</h1>
+<p>Independent voices, late-night frequencies, and sounds made by the neighborhood.</p>
+</section>
+<section class="console" aria-label="FM tuner">
+<div class="dialPanel">
+<div class="dialTitle">
+<span>LOCAL FM BAND</span>
+<span>STEREO · 200 KHZ</span>
+</div>
+<div class="freq" id="frequency">88.9 <small>MHz</small>
+</div>
+<div class="station" id="station">Static field · turn the dial</div>
+<div class="dial" id="dial" role="slider" tabindex="0" aria-label="FM frequency" aria-valuemin="88.1" aria-valuemax="107.9" aria-valuenow="88.9">
+<div class="ticks" id="ticks">
+</div>
+<div class="needle" id="needle">
+</div>
+</div>
+<div class="dialControls">
+<button id="listen">Tune in</button>
+<button class="fine" id="scan">Find a station</button>
+<span id="audioState" style="font-size:13px;color:var(--muted)">Audio off</span>
+</div>
+</div>
+<div class="side" id="schedule">
+<div class="now">TODAY · LOCAL TIME</div>
+<h2>On the air</h2>
+<div class="track">
+<time>18:00</time>
+<div>
+<strong>Kitchen Frequencies</strong>
+<span>Field recordings with Jo Lin</span>
+</div>
+</div>
+<div class="track">
+<time>20:00</time>
+<div>
+<strong>After the Rain</strong>
+<span>Soft noise and slow conversation</span>
+</div>
+</div>
+<div class="track">
+<time>22:30</time>
+<div>
+<strong>Night Window</strong>
+<span>Open line, all neighborhoods</span>
+</div>
+</div>
+</div>
+</section>
+<section class="archive" id="archive">
+<div class="sectionHead">
+<h2>Mixtape archive</h2>
+<div class="filters" role="group" aria-label="Filter tapes by mood">
+<button aria-pressed="true" data-mood="all">Everything</button>
+<button aria-pressed="false" data-mood="ambient">Ambient</button>
+<button aria-pressed="false" data-mood="spoken">Spoken</button>
+<button aria-pressed="false" data-mood="rhythm">Rhythm</button>
+</div>
+</div>
+<div class="tapes">
+<article class="tape" data-kind="ambient">
+<div class="stripe">
+</div>
+<b>Rain on the tin roof</b>
+<small>62 BPM · Ambient · 42 min</small>
+</article>
+<article class="tape" data-kind="spoken">
+<div class="stripe">
+</div>
+<b>Corner store stories</b>
+<small>Talk · Spoken · 31 min</small>
+</article>
+<article class="tape" data-kind="rhythm">
+<div class="stripe">
+</div>
+<b>Soft machinery</b>
+<small>94 BPM · Rhythm · 38 min</small>
+</article>
+<article class="tape" data-kind="ambient">
+<div class="stripe">
+</div>
+<b>Blue hour ferry</b>
+<small>48 BPM · Ambient · 55 min</small>
+</article>
+<article class="tape" data-kind="spoken">
+<div class="stripe">
+</div>
+<b>Letters we kept</b>
+<small>Talk · Spoken · 27 min</small>
+</article>
+<article class="tape" data-kind="rhythm">
+<div class="stripe">
+</div>
+<b>Concrete pulse</b>
+<small>108 BPM · Rhythm · 44 min</small>
+</article>
+</div>
+</section>
+</main>
+<footer class="foot">
+<a href="../index.html">??Playground</a>
+<span>A small transmitter, held together by people who listen.</span>
+</footer>
+<aside class="craft">
+<details>
+<summary>Craft notes</summary>
+<p>The radio panel borrows its character from physical tuning equipment: an analog scale, coarse steps, and a nudgeable tuning state. Audio is synthesized only after you press Tune in and stays inside this page. The archive filters are local.</p>
+</details>
+</aside>
+<script>
+
+const dial=document.querySelector('#dial'),freqEl=document.querySelector('#frequency'),needle=document.querySelector('#needle'),station=document.querySelector('#station');
+let freq=88.9,ctx=null,osc=null,gain=null,playing=false,dragging=false;
+const stations={
+89.3:['Quiet Signal',174],94.7:['Neighborhood FM',220],101.1:['Night Transit',262],106.5:['Soft Current',196]}
+;
+const ticks=document.querySelector('#ticks');
+for(let i=0;
+i<=20;
+i++){
+let el=document.createElement('i');
+if(i%5===0){
+let s=document.createElement('span');
+s.textContent=(88.1+i*.99).toFixed(1);
+el.append(s)}
+ticks.append(el)}
+function tune(v){
+freq=Math.max(88.1,Math.min(107.9,Math.round(v*10)/10));
+freqEl.innerHTML=freq.toFixed(1)+' <small>MHz</small>';
+dial.setAttribute('aria-valuenow',freq.toFixed(1));
+needle.style.left=((freq-88.1)/19.8*100)+'%';
+let nearest=Object.keys(stations).map(Number).sort((a,b)=>Math.abs(a-freq)-Math.abs(b-freq))[0];
+station.textContent=Math.abs(nearest-freq)<.55?stations[nearest][0]+' · '+nearest.toFixed(1)+' MHz':'Static field · turn the dial';
+if(osc){
+osc.frequency.setTargetAtTime(stations[nearest][1],ctx.currentTime,.12);
+gain.gain.setTargetAtTime(Math.abs(nearest-freq)<.55?.055:.009,ctx.currentTime,.1)}
+}
+function fromPointer(e){
+let r=dial.getBoundingClientRect();
+tune(88.1+(e.clientX-r.left)/r.width*19.8)}
+dial.onpointerdown=e=>{
+dragging=true;
+dial.setPointerCapture(e.pointerId);
+fromPointer(e)}
+;
+dial.onpointermove=e=>{
+if(dragging)fromPointer(e)}
+;
+dial.onpointerup=()=>dragging=false;
+dial.onkeydown=e=>{
+if(e.key==='ArrowRight'||e.key==='ArrowUp'){
+e.preventDefault();
+tune(freq+.1)}
+if(e.key==='ArrowLeft'||e.key==='ArrowDown'){
+e.preventDefault();
+tune(freq-.1)}
+}
+;
+document.querySelector('#scan').onclick=()=>{
+let list=[89.3,94.7,101.1,106.5];
+tune(list.find(n=>n>freq)||list[0])}
+;
+document.querySelector('#listen').onclick=async()=>{
+if(!playing){
+ctx=new(window.AudioContext||window.webkitAudioContext)();
+osc=ctx.createOscillator();
+gain=ctx.createGain();
+let filter=ctx.createBiquadFilter();
+osc.type='triangle';
+filter.type='lowpass';
+filter.frequency.value=500;
+osc.connect(filter).connect(gain).connect(ctx.destination);
+gain.gain.value=.008;
+osc.frequency.value=220;
+osc.start();
+playing=true;
+document.querySelector('#listen').textContent='Turn audio off';
+document.querySelector('#audioState').textContent='Audio on · synthesized';
+tune(freq)}
+else{
+osc.stop();
+ctx.close();
+osc=null;
+playing=false;
+document.querySelector('#listen').textContent='Tune in';
+document.querySelector('#audioState').textContent='Audio off'}
+}
+;
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed','false'));
+b.setAttribute('aria-pressed','true');
+document.querySelectorAll('.tape').forEach(t=>t.classList.toggle('hidden',b.dataset.mood!=='all'&&t.dataset.kind!==b.dataset.mood))}
+);
+tune(freq);
+
+</script>
+</body>
+</html>

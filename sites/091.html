@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f8fa">
+<title>Compound Arc | Growth planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+:root{
+--bg:#F6F8FA;
+--paper:#fff;
+--ink:#0F172A;
+--muted:#475569;
+--accent:#0D9488;
+--line:#DCE4E9;
+--soft:#E9F5F3;
+font-family:Inter,Arial,sans-serif;
+color:var(--ink);
+background:var(--bg);
+font-synthesis:none;
+font-optical-sizing:auto}
+*{
+box-sizing:border-box}
+body{
+margin:0;
+background:var(--bg);
+font-size:15px}
+button,input{
+font:inherit}
+button{
+cursor:pointer}
+a{
+color:inherit}
+.top{
+height:72px;
+border-bottom:1px solid var(--line);
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 clamp(20px,5vw,80px);
+background:rgba(246,248,250,.9)}
+.brand{
+font:800 19px 'Plus Jakarta Sans';
+letter-spacing:-.04em}
+.brand i{
+font-style:normal;
+color:var(--accent)}
+.top nav{
+display:flex;
+gap:25px;
+color:var(--muted);
+font-size:14px}
+.top a{
+text-decoration:none}
+.shell{
+max-width:1250px;
+margin:auto;
+padding:34px 28px 90px}
+.intro{
+display:flex;
+align-items:end;
+justify-content:space-between;
+margin-bottom:25px}
+.intro h1{
+font:700 clamp(29px,3.5vw,43px)/1.08 'Plus Jakarta Sans';
+letter-spacing:-.045em;
+margin:0 0 8px}
+.intro p{
+color:var(--muted);
+margin:0;
+max-width:640px;
+line-height:1.55}
+.saved{
+color:var(--muted);
+font-size:13px}
+.saved strong{
+color:var(--accent);
+font-variant-numeric:tabular-nums}
+.workspace{
+display:grid;
+grid-template-columns:1.7fr .83fr;
+gap:18px;
+align-items:start}
+.card{
+background:var(--paper);
+border:1px solid var(--line);
+border-radius:16px;
+box-shadow:0 12px 36px #1020300b}
+.chartCard{
+padding:21px 22px 16px}
+.cardHead{
+display:flex;
+justify-content:space-between;
+align-items:center}
+.cardHead h2{
+font-size:16px;
+margin:0}
+.toggle{
+display:flex;
+gap:2px;
+background:#eef2f4;
+padding:3px;
+border-radius:8px}
+.toggle button{
+border:0;
+background:transparent;
+border-radius:6px;
+padding:7px 10px;
+color:var(--muted);
+font-size:13px}
+.toggle button[aria-pressed=true]{
+background:white;
+color:var(--ink);
+box-shadow:0 1px 3px #17202a20}
+.big{
+font:700 32px 'Plus Jakarta Sans';
+letter-spacing:-.04em;
+margin:18px 0 2px;
+font-variant-numeric:tabular-nums}
+.sub{
+color:var(--muted);
+font-size:13px}
+.plot{
+height:290px;
+margin-top:8px;
+position:relative}
+.plot svg{
+width:100%;
+height:100%;
+overflow:visible}
+.gridline{
+stroke:#e7ecef;
+stroke-width:1}
+.axis{
+font:13px Inter;
+fill:#64748b}
+.area{
+fill:url(#wash)}
+.linePrincipal{
+fill:none;
+stroke:#94a3b8;
+stroke-width:2;
+stroke-dasharray:5 5}
+.lineTotal{
+fill:none;
+stroke:var(--accent);
+stroke-width:3}
+.cursorLine{
+stroke:#607786;
+stroke-dasharray:4 5}
+.legend{
+display:flex;
+gap:22px;
+color:var(--muted);
+font-size:13px;
+margin-top:3px}
+.legend span:before{
+content:'';
+display:inline-block;
+width:9px;
+height:9px;
+border-radius:50%;
+background:var(--accent);
+margin-right:7px}
+.legend span+span:before{
+background:#94a3b8}
+.controls{
+padding:21px}
+.controls h2{
+font-size:16px;
+margin:0 0 21px}
+.control{
+margin:20px 0}
+.control label{
+display:flex;
+justify-content:space-between;
+align-items:center;
+font-size:13px;
+color:var(--muted);
+margin-bottom:10px}
+.control output{
+color:var(--ink);
+font-weight:700;
+font-variant-numeric:tabular-nums}
+.control input[type=range]{
+width:100%;
+accent-color:var(--accent)}
+.rangeEnds{
+display:flex;
+justify-content:space-between;
+color:#718096;
+font-size:13px;
+margin-top:4px}
+.principalBreak{
+border-top:1px solid var(--line);
+padding-top:16px;
+margin-top:18px}
+.breakRow{
+display:flex;
+justify-content:space-between;
+padding:6px 0;
+font-size:13px;
+color:var(--muted)}
+.breakRow b{
+color:var(--ink);
+font-variant-numeric:tabular-nums}
+.infl{
+display:flex;
+gap:10px;
+align-items:center;
+margin-top:18px;
+padding:14px;
+background:var(--soft);
+border-radius:11px;
+font-size:13px}
+.infl input{
+width:18px;
+height:18px;
+accent-color:var(--accent)}
+.milestones{
+margin-top:18px;
+padding:21px}
+.milestones h2{
+font-size:16px;
+margin:0 0 17px}
+.milestoneGrid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:12px}
+.milestone{
+padding:14px;
+border:1px solid var(--line);
+border-radius:11px}
+.milestone small{
+color:var(--muted)}
+.milestone strong{
+display:block;
+margin:8px 0 3px;
+font:700 19px 'Plus Jakarta Sans';
+font-variant-numeric:tabular-nums}
+.milestone p{
+font-size:13px;
+color:var(--muted);
+margin:0}
+.foot{
+padding:32px 0 0;
+color:var(--muted);
+font-size:13px;
+display:flex;
+justify-content:space-between}
+.craft{
+max-width:1250px;
+margin:0 auto 30px;
+padding:0 28px}
+.craft details{
+border-top:1px solid var(--line);
+padding:14px 0;
+color:var(--muted);
+font-size:13px}
+.craft summary{
+cursor:pointer;
+color:#334155}
+.craft p{
+max-width:700px;
+line-height:1.6}
+.sr{
+position:absolute;
+width:1px;
+height:1px;
+padding:0;
+margin:-1px;
+overflow:hidden;
+clip:rect(0,0,0,0);
+white-space:nowrap;
+border:0}
+@media(max-width:760px){
+.top{
+height:60px;
+padding:0 18px}
+.top nav{
+gap:13px;
+font-size:13px}
+.shell{
+padding:25px 15px 55px}
+.intro{
+display:block}
+.saved{
+margin-top:12px}
+.workspace{
+grid-template-columns:1fr}
+.plot{
+height:230px}
+.milestoneGrid{
+grid-template-columns:1fr}
+.foot{
+display:block}
+.foot span{
+display:block;
+margin-top:12px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*:before,*:after{
+scroll-behavior:auto!important;
+animation-duration:.01ms!important;
+transition-duration:.01ms!important}
+}
+
+</style>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="#home">compound <i>arc</i>
+</a>
+<nav>
+<a href="#planner">Planner</a>
+<a href="#milestones">Milestones</a>
+<a href="../index.html">??Playground</a>
+</nav>
+</header>
+<main class="shell" id="home">
+<section class="intro">
+<div>
+<h1>Give your future a longer runway.</h1>
+<p>Shape a monthly habit into a clear picture of what time and steady growth can build.</p>
+</div>
+<div class="saved">Projected balance <strong id="headlineTotal">$0</strong>
+</div>
+</section>
+<section class="workspace" id="planner">
+<article class="card chartCard">
+<div class="cardHead">
+<h2>Your growth curve</h2>
+<div class="toggle" role="group" aria-label="Chart view">
+<button id="nominal" aria-pressed="true">Future dollars</button>
+<button id="real" aria-pressed="false">Today's dollars</button>
+</div>
+</div>
+<div class="big" id="balance">$0</div>
+<div class="sub" id="caption">Estimated balance at the end of your plan</div>
+<div class="plot">
+<svg viewBox="0 0 720 290" role="img" aria-labelledby="chartTitle chartDesc">
+<title id="chartTitle">Projected savings growth</title>
+<desc id="chartDesc">Area chart showing your contributions and investment growth over time.</desc>
+<defs>
+<linearGradient id="wash" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#0D9488" stop-opacity=".28"/>
+<stop offset="1" stop-color="#0D9488" stop-opacity=".025"/>
+</linearGradient>
+</defs>
+<g id="grid">
+</g>
+<path id="principalArea" class="area">
+</path>
+<path id="principalLine" class="linePrincipal">
+</path>
+<path id="totalLine" class="lineTotal">
+</path>
+<line id="cursorLine" class="cursorLine" y1="14" y2="260"/>
+<circle id="dot" r="5" fill="#0D9488" stroke="white" stroke-width="3"/>
+<g id="axes">
+</g>
+</svg>
+</div>
+<div class="legend">
+<span>Balance including growth</span>
+<span>Contributions</span>
+</div>
+</article>
+<aside class="card controls">
+<h2>Set your assumptions</h2>
+<div class="control">
+<label for="deposit">Monthly contribution <output id="depositOut">$500</output>
+</label>
+<input id="deposit" type="range" min="50" max="3000" step="50" value="500">
+<div class="rangeEnds">
+<span>$50</span>
+<span>$3,000</span>
+</div>
+</div>
+<div class="control">
+<label for="rate">Annual return <output id="rateOut">6.0%</output>
+</label>
+<input id="rate" type="range" min="0" max="12" step="0.1" value="6">
+<div class="rangeEnds">
+<span>0%</span>
+<span>12%</span>
+</div>
+</div>
+<div class="control">
+<label for="years">Time horizon <output id="yearsOut">25 years</output>
+</label>
+<input id="years" type="range" min="1" max="50" value="25">
+<div class="rangeEnds">
+<span>1 year</span>
+<span>50 years</span>
+</div>
+</div>
+<label class="infl">
+<input id="inflation" type="checkbox">
+<span>Adjust for 2.5% inflation</span>
+</label>
+<div class="principalBreak">
+<div class="breakRow">
+<span>Your contributions</span>
+<b id="contrib">$0</b>
+</div>
+<div class="breakRow">
+<span>Potential growth</span>
+<b id="growth">$0</b>
+</div>
+</div>
+</aside>
+</section>
+<section class="card milestones" id="milestones">
+<h2>Milestones along your way</h2>
+<div class="milestoneGrid" id="milestoneGrid">
+</div>
+</section>
+<footer class="foot">
+<a href="../index.html">??Playground</a>
+<span>Illustrative math for planning conversations. Returns are not guaranteed.</span>
+</footer>
+</main>
+<aside class="craft">
+<details>
+<summary>Craft notes</summary>
+<p>Compound Arc turns a familiar savings formula into a calm, hands-on planner. The SVG is redrawn from monthly compounding assumptions, with a principal baseline, an optional inflation-adjusted view, and milestones sampled from the same calculation.</p>
+</details>
+</aside>
+<script>
+
+const $=s=>document.querySelector(s), money=n=>new Intl.NumberFormat('en-US',{
+style:'currency',currency:'USD',maximumFractionDigits:0}
+).format(n);
+let inReal=false;
+const grid=$('#grid'),axes=$('#axes');
+for(let i=0;
+i<5;
+i++){
+let y=260-i*58;
+grid.insertAdjacentHTML('beforeend',`<line class="gridline" x1="58" x2="708" y1="${
+y}
+" y2="${
+y}
+"/>`)}
+function calculate(){
+let m=+$ ('#deposit').value,r=+$ ('#rate').value/100/12,y=+$ ('#years').value,inf=$('#inflation').checked;
+$('#depositOut').value=money(m);
+$('#rateOut').value=(r*1200).toFixed(1)+'%';
+$('#yearsOut').value=y+' '+(y===1?'year':'years');
+let pts=[],p=0,c=0;
+for(let month=0;
+month<=y*12;
+month++){
+if(month&&month%1===0){
+p=(p+m)*(1+r);
+c+=m}
+if(month%12===0)pts.push({
+yr:month/12,total:p,principal:c}
+)}
+const factor=inf?Math.pow(1.025,y):1;
+let view=pts.map(a=>({
+...a,total:a.total/factor,principal:a.principal/factor}
+)),max=Math.max(...view.map(v=>v.total))*1.08||1,x=i=>58+i/(view.length-1)*650,yy=v=>260-v/max*238;
+let path=view.map((v,i)=>(i?'L':'M')+x(i)+','+yy(v.total)).join(' '),pr=view.map((v,i)=>(i?'L':'M')+x(i)+','+yy(v.principal)).join(' ');
+$('#totalLine').setAttribute('d',path);
+$('#principalLine').setAttribute('d',pr);
+$('#principalArea').setAttribute('d',path+' L 708,260 L 58,260 Z');
+$('#axes').innerHTML='';
+[0,1,2,3,4].forEach(i=>{
+let value=max*i/4,ypos=260-i*59;
+axes.insertAdjacentHTML('beforeend',`<text class="axis" x="2" y="${
+ypos+4}
+">${
+money(value)}
+</text>`)}
+);
+[0,.25,.5,.75,1].forEach(f=>axes.insertAdjacentHTML('beforeend',`<text class="axis" text-anchor="middle" x="${
+58+650*f}
+" y="282">Year ${
+Math.round(y*f)}
+</text>`));
+let end=view.at(-1),total=end.total;
+$('#balance').textContent=money(total);
+$('#headlineTotal').textContent=money(total);
+$('#contrib').textContent=money(c);
+$('#growth').textContent=money(Math.max(0,p-c));
+$('#caption').textContent=(inf?'In today?�s dollars':'Estimated balance')+' at the end of '+y+' years';
+$('#real').setAttribute('aria-pressed',inReal?'true':'false');
+$('#nominal').setAttribute('aria-pressed',inReal?'false':'true');
+$('#milestoneGrid').innerHTML=[.25,.5,.75].map((f,i)=>{
+let idx=Math.min(view.length-1,Math.max(1,Math.round((view.length-1)*f))),a=view[idx];
+return `<article class="milestone">
+<small>Year ${
+a.yr}
+</small>
+<strong>${
+money(a.total)}
+</strong>
+<p>${
+money(a.principal)}
+ contributed · ${
+money(a.total-a.principal)}
+ growth</p>
+</article>`}
+).join('');
+window.points=view;
+window.chartX=x;
+window.chartY=yy}
+document.querySelectorAll('input[type=range],#inflation').forEach(el=>el.addEventListener('input',calculate));
+$('#real').onclick=()=>{
+inReal=true;
+$('#inflation').checked=true;
+calculate()}
+;
+$('#nominal').onclick=()=>{
+inReal=false;
+$('#inflation').checked=false;
+calculate()}
+;
+const svg=document.querySelector('.plot svg');
+svg.addEventListener('pointermove',e=>{
+let box=svg.getBoundingClientRect(),u=(e.clientX-box.left)/box.width,idx=Math.max(0,Math.min(points.length-1,Math.round(u*(points.length-1)))),a=points[idx],cx=chartX(idx),cy=chartY(a.total);
+$('#cursorLine').setAttribute('x1',cx);
+$('#cursorLine').setAttribute('x2',cx);
+$('#dot').setAttribute('cx',cx);
+$('#dot').setAttribute('cy',cy);
+$('#balance').textContent=money(a.total);
+$('#caption').textContent=`Year ${
+a.yr}
+: ${
+money(a.principal)}
+ contributed and ${
+money(a.total-a.principal)}
+ growth`}
+);
+svg.addEventListener('pointerleave',calculate);
+calculate();
+
+</script>
+</body>
+</html>

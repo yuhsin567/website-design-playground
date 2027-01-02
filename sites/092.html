@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wheel & Slip | Make room for clay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+--bg:#FBF4F0;
+--surface:#F0E2DA;
+--ink:#241B18;
+--muted:#6B5852;
+--accent:#1D4ED8;
+--clay:#bc765c;
+--cream:#ead2c4}
+*{
+box-sizing:border-box}
+body{
+margin:0;
+background:var(--bg);
+color:var(--ink);
+font:15px 'Work Sans',Arial,sans-serif}
+header{
+height:74px;
+padding:0 5vw;
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid #241b1819}
+header .wordmark{
+font:700 20px 'Bricolage Grotesque';
+letter-spacing:-.04em}
+header nav{
+display:flex;
+gap:27px}
+a{
+color:inherit;
+text-decoration:none}
+header nav a,.back{
+font-size:13px;
+color:var(--muted)}
+main{
+max-width:1240px;
+margin:auto;
+padding:32px 28px 70px}
+.intro{
+display:flex;
+align-items:baseline;
+justify-content:space-between}
+.intro h1{
+font:700 clamp(31px,4.1vw,52px)/1 'Bricolage Grotesque';
+letter-spacing:-.05em;
+margin:6px 0 9px}
+.intro p{
+color:var(--muted);
+margin:0;
+max-width:600px}
+.studio{
+margin-top:25px;
+display:grid;
+grid-template-columns:1.2fr .8fr;
+min-height:480px;
+border-radius:5px;
+overflow:hidden;
+background:var(--surface)}
+.wheelSide{
+position:relative;
+display:grid;
+place-items:center;
+min-height:460px;
+background:radial-gradient(ellipse at 48% 72%,#fff5ed 0,#ead9ce 36%,#dfc8ba 73%,#d7b8a8 100%);
+touch-action:none}
+.wheelText{
+position:absolute;
+left:25px;
+top:22px;
+color:#624a40;
+font-size:13px}
+.wheel{
+width:min(84%,530px);
+aspect-ratio:1;
+position:relative;
+border-radius:50%;
+display:grid;
+place-items:center;
+filter:drop-shadow(0 18px 11px #47291d28)}
+.wheel canvas{
+width:100%;
+height:100%;
+position:absolute;
+inset:0;
+touch-action:none}
+.wheelSide:after{
+content:'';
+position:absolute;
+bottom:11%;
+width:48%;
+height:8px;
+border-radius:50%;
+background:#6c4e3d24;
+filter:blur(5px)}
+.motion{
+position:absolute;
+bottom:20px;
+font-size:13px;
+color:#644d42}
+.tools{
+padding:29px clamp(22px,4vw,50px);
+display:flex;
+flex-direction:column;
+justify-content:center}
+.tools h2{
+font:700 26px 'Bricolage Grotesque';
+letter-spacing:-.04em;
+margin:0 0 6px}
+.tools>p{
+color:var(--muted);
+line-height:1.55;
+margin:0 0 24px}
+.label{
+font-size:13px;
+color:#54433c;
+display:flex;
+justify-content:space-between;
+margin-bottom:8px}
+.label output{
+font-weight:600;
+font-variant-numeric:tabular-nums}
+.tools input[type=range]{
+width:100%;
+accent-color:var(--accent)}
+.hint{
+font-size:13px;
+color:var(--muted);
+line-height:1.5}
+.trackTitle{
+font-size:13px;
+color:var(--muted);
+margin:23px 0 9px}
+.tracks{
+display:grid;
+gap:7px}
+.track{
+background:#fff9;
+border:1px solid #563c311b;
+padding:11px 13px;
+text-align:left;
+color:var(--ink);
+display:flex;
+justify-content:space-between;
+border-radius:3px}
+.track[aria-pressed=true]{
+border-color:var(--accent);
+box-shadow:inset 3px 0 var(--accent);
+background:#fff}
+.track small{
+color:var(--muted)}
+.seat{
+border-top:1px solid #241b1822;
+padding-top:15px;
+margin-top:18px;
+font-size:13px;
+display:flex;
+justify-content:space-between}
+.seat strong{
+font-variant-numeric:tabular-nums;
+color:var(--accent)}
+.below{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:26px;
+margin-top:42px}
+.below h2{
+font:600 23px 'Bricolage Grotesque';
+letter-spacing:-.035em;
+margin:0 0 12px}
+.below p{
+line-height:1.65;
+color:var(--muted)}
+.schedule{
+border-top:1px solid #241b1826}
+.row{
+display:grid;
+grid-template-columns:90px 1fr auto;
+gap:12px;
+border-bottom:1px solid #241b1826;
+padding:13px 0;
+font-size:13px}
+.row span{
+color:var(--muted)}
+.craft{
+max-width:1240px;
+margin:auto;
+padding:0 28px 28px;
+color:var(--muted);
+font-size:13px}
+.craft details{
+border-top:1px solid #241b1826;
+padding-top:14px}
+.craft summary{
+cursor:pointer;
+color:var(--ink)}
+.craft p{
+max-width:670px;
+line-height:1.6}
+button{
+font:inherit;
+cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{
+outline:3px solid #1D4ED8;
+outline-offset:3px}
+@media(max-width:720px){
+header{
+padding:0 18px;
+height:62px}
+header nav{
+gap:13px}
+main{
+padding:25px 16px 55px}
+.intro{
+display:block}
+.intro h1{
+line-height:1.05}
+.studio{
+grid-template-columns:1fr}
+.wheelSide{
+min-height:340px}
+.wheel{
+width:min(76vw,340px)}
+.tools{
+padding:24px}
+.below{
+grid-template-columns:1fr}
+.row{
+grid-template-columns:64px 1fr auto}
+.craft{
+padding:0 16px 24px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*:before,*:after{
+animation-duration:.01ms!important;
+transition-duration:.01ms!important}
+}
+
+</style>
+</head>
+<body>
+<header>
+<a class="wordmark" href="#top">wheel <span style="color:var(--accent)">&</span> slip</a>
+<nav>
+<a href="#classes">Classes</a>
+<a href="#firing">Firing days</a>
+<a href="../index.html">??Playground</a>
+</nav>
+</header>
+<main id="top">
+<section class="intro">
+<div>
+<h1>Clay has a way of slowing time.</h1>
+<p>Center a lump, find its shape, and leave with something made by your own hands.</p>
+</div>
+</section>
+<section class="studio" aria-label="Interactive pottery wheel">
+<div class="wheelSide" id="wheelStage">
+<span class="wheelText">Clay study · 01</span>
+<div class="wheel" id="wheel">
+<canvas id="clay" aria-label="Spinning clay vessel. Drag to shape the pottery." role="img">
+</canvas>
+</div>
+<span class="motion" id="motion">Move across the clay to shape it</span>
+</div>
+<div class="tools">
+<h2>Find the form</h2>
+<p>Drag over the vessel to open the belly or pull in a slender neck. The clay turns with the wheel.</p>
+<label class="label" for="speed">Wheel speed <output id="speedText">42 rpm</output>
+</label>
+<input type="range" id="speed" min="12" max="90" value="42">
+<p class="hint">Your changes are drawn in the clay in real time. Reset the wheel to start another form.</p>
+<button id="reset" style="margin-top:9px;align-self:flex-start;border:0;background:var(--accent);color:white;padding:11px 16px;border-radius:3px">Reset the clay</button>
+<div class="trackTitle" id="classes">Choose a class track</div>
+<div class="tracks">
+<button class="track" aria-pressed="true">
+<span>One-night try</span>
+<small>2 hours · $58</small>
+</button>
+<button class="track" aria-pressed="false">
+<span>Six-week wheel</span>
+<small>Weekly · $285</small>
+</button>
+<button class="track" aria-pressed="false">
+<span>Open studio</span>
+<small>Monthly · $96</small>
+</button>
+</div>
+<div class="seat">
+<span>Seats for the next intro class</span>
+<strong id="seatCount">6 places</strong>
+</div>
+</div>
+</section>
+<section class="below">
+<article>
+<h2>Firing room calendar</h2>
+<p>We fire in small, intentional batches. Glazed pieces cool slowly overnight before they are ready to come home.</p>
+<div class="schedule" id="firing">
+<div class="row">
+<span>Tue · 14</span>
+<b>Bisque kiln loading</b>
+<span>Stoneware</span>
+</div>
+<div class="row">
+<span>Thu · 16</span>
+<b>Glaze kiln unloading</b>
+<span>Pick-up opens</span>
+</div>
+<div class="row">
+<span>Sat · 18</span>
+<b>Community kiln share</b>
+<span>Open studio</span>
+</div>
+</div>
+</article>
+<article>
+<h2>Make, then make again</h2>
+<p>Every class starts with a generous lump of reclaimed studio clay. Learn to center, lift a wall, trim a foot, and listen for the wobble before it becomes a wobble.</p>
+<p>Aprons, tools, and tea are here. Bring curiosity and clothes that can collect a little dust.</p>
+</article>
+</section>
+</main>
+<aside class="craft">
+<details>
+<summary>Craft notes</summary>
+<p>The wheel is a compact shaping study, built from a profile that responds to pointer movement while a separate wheel turn gives the vessel its slow rotational rhythm. Class choices and the seat count update locally, with no booking service or tracking attached.</p>
+</details>
+</aside>
+<script>
+
+const wheel=document.querySelector('#wheel'),canvas=document.querySelector('#clay'),ctx=canvas.getContext('2d'),speed=document.querySelector('#speed');
+let form=[.36,.64],angle=0,drag=false;
+function resize(){
+let r=canvas.getBoundingClientRect(),d=devicePixelRatio||1;
+canvas.width=r.width*d;
+canvas.height=r.height*d;
+ctx.setTransform(d,0,0,d,0,0);
+draw()}
+function draw(){
+let w=canvas.clientWidth,h=canvas.clientHeight,cx=w/2,cy=h*.48,l=form[0],r=form[1],scale=w/500;
+ctx.clearRect(0,0,w,h);
+ctx.save();
+ctx.translate(cx,cy);
+ctx.rotate(angle);
+ctx.translate(-cx,-cy);
+ctx.fillStyle='#615147';
+ctx.beginPath();
+ctx.ellipse(cx,h*.83,w*.38,h*.062,0,0,Math.PI*2);
+ctx.fill();
+ctx.fillStyle='#3e352f';
+ctx.beginPath();
+ctx.ellipse(cx,h*.82,w*.15,h*.026,0,0,Math.PI*2);
+ctx.fill();
+let lx=cx-w*.5+w*l,rx=cx-w*.5+w*r,top=h*.36,bottom=h*.72;
+let g=ctx.createLinearGradient(lx,0,rx,0);
+g.addColorStop(0,'#9f5842');
+g.addColorStop(.46,'#ca8466');
+g.addColorStop(1,'#9c553f');
+ctx.fillStyle=g;
+ctx.strokeStyle='#824831';
+ctx.lineWidth=2*scale;
+ctx.beginPath();
+ctx.moveTo(lx,top);
+ctx.quadraticCurveTo(cx,top+11*scale,rx,top);
+ctx.bezierCurveTo(rx-8*scale,top+52*scale,rx-20*scale,bottom-35*scale,cx+(rx-lx)*.24,bottom);
+ctx.quadraticCurveTo(cx,bottom+14*scale,cx-(rx-lx)*.24,bottom);
+ctx.bezierCurveTo(lx+20*scale,bottom-35*scale,lx+8*scale,top+52*scale,lx,top);
+ctx.closePath();
+ctx.fill();
+ctx.stroke();
+ctx.beginPath();
+ctx.ellipse(cx,top,(rx-lx)/2,9*scale,0,0,Math.PI*2);
+ctx.fillStyle='#d89c7e';
+ctx.fill();
+ctx.stroke();
+for(let i=0;
+i<3;
+i++){
+let y=top+(i+1)*((bottom-top)/4);
+ctx.beginPath();
+ctx.ellipse(cx,y,(rx-lx)*(.36+i*.03),5*scale,0,0,Math.PI*2);
+ctx.strokeStyle='#f0b99a88';
+ctx.lineWidth=1.5*scale;
+ctx.stroke()}
+ctx.restore();
+document.querySelector('#speedText').textContent=speed.value+' rpm'}
+function spin(){
+angle=(angle+Number(speed.value)/1800)%360;
+draw();
+requestAnimationFrame(spin)}
+function sculpt(e){
+let box=canvas.getBoundingClientRect(),u=(e.clientX-box.left)/box.width,delta=(u-.5)*.44;
+form=[Math.max(.25,Math.min(.43,.36-delta)),Math.min(.75,Math.max(.57,.64+delta))];
+document.querySelector('#motion').textContent=delta>.04?'Opening the belly':delta<-.04?'Drawing in the shoulder':'Holding a quiet cylinder'}
+canvas.addEventListener('pointerdown',e=>{
+drag=true;
+canvas.setPointerCapture(e.pointerId);
+sculpt(e)}
+);
+canvas.addEventListener('pointermove',e=>{
+if(drag)sculpt(e)}
+);
+canvas.addEventListener('pointerup',()=>drag=false);
+window.addEventListener('resize',resize);
+speed.addEventListener('input',draw);
+document.querySelector('#reset').onclick=()=>{
+form=[.36,.64];
+document.querySelector('#motion').textContent='Move across the clay to shape it'}
+;
+document.querySelectorAll('.track').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('.track').forEach(x=>x.setAttribute('aria-pressed','false'));
+b.setAttribute('aria-pressed','true');
+document.querySelector('#seatCount').textContent=b.textContent.includes('Six')?'3 places':b.textContent.includes('Open')?'12 places':'6 places'}
+);
+resize();
+spin();
+</script>
+</body>
+</html>

@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ratio Check | Contrast workbench</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+--bg:#fff;
+--surface:#f3f4f6;
+--ink:#111827;
+--muted:#4b5563;
+--accent:#2563eb;
+--line:#d8dde5}
+*{
+box-sizing:border-box}
+body{
+margin:0;
+background:var(--bg);
+color:var(--ink);
+font:14px Inter,Arial,sans-serif}
+a{
+color:inherit;
+text-decoration:none}
+header{
+height:65px;
+border-bottom:1px solid var(--line);
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 5vw}
+.brand{
+font-weight:700;
+letter-spacing:-.04em;
+font-size:18px}
+.brand span{
+color:var(--accent)}
+nav{
+display:flex;
+gap:22px;
+color:var(--muted);
+font-size:13px}
+.intro{
+max-width:1120px;
+margin:29px auto 18px;
+padding:0 24px}
+.intro h1{
+font-size:clamp(28px,3vw,39px);
+letter-spacing:-.045em;
+margin:0 0 6px}
+.intro p{
+color:var(--muted);
+margin:0}
+.workbench{
+max-width:1120px;
+margin:0 auto;
+padding:0 24px;
+display:grid;
+grid-template-columns:1.04fr .96fr;
+gap:15px}
+.panel{
+border:1px solid var(--line);
+border-radius:8px;
+background:white}
+.inputs{
+padding:19px}
+.inputs h2{
+font-size:14px;
+margin:0 0 14px}
+.colorRow{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px}
+.colorField{
+border:1px solid var(--line);
+padding:12px;
+border-radius:6px}
+.colorField label{
+display:block;
+font-size:13px;
+color:var(--muted);
+margin-bottom:9px}
+.hex{
+display:flex;
+align-items:center;
+gap:8px}
+.hex input[type=color]{
+width:35px;
+height:34px;
+border:0;
+padding:0;
+background:transparent;
+cursor:pointer}
+.hex input[type=text]{
+width:100%;
+min-width:0;
+border:0;
+font:500 14px 'IBM Plex Mono';
+text-transform:uppercase;
+color:var(--ink)}
+.actions{
+display:flex;
+gap:8px;
+margin-top:12px}
+.actions button{
+border:1px solid var(--line);
+background:#fff;
+padding:9px 11px;
+border-radius:5px;
+font-size:13px}
+.actions button:hover{
+border-color:var(--accent)}
+.preview{
+margin-top:13px;
+border-radius:7px;
+min-height:142px;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+gap:8px;
+border:1px solid #ddd}
+.preview strong{
+font-size:28px;
+letter-spacing:-.04em}
+.preview span{
+font:13px 'IBM Plex Mono'}
+.ratioPanel{
+padding:19px;
+background:#f8fafc}
+.ratioTitle{
+font-size:13px;
+color:var(--muted)}
+.ratio{
+font:600 clamp(48px,6vw,68px)/1 'IBM Plex Mono';
+letter-spacing:-.065em;
+margin:8px 0 14px;
+font-variant-numeric:tabular-nums}
+.badges{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:7px}
+.badge{
+padding:10px 8px;
+background:white;
+border:1px solid var(--line);
+border-radius:5px}
+.badge span{
+display:block;
+font-size:13px;
+color:var(--muted)}
+.badge b{
+display:block;
+font-size:13px;
+margin-top:5px}
+.badge.pass b{
+color:#087443}
+.badge.fail b{
+color:#b42318}
+.largeNote{
+font-size:13px;
+color:var(--muted);
+margin-top:10px}
+.suggestion{
+margin-top:15px;
+padding-top:14px;
+border-top:1px solid var(--line)}
+.suggestion h3{
+font-size:13px;
+margin:0 0 7px}
+.suggestion p{
+font-size:13px;
+color:var(--muted);
+margin:0 0 10px}
+.suggested{
+display:flex;
+align-items:center;
+gap:9px}
+.swatch{
+width:34px;
+height:34px;
+border-radius:4px;
+border:1px solid #0002}
+.suggested code{
+font:13px 'IBM Plex Mono';
+flex:1}
+.suggested button{
+border:0;
+background:var(--accent);
+color:#fff;
+padding:8px 10px;
+border-radius:4px;
+font-size:13px}
+.tokens{
+max-width:1120px;
+margin:23px auto 0;
+padding:0 24px}
+.tokens h2{
+font-size:16px;
+margin:0 0 11px}
+.tokenRow{
+display:flex;
+gap:9px;
+flex-wrap:wrap}
+.token{
+background:var(--surface);
+border:1px solid var(--line);
+padding:8px 10px;
+border-radius:4px;
+font:13px 'IBM Plex Mono';
+cursor:pointer}
+.token i{
+display:inline-block;
+width:10px;
+height:10px;
+border-radius:2px;
+margin-right:6px;
+vertical-align:-1px}
+.guide{
+max-width:1120px;
+padding:0 24px;
+margin:29px auto 25px;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px}
+.guide article{
+border-top:1px solid var(--line);
+padding-top:12px}
+.guide h2{
+font-size:15px;
+margin:0 0 7px}
+.guide p{
+color:var(--muted);
+line-height:1.58;
+font-size:13px;
+margin:0}
+.craft{
+max-width:1120px;
+padding:0 24px;
+margin:0 auto 24px;
+color:var(--muted);
+font-size:13px}
+.craft details{
+border-top:1px solid var(--line);
+padding-top:12px}
+.craft summary{
+cursor:pointer;
+color:var(--ink)}
+.craft p{
+line-height:1.6;
+max-width:700px}
+footer{
+max-width:1120px;
+margin:0 auto 20px;
+padding:0 24px;
+color:var(--muted);
+font-size:13px}
+button,input{
+font:inherit}
+button{
+cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{
+outline:2px solid var(--accent);
+outline-offset:3px}
+@media(max-width:720px){
+header{
+height:58px;
+padding:0 16px}
+nav{
+gap:10px;
+font-size:13px}
+.intro{
+margin:24px auto 15px;
+padding:0 16px}
+.workbench{
+padding:0 12px;
+grid-template-columns:1fr}
+.inputs,.ratioPanel{
+padding:15px}
+.colorRow{
+grid-template-columns:1fr 1fr}
+.tokens,.guide,.craft,footer{
+padding-left:16px;
+padding-right:16px}
+.guide{
+grid-template-columns:1fr;
+gap:14px}
+.badges{
+gap:4px}
+.badge{
+padding:8px 5px}
+.badge span{
+font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*:before,*:after{
+scroll-behavior:auto!important}
+}
+
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="#top">ratio<span>check</span>
+</a>
+<nav>
+<a href="#checker">Contrast checker</a>
+<a href="#guide">Guide</a>
+<a href="../index.html">??Playground</a>
+</nav>
+</header>
+<main id="top">
+<section class="intro">
+<h1>Make every color combination count.</h1>
+<p>Check readable text contrast, tune a token, and copy the passing color back into your work.</p>
+</section>
+<section class="workbench" id="checker">
+<article class="panel inputs">
+<h2>Foreground and background</h2>
+<div class="colorRow">
+<div class="colorField">
+<label for="fgHex">Text color</label>
+<div class="hex">
+<input id="fgPicker" type="color" value="#111827" aria-label="Choose text color">
+<input id="fgHex" type="text" value="#111827" maxlength="7" spellcheck="false" aria-label="Text color hex">
+</div>
+</div>
+<div class="colorField">
+<label for="bgHex">Background color</label>
+<div class="hex">
+<input id="bgPicker" type="color" value="#FFFFFF" aria-label="Choose background color">
+<input id="bgHex" type="text" value="#FFFFFF" maxlength="7" spellcheck="false" aria-label="Background color hex">
+</div>
+</div>
+</div>
+<div class="actions">
+<button id="swap">Swap colors</button>
+<button id="suggestBtn">Find a passing shade</button>
+</div>
+<div class="preview" id="preview">
+<strong>Readable by design</strong>
+<span>Sample text at 16 pixels</span>
+</div>
+</article>
+<article class="panel ratioPanel">
+<div class="ratioTitle">WCAG 2.1 contrast ratio</div>
+<div class="ratio" id="ratio">17.74:1</div>
+<div class="badges">
+<div class="badge" id="aa">
+<span>AA normal</span>
+<b>Pass</b>
+</div>
+<div class="badge" id="aaa">
+<span>AAA normal</span>
+<b>Pass</b>
+</div>
+<div class="badge" id="large">
+<span>AA large</span>
+<b>Pass</b>
+</div>
+</div>
+<div class="largeNote">Large text means at least 18 pt regular or 14 pt bold.</div>
+<section class="suggestion">
+<h3>Nearest passing text shade</h3>
+<p id="suggestCopy">A passing suggestion appears as you edit the colors.</p>
+<div class="suggested">
+<span class="swatch" id="swatch">
+</span>
+<code id="suggestHex">#111827</code>
+<button id="copy">Copy CSS</button>
+</div>
+</section>
+</article>
+</section>
+<section class="tokens">
+<h2>Try a starting pair</h2>
+<div class="tokenRow">
+<button class="token" data-fg="#0F172A" data-bg="#FFFFFF">
+<i style="background:#0F172A">
+</i>Slate on white</button>
+<button class="token" data-fg="#FFFFFF" data-bg="#2563EB">
+<i style="background:#2563EB">
+</i>White on blue</button>
+<button class="token" data-fg="#14532D" data-bg="#DCFCE7">
+<i style="background:#14532D">
+</i>Pine on mint</button>
+<button class="token" data-fg="#7F1D1D" data-bg="#FEF2F2">
+<i style="background:#7F1D1D">
+</i>Brick on blush</button>
+<button class="token" data-fg="#1F2937" data-bg="#FDE68A">
+<i style="background:#FDE68A">
+</i>Ink on marigold</button>
+</div>
+</section>
+<section class="guide" id="guide">
+<article>
+<h2>Contrast in a sentence</h2>
+<p>Contrast compares the relative luminance of foreground and background colors. A higher ratio helps people distinguish text, controls, and meaningful graphics.</p>
+</article>
+<article>
+<h2>Check the actual use</h2>
+<p>Font size, weight, transparency, and nearby imagery affect legibility. Test the final colors in the interface where people will read them.</p>
+</article>
+</section>
+</main>
+<aside class="craft">
+<details>
+<summary>Craft notes</summary>
+<p>The checker implements the WCAG relative luminance conversion and ratio formula in the browser. The suggested shade search walks toward black or white and chooses the nearest passing result. Color pairs and copied CSS stay local.</p>
+</details>
+</aside>
+<footer>
+<a href="../index.html">??Playground</a>
+</footer>
+<script>
+
+const fgH=document.querySelector('#fgHex'),bgH=document.querySelector('#bgHex'),fgP=document.querySelector('#fgPicker'),bgP=document.querySelector('#bgPicker');
+function valid(s){
+return s.length===7&&s[0]==="#"&&/^[0-9a-f]+$/i.test(s.slice(1))}
+function lum(hex){
+let a=hex.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4);
+return .2126*a[0]+.7152*a[1]+.0722*a[2]}
+function ratio(a,b){
+let x=lum(a),y=lum(b);
+return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+function suggest(fg,bg){
+let orig=fg.slice(1).match(/../g).map(x=>parseInt(x,16)),target=lum(bg),candidates=[];
+for(let direction of [0,255])for(let n=0;
+n<=255;
+n++){
+let rgb=orig.map(v=>Math.round(v+(direction-v)*n/255)),hex='#'+rgb.map(v=>v.toString(16).padStart(2,'0')).join('').toUpperCase(),r=ratio(hex,bg);
+if(r>=4.5){
+candidates.push({
+hex,r,dist:rgb.reduce((s,v,i)=>s+(v-orig[i])**2,0)}
+);
+break}
+}
+return candidates.sort((a,b)=>a.dist-b.dist)[0]||{
+hex:'#000000',r:ratio('#000000',bg)}
+}
+function update(){
+let f=fgH.value.toUpperCase(),b=bgH.value.toUpperCase();
+if(!valid(f)||!valid(b))return;
+fgP.value=f;
+bgP.value=b;
+let r=ratio(f,b),fmt=r.toFixed(2)+':1';
+document.querySelector('#ratio').textContent=fmt;
+[['aa',r>=4.5],['aaa',r>=7],['large',r>=3]].forEach(([id,pass])=>{
+let el=document.querySelector('#'+id);
+el.className='badge '+(pass?'pass':'fail');
+el.querySelector('b').textContent=pass?'Pass':'Fail'}
+);
+let pre=document.querySelector('#preview');
+pre.style.color=f;
+pre.style.backgroundColor=b;
+let s=suggest(f,b);
+document.querySelector('#suggestHex').textContent=s.hex;
+document.querySelector('#swatch').style.background=s.hex;
+document.querySelector('#suggestCopy').textContent=`${
+s.hex}
+ gives ${
+s.r.toFixed(2)}
+:1 against ${
+b}
+.`;
+window.best=s.hex}
+fgP.oninput=()=>{
+fgH.value=fgP.value;
+update()}
+;
+bgP.oninput=()=>{
+bgH.value=bgP.value;
+update()}
+;
+fgH.oninput=bgH.oninput=update;
+document.querySelector('#swap').onclick=()=>{
+let t=fgH.value;
+fgH.value=bgH.value;
+bgH.value=t;
+update()}
+;
+document.querySelector('#suggestBtn').onclick=()=>{
+fgH.value=window.best;
+update()}
+;
+document.querySelector('#copy').onclick=async()=>{
+let text=`color: ${
+window.best}
+;
+ background-color: ${
+bgH.value.toUpperCase()}
+;
+`;
+try{
+await navigator.clipboard.writeText(text);
+document.querySelector('#copy').textContent='Copied'}
+catch{
+document.querySelector('#suggestCopy').textContent='CSS: '+text}
+}
+;
+document.querySelectorAll('.token').forEach(b=>b.onclick=()=>{
+fgH.value=b.dataset.fg;
+bgH.value=b.dataset.bg;
+update()}
+);
+update();
+
+</script>
+</body>
+</html>
