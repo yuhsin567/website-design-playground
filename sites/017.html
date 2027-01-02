@@ -1,399 +1,733 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Solstice Repertory | Tonight at the picture house</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-    <style>
-      :root {
-        --bg: #1c0b10;
-        --surface: #2d131a;
-        --ink: #fbf5ec;
-        --muted: #cfaeb6;
-        --accent: #f5c542;
-        color: var(--ink);
-        background: var(--bg);
-        font:
-          14px "Work Sans",
-          sans-serif;
-      }
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        background: radial-gradient(ellipse at 50% 0, #51202b, var(--bg) 57%);
-      }
-      a {
-        color: inherit;
-      }
-      .head {
-        height: 68px;
-        padding: 0 4vw;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        border-bottom: 1px solid #77414b;
-      }
-      .brand {
-        font: 22px "Abril Fatface";
-      }
-      .head nav {
-        display: flex;
-        gap: 25px;
-        font-size: 13px;
-      }
-      .head a {
-        text-decoration: none;
-      }
-      .head nav a:last-child {
-        color: var(--muted);
-      }
-      .marquee {
-        padding: 38px 4vw 30px;
-        display: grid;
-        grid-template-columns: 1.1fr 0.9fr;
-        gap: 30px;
-        align-items: end;
-      }
-      .marquee h1 {
-        font: clamp(44px, 7vw, 92px) / 0.88 "Abril Fatface";
-        letter-spacing: -0.025em;
-        margin: 0;
-        color: var(--accent);
-        text-shadow: 0 3px 0 #8a5d24;
-      }
-      .marquee p {
-        max-width: 340px;
-        color: var(--muted);
-        line-height: 1.6;
-        margin: 0 0 5px;
-      }
-      .showgrid {
-        margin: 0 4vw 50px;
-        border: 1px solid #875a44;
-        background: #231116;
-      }
-      .gridhead {
-        display: grid;
-        grid-template-columns: 1.4fr 0.8fr 0.8fr 0.6fr;
-        padding: 13px 17px;
-        border-bottom: 1px solid #875a44;
-        color: #e8c579;
-        font-size: 12px;
-      }
-      .show {
-        display: grid;
-        grid-template-columns: 1.4fr 0.8fr 0.8fr 0.6fr;
-        align-items: center;
-        gap: 10px;
-        padding: 17px;
-        border-bottom: 1px solid #60333b;
-      }
-      .show:last-child {
-        border: 0;
-      }
-      .show strong {
-        font: 20px "Abril Fatface";
-        font-weight: 400;
-      }
-      .show span {
-        color: var(--muted);
-        font-variant-numeric: tabular-nums;
-      }
-      .show button {
-        background: transparent;
-        border: 1px solid var(--accent);
-        color: var(--accent);
-        padding: 9px 10px;
-        cursor: pointer;
-      }
-      .program {
-        padding: 65px 4vw;
-        background: #eee5d8;
-        color: #25171a;
-      }
-      .program h2,
-      .seating h2 {
-        font: clamp(37px, 5vw, 62px) "Abril Fatface";
-        margin: 0 0 22px;
-      }
-      .filters {
-        display: flex;
-        gap: 8px;
-        margin-bottom: 20px;
-      }
-      .filters button {
-        padding: 9px 14px;
-        border: 1px solid #755b53;
-        background: transparent;
-        color: #372622;
-        cursor: pointer;
-      }
-      .filters button[aria-pressed="true"] {
-        background: #342124;
-        color: #fff;
-      }
-      .films {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 12px;
-      }
-      .film {
-        min-height: 215px;
-        padding: 20px;
-        background: #d7c8b4;
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-      }
-      .film[hidden] {
-        display: none;
-      }
-      .film::before {
-        content: "";
-        position: absolute;
-        inset: 0 0 0 auto;
-        width: 8px;
-        background: repeating-linear-gradient(0deg, #47332d 0 12px, transparent 13px 22px);
-      }
-      .film h3 {
-        font: 27px "Abril Fatface";
-        margin: 0;
-        max-width: 80%;
-      }
-      .film p {
-        color: #56473e;
-        line-height: 1.5;
-        max-width: 80%;
-      }
-      .film b {
-        color: #792a32;
-        font-size: 12px;
-      }
-      .seating {
-        padding: 70px 5vw;
-        display: grid;
-        grid-template-columns: 0.75fr 1.25fr;
-        gap: 6vw;
-      }
-      .seating p {
-        color: var(--muted);
-        line-height: 1.6;
-      }
-      .screen {
-        width: 80%;
-        height: 13px;
-        margin: 0 auto 28px;
-        background: linear-gradient(90deg, transparent, #f4d383, transparent);
-        box-shadow: 0 8px 22px #f5c54250;
-        text-align: center;
-        color: var(--muted);
-        font-size: 10px;
-      }
-      .chairs {
-        display: grid;
-        grid-template-columns: repeat(8, 1fr);
-        gap: 9px;
-        max-width: 520px;
-      }
-      .chair {
-        aspect-ratio: 1.2;
-        border-radius: 8px 8px 3px 3px;
-        border: 1px solid #8c5963;
-        background: #3c1d27;
-        color: #f7d9da;
-        cursor: pointer;
-      }
-      .chair[aria-pressed="true"] {
-        background: var(--accent);
-        color: #25171a;
-      }
-      .chair:disabled {
-        opacity: 0.3;
-      }
-      .ticket {
-        margin-top: 20px;
-        padding: 18px;
-        background: #f6eddb;
-        color: #2d1d1c;
-        max-width: 520px;
-        font-family: monospace;
-        min-height: 132px;
-      }
-      .ticket strong {
-        display: block;
-        font-size: 18px;
-        margin-bottom: 8px;
-      }
-      .ticket button {
-        margin-top: 12px;
-        padding: 9px 12px;
-        border: 0;
-        background: #7e2935;
-        color: white;
-        cursor: pointer;
-      }
-      .craft {
-        margin: 0 5vw 25px;
-        border-top: 1px solid #663942;
-        padding-top: 14px;
-        color: var(--muted);
-      }
-      .craft summary {
-        cursor: pointer;
-      }
-      .craft p {
-        line-height: 1.6;
-        max-width: 640px;
-      }
-      footer {
-        border-top: 1px solid #663942;
-        padding: 22px 5vw;
-        display: flex;
-        justify-content: space-between;
-        color: var(--muted);
-      }
-      :focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 3px;
-      }
-      @media (max-width: 680px) {
-        .head nav {
-          gap: 10px;
-        }
-        .head nav a:nth-child(2) {
-          display: none;
-        }
-        .marquee {
-          grid-template-columns: 1fr;
-        }
-        .showgrid {
-          overflow: auto;
-        }
-        .gridhead,
-        .show {
-          min-width: 590px;
-        }
-        .films {
-          grid-template-columns: 1fr;
-        }
-        .seating {
-          grid-template-columns: 1fr;
-        }
-        .chairs {
-          gap: 6px;
-        }
-        .chair {
-          font-size: 11px;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        *,
-        *:before,
-        *:after {
-          animation: none !important;
-          scroll-behavior: auto !important;
-          transition: none !important;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <header class="head">
-      <a class="brand" href="#top">Solstice Repertory</a>
-      <nav><a href="#tonight">Tonight</a><a href="#program">Film program</a><a href="../index.html">← Playground</a></nav>
-    </header>
-    <main id="top">
-      <section class="marquee">
-        <h1>Tonight at the<br />picture house.</h1>
-        <p>One screen, a careful print, and a room that gives the image time to land.</p>
-      </section>
-      <section id="tonight" class="showgrid">
-        <div class="gridhead"><span>Film</span><span>Format</span><span>Showtime</span><span>Seats</span></div>
-        <article class="show"><strong>In the Mood for Love</strong><span>35mm · 98 min</span><span>18:15</span><button data-show="In the Mood for Love · 18:15">Choose seats</button></article>
-        <article class="show"><strong>Paris, Texas</strong><span>70mm · 145 min</span><span>20:30</span><button data-show="Paris, Texas · 20:30">Choose seats</button></article>
-        <article class="show"><strong>Perfect Days</strong><span>DCP · 124 min</span><span>21:00</span><button data-show="Perfect Days · 21:00">Choose seats</button></article>
-      </section>
-      <section class="program" id="program">
-        <h2>Three ways to see it.</h2>
-        <div class="filters">
-          <button data-format="all" aria-pressed="true">All formats</button><button data-format="35mm" aria-pressed="false">35mm</button><button data-format="70mm" aria-pressed="false">70mm</button
-          ><button data-format="DCP" aria-pressed="false">DCP</button>
-        </div>
-        <div class="films">
-          <article class="film" data-film="35mm">
-            <h3>In the Mood for Love</h3>
-            <p>Two neighbors, two hallways, one luminous print.</p>
-            <b>35mm · Wong Kar-wai</b>
-          </article>
-          <article class="film" data-film="70mm">
-            <h3>Paris, Texas</h3>
-            <p>Wide skies and long roads in a rare large-format print.</p>
-            <b>70mm · Wim Wenders</b>
-          </article>
-          <article class="film" data-film="DCP">
-            <h3>Perfect Days</h3>
-            <p>A Tokyo routine becomes a quiet kind of cinema.</p>
-            <b>DCP · Wim Wenders</b>
-          </article>
-        </div>
-      </section>
-      <section class="seating" id="seating">
-        <div>
-          <h2>Find your<br />frame.</h2>
-          <p>Select seats in the balcony. A ticket stub appears with your chosen film and places.</p>
-          <p id="seatStatus" aria-live="polite">Choose a showtime above to begin.</p>
-        </div>
-        <div>
-          <div class="screen">SCREEN</div>
-          <div class="chairs" id="chairs"></div>
-          <div class="ticket" id="ticket"><strong>Solstice Repertory</strong>Choose a screening and seats.<br />Doors open 15 minutes before the show.</div>
-        </div>
-      </section>
-      <details class="craft">
-        <summary>Craft notes</summary>
-        <p>The live marquee lists actual screening choices. Filter the film program by print format, then select a show and seats to compose a ticket stub for printing.</p>
-      </details>
-    </main>
-    <footer><span>Solstice Repertory · House 1</span><a href="../index.html">← Playground</a></footer>
-    <script>
-      let chosen = "";
-      document.querySelectorAll("[data-show]").forEach((b) =>
-        b.addEventListener("click", () => {
-          chosen = b.dataset.show;
-          document.querySelector("#seatStatus").textContent = `Selected screening: ${chosen}`;
-        }),
-      );
-      document.querySelectorAll("[data-format]").forEach((b) =>
-        b.addEventListener("click", () => {
-          document.querySelectorAll("[data-format]").forEach((x) => x.setAttribute("aria-pressed", x === b));
-          document.querySelectorAll(".film").forEach((f) => (f.hidden = b.dataset.format !== "all" && f.dataset.film !== b.dataset.format));
-        }),
-      );
-      let chairs = document.querySelector("#chairs");
-      for (let i = 1; i <= 32; i++) {
-        let b = document.createElement("button");
-        b.className = "chair";
-        b.textContent = String(i).padStart(2, "0");
-        b.setAttribute("aria-label", `Seat ${i}`);
-        if ([5, 14, 23, 32].includes(i)) b.disabled = true;
-        b.addEventListener("click", () => {
-          b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true");
-          stub();
-        });
-        chairs.append(b);
-      }
-      function stub() {
-        let seats = [...chairs.querySelectorAll("[aria-pressed=true]")].map((x) => x.textContent),
-          title = chosen || "Choose a screening";
-        document.querySelector("#ticket").innerHTML = `<strong>Solstice Repertory</strong>${title}<br>Seats: ${seats.join(", ") || "not selected"}<br><button id="print">Print ticket stub</button>`;
-        document.querySelector("#print").addEventListener("click", () => window.print());
-      }
-    </script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1c0b10">
+<meta name="description" content="Solstice Repertory is an independent 35mm film house. Find tonight's screenings, choose a seat, and take home a printed ticket stub.">
+<title>Solstice Repertory | Tonight at the picture house</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #1C0B10;
+  --surface: #2D131A;
+  --surface-2: #381a22;
+  --ink: #FBF5EC;
+  --muted: #CFAEB6;
+  --accent: #F5C542;
+  --line: #8e59624d;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  font-family: "Work Sans", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: clip; max-width: 100%; }
+body { margin: 0; overflow-x: clip; max-width: 100%; background: var(--bg); color: var(--ink); font-size: 14px; line-height: 1.6; }
+a { color: inherit; text-decoration: none; }
+button, input, select { font: inherit; }
+button { color: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.head { position: absolute; z-index: 5; inset: 0 0 auto; min-height: 74px; padding: 0 5vw; display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 1px solid #f5c54245; background: linear-gradient(#1c0b10a8,transparent); }
+.brand { font: 25px/1 Abril Fatface, Georgia, serif; letter-spacing: -.025em; white-space: nowrap; }
+.brand span { color: var(--accent); }
+.head nav { display: flex; align-items: center; gap: clamp(16px,2.4vw,34px); font-size: 13px; color: #eadbd4; }
+.head nav a { transition: color .25s var(--ease); }
+.head nav a:hover { color: var(--accent); }
+.head nav .playground { border-left: 1px solid #f5c54250; padding-left: 18px; color: var(--ink); }
+.marquee { min-height: 720px; height: min(91svh,930px); position: relative; display: grid; align-items: end; overflow: hidden; isolation: isolate; padding: 130px 5vw 58px; background: radial-gradient(ellipse at 50% 38%,#6e3238 0,#3c1a22 28%,#251016 62%,#1c0b10 86%); }
+.marquee::before { content: ""; position: absolute; z-index: -1; inset: 0; opacity: .4; background: repeating-linear-gradient(90deg,transparent 0 39px,#f5c54220 40px,#f5c54220 42px,transparent 43px 78px),linear-gradient(#17080d00 43%,#1c0b10 100%); mask-image: linear-gradient(#000,transparent 85%); }
+.marquee::after { content: ""; position: absolute; z-index: -1; width: min(84vw,1180px); height: 66%; left: 50%; top: 12%; transform: translateX(-50%); border: 1px solid #f5c54280; box-shadow: 0 0 0 8px #e6ad2510,0 0 0 9px #f5c5423b,inset 0 0 42px #f5c54212; pointer-events: none; }
+.marquee-inner { width: min(100%,1240px); margin: 0 auto; display: grid; grid-template-columns: minmax(0,1fr) minmax(280px,.58fr); gap: 48px; align-items: end; position: relative; z-index: 1; }
+.show-title { margin: 0; max-width: 770px; color: var(--accent); font: clamp(58px,10vw,144px)/.85 Abril Fatface, Georgia, serif; letter-spacing: -.045em; text-shadow: 0 3px 0 #98561f,0 15px 50px #12070a; }
+.show-title span { display: block; color: var(--ink); font-size: .54em; line-height: 1.05; }
+.show-copy { max-width: 400px; margin: 24px 0 0; font-size: 15px; color: #e8d8d0; }
+.show-copy strong { color: var(--accent); font-weight: 600; }
+.tonight { padding: 20px 21px; border: 1px solid #f5c54280; background: #1c0b10bf; box-shadow: 0 20px 60px #10060a80; }
+.tonight h2 { margin: 0 0 14px; font: 27px Abril Fatface, Georgia, serif; color: var(--accent); }
+.tonight-row { padding: 11px 0; display: grid; grid-template-columns: 1fr auto; gap: 10px; border-top: 1px solid #ffffff22; align-items: center; }
+.tonight-row strong { display: block; font-size: 14px; }
+.tonight-row small { color: var(--muted); font-size: 13px; }
+.tonight-row time { color: var(--accent); font-size: 16px; font-weight: 600; }
+.tonight-link { display: inline-flex; justify-content: space-between; width: 100%; margin-top: 10px; padding: 12px 0 2px; border-top: 1px solid #f5c54270; color: var(--accent); font-weight: 600; }
+.marquee-caption { position: absolute; z-index: 1; top: 16%; right: 8vw; color: #f5c542bd; font-size: 13px; letter-spacing: .1em; }
+.bulb-row { position: absolute; z-index: 0; left: 10%; right: 10%; top: 18%; display: flex; justify-content: space-between; pointer-events: none; }
+.bulb-row i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 13px 4px #f5c5428a; animation: bulb 2.4s ease-in-out infinite alternate; }
+.bulb-row i:nth-child(2n) { animation-delay: -.9s; }
+@keyframes bulb { to { opacity: .42; box-shadow: 0 0 4px 1px #f5c54250; } }
+.section { padding: clamp(74px,9vw,128px) max(6vw,calc((100vw - 1240px)/2)); border-top: 1px solid #ffffff0c; }
+.section-head { max-width: 1120px; margin: 0 auto 45px; display: grid; grid-template-columns: 1fr minmax(250px,.45fr); gap: 40px; align-items: end; }
+.eyebrow { margin: 0 0 14px; color: var(--accent); font-size: 13px; letter-spacing: .12em; }
+h2 { margin: 0; font: clamp(38px,5vw,66px)/1 Abril Fatface, Georgia, serif; letter-spacing: -.025em; }
+.section-head > p { max-width: 380px; margin: 0; color: var(--muted); font-size: 15px; }
+.program { background: linear-gradient(180deg,#231017,#1c0b10 44%); }
+.filter-bar { max-width: 1240px; margin: 0 auto 22px; display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.filter { min-height: 41px; padding: 0 15px; border: 1px solid #cfaeb657; background: transparent; color: var(--muted); cursor: pointer; transition: background-color .22s var(--ease), color .22s var(--ease), border-color .22s var(--ease); }
+.filter:hover { border-color: var(--accent); color: var(--ink); }
+.filter[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #24130b; font-weight: 600; }
+.program-count { color: var(--muted); font-size: 12px; }
+.film-grid { max-width: 1240px; margin: auto; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+.film-card { min-width: 0; display: flex; flex-direction: column; border: 1px solid #ffffff1d; background: var(--surface); transition: border-color .25s var(--ease), transform .25s var(--ease); }
+.film-card:hover { border-color: #f5c54282; transform: translateY(-3px); }
+.film-card[hidden] { display: none; }
+.film-art { min-height: 190px; position: relative; overflow: hidden; display: grid; place-items: center; border-bottom: 1px solid #ffffff20; background: var(--art-bg); }
+.film-art::before { content: ""; position: absolute; inset: 10px; border: 1px solid #ffffff38; }
+.film-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg,#ffffff22,transparent 42%,#12090b70); }
+.film-art svg { width: 76%; height: 150px; position: relative; z-index: 1; filter: drop-shadow(0 8px 15px #0008); }
+.film-art svg * { vector-effect: non-scaling-stroke; }
+.film-body { padding: 19px 19px 18px; display: flex; flex-direction: column; flex: 1; }
+.film-body h3 { margin: 0 0 5px; font: 25px/1.08 Abril Fatface, Georgia, serif; }
+.film-meta { margin: 0 0 15px; color: var(--muted); font-size: 12px; }
+.film-body p { margin: 0 0 17px; color: #e1d1d0; font-size: 13px; }
+.film-bottom { margin-top: auto; padding-top: 13px; display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid #ffffff20; align-items: center; }
+.format { color: var(--accent); font-size: 12px; font-weight: 600; }
+.film-bottom button { min-height: 37px; padding: 0 12px; background: transparent; border: 1px solid #f5c54280; color: var(--ink); cursor: pointer; transition: background-color .2s var(--ease), color .2s var(--ease); }
+.film-bottom button:hover { background: var(--accent); color: #24130b; }
+.seat-section { background: radial-gradient(ellipse at 65% 55%,#48212a,#251016 62%,#1c0b10); }
+.booking-layout { max-width: 1240px; margin: auto; display: grid; grid-template-columns: minmax(0,1.18fr) minmax(290px,.82fr); gap: 22px; align-items: start; }
+.auditorium { min-width: 0; padding: 26px clamp(16px,3vw,42px) 30px; border: 1px solid #f5c54236; background: #1c0b10b8; }
+.screen-frame { height: 54px; margin: 0 4% 30px; display: grid; place-items: center; border-bottom: 4px solid var(--accent); border-radius: 50% 50% 6px 6px / 34% 34% 7px 7px; background: linear-gradient(180deg,#f7d87a26,transparent); color: var(--muted); font-size: 11px; letter-spacing: .1em; text-transform: none; box-shadow: 0 13px 20px -17px var(--accent); }
+.seat-map { display: grid; gap: 10px; width: min(100%,540px); margin: auto; }
+.seat-row { display: grid; grid-template-columns: 24px repeat(8,minmax(20px,1fr)); gap: clamp(5px,1.2vw,11px); align-items: center; }
+.row-label { color: var(--muted); font-size: 11px; text-align: center; }
+.seat { min-width: 0; aspect-ratio: 1.1; padding: 0; border: 1px solid #cfbcb35c; border-radius: 7px 7px 3px 3px; background: linear-gradient(#71515a,#42212a); cursor: pointer; position: relative; transition: background-color .18s var(--ease), border-color .18s var(--ease), transform .18s var(--ease); }
+.seat::after { content: ""; position: absolute; left: 17%; right: 17%; bottom: -4px; height: 4px; border-radius: 0 0 3px 3px; background: #78545c; }
+.seat:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-2px); }
+.seat[aria-pressed="true"] { background: var(--accent); border-color: #ffe7a3; box-shadow: 0 0 14px #f5c54275; }
+.seat[aria-pressed="true"]::after { background: #d19f22; }
+.seat:disabled { cursor: not-allowed; opacity: .32; background: #30272a; border-style: dashed; }
+.seat-legend { display: flex; flex-wrap: wrap; gap: 17px; margin: 28px auto 0; width: min(100%,540px); color: var(--muted); font-size: 12px; }
+.legend-item { display: inline-flex; align-items: center; gap: 8px; }
+.legend-seat { width: 17px; height: 16px; display: inline-block; border: 1px solid #cfbcb35c; border-radius: 4px; background: linear-gradient(#71515a,#42212a); }
+.legend-seat.selected { background: var(--accent); border-color: #ffe7a3; }
+.legend-seat.sold { opacity: .35; border-style: dashed; }
+.booking-panel { padding: 24px; border: 1px solid #f5c54255; background: var(--surface); }
+.booking-panel h3 { margin: 0 0 5px; font: 28px Abril Fatface, Georgia, serif; }
+.booking-panel > p { margin: 0 0 20px; color: var(--muted); font-size: 13px; }
+.booking-film { padding: 15px 0; border-top: 1px solid #ffffff21; border-bottom: 1px solid #ffffff21; }
+.booking-film strong { display: block; font-size: 15px; }
+.booking-film span { color: var(--muted); font-size: 12px; }
+.booking-row { padding: 13px 0; display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid #ffffff18; color: var(--muted); font-size: 13px; }
+.booking-row b { color: var(--ink); font-weight: 500; text-align: right; }
+.booking-total { padding: 18px 0 10px; display: flex; justify-content: space-between; align-items: baseline; }
+.booking-total span { color: var(--muted); }
+.booking-total strong { color: var(--accent); font: 25px Abril Fatface, Georgia, serif; }
+.booking-panel button { width: 100%; min-height: 49px; border: 0; background: var(--accent); color: #25140c; font-weight: 600; cursor: pointer; transition: filter .2s var(--ease); }
+.booking-panel button:hover:not(:disabled) { filter: brightness(1.12); }
+.booking-panel button:disabled { opacity: .45; cursor: not-allowed; }
+.seat-help { margin: 13px 0 0 !important; text-align: center; font-size: 12px !important; }
+.projection { background: #211016; }
+.projection-grid { max-width: 1240px; margin: auto; display: grid; grid-template-columns: minmax(280px,.75fr) minmax(0,1.25fr); gap: 48px; align-items: start; }
+.projector-plate { min-height: 340px; overflow: hidden; position: relative; display: grid; place-items: center; background: repeating-linear-gradient(0deg,#ffffff05 0 2px,transparent 3px 7px),radial-gradient(ellipse,#58303a,#2d131a 67%); border: 1px solid #f5c54242; }
+.projector-plate svg { width: 82%; max-width: 380px; filter: drop-shadow(0 14px 12px #0009); }
+.notes { border-top: 1px solid #f5c5425e; }
+.notes details { border-bottom: 1px solid #f5c5425e; }
+.notes summary { min-height: 58px; display: flex; justify-content: space-between; align-items: center; gap: 20px; cursor: pointer; list-style: none; font-size: 16px; font-weight: 500; }
+.notes summary::-webkit-details-marker { display: none; }
+.notes summary::after { content: "+"; color: var(--accent); font-size: 24px; font-weight: 400; }
+.notes details[open] summary::after { content: "−"; }
+.notes details p { max-width: 680px; margin: 0 0 19px; color: var(--muted); font-size: 14px; }
+.notes details p strong { color: var(--ink); font-weight: 500; }
+.note-meta { color: var(--accent) !important; font-size: 12px !important; }
+.stub-section { background: linear-gradient(120deg,#3b1720,#211016 55%,#1c0b10); }
+.stub-layout { max-width: 1240px; margin: auto; display: grid; grid-template-columns: minmax(280px,.82fr) minmax(0,1.18fr); gap: 50px; align-items: center; }
+.stub-copy h2 { max-width: 530px; }
+.stub-copy > p { max-width: 440px; color: var(--muted); font-size: 15px; }
+.ticket-stub { min-width: 0; min-height: 208px; position: relative; padding: 22px; display: grid; grid-template-columns: minmax(0,1fr) 86px; gap: 18px; overflow: hidden; border: 1px solid #e9c766; background: #f5e8c9; color: #2a1717; box-shadow: 0 22px 55px #10060a75; }
+.ticket-stub::before, .ticket-stub::after { content: ""; position: absolute; top: 50%; width: 22px; height: 22px; border-radius: 50%; transform: translateY(-50%); background: #3a1720; }
+.ticket-stub::before { left: -12px; }
+.ticket-stub::after { right: -12px; }
+.stub-main { min-width: 0; display: flex; flex-direction: column; }
+.stub-brand { color: #6d2d2c; font: 22px Abril Fatface, Georgia, serif; }
+.stub-film { margin: 15px 0 4px; font: 27px/1 Abril Fatface, Georgia, serif; overflow-wrap: anywhere; }
+.stub-details { margin-top: auto; padding-top: 12px; display: flex; flex-wrap: wrap; gap: 5px 17px; color: #553d37; font-size: 12px; }
+.stub-side { padding-left: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-left: 1px dashed #77524b; text-align: center; }
+.stub-seat { font: 28px Abril Fatface, Georgia, serif; }
+.stub-price { margin-top: 8px; color: #6d2d2c; font-size: 13px; font-weight: 600; }
+.stub-barcode { width: 58px; height: 38px; margin-top: 13px; background: repeating-linear-gradient(90deg,#2a1717 0 2px,transparent 2px 4px,#2a1717 4px 5px,transparent 5px 7px); }
+.ticket-actions { display: flex; gap: 10px; margin-top: 18px; }
+.ticket-actions button { min-height: 45px; padding: 0 16px; border: 1px solid var(--accent); background: transparent; color: var(--ink); cursor: pointer; transition: background-color .2s var(--ease), color .2s var(--ease); }
+.ticket-actions button:first-child { background: var(--accent); color: #24130b; font-weight: 600; }
+.ticket-actions button:hover { background: #ffdc71; color: #24130b; }
+.venue { max-width: 1240px; margin: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+.venue h2 { max-width: 500px; }
+.venue-copy { color: var(--muted); font-size: 15px; }
+.venue-copy address { margin: 25px 0; color: var(--ink); font-style: normal; line-height: 1.8; }
+.venue-details { display: grid; grid-template-columns: 1fr auto; max-width: 400px; gap: 8px 16px; font-size: 13px; }
+.venue-details span:nth-child(even) { color: var(--muted); text-align: right; }
+.venue-map { min-height: 320px; position: relative; overflow: hidden; display: grid; place-items: center; border: 1px solid #f5c5424a; background: repeating-linear-gradient(0deg,transparent 0 34px,#ffffff0a 35px),repeating-linear-gradient(90deg,transparent 0 34px,#ffffff0a 35px),radial-gradient(ellipse,#4a2129,#241016 70%); }
+.venue-map svg { width: min(88%,430px); }
+.footer { padding: 28px 5vw 36px; border-top: 1px solid #ffffff1b; display: grid; grid-template-columns: 1fr auto; gap: 18px; color: var(--muted); font-size: 12px; }
+.footer .return { color: var(--ink); }
+.footer details { grid-column: 1/-1; max-width: 730px; }
+.footer summary { color: var(--ink); cursor: pointer; }
+.footer details p { margin: 9px 0 0; max-width: 700px; }
+.toast { position: fixed; z-index: 10; left: 50%; bottom: 24px; width: max-content; max-width: calc(100vw - 32px); padding: 13px 18px; transform: translate(-50%,20px); opacity: 0; pointer-events: none; background: #f5e8c9; color: #25140c; box-shadow: 0 10px 34px #0008; transition: opacity .3s var(--ease), transform .3s var(--ease); }
+.toast.show { opacity: 1; transform: translate(-50%,0); }
+@media print {
+  body { color: #24130b; background: #fff; }
+  body * { visibility: hidden; }
+  .ticket-stub, .ticket-stub * { visibility: visible; }
+  .ticket-stub { position: absolute; left: 10mm; top: 10mm; width: 190mm; box-shadow: none; }
+}
+@media (max-width: 820px) {
+  .head { min-height: 88px; padding: 12px 5vw; flex-wrap: wrap; align-content: center; gap: 12px; }
+  .brand { font-size: 22px; }
+  .head nav { flex-wrap: wrap; gap: 13px; font-size: 12px; }
+  .head nav .playground { padding-left: 12px; }
+  .marquee { min-height: 790px; height: auto; padding: 150px 6vw 45px; }
+  .marquee-inner { grid-template-columns: 1fr; gap: 28px; }
+  .show-title { font-size: clamp(64px,15vw,112px); }
+  .tonight { max-width: 520px; }
+  .marquee::after { top: 15%; height: 55%; width: 90vw; }
+  .bulb-row { top: 18%; left: 8%; right: 8%; }
+  .section { padding: 75px 6vw; }
+  .section-head, .booking-layout, .projection-grid, .stub-layout, .venue { grid-template-columns: 1fr; gap: 30px; }
+  .section-head { margin-bottom: 33px; }
+  .film-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .booking-layout { gap: 18px; }
+  .projector-plate { min-height: 270px; }
+  .stub-layout { gap: 35px; }
+}
+@media (max-width: 520px) {
+  body { font-size: 13px; }
+  .head { padding-inline: 4vw; }
+  .head nav { gap: 9px; font-size: 13px; }
+  .head nav .playground { padding-left: 8px; }
+  .marquee { min-height: 820px; padding-inline: 5vw; }
+  .marquee-caption { top: 15%; right: 6vw; font-size: 13px; }
+  .show-title { font-size: clamp(57px,16vw,80px); }
+  .show-copy { font-size: 14px; }
+  .film-grid { grid-template-columns: 1fr; }
+  .film-art { min-height: 170px; }
+  .filter-bar { align-items: start; flex-direction: column; }
+  .auditorium { padding: 20px 12px; }
+  .seat-row { grid-template-columns: 19px repeat(8,minmax(16px,1fr)); gap: 5px; }
+  .seat-legend { gap: 10px; font-size: 11px; }
+  .ticket-stub { padding: 17px 15px; grid-template-columns: minmax(0,1fr) 68px; gap: 10px; }
+  .stub-film { font-size: 23px; }
+  .stub-side { padding-left: 9px; }
+  .stub-seat { font-size: 23px; }
+  .ticket-actions { flex-wrap: wrap; }
+  .footer { grid-template-columns: 1fr; }
+  .footer details { grid-column: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+<header class="head">
+  <a class="brand" href="#top" aria-label="Solstice Repertory home">Solstice <span>Repertory</span>
+</a>
+  <nav aria-label="Main navigation">
+    <a href="#program">The program</a>
+    <a href="#seats">Choose a seat</a>
+    <a href="#projection">From the booth</a>
+    <a href="#visit">Find us</a>
+    <a class="playground" href="../index.html">← Playground</a>
+  </nav>
+</header>
+<main id="top">
+  <section class="marquee" aria-labelledby="marquee-title">
+    <div class="bulb-row" aria-hidden="true">
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+</div>
+    <div class="marquee-caption">Doors open 30 minutes before showtime</div>
+    <div class="marquee-inner">
+      <div>
+        <h1 class="show-title" id="marquee-title">One night<span>at the pictures</span>
+</h1>
+        <p class="show-copy">An independent film house for the big screen, the last reel, and the walk home after. <strong>Tonight: 7:15 pm · The Red Shoes</strong>
+</p>
+      </div>
+      <aside class="tonight" aria-label="Tonight's showtimes">
+        <h2>Tonight at Solstice</h2>
+        <div class="tonight-row">
+<div>
+<strong>The Red Shoes</strong>
+<small>35mm · 1948 · 135 min</small>
+</div>
+<time datetime="19:15">7:15 pm</time>
+</div>
+        <div class="tonight-row">
+<div>
+<strong>Meshes of the Afternoon</strong>
+<small>16mm short · paired program</small>
+</div>
+<time datetime="21:55">9:55 pm</time>
+</div>
+        <a class="tonight-link" href="#seats">Choose your seats <span aria-hidden="true">↘</span>
+</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section program" id="program">
+    <div class="section-head">
+<div>
+<p class="eyebrow">This week in the house</p>
+<h2>Stories made for a room.</h2>
+</div>
+<p>One screen, carefully threaded programs. Filter by projection format to see what is on the platters, in the gate or coming from the booth.</p>
+</div>
+    <div class="filter-bar">
+<div class="filters" role="group" aria-label="Filter films by projection format">
+      <button class="filter" type="button" data-filter="all" aria-pressed="true">All formats</button>
+      <button class="filter" type="button" data-filter="35mm" aria-pressed="false">35mm</button>
+      <button class="filter" type="button" data-filter="70mm" aria-pressed="false">70mm</button>
+      <button class="filter" type="button" data-filter="DCP" aria-pressed="false">DCP</button>
+    </div>
+<span class="program-count" id="programCount" aria-live="polite">6 films this week</span>
+</div>
+    <div class="film-grid" id="filmGrid">
+      <article class="film-card" data-format="35mm">
+<div class="film-art" style="--art-bg:linear-gradient(135deg,#bd614c,#542532 55%,#22233a)">
+<svg viewBox="0 0 300 150" role="img" aria-label="Abstract red ballet curtain poster">
+<path d="M26 142Q79 91 65 12h44q-10 75 39 130Q204 94 190 12h44q-10 80 40 130Z" fill="#e7b574" opacity=".8"/>
+<path d="M18 145h264M150 20v121" stroke="#fff0d0" stroke-width="2"/>
+<circle cx="151" cy="49" r="18" fill="#24131b"/>
+<path d="M151 67l-14 39 28 3-7-40m-18 27-20 28m38-20 20 16" fill="none" stroke="#24131b" stroke-width="7" stroke-linecap="round"/>
+</svg>
+</div>
+<div class="film-body">
+<h3>The Red Shoes</h3>
+<p class="film-meta">Michael Powell & Emeric Pressburger · 1948 · 135 min</p>
+<p>A dancer is pulled between a touring ballet and the life she wants. Restored Technicolor, projected from a new 35mm print.</p>
+<div class="film-bottom">
+<span class="format">35mm · 1.37:1</span>
+<button type="button" data-book="The Red Shoes" data-time="7:15 pm" data-format="35mm" data-price="14">Select showtime</button>
+</div>
+</div>
+</article>
+      <article class="film-card" data-format="70mm">
+<div class="film-art" style="--art-bg:linear-gradient(130deg,#27435a,#172638 50%,#a85c3d)">
+<svg viewBox="0 0 300 150" role="img" aria-label="Abstract mountain and star poster">
+<circle cx="224" cy="43" r="23" fill="#efc368"/>
+<path d="m9 135 71-87 41 53 39-44 130 78Z" fill="#6a8990"/>
+<path d="m10 137 88-33 47 24 56-47 88 57Z" fill="#202b3c"/>
+<path d="m174 50 5-12 5 12 12 5-12 5-5 12-5-12-12-5Z" fill="#f7edd8"/>
+</svg>
+</div>
+<div class="film-body">
+<h3>Lawrence of Arabia</h3>
+<p class="film-meta">David Lean · 1962 · 222 min · 15 min intermission</p>
+<p>The desert epic returns in a 70mm presentation. A reserved interval lets the first half breathe before the second begins.</p>
+<div class="film-bottom">
+<span class="format">70mm · 2.20:1</span>
+<button type="button" data-book="Lawrence of Arabia" data-time="6:30 pm" data-format="70mm" data-price="18">Select showtime</button>
+</div>
+</div>
+</article>
+      <article class="film-card" data-format="DCP">
+<div class="film-art" style="--art-bg:linear-gradient(135deg,#a38a72,#514d50 48%,#2d2527)">
+<svg viewBox="0 0 300 150" role="img" aria-label="Abstract city at twilight poster">
+<path d="M0 105h300v45H0z" fill="#29272b"/>
+<path d="M22 64h37v41H22zm45-22h34v63H67zm44 36h42v27h-42zm54-53h35v80h-35zm49 40h34v40h-34zm45-27h29v67h-29z" fill="#e6c69a" opacity=".68"/>
+<path d="M0 119q54-23 109 0t101 0 90 0v31H0Z" fill="#bf755c"/>
+<circle cx="237" cy="27" r="10" fill="#f7ddae"/>
+</svg>
+</div>
+<div class="film-body">
+<h3>Perfect Days</h3>
+<p class="film-meta">Wim Wenders · 2023 · 124 min</p>
+<p>A quiet Tokyo routine opens into a full life. A recent favorite presented with the room lights low and a new digital master.</p>
+<div class="film-bottom">
+<span class="format">DCP · 1.85:1</span>
+<button type="button" data-book="Perfect Days" data-time="8:00 pm" data-format="DCP" data-price="15">Select showtime</button>
+</div>
+</div>
+</article>
+      <article class="film-card" data-format="35mm">
+<div class="film-art" style="--art-bg:linear-gradient(135deg,#6e754e,#283b35 52%,#b67a4c)">
+<svg viewBox="0 0 300 150" role="img" aria-label="Abstract forest and road poster">
+<path d="M0 105 39 19l38 86 36-71 48 71 39-92 42 92 36-68 22 68v45H0Z" fill="#263932"/>
+<path d="m108 150 43-83 39 83Z" fill="#d4ad70"/>
+<path d="m140 150 11-48 12 48" fill="#44362e"/>
+<circle cx="215" cy="31" r="13" fill="#eed08b"/>
+</svg>
+</div>
+<div class="film-body">
+<h3>Days of Heaven</h3>
+<p class="film-meta">Terrence Malick · 1978 · 94 min</p>
+<p>Wheat fields at dusk and a fragile bargain between three people. The 35mm print is shown with its original theatrical color timing.</p>
+<div class="film-bottom">
+<span class="format">35mm · 1.85:1</span>
+<button type="button" data-book="Days of Heaven" data-time="5:40 pm" data-format="35mm" data-price="14">Select showtime</button>
+</div>
+</div>
+</article>
+      <article class="film-card" data-format="DCP">
+<div class="film-art" style="--art-bg:linear-gradient(135deg,#c18c50,#6a3940 55%,#22202d)">
+<svg viewBox="0 0 300 150" role="img" aria-label="Abstract autumn leaf and river poster">
+<path d="M148 20q70 4 66 62-8 56-68 64-57-8-60-57 3-58 62-69Z" fill="#d59b59"/>
+<path d="M148 29q-13 48 45 92m-44-59-28-18m24 42 34-9" fill="none" stroke="#563032" stroke-width="4"/>
+<path d="M8 133q48-30 96-2t95 0 93 2" fill="none" stroke="#e4d0a3" stroke-width="4"/>
+</svg>
+</div>
+<div class="film-body">
+<h3>In the Mood for Love</h3>
+<p class="film-meta">Wong Kar-wai · 2000 · 98 min</p>
+<p>Two neighbors meet in the corridor, then in the spaces between things left unsaid. Digital presentation from the 4K restoration.</p>
+<div class="film-bottom">
+<span class="format">DCP · 1.66:1</span>
+<button type="button" data-book="In the Mood for Love" data-time="8:45 pm" data-format="DCP" data-price="15">Select showtime</button>
+</div>
+</div>
+</article>
+      <article class="film-card" data-format="35mm">
+<div class="film-art" style="--art-bg:linear-gradient(135deg,#493345,#271b2c 50%,#ae755b)">
+<svg viewBox="0 0 300 150" role="img" aria-label="Abstract shadow and moon poster">
+<circle cx="211" cy="45" r="34" fill="#e2c88e"/>
+<circle cx="222" cy="35" r="33" fill="#382538"/>
+<path d="M0 122q30-33 58 0t58 0 58 0 58 0 68 0v28H0Z" fill="#17151d"/>
+<path d="M141 114V58m-10 56V81m20 33V70" stroke="#d4a57a" stroke-width="5"/>
+</svg>
+</div>
+<div class="film-body">
+<h3>Meshes of the Afternoon</h3>
+<p class="film-meta">Maya Deren & Alexander Hammid · 1943 · 14 min</p>
+<p>A dream folds back on itself in a landmark of American avant-garde cinema. Paired tonight with a short introduction from the projection booth.</p>
+<div class="film-bottom">
+<span class="format">35mm · 1.37:1</span>
+<button type="button" data-book="Meshes of the Afternoon" data-time="9:55 pm" data-format="35mm" data-price="10">Select showtime</button>
+</div>
+</div>
+</article>
+    </div>
+  </section>
+
+  <section class="section seat-section" id="seats">
+    <div class="section-head">
+<div>
+<p class="eyebrow">House 1 · 82 seats</p>
+<h2>Pick the view you like.</h2>
+</div>
+<p>Choose up to four available seats. Rows A through J slope toward the screen; the center section has the clearest geometric picture and most balanced sound.</p>
+</div>
+    <div class="booking-layout">
+      <div class="auditorium">
+<div class="screen-frame">SCREEN · 8.4 METRES</div>
+<div class="seat-map" id="seatMap" role="group" aria-label="Interactive auditorium seat map">
+</div>
+<div class="seat-legend">
+<span class="legend-item">
+<i class="legend-seat">
+</i>Available</span>
+<span class="legend-item">
+<i class="legend-seat selected">
+</i>Your selection</span>
+<span class="legend-item">
+<i class="legend-seat sold">
+</i>Unavailable</span>
+</div>
+</div>
+      <aside class="booking-panel">
+<h3>Your visit</h3>
+<p>Tonight's 7:15 pm screening</p>
+<div class="booking-film">
+<strong id="bookingTitle">The Red Shoes</strong>
+<span id="bookingMeta">35mm · 135 min · House 1</span>
+</div>
+<div class="booking-row">
+<span>Showtime</span>
+<b id="bookingTime">7:15 pm</b>
+</div>
+<div class="booking-row">
+<span>Seats</span>
+<b id="seatSelection">Choose on the map</b>
+</div>
+<div class="booking-row">
+<span>Admission</span>
+<b id="ticketCount">0 × $14</b>
+</div>
+<div class="booking-total">
+<span>Total</span>
+<strong id="bookingTotal">$0</strong>
+</div>
+<button id="continueBooking" type="button" disabled>Continue to ticket stub</button>
+<p class="seat-help" id="seatHelp" aria-live="polite">Select a seat to begin. No payment is collected in this demo.</p>
+</aside>
+    </div>
+  </section>
+
+  <section class="section projection" id="projection">
+    <div class="section-head">
+<div>
+<p class="eyebrow">From the projection booth</p>
+<h2>Film arrives with a history.</h2>
+</div>
+<p>The booth notes give the practical details behind each screening: print condition, reel changes, framing and the small decisions that shape a night at the cinema.</p>
+</div>
+    <div class="projection-grid">
+      <div class="projector-plate" aria-label="Original illustration of a 35 millimetre film projector">
+<svg viewBox="0 0 400 300" role="img">
+<defs>
+<linearGradient id="metal" x1="0" x2="1">
+<stop stop-color="#66505a"/>
+<stop offset=".5" stop-color="#c5a760"/>
+<stop offset="1" stop-color="#5e434b"/>
+</linearGradient>
+</defs>
+<path d="M35 242h330M74 235v23m255-23v23" stroke="#f5c542" stroke-width="3"/>
+<circle cx="134" cy="83" r="57" fill="#321820" stroke="url(#metal)" stroke-width="8"/>
+<circle cx="134" cy="83" r="12" fill="#c8ae73"/>
+<circle cx="134" cy="83" r="42" fill="none" stroke="#b49a62" stroke-width="2" stroke-dasharray="3 4"/>
+<circle cx="267" cy="83" r="57" fill="#321820" stroke="url(#metal)" stroke-width="8"/>
+<circle cx="267" cy="83" r="12" fill="#c8ae73"/>
+<circle cx="267" cy="83" r="42" fill="none" stroke="#b49a62" stroke-width="2" stroke-dasharray="3 4"/>
+<path d="M118 138h164l28 42-30 52H115l-27-45 30-49Z" fill="url(#metal)" stroke="#e9d18e" stroke-width="2"/>
+<path d="M165 156h69l18 33-20 25h-68l-19-29Z" fill="#26171e" stroke="#eed686" stroke-width="2"/>
+<circle cx="199" cy="188" r="17" fill="#f5c542"/>
+<circle cx="199" cy="188" r="9" fill="#fff5d7"/>
+<path d="M215 188h126" stroke="#f5c542" stroke-width="5" opacity=".6"/>
+<path d="M305 163h18v48h-18M75 220h26m210 0h25" fill="none" stroke="#e3c77d" stroke-width="3"/>
+<text x="200" y="286" text-anchor="middle" fill="#cfAeb6" font-family="Work Sans,Arial,sans-serif" font-size="11" letter-spacing="2">SIMPLEX XL · 1950s / BOOTH 1</text>
+</svg>
+</div>
+      <div class="notes">
+        <details open>
+<summary>The Red Shoes · 35mm print</summary>
+<p class="note-meta">Two reels · 24 fps · 1.37:1 · mono optical</p>
+<p>Newly struck from the 2009 restoration elements. Reel one is clean with light base-side tramlines; reel two has mild density fluctuation in the final ballet sequence. Projectionist will run the aperture at Academy ratio and mask the side curtains.</p>
+<p>
+<strong>Changeover:</strong> traditional two-projector handoff at the cue marks. Please remain seated through the opening titles after the interval.</p>
+</details>
+        <details>
+<summary>Lawrence of Arabia · 70mm</summary>
+<p class="note-meta">Two parts · 24 fps · 2.20:1 · six-track magnetic</p>
+<p>Presented from a recent 70mm print with a 15-minute interval between parts. The house checks the magnetic sound heads before every screening; the opening overture runs with the curtains closed.</p>
+<p>
+<strong>Changeover:</strong> platter presentation. Intermission begins after the first part's final fade.</p>
+</details>
+        <details>
+<summary>Meshes of the Afternoon · 35mm short</summary>
+<p class="note-meta">One reel · 24 fps · 1.37:1 · silent</p>
+<p>The print has a small amount of edge wear and a soft splice at the final loop. We run it at its photographed frame rate with a live piano score by resident accompanist Ruth Chen.</p>
+<p>
+<strong>Before the film:</strong> a five-minute introduction in the auditorium. Late arrivals can enter after the title card.</p>
+</details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section stub-section" id="ticket">
+    <div class="stub-layout">
+<div class="stub-copy">
+<p class="eyebrow">Keep a little proof</p>
+<h2>Your ticket, ready to take home.</h2>
+<p>Confirm a seat above to set the show, time and price on a printable keepsake. The stub uses the local print dialog and stores nothing.</p>
+<div class="ticket-actions">
+<button type="button" id="printTicket">Print this stub</button>
+<button type="button" id="copyTicket">Copy details</button>
+</div>
+</div>
+      <div class="ticket-stub" id="ticketStub" aria-label="Printable Solstice Repertory ticket stub">
+<div class="stub-main">
+<span class="stub-brand">Solstice Repertory</span>
+<strong class="stub-film" id="stubFilm">The Red Shoes</strong>
+<div class="stub-details">
+<span id="stubDate">Tonight</span>
+<span id="stubTime">7:15 pm</span>
+<span id="stubFormat">35mm</span>
+<span>House 1</span>
+</div>
+</div>
+<div class="stub-side">
+<span>Seat</span>
+<strong class="stub-seat" id="stubSeat">None</strong>
+<span class="stub-price" id="stubPrice">$14.00</span>
+<i class="stub-barcode" aria-hidden="true">
+</i>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="section" id="visit">
+    <div class="venue">
+<div>
+<p class="eyebrow">Solstice Repertory</p>
+<h2>Find the red doors.</h2>
+<div class="venue-copy">
+<p>Independent picture house, one screen, 82 seats. The lobby opens half an hour before the first screening, with tea, local beer and a small shelf of film books.</p>
+<address>Solstice Repertory<br>48 Mercer Street<br>Portland, OR 97209</address>
+<div class="venue-details">
+<span>Box office</span>
+<span>6:00–10:00 pm</span>
+<span>Lobby doors</span>
+<span>30 min before show</span>
+<span>Telephone</span>
+<span>(503) 555-0148</span>
+<span>Access</span>
+<span>Step-free entrance</span>
+</div>
+</div>
+</div>
+      <div class="venue-map" aria-label="Schematic street map near Solstice Repertory">
+<svg viewBox="0 0 430 300" role="img">
+<path d="M28 44h377M28 126h377M28 210h377M92 22v250M201 22v250M323 22v250" stroke="#cfaeb650" stroke-width="8"/>
+<path d="M28 44h377M28 126h377M28 210h377M92 22v250M201 22v250M323 22v250" stroke="#29141a" stroke-width="5" stroke-dasharray="13 8"/>
+<path d="M201 126h122v84H201Z" fill="#f5c542" fill-opacity=".18" stroke="#f5c542" stroke-width="2"/>
+<path d="M249 157c0-18 27-18 27 0 0 12-13 24-13 24s-14-12-14-24Z" fill="#f5c542"/>
+<circle cx="262" cy="157" r="4" fill="#35151d"/>
+<text x="221" y="198" fill="#fbf5ec" font-family="Work Sans,Arial,sans-serif" font-size="11">SOLSTICE</text>
+<text x="42" y="39" fill="#cfaeb6" font-family="Work Sans,Arial,sans-serif" font-size="10">NW COUCH ST</text>
+<text x="42" y="122" fill="#cfaeb6" font-family="Work Sans,Arial,sans-serif" font-size="10">MERCER ST</text>
+<text x="42" y="205" fill="#cfaeb6" font-family="Work Sans,Arial,sans-serif" font-size="10">NW DAVIS ST</text>
+<text x="348" y="270" fill="#cfaeb6" font-family="Work Sans,Arial,sans-serif" font-size="10">N</text>
+<path d="M354 259v-18m-6 6 6-6 6 6" fill="none" stroke="#f5c542" stroke-width="2"/>
+</svg>
+</div>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+<a class="return" href="../index.html">← Playground</a>
+<span>Solstice Repertory · Portland, Oregon</span>
+<details>
+<summary>Craft notes</summary>
+<p>Poster panels, street map, projector and theatre seats are inline vector and CSS drawings. Seat availability and ticket data are local to this page; the print action opens the browser's print dialog, and copy writes a concise ticket summary to the clipboard when available.</p>
+</details>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite">
+</div>
+<script>
+(() => {
+  const films = [...document.querySelectorAll('.film-card')];
+  const filterButtons = [...document.querySelectorAll('.filter')];
+  const count = document.querySelector('#programCount');
+  filterButtons.forEach(button => button.addEventListener('click', () => {
+    filterButtons.forEach(item => item.setAttribute('aria-pressed', 'false'));
+    button.setAttribute('aria-pressed', 'true');
+    const format = button.dataset.filter;
+    const visible = films.filter(film => {
+      const show = format === 'all' || film.dataset.format === format;
+      film.hidden = !show;
+      return show;
+    }).length;
+    count.textContent = `${visible} ${visible === 1 ? 'film' : 'films'} ${format === 'all' ? 'this week' : `on ${format}`}`;
+  }));
+
+  const sold = new Set(['A2', 'A7', 'B1', 'B8', 'C4', 'D2', 'D7', 'E5', 'F1', 'F8', 'G3', 'H6', 'I2', 'J7']);
+  const seatMap = document.querySelector('#seatMap');
+  const selected = new Set();
+  const seatNames = Array.from({ length: 10 }, (_, index) => String.fromCharCode(65 + index));
+  seatNames.forEach(row => {
+    const rowElement = document.createElement('div');
+    rowElement.className = 'seat-row';
+    const label = document.createElement('span');
+    label.className = 'row-label';
+    label.textContent = row;
+    rowElement.append(label);
+    for (let number = 1; number <= 8; number += 1) {
+      const seatId = `${row}${number}`;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'seat';
+      button.dataset.seat = seatId;
+      button.setAttribute('aria-label', `Row ${row}, seat ${number}${sold.has(seatId) ? ', unavailable' : ', available'}`);
+      button.setAttribute('aria-pressed', 'false');
+      if (sold.has(seatId)) button.disabled = true;
+      button.addEventListener('click', () => {
+        if (selected.has(seatId)) selected.delete(seatId);
+        else if (selected.size < 4) selected.add(seatId);
+        else showToast('Choose up to four seats for one booking.');
+        button.setAttribute('aria-pressed', String(selected.has(seatId)));
+        updateBooking();
+      });
+      rowElement.append(button);
+    }
+    seatMap.append(rowElement);
+  });
+
+  let booking = { title: 'The Red Shoes', time: '7:15 pm', format: '35mm', price: 14, duration: '135 min' };
+  const titleNode = document.querySelector('#bookingTitle');
+  const timeNode = document.querySelector('#bookingTime');
+  const seatNode = document.querySelector('#seatSelection');
+  const countNode = document.querySelector('#ticketCount');
+  const totalNode = document.querySelector('#bookingTotal');
+  const continueButton = document.querySelector('#continueBooking');
+  const seatHelp = document.querySelector('#seatHelp');
+  const money = value => `$${value.toFixed(2)}`;
+  const updateBooking = () => {
+    const names = [...selected].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+    titleNode.textContent = booking.title;
+    timeNode.textContent = booking.time;
+    seatNode.textContent = names.length ? names.join(', ') : 'Choose on the map';
+    countNode.textContent = `${names.length} × ${money(booking.price)}`;
+    totalNode.textContent = money(names.length * booking.price);
+    continueButton.disabled = names.length === 0;
+    seatHelp.textContent = names.length ? `${names.length} ${names.length === 1 ? 'seat' : 'seats'} selected. Your stub is updated below.` : 'Select a seat to begin. No payment is collected in this demo.';
+    document.querySelector('#stubFilm').textContent = booking.title;
+    document.querySelector('#stubTime').textContent = booking.time;
+    document.querySelector('#stubFormat').textContent = booking.format;
+    document.querySelector('#stubSeat').textContent = names[0] || 'None';
+    document.querySelector('#stubPrice').textContent = names.length ? money(names.length * booking.price) : money(booking.price);
+    document.querySelector('#bookingMeta').textContent = `${booking.format} · ${booking.duration} · House 1`;
+  };
+  document.querySelectorAll('[data-book]').forEach(button => button.addEventListener('click', () => {
+    booking = { title: button.dataset.book, time: button.dataset.time, format: button.dataset.format, price: Number(button.dataset.price), duration: button.dataset.book === 'Lawrence of Arabia' ? '222 min' : '135 min' };
+    selected.clear();
+    document.querySelectorAll('.seat[aria-pressed="true"]').forEach(seat => seat.setAttribute('aria-pressed', 'false'));
+    updateBooking();
+    document.querySelector('#seats').scrollIntoView({ behavior: 'smooth' });
+  }));
+
+  const toast = document.querySelector('#toast');
+  let toastTimer;
+  const showToast = message => {
+    toast.textContent = message;
+    toast.classList.add('show');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => toast.classList.remove('show'), 3400);
+  };
+  continueButton.addEventListener('click', () => {
+    document.querySelector('#ticket').scrollIntoView({ behavior: 'smooth' });
+    showToast('Your seat selection is on the ticket stub below.');
+  });
+  document.querySelector('#printTicket').addEventListener('click', () => window.print());
+  document.querySelector('#copyTicket').addEventListener('click', async () => {
+    const names = [...selected].join(', ') || 'No seat selected';
+    const text = `Solstice Repertory | ${booking.title} | ${booking.time} | ${booking.format} | Seats: ${names} | Total: ${money(selected.size * booking.price)}`;
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('Ticket details copied.');
+    } catch (error) {
+      showToast(text);
+    }
+  });
+  updateBooking();
+})();
+</script>
+</body>
 </html>
