@@ -23,6 +23,8 @@
       * {
         box-sizing: border-box;
       }
+      html, body { overflow-x: clip; max-width:100%; }
+      body { font-variant-numeric:tabular-nums; }
       body {
         margin: 0;
         background: var(--bg);
@@ -32,11 +34,14 @@
       }
       .head {
         height: 65px;
+        position:absolute;
+        z-index:4;
+        inset:0 0 auto;
         padding: 0 4vw;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        border-bottom: 1px solid #ffffff38;
+        border-bottom: 0;
       }
       .brand {
         font: 24px "Barlow Condensed";
@@ -58,11 +63,11 @@
       }
       .poster {
         min-height: 650px;
-        height: calc(100svh - 65px);
-        max-height: 850px;
+        height: 100svh;
+        max-height: 980px;
         position: relative;
         overflow: hidden;
-        padding: 7vh 5vw;
+        padding: calc(7vh + 65px) 5vw 7vh;
         background: linear-gradient(115deg, #102f79 0 53%, #0b2259 53%);
       }
       .poster:after {
@@ -279,7 +284,7 @@
         color: var(--accent);
       }
       .part:after {
-        content: "›";
+        content: "→";
         position: absolute;
         right: -24px;
         color: var(--accent);
@@ -293,6 +298,32 @@
         color: #fff;
         font-variant-numeric: tabular-nums;
       }
+      .workshop-grid,.model-section,.testimonials { min-width:0; }
+      .model-section { padding:76px 6vw; background:#f5f7fc; color:#11234d; display:grid; grid-template-columns:.9fr 1.1fr; gap:6vw; }
+      .model-section h2,.workshop h2,.testimonials h2 { font:clamp(40px,6vw,72px)/.88 "Barlow Condensed",Impact,sans-serif; letter-spacing:-.035em; margin:0; }
+      .model-section p,.workshop p,.testimonials p { line-height:1.7; color:#42567f; }
+      .spec-table { border-top:1px solid #b8c5df; }
+      .spec-row { display:grid; grid-template-columns:1.2fr .8fr 1.2fr; gap:16px; padding:16px 0; border-bottom:1px solid #cbd5e8; }
+      .spec-row.header { font-size:13px; color:#516486; }
+      .spec-row strong { color:#0a2463; }
+      .workshop { padding:74px 6vw; display:grid; grid-template-columns:.8fr 1.2fr; gap:6vw; align-items:start; }
+      .workshop-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+      .workshop-card { border:1px solid #ffffff42; padding:22px; min-width:0; }
+      .workshop-card h3 { font:27px "Barlow Condensed",Impact,sans-serif; margin:0 0 7px; }
+      .workshop-card p { color:var(--muted); margin:0; font-size:14px; }
+      .coat-preview { min-height:110px; display:grid; place-items:center; position:relative; overflow:hidden; margin:18px 0; background:linear-gradient(130deg,#071947,#1b3f91); }
+      .coat-preview:before { content:""; width:72%; height:8px; background:var(--coat,#ff595e); transform:rotate(-13deg); border-radius:9px; box-shadow:0 18px 0 color-mix(in srgb,var(--coat,#ff595e),white 18%); }
+      .finish-buttons { display:flex; flex-wrap:wrap; gap:8px; }
+      .finish-buttons button { border:1px solid #ffffff70; padding:8px 10px; background:transparent; color:white; cursor:pointer; font:inherit; }
+      .finish-buttons button[aria-pressed=true] { background:white; color:#10275f; }
+      .testimonials { background:#f5f7fc; color:#11234d; padding:74px 6vw; display:grid; grid-template-columns:.8fr 1.2fr; gap:6vw; }
+      .quote-card { border-left:3px solid var(--accent); padding:5px 0 5px 24px; }
+      .quote-card blockquote { font:clamp(24px,3vw,36px)/1.15 "Barlow Condensed",Impact,sans-serif; margin:0 0 18px; }
+      .quote-card p { color:#516486; }
+      .build-note { color:#d8e3fb; min-height:28px; }
+      .geometry-label { min-width:0; }
+      .part { cursor:pointer; transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .35s cubic-bezier(.22,1,.36,1),color .35s cubic-bezier(.22,1,.36,1); }
+      .part[aria-pressed=true] { transform:translateY(-5px); border-color:var(--accent); color:var(--accent); }
       .craft {
         margin: 0 6vw 24px;
         border-top: 1px solid #ffffff40;
@@ -317,7 +348,8 @@
         outline: 2px solid var(--accent);
         outline-offset: 4px;
       }
-      @media (max-width: 700px) {
+      @media (max-width: 720px) {
+        .head { height:auto; min-height:62px; align-items:flex-start; gap:10px; padding:12px 4vw; flex-wrap:wrap; }
         .head nav {
           gap: 10px;
         }
@@ -348,6 +380,10 @@
         .drivetrain {
           gap: 24px;
         }
+        .workshop-grid,.model-section,.testimonials { grid-template-columns:1fr; }
+        .spec-table .spec-row { grid-template-columns:1fr 1fr; }
+        .spec-row.header { display:none; }
+        .geometry-label { grid-template-columns:1fr !important; }
         .part {
           width: 77px;
           height: 77px;
@@ -372,7 +408,7 @@
     <main id="top">
       <section class="poster">
         <h1>Steel has<br />a <span>memory.</span></h1>
-        <p>Hand joined frames for riders who make every road their own.</p>
+        <p>Hand joined frames for riders who make every road their own. Built to fit, finished by hand and recorded for the miles ahead. Every detail comes from the workshop record, with service in mind for the long miles and changing seasons ahead, every single season together.</p>
         <div class="bike">
           <svg viewBox="0 0 820 380" aria-label="Custom steel bicycle frame illustration">
             <circle class="wheel" cx="175" cy="260" r="113" />
@@ -445,6 +481,19 @@
         </div>
         <div class="partinfo" id="partinfo" aria-live="polite">Select a component to read its specification.</div>
       </section>
+      <section class="model-section" aria-labelledby="model-title">
+        <div><h2 id="model-title">A frame is a set of decisions.</h2><p>We build around the job the bicycle needs to do. Tube diameter, butting profile and fork offset all affect how the frame carries load and how it settles into a turn.</p><p>Every geometry is checked against the rider's actual measurements before the first tube is mitered.</p></div>
+        <div class="spec-table" role="table" aria-label="Frame platform specification"><div class="spec-row header"><span>Platform</span><span>Use</span><span>Construction</span></div><div class="spec-row"><strong>Riviera 01</strong><span>All-road</span><span>4130 main triangle, 28.6 mm top tube</span></div><div class="spec-row"><strong>Velodrome 02</strong><span>Road race</span><span>Heat-treated 853, 27.2 mm seatpost</span></div><div class="spec-row"><strong>Longhaul 03</strong><span>Touring</span><span>Reinforced chainstays, rack eyelets</span></div><div class="spec-row"><strong>Gravel 04</strong><span>Mixed surface</span><span>Clearance for 45 mm tires, 12 mm thru-axle</span></div></div>
+      </section>
+      <section class="workshop" aria-labelledby="workshop-title"><div><h2 id="workshop-title">Made at the bench.</h2><p>Each order moves through a measured sequence. The fit sheet stays with the frame so the decisions can be revisited at service.</p><p class="build-note" id="buildnote" aria-live="polite">Choose a livery to update the frame card.</p></div><div class="workshop-grid"><article class="workshop-card"><h3>01 · Tube selection</h3><p>Butted tubes place material where impact and bending loads ask for it, keeping the middle of the tube light.</p></article><article class="workshop-card"><h3>02 · Alignment</h3><p>After brazing, the frame is checked on a flat table. Rear triangle alignment target: within 1 mm at the dropout.</p></article><article class="workshop-card"><h3>03 · Surface prep</h3><p>Fillets are dressed by hand, then the frame is degreased and inspected before primer seals the steel.</p></article><article class="workshop-card"><h3>04 · Finish</h3><p>Two color coats and a clear coat are cured before the headset and bottom bracket faces are chased.</p></article></div></section>
+      <section class="testimonials"><div><h2>Ride reports.</h2><p>Real notes from the first season matter as much as the drawing. We ask owners to come back after their first long ride so the final fit can be recorded.</p></div><article class="quote-card"><blockquote>“The bike tracks quietly over broken pavement. I stopped thinking about the frame and started noticing the road again.”</blockquote><p>Marin, Riviera 01 · 1,840 km ridden</p><p>Build record: 54 cm seat tube · 55.5 cm effective top tube · 72.5° head angle</p></article></section>
+      <section class="model-section" aria-labelledby="order-title"><div><h2 id="order-title">The build record.</h2><p>A custom frame begins with a fit conversation, then a drawing review. We confirm dimensions and component standards before asking for the first deposit.</p><p>Typical lead time is twelve to sixteen weeks from geometry approval. Paint cure and final alignment are included in that window.</p></div><div class="spec-table" role="table" aria-label="Custom build options"><div class="spec-row header"><span>Build item</span><span>Price</span><span>Includes</span></div><div class="spec-row"><strong>Frame and fork</strong><span>$2,450</span><span>4130 steel, braze-on bottle mounts, powder primer</span></div><div class="spec-row"><strong>Custom geometry</strong><span>$180</span><span>Fit interview, drawing and one revision</span></div><div class="spec-row"><strong>Two-tone livery</strong><span>$320</span><span>Masking, color coat and clear finish</span></div><div class="spec-row"><strong>Complete build</strong><span>From $4,100</span><span>Frame, wheelset, drivetrain and final fit</span></div></div></section>
+      <section class="workshop"><div><h2>Steel, measured honestly.</h2><p>Frame size is a useful starting point. It does not describe reach, stack, bar drop or the way a rider wants to distribute weight between wheels.</p></div><div class="workshop-grid"><article class="workshop-card"><h3>Head angle</h3><p>Road builds typically sit between 72 and 73 degrees. Slacker angles add calm at speed and ask for more fork offset.</p></article><article class="workshop-card"><h3>Trail</h3><p>Our road targets fall near 55 to 62 mm with the selected tire. Tire radius and fork offset change the final value.</p></article><article class="workshop-card"><h3>Chainstay</h3><p>Short stays quicken the bike and constrain tire clearance. Touring stays leave room for loaded stability and fenders.</p></article><article class="workshop-card"><h3>Material care</h3><p>Keep drain holes clear and refresh frame protection after a wet season. A small chip should be sealed before rust starts.</p></article></div></section>
+      <section class="workshop"><div><h2>How a frame takes shape.</h2><p>Steel framebuilding rewards patient, repeatable work. The geometry sheet sets the relationship between contact points; the tubes turn that drawing into a chassis with its own response.</p></div><div class="workshop-grid"><article class="workshop-card"><h3>Fit interview</h3><p>We record height, inseam, reach preference, flexibility and the bars you already ride. Measurements are checked twice before any size recommendation.</p></article><article class="workshop-card"><h3>Geometry drawing</h3><p>Stack and reach anchor the fit. We balance head angle, fork offset and trail against tire size instead of copying a nominal size chart.</p></article><article class="workshop-card"><h3>Tube mitering</h3><p>Each tube end is fitted to its joint with a narrow, even gap. A clean fit helps the braze flow around the full joint without overheating the steel.</p></article><article class="workshop-card"><h3>Final inspection</h3><p>We verify alignment, thread faces and dropout spacing. The frame ships with its final geometry and component standard recorded.</p></article></div></section>
+      <section class="model-section"><div><h2>Parts that keep the promise.</h2><p>A handbuilt frame is only one part of a bicycle. These standards leave room for durable, serviceable components and ordinary workshop tools.</p><p>Before ordering, we confirm axle spacing, brake mount, tire clearance and drivetrain compatibility against the chosen groupset.</p></div><div class="spec-table"><div class="spec-row header"><span>Interface</span><span>Colibri standard</span><span>Shop note</span></div><div class="spec-row"><strong>Bottom bracket</strong><span>BSA threaded, 68 mm</span><span>Easy to service with standard cups</span></div><div class="spec-row"><strong>Seatpost</strong><span>27.2 mm round</span><span>Common diameter with broad saddle choice</span></div><div class="spec-row"><strong>Rear spacing</strong><span>142 mm thru-axle</span><span>Road and all-road builds</span></div><div class="spec-row"><strong>Brake mount</strong><span>Flat mount disc</span><span>160 mm rear rotor baseline</span></div><div class="spec-row"><strong>Headset</strong><span>1 1/8 to 1 1/2 tapered</span><span>Sealed cartridge bearings</span></div><div class="spec-row"><strong>Maximum tire</strong><span>Up to 45 mm</span><span>Measured with 6 mm mud clearance</span></div></div></section>
+      <section class="testimonials"><div><h2>Care after the first ride.</h2><p>Steel frames are straightforward to keep in service. A periodic inspection catches paint chips, blocked drains and loose hardware before they become expensive repairs.</p></div><article class="quote-card"><blockquote>After the first month, wipe the frame clean and inspect the underside of the down tube, chainstays and dropout faces.</blockquote><p>Workshop service interval · first 30 days</p><p>At the annual check, inspect alignment, brake mounts, cable ports and the condition of frame protection inside high-wear areas.</p></article></section>
+      <section class="workshop"><div><h2>Workshop support.</h2><p>The frame should be straightforward to live with after delivery. We keep the fit sheet and build record so parts can be replaced and the bicycle can change with its rider.</p></div><div class="workshop-grid"><article class="workshop-card"><h3>Fit follow-up</h3><p>Included at six weeks. We check saddle position, reach and any pressure points after the rider has a little real road time.</p></article><article class="workshop-card"><h3>Warranty record</h3><p>Every frame is serialized and recorded with the material batch, geometry revision and final alignment inspection.</p></article><article class="workshop-card"><h3>Paint repair</h3><p>Small chips can be sealed with a matching touch-up kit. For broader damage, we can strip and refinish the frame.</p></article><article class="workshop-card"><h3>Annual inspection</h3><p>Bring the bike in for a check of alignment, corrosion protection, brake mounts, threads and bearing interfaces.</p></article></div></section>
+      <section class="testimonials"><div><h2>What geometry changes.</h2><p>Small changes can have a large effect when they move the points where a rider meets the bicycle. These are the notes we talk through before a drawing is approved.</p></div><div class="workshop-grid"><article class="workshop-card"><h3>More stack</h3><p>A taller front end can reduce spacer height and make long days more comfortable. It also changes the handlebar position without altering the saddle.</p></article><article class="workshop-card"><h3>Shorter reach</h3><p>A shorter cockpit may soften shoulder tension. We check stem length and bar reach together instead of judging the frame number alone.</p></article><article class="workshop-card"><h3>Longer chainstay</h3><p>Extra rear-center length gives a loaded touring bicycle more room for bags and tire volume. The trade is a slightly calmer response.</p></article><article class="workshop-card"><h3>Fork offset</h3><p>Offset works with head angle and tire radius to set trail. We choose all three as a system, then verify the handling target.</p></article></div></section>
       <details class="craft">
         <summary>Craft notes</summary>
         <p>The poster frame illustration is paired with a rider geometry calculator, paint and tube profile choices, and a focusable drivetrain inspector.</p>
