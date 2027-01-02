@@ -1,481 +1,616 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#d8d9d6" />
-    <title>Atelier Beton | Architecture in section</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-    <style>
-      :root {
-        --bg: #d8d9d6;
-        --surface: #c8cac6;
-        --ink: #121312;
-        --muted: #4a4d4a;
-        --accent: #d9381e;
-        font:
-          16px "IBM Plex Sans",
-          Arial,
-          sans-serif;
-        color: var(--ink);
-        background: var(--bg);
-        font-synthesis: none;
-      }
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--ink);
-      }
-      a {
-        color: inherit;
-      }
-      button,
-      input {
-        font: inherit;
-      }
-      .top {
-        height: 66px;
-        border-bottom: 1px solid #898b87;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 0 4vw;
-      }
-      .mark {
-        font-weight: 600;
-        letter-spacing: -0.03em;
-      }
-      .top nav {
-        display: flex;
-        gap: 30px;
-        font-size: 14px;
-      }
-      .top a {
-        text-decoration: none;
-      }
-      .top a:hover {
-        color: var(--accent);
-      }
-      .top .back {
-        font-size: 13px;
-        color: var(--muted);
-      }
-      .mast {
-        min-height: 650px;
-        height: calc(100svh - 66px);
-        max-height: 920px;
-        position: relative;
-        overflow: hidden;
-        padding: 7vh 5vw 4vw;
-        background: linear-gradient(135deg, transparent 49.85%, #9a9d98 50%, transparent 50.15%), repeating-linear-gradient(0deg, transparent 0 41px, #ffffff18 42px), #d8d9d6;
-      }
-      .mast:after {
-        content: "";
-        position: absolute;
-        inset: 8% 4% 8% 52%;
-        border: 1px solid #12131270;
-        background:
-          linear-gradient(90deg, transparent 48%, #12131250 49%, transparent 50%), linear-gradient(0deg, transparent 48%, #12131250 49%, transparent 50%),
-          repeating-linear-gradient(90deg, transparent 0 67px, #12131213 68px);
-      }
-      h1 {
-        position: relative;
-        z-index: 2;
-        margin: 0;
-        max-width: 850px;
-        font:
-          clamp(58px, 11vw, 154px) / 0.84 "Archivo Black",
-          sans-serif;
-        letter-spacing: -0.055em;
-        text-transform: uppercase;
-        transform: rotate(-7deg);
-        transform-origin: left top;
-      }
-      .mast-copy {
-        position: absolute;
-        z-index: 3;
-        left: 5.5vw;
-        bottom: 7vh;
-        max-width: 320px;
-        font-size: 15px;
-        line-height: 1.5;
-      }
-      .mast-copy strong {
-        color: var(--accent);
-      }
-      .mast-copy a {
-        display: inline-block;
-        margin-top: 18px;
-        padding: 12px 17px;
-        background: var(--ink);
-        color: var(--bg);
-        text-decoration: none;
-      }
-      .elevation {
-        position: absolute;
-        z-index: 2;
-        right: 8%;
-        bottom: 13%;
-        width: 38%;
-        height: 37%;
-        border-bottom: 2px solid var(--ink);
-        border-left: 2px solid var(--ink);
-      }
-      .elevation svg {
-        width: 100%;
-        height: 100%;
-      }
-      .elevation path {
-        fill: none;
-        stroke: var(--accent);
-        stroke-width: 2;
-      }
-      .elevation .grid {
-        stroke: #343833;
-        stroke-width: 0.6;
-        stroke-dasharray: 3 6;
-      }
-      .coords {
-        position: absolute;
-        right: 6%;
-        top: 5%;
-        font:
-          12px "IBM Plex Sans",
-          sans-serif;
-        writing-mode: vertical-rl;
-        color: var(--muted);
-      }
-      main {
-        max-width: 1240px;
-        margin: auto;
-        padding: 100px 5vw;
-      }
-      .sectionhead {
-        display: grid;
-        grid-template-columns: 1fr 2fr;
-        gap: 30px;
-        align-items: end;
-        margin-bottom: 44px;
-      }
-      .sectionhead h2 {
-        font:
-          clamp(36px, 6vw, 74px) / 0.95 "Archivo Black",
-          sans-serif;
-        letter-spacing: -0.04em;
-        margin: 0;
-      }
-      .sectionhead p {
-        max-width: 460px;
-        color: var(--muted);
-        line-height: 1.6;
-        margin: 0;
-      }
-      .compare {
-        padding: 22px;
-        background: var(--surface);
-        display: grid;
-        grid-template-columns: 1.3fr 0.7fr;
-        gap: 26px;
-      }
-      .plan {
-        min-height: 330px;
-        background: #dfe0dd;
-        position: relative;
-        overflow: hidden;
-      }
-      .plan svg {
-        width: 100%;
-        height: 100%;
-        min-height: 330px;
-      }
-      .plan .wire {
-        stroke: var(--ink);
-        stroke-width: 1;
-        fill: none;
-      }
-      .plan .solid {
-        stroke: var(--accent);
-        stroke-width: 2.4;
-        fill: #c4c8c2;
-      }
-      .plan .blue {
-        stroke: #5b625d;
-        stroke-width: 0.7;
-        fill: none;
-      }
-      .range {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        margin: 18px 0;
-      }
-      .range input {
-        accent-color: var(--accent);
-        width: 100%;
-      }
-      .readout {
-        font-variant-numeric: tabular-nums;
-        font-size: 14px;
-      }
-      .sunbox {
-        background: #222725;
-        color: #edf0e9;
-        padding: 26px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-      }
-      .sunbox h3 {
-        font: 26px "Archivo Black";
-        margin: 0;
-      }
-      .sunbox svg {
-        width: 100%;
-        max-height: 180px;
-      }
-      .sunbox circle {
-        fill: var(--accent);
-      }
-      .sunbox path {
-        stroke: #d6ddd6;
-        stroke-width: 2;
-        fill: none;
-      }
-      .sunbox output {
-        color: #f1a18d;
-        font-variant-numeric: tabular-nums;
-        font-size: 25px;
-      }
-      .projects {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 12px;
-      }
-      .project {
-        border-top: 2px solid var(--ink);
-        padding: 18px 4px 24px;
-        cursor: pointer;
-      }
-      .project[hidden] {
-        display: none;
-      }
-      .project:hover {
-        border-color: var(--accent);
-      }
-      .project h3 {
-        font-size: 21px;
-        margin: 10px 0;
-      }
-      .project p {
-        color: var(--muted);
-        font-size: 14px;
-        line-height: 1.5;
-      }
-      .metric {
-        font-variant-numeric: tabular-nums;
-        color: var(--accent);
-        font-weight: 600;
-      }
-      .filters {
-        display: flex;
-        gap: 9px;
-        margin-bottom: 20px;
-      }
-      .filters button {
-        background: none;
-        border: 1px solid var(--muted);
-        padding: 8px 13px;
-        cursor: pointer;
-      }
-      .filters button[aria-pressed="true"] {
-        background: var(--ink);
-        color: var(--bg);
-      }
-      details {
-        margin-top: 70px;
-        border-top: 1px solid #888;
-        padding-top: 15px;
-      }
-      summary {
-        cursor: pointer;
-        color: var(--muted);
-      }
-      details p {
-        max-width: 680px;
-        line-height: 1.6;
-      }
-      footer {
-        padding: 32px 5vw;
-        border-top: 1px solid #999;
-        display: flex;
-        justify-content: space-between;
-        color: var(--muted);
-      }
-      :focus-visible {
-        outline: 3px solid var(--accent);
-        outline-offset: 3px;
-      }
-      @media (max-width: 700px) {
-        .top nav {
-          gap: 12px;
-        }
-        .top nav a:nth-child(2) {
-          display: none;
-        }
-        .mast {
-          min-height: 720px;
-          height: calc(100svh - 66px);
-          padding-top: 11vh;
-        }
-        .mast:after {
-          inset: 34% 3% 24% 23%;
-        }
-        h1 {
-          font-size: clamp(58px, 16vw, 112px);
-        }
-        .elevation {
-          width: 67%;
-          height: 25%;
-          right: 7%;
-          bottom: 22%;
-        }
-        .mast-copy {
-          bottom: 4%;
-          font-size: 14px;
-          max-width: 245px;
-        }
-        .sectionhead,
-        .compare {
-          grid-template-columns: 1fr;
-        }
-        .projects {
-          grid-template-columns: 1fr;
-        }
-        .plan {
-          min-height: 260px;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        *,
-        *:before,
-        *:after {
-          scroll-behavior: auto !important;
-          animation: none !important;
-          transition: none !important;
-        }
-      }
-    </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#d8d9d6" />
+  <meta name="description" content="Atelier Beton is a Swiss-Japanese architecture practice working with concrete, light, and the measured life of a room." />
+  <title>Atelier Beton | Architecture, held in light</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+  :root {
+  color-scheme:light;
+  --ground:#D8D9D6;
+  --surface:#CBCBC7;
+  --paper:#EFEFED;
+  --ink:#121312;
+  --muted:#4A4D4A;
+  --red:#C83219;
+  --line:#999b97;
+  --serif:"Archivo Black", Impact, sans-serif;
+  --sans:"IBM Plex Sans", Arial, sans-serif;
+  font:16px/1.5 var(--sans);
+  color:var(--ink);
+  background:var(--ground);
+  font-synthesis:none;
+  font-variant-numeric:tabular-nums;
+  scroll-behavior:smooth;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--ground); color:var(--ink); }
+  img { display:block; max-width:100%; }
+  a { color:inherit; }
+  button, input, select { font:inherit; }
+  button { color:inherit; }
+  .topbar {
+  min-height:64px;
+  padding:0 4.4vw;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  border-bottom:1px solid var(--line);
+  background:var(--ground);
+  position:relative;
+  z-index:5;
+  }
+  .wordmark { font-weight:600; text-decoration:none; letter-spacing:-.035em; white-space:nowrap; }
+  .topbar nav { display:flex; align-items:center; gap:clamp(14px, 2.2vw, 34px); font-size:13px; }
+  .topbar nav a { text-decoration:none; white-space:nowrap; }
+  .topbar nav a:hover, footer a:hover { color:var(--red); }
+  .return-link { color:var(--muted); }
+  .hero {
+  min-height:92dvh;
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  display:flex;
+  align-items:flex-end;
+  padding:clamp(34px, 6vw, 90px);
+  background:var(--surface);
+  }
+  .hero::before { content:""; position:absolute; inset:0; z-index:-2; background:url("../assets/flagships/011-hero.jpg") center 53% / cover no-repeat; }
+  .hero::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg, rgba(18,19,18,.54), rgba(18,19,18,.08) 64%, transparent); }
+  .hero-copy { max-width:780px; color:var(--paper); }
+  .hero h1 { max-width:760px; margin:0 0 24px; font:clamp(64px, 12.2vw, 174px)/.82 var(--serif); letter-spacing:-.075em; }
+  .hero p { max-width:430px; margin:0; font-size:16px; line-height:1.5; }
+  .action {
+  display:inline-flex;
+  min-height:48px;
+  align-items:center;
+  justify-content:center;
+  gap:16px;
+  margin-top:26px;
+  padding:0 18px;
+  border:1px solid var(--ink);
+  background:var(--ink);
+  color:var(--paper);
+  text-decoration:none;
+  cursor:pointer;
+  transition:background-color .22s cubic-bezier(0.22, 1, 0.36, 1), color .22s cubic-bezier(0.22, 1, 0.36, 1), border-color .22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .action:hover { background:var(--red); border-color:var(--red); }
+  .hero-index { position:absolute; top:34px; right:4.4vw; color:var(--paper); font-size:13px; writing-mode:vertical-rl; }
+  main { overflow:clip; }
+  .section { padding:clamp(76px, 10vw, 148px) 7.2vw; }
+  .section-head { display:grid; grid-template-columns:minmax(180px, .8fr) 1.2fr; align-items:end; gap:32px; margin-bottom:48px; }
+  .section-no { display:block; margin-bottom:14px; color:var(--red); font-size:13px; }
+  h2 { max-width:760px; margin:0; font:clamp(42px, 7vw, 96px)/.9 var(--serif); letter-spacing:-.06em; }
+  .section-head p { max-width:520px; margin:0 0 4px; color:var(--muted); font-size:16px; }
+  .study { background:var(--paper); }
+  .compare-stage {
+  --reveal:52%;
+  width:100%;
+  aspect-ratio:16 / 8.6;
+  min-height:380px;
+  position:relative;
+  overflow:hidden;
+  background:#bdbfbb;
+  touch-action:none;
+  user-select:none;
+  }
+  .compare-image { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .compare-cad { position:absolute; inset:0; width:100%; height:100%; background:var(--paper); clip-path:inset(0 0 0 var(--reveal)); }
+  .compare-cad svg { width:100%; height:100%; }
+  .compare-label { position:absolute; top:18px; z-index:2; padding:5px 9px; background:var(--paper); font-size:13px; }
+  .compare-label.built { left:18px; }
+  .compare-label.section-label { right:18px; }
+  .divider { position:absolute; z-index:3; top:0; bottom:0; left:var(--reveal); width:2px; background:var(--red); transform:translateX(-1px); pointer-events:none; }
+  .drag-handle {
+  position:absolute;
+  z-index:4;
+  left:var(--reveal);
+  top:50%;
+  width:48px;
+  height:48px;
+  padding:0;
+  border:1px solid var(--paper);
+  border-radius:50%;
+  background:var(--red);
+  color:white;
+  transform:translate(-50%, -50%);
+  cursor:ew-resize;
+  touch-action:none;
+  }
+  .drag-handle::before, .drag-handle::after { content:""; position:absolute; top:22px; width:8px; height:2px; background:white; }
+  .drag-handle::before { left:10px; }
+  .drag-handle::after { right:10px; }
+  .stage-caption { display:flex; justify-content:space-between; gap:16px; padding-top:14px; color:var(--muted); font-size:13px; }
+  .stage-caption span:last-child { text-align:right; }
+  .drawing-legend { display:flex; flex-wrap:wrap; gap:10px 22px; margin-top:26px; color:var(--muted); font-size:13px; }
+  .drawing-legend span { display:inline-flex; align-items:center; gap:8px; }
+  .swatch { width:18px; height:2px; background:var(--red); }
+  .swatch.gray { background:var(--muted); }
+  .daylight { background:var(--ground); }
+  .lab-grid { display:grid; grid-template-columns:minmax(0, 1.45fr) minmax(280px, .55fr); gap:22px; }
+  .courtyard { min-height:450px; background:var(--paper); position:relative; overflow:hidden; }
+  .courtyard svg { width:100%; height:100%; min-height:450px; }
+  .lab-panel { padding:26px; background:var(--ink); color:var(--paper); display:flex; flex-direction:column; }
+  .lab-panel h3 { margin:0 0 24px; font:28px/1.04 var(--serif); letter-spacing:-.035em; }
+  .lab-control { display:block; margin-bottom:24px; }
+  .lab-control > span { display:block; margin-bottom:10px; font-size:13px; color:#cbcfc9; }
+  .hour-line { display:flex; align-items:center; gap:12px; }
+  .hour-line input { flex:1; min-width:0; accent-color:var(--red); }
+  output, .numeric { font-variant-numeric:tabular-nums; }
+  #hourValue { min-width:52px; color:#f3a18f; }
+  .season-control { display:grid; grid-template-columns:repeat(3, 1fr); border:1px solid #737772; }
+  .season-control button { min-height:52px; padding:7px; border:0; border-right:1px solid #737772; background:transparent; color:#d5d8d2; font-size:13px; cursor:pointer; }
+  .season-control button:last-child { border-right:0; }
+  .season-control button[aria-pressed="true"] { background:var(--red); color:white; }
+  .season-control button span { display:block; }
+  .season-control button span:last-child { font-size:12px; }
+  .lab-readings { display:grid; grid-template-columns:1fr 1fr; gap:16px 12px; margin-top:auto; padding-top:18px; border-top:1px solid #666a65; }
+  .lab-readings div { min-width:0; }
+  .lab-readings dt { color:#c5c9c3; font-size:13px; }
+  .lab-readings dd { margin:3px 0 0; font-size:16px; color:#f3a18f; }
+  .lab-note { margin:18px 0 0; color:#c5c9c3; font-size:13px; }
+  .works { background:var(--surface); }
+  .filter-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px; margin:0 0 24px; }
+  .filters { display:flex; border:1px solid var(--muted); }
+  .filters button { min-height:44px; padding:0 17px; border:0; border-right:1px solid var(--muted); background:transparent; cursor:pointer; font-size:13px; }
+  .filters button:last-child { border-right:0; }
+  .filters button[aria-pressed="true"] { background:var(--ink); color:var(--paper); }
+  .archive-count { color:var(--muted); font-size:13px; }
+  .project-list { border-top:1px solid var(--ink); }
+  .project-card { display:grid; grid-template-columns:62px minmax(180px, 1.1fr) minmax(220px, 1.1fr) minmax(180px, .9fr) 44px; align-items:center; gap:22px; min-height:124px; border-bottom:1px solid #858782; cursor:pointer; transition:background-color .22s cubic-bezier(0.22, 1, 0.36, 1), padding .22s cubic-bezier(0.22, 1, 0.36, 1); }
+  .project-card:hover { padding-left:14px; background:#d4d4d0; }
+  .project-card[hidden] { display:none; }
+  .project-index { color:var(--red); font-size:13px; }
+  .project-card h3 { margin:0; font:clamp(20px, 2.4vw, 29px)/1.08 var(--serif); letter-spacing:-.035em; }
+  .project-type, .project-meta { color:var(--muted); font-size:13px; }
+  .project-meta { display:grid; gap:3px; }
+  .project-meta strong { color:var(--ink); font-weight:500; }
+  .open-mark { width:38px; height:38px; border:1px solid var(--ink); border-radius:50%; display:grid; place-items:center; font-size:21px; transition:color .22s cubic-bezier(0.22, 1, 0.36, 1), background-color .22s cubic-bezier(0.22, 1, 0.36, 1); }
+  .project-card:hover .open-mark { color:white; background:var(--red); border-color:var(--red); }
+  .method { background:var(--paper); }
+  .method-intro { max-width:650px; color:var(--muted); margin:-8px 0 34px; }
+  .table-wrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; text-align:left; }
+  th, td { padding:16px 14px; border-bottom:1px solid #a8aaa5; vertical-align:top; }
+  th { border-top:1px solid var(--ink); color:var(--muted); font-size:13px; font-weight:500; }
+  td { font-size:14px; }
+  td:first-child { min-width:230px; font-weight:600; }
+  .material-mark { display:inline-block; width:28px; height:14px; margin-right:10px; vertical-align:-2px; background:repeating-linear-gradient(0deg, #868983 0 1px, #d2d3cf 1px 4px); }
+  .material-mark.trowel { background:linear-gradient(135deg, #b9bbb6, #e2e3df); }
+  .material-mark.hammer { background:radial-gradient(circle at 3px 4px, #757973 1px, transparent 2px), #c7c8c3; background-size:8px 7px; }
+  .practice { background:var(--ground); }
+  .practice-grid { display:grid; grid-template-columns:.9fr 1.1fr; gap:clamp(36px, 8vw, 120px); }
+  .studios { display:grid; gap:24px; }
+  .studio { padding-top:15px; border-top:1px solid var(--ink); }
+  .studio h3 { margin:0 0 9px; font:25px var(--serif); letter-spacing:-.035em; }
+  .studio p { margin:0; color:var(--muted); font-size:14px; }
+  .studio a { display:inline-block; margin-top:7px; font-size:14px; text-decoration-thickness:1px; text-underline-offset:3px; }
+  .brief { padding:clamp(23px, 4vw, 42px); background:var(--surface); }
+  .brief h3 { margin:0 0 25px; font:30px/1 var(--serif); letter-spacing:-.04em; }
+  .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px 14px; }
+  .form-field { display:block; }
+  .form-field.full { grid-column:1 / -1; }
+  .form-field span { display:block; margin-bottom:7px; font-size:13px; color:var(--muted); }
+  .form-field input, .form-field select { width:100%; min-height:46px; padding:9px 11px; border:1px solid #777a75; border-radius:0; background:var(--paper); color:var(--ink); }
+  .brief .action { margin-top:20px; }
+  .brief-sheet { display:none; margin-top:22px; padding:20px; border-left:3px solid var(--red); background:var(--paper); }
+  .brief-sheet.visible { display:block; }
+  .brief-sheet h4 { margin:0 0 12px; font:20px var(--serif); }
+  .brief-sheet p { margin:5px 0; color:var(--muted); font-size:14px; }
+  footer { padding:24px 7.2vw 32px; border-top:1px solid var(--line); display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:20px; color:var(--muted); font-size:13px; }
+  footer a { text-decoration:none; }
+  footer .back { justify-self:end; }
+  .craft { margin:0 7.2vw 30px; border-top:1px solid var(--line); padding-top:14px; }
+  .craft summary { cursor:pointer; font-size:13px; color:var(--muted); }
+  .craft p { max-width:680px; margin:14px 0 0; font-size:14px; color:var(--muted); }
+  dialog { width:min(920px, calc(100vw - 28px)); max-height:min(92dvh, 980px); padding:0; border:0; background:var(--paper); color:var(--ink); box-shadow:0 20px 90px #12131255; }
+  dialog::backdrop { background:#121312bd; }
+  .dossier { position:relative; padding:clamp(24px, 5vw, 58px); }
+  .dossier-close { position:absolute; top:17px; right:17px; width:42px; height:42px; border:1px solid var(--ink); background:transparent; cursor:pointer; font-size:23px; }
+  .dossier-kicker { display:block; color:var(--red); font-size:13px; margin-bottom:15px; }
+  .dossier h2 { max-width:690px; font-size:clamp(38px, 7vw, 76px); }
+  .dossier-lead { max-width:670px; margin:20px 0 30px; color:var(--muted); font-size:16px; }
+  .dossier-drawing { min-height:245px; background:#e4e5e1; }
+  .dossier-drawing svg { display:block; width:100%; height:100%; min-height:245px; }
+  .dossier-grid { display:grid; grid-template-columns:1.1fr .9fr; gap:30px; margin-top:28px; }
+  .dossier h3 { margin:0 0 13px; font:22px var(--serif); }
+  .dossier-copy { margin:0; color:var(--muted); font-size:14px; }
+  .dossier-table th, .dossier-table td { padding:8px 4px; font-size:13px; }
+  .credits { padding-top:18px; margin-top:20px; border-top:1px solid #a8aaa5; color:var(--muted); font-size:13px; }
+  :focus-visible { outline:3px solid var(--red); outline-offset:3px; }
+  @media (max-width:800px) {
+  .topbar { padding:13px 5vw; align-items:flex-start; flex-direction:column; gap:9px; }
+  .topbar nav { width:100%; overflow-x:auto; padding-bottom:2px; gap:19px; }
+  .hero { min-height:92dvh; padding:36px 6vw; }
+  .hero h1 { font-size:clamp(61px, 17vw, 120px); }
+  .section-head { grid-template-columns:1fr; gap:17px; }
+  .compare-stage { min-height:320px; aspect-ratio:1 / 1; }
+  .lab-grid { grid-template-columns:1fr; }
+  .courtyard, .courtyard svg { min-height:340px; }
+  .project-card { grid-template-columns:34px 1fr 42px; padding:19px 0; gap:12px; }
+  .project-type, .project-meta { grid-column:2; }
+  .open-mark { grid-column:3; grid-row:1 / span 3; }
+  .practice-grid { grid-template-columns:1fr; }
+  footer { grid-template-columns:1fr auto; }
+  footer .back { grid-column:2; grid-row:1; }
+  footer span:nth-child(2) { grid-column:1 / -1; grid-row:2; }
+  }
+  @media (max-width:520px) {
+  .section { padding:72px 6vw; }
+  .hero::after { background:linear-gradient(0deg, rgba(18,19,18,.7), rgba(18,19,18,.04) 85%); }
+  .hero-index { top:20px; right:6vw; }
+  .season-control button { padding:6px 3px; }
+  .season-control button span:last-child { font-size:11px; }
+  .form-grid, .dossier-grid { grid-template-columns:1fr; }
+  .form-field.full { grid-column:auto; }
+  .filters button { padding:0 10px; }
+  .stage-caption { font-size:12px; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+  *, *::before, *::after { scroll-behavior:auto !important; animation:none !important; transition-duration:.01ms !important; }
+  }
+  </style>
   </head>
   <body>
-    <header class="top">
-      <a class="mark" href="#top">Atelier Beton</a>
-      <nav><a href="#work">Selected work</a><a href="#method">Daylight study</a><a class="back" href="../index.html">← Playground</a></nav>
-    </header>
-    <section class="mast" id="top">
-      <h1>Make<br />room<br />for life.</h1>
-      <span class="coords">48°51′ N / 2°21′ E · PARIS</span>
-      <div class="elevation">
-        <svg viewBox="0 0 430 240" aria-label="Architectural elevation line drawing">
-          <path class="grid" d="M30 0v240M90 0v240M150 0v240M210 0v240M270 0v240M330 0v240M390 0v240M0 40h430M0 90h430M0 140h430M0 190h430" />
-          <path d="M34 213V86h84V55h104v31h174v127M52 213v-92h48v92m32 0v-92h70v92m27 0V103h74v110m20 0v-92h52v92M34 86h362M118 55v31M222 55v31" />
-        </svg>
-      </div>
-      <div class="mast-copy">A practice for buildings that <strong>age honestly</strong>, welcome generously, and spend daylight well.<br /><a href="#work">Explore the practice</a></div>
-    </section>
-    <main>
-      <section id="method">
-        <div class="sectionhead">
-          <h2>Drawn in<br />two ways.</h2>
-          <p>Move the cut line to compare the measured elevation with the inhabited facade. The section is a promise about how a room will feel.</p>
-        </div>
-        <div class="compare">
-          <div>
-            <div class="plan">
-              <svg viewBox="0 0 660 390" aria-label="Building elevation comparison">
-                <path class="blue" d="M0 65h660M0 130h660M0 195h660M0 260h660M0 325h660M66 0v390M132 0v390M198 0v390M264 0v390M330 0v390M396 0v390M462 0v390M528 0v390M594 0v390" />
-                <path class="wire" d="M60 333V95h542v238M82 333V129h120v204m20 0V95h160v238m20-204h172M82 155h120m20 0h160m20 0h172M82 222h120m20 0h160m20 0h172M82 290h120m20 0h160m20 0h172" />
-                <path
-                  class="solid"
-                  id="facade"
-                  d="M60 333V95h542v238M82 333V129h120v204m20 0V95h160v238m20-204h172M82 155h120m20 0h160m20 0h172M82 222h120m20 0h160m20 0h172M82 290h120m20 0h160m20 0h172"
-                />
-              </svg>
-            </div>
-            <label class="range" for="compare"><span>Drawing</span><input id="compare" type="range" min="0" max="100" value="58" aria-label="Reveal built elevation" /><span>Built</span></label>
-          </div>
-          <aside class="sunbox">
-            <h3>Light, measured.</h3>
-            <svg viewBox="0 0 240 160" role="img" aria-label="Sun moving across facade">
-              <path d="M20 130h200M44 130V60h150v70M65 130V78h38v52m20 0V78h54v52" />
-              <path id="shadow" d="M44 130h150l-55-34H44z" fill="#d9381e" opacity=".55" />
-              <circle id="sun" cx="72" cy="25" r="13" /></svg
-            ><input id="angle" type="range" min="-40" max="70" value="24" aria-label="Sun angle" /><output id="degrees">24° / afternoon</output>
-          </aside>
-        </div>
-      </section>
-      <section id="work" style="margin-top: 110px">
-        <div class="sectionhead">
-          <h2>Built to<br />belong.</h2>
-          <p>Three recent commissions. Each dossier includes the decision that mattered most and the numbers that make it accountable.</p>
-        </div>
-        <div class="filters" aria-label="Filter projects">
-          <button aria-pressed="true" data-filter="all">All work</button><button aria-pressed="false" data-filter="civic">Civic</button><button aria-pressed="false" data-filter="home">Homes</button>
-        </div>
-        <div class="projects">
-          <article class="project" data-kind="civic">
-            <span class="metric">2,840 m² · 2025</span>
-            <h3>North Quay Library</h3>
-            <p>Reused dock warehouse, daylit reading hall, 78% retained structure.</p>
-          </article>
-          <article class="project" data-kind="home">
-            <span class="metric">6 homes · 2024</span>
-            <h3>Courtyard House</h3>
-            <p>Shared garden and shaded galleries in a compact Paris block.</p>
-          </article>
-          <article class="project" data-kind="civic">
-            <span class="metric">1,120 m² · 2023</span>
-            <h3>School of Making</h3>
-            <p>Workshop classrooms arranged around a low-carbon timber spine.</p>
-          </article>
-        </div>
-      </section>
-      <details>
-        <summary>Craft notes</summary>
-        <p>The diagonal title borrows from marked-up site drawings. Compare the elevation by dragging its reveal, tune the solar azimuth, then filter the built-work index by commission type.</p>
-      </details>
-    </main>
-    <footer><span>Atelier Beton · Paris / Lyon</span><a href="../index.html">← Playground</a></footer>
-    <script>
-      const compare = document.querySelector("#compare"),
-        facade = document.querySelector("#facade");
-      compare.addEventListener("input", () => {
-        facade.style.clipPath = `inset(0 ${100 - compare.value}% 0 0)`;
-      });
-      const angle = document.querySelector("#angle"),
-        sun = document.querySelector("#sun"),
-        shadow = document.querySelector("#shadow"),
-        degrees = document.querySelector("#degrees");
-      function light() {
-        const a = Number(angle.value),
-          x = 120 + a * 1.35;
-        sun.setAttribute("cx", x);
-        sun.setAttribute("cy", Math.max(18, 56 - Math.abs(a) * 0.45));
-        shadow.setAttribute("d", `M44 130h150l${-a} ${-Math.abs(a) * 0.32 - 14}H44z`);
-        degrees.value = `${a}° / ${a < 0 ? "morning" : a < 35 ? "afternoon" : "low sun"}`;
-      }
-      angle.addEventListener("input", light);
-      light();
-      document.querySelectorAll("[data-filter]").forEach((button) =>
-        button.addEventListener("click", () => {
-          document.querySelectorAll("[data-filter]").forEach((b) => b.setAttribute("aria-pressed", b === button));
-          document.querySelectorAll(".project").forEach((card) => (card.hidden = button.dataset.filter !== "all" && card.dataset.kind !== button.dataset.filter));
-        }),
-      );
-    </script>
+  <header class="topbar">
+  <a class="wordmark" href="#top">Atelier Beton</a>
+  <nav aria-label="Main navigation">
+  <a href="#works">Selected works</a>
+  <a href="#section-study">Section study</a>
+  <a href="#daylight">Daylight lab</a>
+  <a href="#practice">Practice</a>
+  <a class="return-link" href="../index.html">← Playground</a>
+  </nav>
+  </header>
+  <section class="hero" id="top" aria-labelledby="hero-title">
+  <span class="hero-index">Zurich 47.3769° N / Tokyo 35.6762° N</span>
+  <div class="hero-copy">
+  <h1 id="hero-title">Held in<br />light.</h1>
+  <p>We shape quiet structures from concrete, timber, and time. Every room begins with the way light meets a surface.</p>
+  <a class="action" href="#works">View selected works <span aria-hidden="true">↘</span></a>
+  </div>
+  </section>
+  <main>
+  <section class="section study" id="section-study" aria-labelledby="study-title">
+  <div class="section-head">
+  <div><span class="section-no">01 / Built measure</span><h2 id="study-title">A room, in section.</h2></div>
+  <p>The drawing records weight and aperture. Move the red cut to read the completed gallery against the construction logic that shaped it.</p>
+  </div>
+  <div class="compare-stage" id="compareStage" aria-label="Interactive comparison of gallery interior and architectural section">
+  <img class="compare-image" src="../assets/flagships/011-interior.jpg" alt="Concrete gallery interior with a tall skylight aperture casting daylight across the floor" />
+  <span class="compare-label built">Built interior</span>
+  <div class="compare-cad" id="compareCad" aria-hidden="true">
+  <svg viewBox="0 0 1200 645" role="img" aria-label="Architectural cross-section with wall, skylight and structural axes">
+  <defs>
+  <pattern id="concreteHatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v12" stroke="#777a75" stroke-width="1" /></pattern>
+  <marker id="arrowDim" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0L8 4 0 8" fill="none" stroke="#c83219" stroke-width="1.2" /></marker>
+  </defs>
+  <rect width="1200" height="645" fill="#efefed" />
+  <g stroke="#b8bab5" stroke-width="1" stroke-dasharray="5 8">
+  <path d="M160 60v500M390 60v500M620 60v500M850 60v500" />
+  <path d="M100 160h990M100 330h990M100 510h990" />
+  </g>
+  <g fill="#4a4d4a" font-family="IBM Plex Sans, sans-serif" font-size="18">
+  <text x="153" y="48">A</text><text x="383" y="48">B</text><text x="613" y="48">C</text><text x="843" y="48">D</text>
+  <text x="55" y="517">+0.00 m</text><text x="55" y="166">+7.40 m</text>
+  <text x="925" y="552">travertine plinth</text>
+  <text x="778" y="112">62° daylight cut</text>
+  <text x="106" y="288" transform="rotate(-90 106 288)">380 mm bearing wall</text>
+  </g>
+  <path d="M160 510V158H850V510" fill="none" stroke="#121312" stroke-width="4" />
+  <path d="M160 158h690v22H160zM160 180v330h35V180z" fill="url(#concreteHatch)" stroke="#121312" stroke-width="2" />
+  <path d="M160 510h690v27H160z" fill="#b4a797" stroke="#121312" stroke-width="2" />
+  <path d="M530 158L744 64l16 36-214 96z" fill="#cbcBC7" stroke="#121312" stroke-width="3" />
+  <path d="M565 153L738 77" stroke="#c83219" stroke-width="3" />
+  <path d="M197 195h595v292H197z" fill="#d8d9d6" stroke="#747772" stroke-width="1.5" />
+  <path d="M245 486V302h120v184m30 0V257h155v229m35 0V320h142v166" fill="none" stroke="#8a8d87" stroke-width="2" />
+  <g stroke="#c83219" stroke-width="1.5" fill="none" marker-start="url(#arrowDim)" marker-end="url(#arrowDim)">
+  <path d="M885 160v350" /><path d="M160 568h690" /><path d="M126 180v330" />
+  </g>
+  <g stroke="#c83219" stroke-width="1" fill="none"><path d="M850 160h50M850 510h50M160 545v35M850 545v35M126 160h48M126 510h48" /></g>
+  <g fill="#c83219" font-family="IBM Plex Sans, sans-serif" font-size="17">
+  <text x="900" y="344">7.40 m</text><text x="440" y="602">structural bay 18.00 m</text><text x="54" y="360" transform="rotate(-90 54 360)">380 mm</text>
+  </g>
+  <text x="875" y="610" fill="#4a4d4a" font-family="IBM Plex Sans, sans-serif" font-size="14">SECTION 1 : 100 / NORTH GALLERY</text>
+  </svg>
+  </div>
+  <span class="compare-label section-label">Section 1:100</span>
+  <div class="divider" aria-hidden="true"></div>
+  <button class="drag-handle" id="dragHandle" type="button" role="slider" aria-label="Reveal architectural section" aria-valuemin="0" aria-valuemax="100" aria-valuenow="52"></button>
+  </div>
+  <div class="stage-caption"><span>Completed concrete gallery</span><span>Cross-section / 380 mm load-bearing wall</span></div>
+  <div class="drawing-legend"><span><i class="swatch"></i> Cut concrete and measured dimension</span><span><i class="swatch gray"></i> Structural grid and room depth</span><span>Skylight aperture <strong>62°</strong></span></div>
+  </section>
+  <section class="section daylight" id="daylight" aria-labelledby="daylight-title">
+  <div class="section-head">
+  <div><span class="section-no">02 / Solar study</span><h2 id="daylight-title">Light has a measure.</h2></div>
+  <p>A courtyard study at 35.6762° N, 139.6503° E. Select a date and hour to trace the sun, the shadow it casts, and the light admitted through the roof aperture.</p>
+  </div>
+  <div class="lab-grid">
+  <div class="courtyard">
+  <svg viewBox="0 0 900 560" role="img" aria-label="Courtyard pavilion and reflecting pool with changing sun and shadow">
+  <defs>
+  <linearGradient id="skyWash" x1="0" y1="0" x2="0" y2="1"><stop id="skyTop" offset="0" stop-color="#d9d9d2" /><stop id="skyBottom" offset="1" stop-color="#efefed" /></linearGradient>
+  <pattern id="wallGrain" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 8h9" stroke="#939690" stroke-width=".55" /></pattern>
+  </defs>
+  <rect width="900" height="560" fill="url(#skyWash)" />
+  <path d="M0 416h900v144H0z" fill="#d1d2ce" />
+  <path d="M520 416h380v144H520z" fill="#aebbb9" />
+  <path d="M541 437h359M541 479h359M541 521h359" stroke="#dbe1dd" stroke-width="2" />
+  <path id="shadowPolygon" d="M260 362L662 416 520 416 260 416z" fill="#121312" opacity=".24" />
+  <path d="M120 416V190h430v226" fill="url(#wallGrain)" stroke="#121312" stroke-width="3" />
+  <path d="M120 190h430v35H120z" fill="#b8bab5" stroke="#121312" stroke-width="2" />
+  <path d="M170 416V278h100v138m34 0V246h122v170" fill="#efefed" fill-opacity=".23" stroke="#4a4d4a" stroke-width="2" />
+  <path d="M120 416h430v17H120z" fill="#b6a997" stroke="#121312" stroke-width="2" />
+  <path id="sunRay" d="M420 125L300 364" stroke="#c83219" stroke-width="2" stroke-dasharray="8 7" />
+  <circle id="sunDisc" cx="420" cy="125" r="25" fill="#c83219" />
+  <path d="M90 416h500" stroke="#121312" stroke-width="3" />
+  <g fill="#4a4d4a" font-family="IBM Plex Sans, sans-serif" font-size="16">
+  <text x="124" y="466">cast concrete court</text><text x="650" y="466">reflecting pool</text><text x="121" y="178">north gallery</text>
+  <text x="720" y="96">N</text><path d="M728 110v38m0-38-8 12m8-12 8 12" fill="none" stroke="#4a4d4a" stroke-width="1.5" />
+  </g>
+  <path id="lightPatch" d="M264 227L370 227 450 416 265 416z" fill="#f6e7bd" opacity=".38" />
+  </svg>
+  </div>
+  <aside class="lab-panel">
+  <h3>Solstice<br />shadow lab</h3>
+  <label class="lab-control" for="solarHour"><span>Local solar time</span><div class="hour-line"><span>06:00</span><input id="solarHour" type="range" min="6" max="19" step="0.25" value="13" /><output id="hourValue" for="solarHour">13:00</output></div></label>
+  <div class="lab-control"><span>Seasonal date</span><div class="season-control" role="group" aria-label="Select seasonal solar study">
+  <button type="button" data-day="172" aria-pressed="true"><span>Summer</span><span>Jun 21</span></button>
+  <button type="button" data-day="265" aria-pressed="false"><span>Equinox</span><span>Sep 22</span></button>
+  <button type="button" data-day="355" aria-pressed="false"><span>Winter</span><span>Dec 21</span></button>
+  </div></div>
+  <dl class="lab-readings">
+  <div><dt>Solar altitude</dt><dd id="altitude">Calculating</dd></div>
+  <div><dt>Solar azimuth</dt><dd id="azimuth">Calculating</dd></div>
+  <div><dt>Shadow projection</dt><dd id="shadowLength">Calculating</dd></div>
+  <div><dt>Skylight estimate</dt><dd id="luxEstimate">Calculating</dd></div>
+  </dl>
+  <p class="lab-note">Geometric study at latitude 35.68° N. Values are calculated from solar declination and hour angle.</p>
+  </aside>
+  </div>
+  </section>
+  <section class="section works" id="works" aria-labelledby="works-title">
+  <div class="section-head">
+  <div><span class="section-no">03 / Selected works</span><h2 id="works-title">Five places, held open.</h2></div>
+  <p>Each commission starts with a site and a civic life. The archive records the structural choices, material source, and measured footprint of each building.</p>
+  </div>
+  <div class="filter-row">
+  <div class="filters" role="group" aria-label="Filter works by typology">
+  <button type="button" data-filter="all" aria-pressed="true">All works</button>
+  <button type="button" data-filter="cultural" aria-pressed="false">Cultural</button>
+  <button type="button" data-filter="residential" aria-pressed="false">Residential</button>
+  <button type="button" data-filter="civic" aria-pressed="false">Civic</button>
+  </div>
+  <span class="archive-count" id="archiveCount">05 commissions</span>
+  </div>
+  <div class="project-list">
+  <article class="project-card" tabindex="0" role="button" data-kind="cultural" data-project="naoshima">
+  <span class="project-index">01</span><h3>Naoshima Water Chapel</h3><span class="project-type">Cultural / Seto Inland Sea, JP</span>
+  <span class="project-meta"><strong>1,420 m² / 2025</strong><span>Post-tensioned 18 m cantilever</span></span><span class="open-mark" aria-hidden="true">↗</span>
+  </article>
+  <article class="project-card" tabindex="0" role="button" data-kind="cultural" data-project="basel">
+  <span class="project-index">02</span><h3>Basel Concrete Archive</h3><span class="project-type">Cultural / Basel, CH</span>
+  <span class="project-meta"><strong>3,860 m² / 2023</strong><span>In-situ frame, 7.2 m gallery bays</span></span><span class="open-mark" aria-hidden="true">↗</span>
+  </article>
+  <article class="project-card" tabindex="0" role="button" data-kind="residential" data-project="kamakura">
+  <span class="project-index">03</span><h3>Kamakura Cliff House</h3><span class="project-type">Residential / Kamakura, JP</span>
+  <span class="project-meta"><strong>640 m² / 2022</strong><span>Two-way post-tensioned slab</span></span><span class="open-mark" aria-hidden="true">↗</span>
+  </article>
+  <article class="project-card" tabindex="0" role="button" data-kind="civic" data-project="zurich">
+  <span class="project-index">04</span><h3>Zurich Timber-Concrete Hall</h3><span class="project-type">Civic / Zurich, CH</span>
+  <span class="project-meta"><strong>2,940 m² / 2021</strong><span>Hybrid glulam and concrete transfer deck</span></span><span class="open-mark" aria-hidden="true">↗</span>
+  </article>
+  <article class="project-card" tabindex="0" role="button" data-kind="cultural" data-project="kyoto">
+  <span class="project-index">05</span><h3>Kyoto Acoustic Library</h3><span class="project-type">Cultural / Kyoto, JP</span>
+  <span class="project-meta"><strong>2,180 m² / 2020</strong><span>Cross-wall concrete shell and timber lining</span></span><span class="open-mark" aria-hidden="true">↗</span>
+  </article>
+  </div>
+  </section>
+  <section class="section method" id="method" aria-labelledby="method-title">
+  <div class="section-head">
+  <div><span class="section-no">04 / Material practice</span><h2 id="method-title">The surface carries time.</h2></div>
+  <p>Finish decisions are made at full scale. Mix, release, curing, and the hand that touches a wall all remain legible in the finished room.</p>
+  </div>
+  <p class="method-intro">Reference specifications for current work. Mix design and performance are confirmed with the structural engineer and regional supplier for each project.</p>
+  <div class="table-wrap">
+  <table>
+  <thead><tr><th scope="col">Finish specification</th><th scope="col">Texture and process</th><th scope="col">Slump</th><th scope="col">Curing period</th><th scope="col">Embodied carbon</th><th scope="col">Acoustic NRC</th></tr></thead>
+  <tbody>
+  <tr><td><i class="material-mark"></i>Cedar board-formed</td><td>Vertical grain, 150 mm boards</td><td>100 ± 20 mm</td><td>14 days wet cure</td><td>285 kg CO2e/m³</td><td>0.10</td></tr>
+  <tr><td><i class="material-mark trowel"></i>Fair-faced, steel-troweled</td><td>Dense, low-porosity plane</td><td>80 ± 20 mm</td><td>21 days controlled</td><td>312 kg CO2e/m³</td><td>0.05</td></tr>
+  <tr><td><i class="material-mark hammer"></i>Bush-hammered aggregate</td><td>Exposed local stone, 8 mm relief</td><td>90 ± 20 mm</td><td>14 days, then 3 days finish</td><td>268 kg CO2e/m³</td><td>0.18</td></tr>
+  </tbody>
+  </table>
+  </div>
+  </section>
+  <section class="section practice" id="practice" aria-labelledby="practice-title">
+  <div class="section-head">
+  <div><span class="section-no">05 / Practice</span><h2 id="practice-title">Two studios, one table.</h2></div>
+  <p>Our Zurich and Tokyo teams work in shared models and full-scale material studies. For a new commission, begin with a short brief.</p>
+  </div>
+  <div class="practice-grid">
+  <div class="studios">
+  <article class="studio"><h3>Zurich</h3><p>Atelier Beton GmbH<br />Limmatstrasse 73, 8005 Zürich<br />47.3769° N, 8.5417° E</p><a href="tel:+41445550147">+41 44 555 01 47</a></article>
+  <article class="studio"><h3>Tokyo</h3><p>Atelier Beton KK<br />2-18-7 Jingumae, Shibuya-ku, Tokyo<br />35.6762° N, 139.6503° E</p><a href="tel:+81355550182">+81 3 5555 0182</a></article>
+  <p class="studio">We accept a limited number of cultural, residential, and civic commissions each year.</p>
+  </div>
+  <form class="brief" id="briefForm">
+  <h3>Commission brief</h3>
+  <div class="form-grid">
+  <label class="form-field"><span>Project typology</span><select id="briefType" required><option value="Cultural">Cultural</option><option value="Residential">Residential</option><option value="Civic">Civic</option></select></label>
+  <label class="form-field"><span>Target floor area (m²)</span><input id="briefArea" type="number" min="80" max="50000" step="10" value="1200" required /></label>
+  <label class="form-field"><span>Site condition</span><select id="briefSite"><option>Urban infill</option><option>Coastal edge</option><option>Steep terrain</option><option>Existing structure</option><option>Open landscape</option></select></label>
+  <label class="form-field"><span>Target timeline</span><select id="briefTime"><option>12 to 18 months</option><option>18 to 30 months</option><option>30 to 48 months</option><option>Early study only</option></select></label>
+  <label class="form-field full"><span>Project location</span><input id="briefLocation" type="text" placeholder="City or region" /></label>
+  </div>
+  <button class="action" type="submit">Prepare brief sheet <span aria-hidden="true">↗</span></button>
+  <div class="brief-sheet" id="briefSheet" aria-live="polite"></div>
+  </form>
+  </div>
+  </section>
+  </main>
+  <details class="craft"><summary>Craft notes</summary><p>Atelier Beton is an independent Swiss-Japanese practice. This monograph records selected works and studies the relationship between concrete mass, daylight, and use. Solar values are educational geometric estimates, not site engineering data.</p></details>
+  <footer><a href="#top">Atelier Beton</a><span>Zurich 47.3769° N / Tokyo 35.6762° N</span><a class="back" href="../index.html">← Playground</a></footer>
+  <dialog id="dossierDialog" aria-labelledby="dossierTitle">
+  <div class="dossier"><button class="dossier-close" type="button" aria-label="Close project dossier">×</button><span class="dossier-kicker" id="dossierKicker"></span><h2 id="dossierTitle"></h2><p class="dossier-lead" id="dossierLead"></p>
+  <div class="dossier-drawing" id="dossierDrawing" aria-label="Project structural schematic"></div>
+  <div class="dossier-grid"><div><h3>Architectural account</h3><p class="dossier-copy" id="dossierCopy"></p></div><div><h3>Material record</h3><table class="dossier-table"><tbody id="dossierMaterials"></tbody></table></div></div>
+  <p class="credits" id="dossierCredits"></p>
+  </div>
+  </dialog>
+  <script>
+  const compareStage = document.querySelector("#compareStage");
+  const dragHandle = document.querySelector("#dragHandle");
+  let reveal = 52;
+  function setReveal(next) {
+  reveal = Math.max(0, Math.min(100, next));
+  compareStage.style.setProperty("--reveal", `${reveal}%`);
+  dragHandle.setAttribute("aria-valuenow", String(Math.round(reveal)));
+  }
+  function positionFromPointer(event) {
+  const bounds = compareStage.getBoundingClientRect();
+  setReveal(((event.clientX - bounds.left) / bounds.width) * 100);
+  }
+  let dragging = false;
+  compareStage.addEventListener("pointerdown", (event) => {
+  if (event.target === dragHandle) dragHandle.focus();
+  dragging = true;
+  compareStage.setPointerCapture(event.pointerId);
+  positionFromPointer(event);
+  });
+  compareStage.addEventListener("pointermove", (event) => {
+  if (dragging) positionFromPointer(event);
+  });
+  compareStage.addEventListener("pointerup", () => { dragging = false; });
+  compareStage.addEventListener("pointercancel", () => { dragging = false; });
+  dragHandle.addEventListener("keydown", (event) => {
+  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+  event.preventDefault();
+  setReveal(reveal + (event.key === "ArrowRight" ? 2 : -2));
+  }
+  if (event.key === "Home") setReveal(0);
+  if (event.key === "End") setReveal(100);
+  });
+  const solarHour = document.querySelector("#solarHour");
+  const dayButtons = [...document.querySelectorAll("[data-day]")];
+  const hourValue = document.querySelector("#hourValue");
+  let dayOfYear = 172;
+  const latitude = 35.6762 * Math.PI / 180;
+  function solarStudy() {
+  const hour = Number(solarHour.value);
+  const declination = 23.44 * Math.sin((2 * Math.PI * (284 + dayOfYear)) / 365) * Math.PI / 180;
+  const hourAngle = (hour - 12) * 15 * Math.PI / 180;
+  const sinAltitude = Math.sin(latitude) * Math.sin(declination) + Math.cos(latitude) * Math.cos(declination) * Math.cos(hourAngle);
+  const altitudeRad = Math.asin(Math.max(-1, Math.min(1, sinAltitude)));
+  const altitude = Math.max(0, altitudeRad * 180 / Math.PI);
+  const azimuthRad = Math.atan2(Math.sin(hourAngle), Math.cos(hourAngle) * Math.sin(latitude) - Math.tan(declination) * Math.cos(latitude));
+  const azimuth = (azimuthRad * 180 / Math.PI + 180 + 360) % 360;
+  const wallHeight = 4.2;
+  const projected = altitude > 1 ? wallHeight / Math.tan(altitudeRad) : 999;
+  const shadowLength = Math.min(99, projected);
+  const hourRounded = Math.round(hour * 4) / 4;
+  const h = String(Math.floor(hourRounded)).padStart(2, "0");
+  const minute = Math.round((hourRounded % 1) * 60);
+  hourValue.value = `${h}:${String(minute).padStart(2, "0")}`;
+  document.querySelector("#altitude").textContent = `${altitude.toFixed(1)}°`;
+  document.querySelector("#azimuth").textContent = `${azimuth.toFixed(1)}°`;
+  document.querySelector("#shadowLength").textContent = altitude > 1 ? `${shadowLength.toFixed(1)} m` : "> 99 m";
+  const lux = Math.round(altitude <= 0 ? 0 : 420 + 9500 * Math.sin(altitudeRad) * (dayOfYear === 355 ? .54 : 1));
+  document.querySelector("#luxEstimate").textContent = `${lux.toLocaleString("en-US")} lx`;
+  const sunX = 450 + Math.sin(azimuthRad) * 310;
+  const sunY = 362 - Math.sin(altitudeRad) * 290;
+  const clampedY = Math.max(70, Math.min(350, sunY));
+  const sunDisc = document.querySelector("#sunDisc");
+  sunDisc.setAttribute("cx", sunX.toFixed(1));
+  sunDisc.setAttribute("cy", clampedY.toFixed(1));
+  const shadeDirection = Math.cos(azimuthRad) >= 0 ? -1 : 1;
+  const projection = Math.min(330, shadowLength * 5.5);
+  document.querySelector("#shadowPolygon").setAttribute("d", `M260 362L${(260 + shadeDirection * projection).toFixed(0)} 416L520 416 260 416z`);
+  document.querySelector("#sunRay").setAttribute("d", `M${sunX.toFixed(1)} ${clampedY.toFixed(1)}L300 364`);
+  const warmth = Math.max(0, Math.min(1, (25 - altitude) / 30));
+  const top = dayOfYear === 355 ? "#c9c6c3" : `rgb(${217 + Math.round(warmth * 20)}, ${219 + Math.round(warmth * 5)}, ${210 - Math.round(warmth * 28)})`;
+  document.querySelector("#skyTop").setAttribute("stop-color", top);
+  document.querySelector("#lightPatch").setAttribute("opacity", String(Math.max(.08, Math.min(.72, altitude / 70))));
+  }
+  solarHour.addEventListener("input", solarStudy);
+  dayButtons.forEach((button) => button.addEventListener("click", () => {
+  dayOfYear = Number(button.dataset.day);
+  dayButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+  solarStudy();
+  }));
+  solarStudy();
+
+  const projectDetails = {
+  naoshima: {
+  title: "Naoshima Water Chapel", type: "Cultural / Seto Inland Sea, Japan", area: "1,420 m²", year: "2025", system: "Post-tensioned 18 m cantilever", mix: "CEM III/A low-carbon slag blend", coordinate: "34.4608° N, 133.9950° E", finish: "Cedar board-formed concrete", lead: "A small chapel set between the island slope and the tidal edge, with a roof aperture that holds the changing water line in view.", story: "The chapel is arranged as a single descending sequence from grove to pool. A long concrete roof reaches over the water without columns at its edge, keeping the horizon unbroken from the interior. Salt resistant detailing, a low carbon slag cement blend, and replaceable timber screens let the building weather without turning away from the coast.", credits: "Architecture: Atelier Beton Zurich and Tokyo · Structural engineering: Sato + Partners · Landscape: Mizu Studio",
+  },
+  basel: {
+  title: "Basel Concrete Archive", type: "Cultural / Basel, Switzerland", area: "3,860 m²", year: "2023", system: "In-situ frame, 7.2 m gallery bays", mix: "CEM III/A with reclaimed aggregate", coordinate: "47.5596° N, 7.5886° E", finish: "Fair-faced steel-troweled concrete", lead: "An archive for civic memory organized around a sequence of tall, top-lit rooms and a retained street wall.", story: "The archive keeps the original masonry frontage and places a compact concrete frame behind it. Four reading galleries share a measured 7.2 metre bay, while deep reveals control direct sun on paper and stored material. A ground level passage reconnects the old lane to the river walk and makes the archive part of the daily route through Basel.", credits: "Architecture: Atelier Beton · Structural engineering: Huber + Meyer · Client: Stadt Basel",
+  },
+  kamakura: {
+  title: "Kamakura Cliff House", type: "Residential / Kamakura, Japan", area: "640 m²", year: "2022", system: "Two-way post-tensioned slab", mix: "CEM III/A low-alkali coastal mix", coordinate: "35.3192° N, 139.5467° E", finish: "Board-formed concrete with cedar shutters", lead: "A family house follows the contour of a wooded escarpment and opens a sheltered room toward the sea.", story: "The house is held by two retaining walls placed along existing contours. Living spaces step down the slope so that each room meets the garden at its own level. Deep concrete soffits protect the openings from summer sun, and the exposed structure doubles as a thermal mass that moderates the interior through the humid season.", credits: "Architecture: Atelier Beton Tokyo · Structural engineering: Mori Structures · Landscape: Yama Works",
+  },
+  zurich: {
+  title: "Zurich Timber-Concrete Hall", type: "Civic / Zurich, Switzerland", area: "2,940 m²", year: "2021", system: "Glulam roof on concrete transfer deck", mix: "Recycled aggregate CEM II/C-M", coordinate: "47.3769° N, 8.5417° E", finish: "Honed fair-faced concrete plinth", lead: "A neighbourhood hall combines the durability of a concrete base with a generous timber roof and a shared courtyard.", story: "The hall occupies a former service yard in the fifth district. A concrete transfer deck spans the public rooms and carries a light glulam roof, reducing material at the upper level. The courtyard remains open to the street and provides a common threshold for performances, workshops, and the local market.", credits: "Architecture: Atelier Beton Zurich · Structural engineering: Kern & Söhne · Timber: Holzbau Roth",
+  },
+  kyoto: {
+  title: "Kyoto Acoustic Library", type: "Cultural / Kyoto, Japan", area: "2,180 m²", year: "2020", system: "Cross-wall concrete shell and timber lining", mix: "Low-carbon fly ash blended concrete", coordinate: "35.0116° N, 135.7681° E", finish: "Bush-hammered local aggregate", lead: "A neighbourhood library gathers reading rooms around a quiet inner court, with a thick wall that softens sound and light.", story: "The building uses a series of cross walls to create short acoustic spans and quiet reading alcoves. The concrete shell gives each room a stable background, while slatted hinoki linings absorb reflected sound without hiding the structure. A narrow courtyard draws daylight through the centre and keeps the library legible from every level.", credits: "Architecture: Atelier Beton Tokyo · Acoustic consultant: Oto Lab · Client: Kyoto City Library Service",
+  },
+  };
+  const dossierDialog = document.querySelector("#dossierDialog");
+  const drawingSvg = `<svg viewBox="0 0 760 260" aria-hidden="true"><rect width="760" height="260" fill="#e4e5e1"/><path d="M70 205V78h610v127M94 205V107h150v98m26 0V78h160v127m28-82h168v82" fill="none" stroke="#121312" stroke-width="3"/><path d="M70 205h610v15H70zM70 78h610" fill="none" stroke="#c83219" stroke-width="2"/><path d="M70 55h610M70 47v18m610-18v18" fill="none" stroke="#747772" stroke-width="1"/><path d="M110 232h520" stroke="#747772" stroke-width="1" stroke-dasharray="5 6"/><text x="330" y="45" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#4a4d4a">STRUCTURAL BAY / SECTION STUDY</text><text x="370" y="247" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#4a4d4a">DATUM +0.00</text></svg>`;
+  function openDossier(card) {
+  const project = projectDetails[card.dataset.project];
+  document.querySelector("#dossierKicker").textContent = `${project.type} · ${project.area} · ${project.year}`;
+  document.querySelector("#dossierTitle").textContent = project.title;
+  document.querySelector("#dossierLead").textContent = project.lead;
+  document.querySelector("#dossierCopy").textContent = project.story;
+  document.querySelector("#dossierDrawing").innerHTML = drawingSvg;
+  document.querySelector("#dossierMaterials").innerHTML = `<tr><th>Structure</th><td>${project.system}</td></tr><tr><th>Concrete</th><td>${project.mix}</td></tr><tr><th>Surface</th><td>${project.finish}</td></tr><tr><th>Site</th><td>${project.coordinate}</td></tr><tr><th>Floor area</th><td>${project.area}</td></tr>`;
+  document.querySelector("#dossierCredits").textContent = project.credits;
+  dossierDialog.showModal();
+  dossierDialog.querySelector(".dossier-close").focus();
+  }
+  document.querySelectorAll(".project-card").forEach((card) => {
+  card.addEventListener("click", () => openDossier(card));
+  card.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openDossier(card); }
+  });
+  });
+  dossierDialog.querySelector(".dossier-close").addEventListener("click", () => dossierDialog.close());
+  dossierDialog.addEventListener("click", (event) => { if (event.target === dossierDialog) dossierDialog.close(); });
+  document.addEventListener("keydown", (event) => { if (event.key === "Escape" && dossierDialog.open) dossierDialog.close(); });
+  document.querySelectorAll("[data-filter]").forEach((button) => button.addEventListener("click", () => {
+  document.querySelectorAll("[data-filter]").forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+  let visible = 0;
+  document.querySelectorAll(".project-card").forEach((card) => {
+  const match = button.dataset.filter === "all" || card.dataset.kind === button.dataset.filter;
+  card.hidden = !match;
+  if (match) visible += 1;
+  });
+  document.querySelector("#archiveCount").textContent = `${String(visible).padStart(2, "0")} commissions`;
+  }));
+
+  document.querySelector("#briefForm").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const type = document.querySelector("#briefType").value;
+  const area = Number(document.querySelector("#briefArea").value);
+  const site = document.querySelector("#briefSite").value;
+  const timeline = document.querySelector("#briefTime").value;
+  const location = document.querySelector("#briefLocation").value.trim() || "Location to be confirmed";
+  const sheet = document.querySelector("#briefSheet");
+    const safeLocation = location.replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
+    sheet.innerHTML = `<h4>Initial project brief</h4><p><strong>Typology</strong> ${type}</p><p><strong>Target area</strong> ${area.toLocaleString("en-US")} m²</p><p><strong>Site condition</strong> ${site}</p><p><strong>Timeline</strong> ${timeline}</p><p><strong>Location</strong> ${safeLocation}</p>`;
+  sheet.classList.add("visible");
+  });
+  </script>
   </body>
 </html>
