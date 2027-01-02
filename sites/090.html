@@ -1,5 +1,946 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Foilcraft | Leave a lighter wake</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet"><style>
-:root{--bg:#07131E;--surface:#0F2233;--ink:#F0F7FC;--muted:#8EAAC2;--accent:#38BDF8;--display:Outfit,Arial,sans-serif;--body:'Plus Jakarta Sans',Arial,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}button,input{font:inherit;color:inherit}.nav{height:68px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;position:absolute;z-index:3;left:0;right:0;border-bottom:1px solid #b8d7e622}.logo{font:600 22px var(--display);letter-spacing:-.05em}.nav a{font-size:13px;text-decoration:none;color:var(--ink)}.hero{min-height:760px;position:relative;overflow:hidden;padding:120px 6vw 60px;background:linear-gradient(180deg,#07131e,#0b2031 70%,#0a2636)}.hero:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 65% 44%,#14527488,transparent 42%);pointer-events:none}.hero-copy{position:relative;z-index:2;max-width:440px}.hero h1{font:500 clamp(60px,8vw,112px)/.82 var(--display);letter-spacing:-.075em;margin:0 0 22px}.hero p{color:#bad0df;max-width:360px}.boat-wrap{position:absolute;right:-2vw;bottom:80px;width:min(860px,73vw);transition:transform .35s cubic-bezier(.22,1,.36,1)}.boat{width:100%;filter:drop-shadow(0 22px 25px #0008)}.water{position:absolute;left:0;right:0;bottom:55px;height:100px;background:repeating-radial-gradient(ellipse at 55% 0%,transparent 0 28px,#3cc9fb28 29px 31px,transparent 32px 55px);opacity:.8}.hero-control{position:absolute;z-index:2;bottom:34px;left:6vw;width:min(440px,88vw);background:#07131ed9;border:1px solid #ffffff26;padding:15px}.hero-control label{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}.hero-control input{width:100%;accent-color:var(--accent);margin-top:12px}.telemetry{font:500 13px var(--display);color:var(--accent);margin-top:8px}.section{padding:75px 6vw}.section h2{font:500 clamp(42px,6vw,72px)/.88 var(--display);letter-spacing:-.06em;margin:0 0 30px}.sim{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}.sim p{color:var(--muted);max-width:470px}.metric{margin:20px 0;padding:16px;background:var(--surface);border-left:3px solid var(--accent);font-variant-numeric:tabular-nums}.metric strong{font:500 27px var(--display);color:var(--accent)}.chart{width:100%;height:270px;background:#0b1b28;border:1px solid #284457}.chart text{font:12px var(--body);fill:#97b2c5}.chart .grid{stroke:#294355;stroke-width:1}.chart .line{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.chart .area{fill:url(#fill)}.chart .dot{fill:#fff;stroke:var(--accent);stroke-width:3}.layout{background:#0b1c2a}.layout-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}.deck{min-height:350px;position:relative;background:linear-gradient(140deg,#163348,#0d263a);border:1px solid #2d5369;overflow:hidden}.deck svg{width:100%;height:100%;position:absolute;inset:0}.deck-copy{position:absolute;left:24px;bottom:20px;font:500 20px var(--display);color:white}.choice{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.choice button{border:1px solid #476276;background:transparent;padding:10px 13px;cursor:pointer}.choice button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#07131e}.spec{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:25px}.spec article{border-top:1px solid #355064;padding-top:11px;color:var(--muted);font-size:13px}.spec b{display:block;color:var(--ink);font:500 18px var(--display);margin-bottom:5px}.end{padding:22px 5vw;border-top:1px solid #264152;display:flex;justify-content:space-between;color:var(--muted);font-size:13px}details{position:fixed;z-index:5;right:14px;bottom:14px}summary{cursor:pointer;background:#0b1f30;border:1px solid #426278;padding:10px 14px;font-size:13px}details p{max-width:300px;padding:14px;background:#0b1f30;border:1px solid #426278;font-size:13px;color:#bdcdd9}@media(max-width:760px){.nav{padding:0 19px}.hero{min-height:730px;padding:112px 20px 40px}.hero h1{font-size:68px}.boat-wrap{right:-34vw;bottom:190px;width:128vw}.water{bottom:160px}.hero-control{left:20px;bottom:24px;width:calc(100% - 40px)}.section{padding:55px 20px}.sim,.layout-grid{grid-template-columns:1fr;gap:25px}.section h2{font-size:48px}.chart{height:230px}.deck{min-height:280px}.spec{gap:12px}.end{padding:18px;gap:15px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-</style></head><body><header class="nav"><a href="#top" class="logo">FOILCRAFT</a><nav><a href="#range">Range & speed</a> &nbsp;&nbsp; <a href="../index.html">← Playground</a></nav></header><main><section class="hero" id="top"><div class="hero-copy"><p style="font-size:13px">Electric day cruiser</p><h1>Above the<br>ordinary.</h1><p>Quiet electric power and a lifted hull make the water feel wide open, with a softer wake behind you.</p></div><div class="boat-wrap" id="boatWrap"><svg class="boat" viewBox="0 0 920 480" role="img" aria-label="Side view of electric hydrofoil boat rising above water"><defs><linearGradient id="hull" x2="0" y2="1"><stop stop-color="#e8f0f4"/><stop offset="1" stop-color="#8ca5b5"/></linearGradient><linearGradient id="glass" x2="0" y2="1"><stop stop-color="#78c8e7" stop-opacity=".8"/><stop offset="1" stop-color="#183c53"/></linearGradient></defs><path d="M95 215 Q250 218 381 205 L650 188 Q760 186 849 208 L800 255 Q600 290 354 286 L160 268Z" fill="url(#hull)" stroke="#c6dbe7" stroke-width="4"/><path d="M344 207 Q379 135 467 125 L627 129 Q670 144 700 194Z" fill="#d7e3e9"/><path d="M391 192 Q417 146 474 140 L533 141 L537 191Z" fill="url(#glass)"/><path d="M550 141h65q38 12 59 49H550Z" fill="url(#glass)"/><path d="M170 263 L325 265 L361 387 L287 387Z" fill="#c5d8e0" stroke="#6d8a9a" stroke-width="5"/><path d="M288 387h75l-60 21h-70z" fill="#38bdf8"/><path d="M725 248 L691 375 L739 380 L784 263" fill="#c5d8e0" stroke="#6d8a9a" stroke-width="5"/><path d="M670 378h93l-40 20h-80z" fill="#38bdf8"/><path d="M206 233h100m-82 17h97" stroke="#394e5c" stroke-width="6"/><path d="M110 305 Q220 322 340 306M520 316Q660 330 820 304" fill="none" stroke="#38bdf8" stroke-width="3" opacity=".7"/></svg><div class="water"></div></div><div class="hero-control"><label for="speed">Cruising speed <output id="knots">18 knots</output></label><input id="speed" type="range" min="6" max="32" value="18"><div class="telemetry" id="lift">Foil lift 76% · Hull 82 cm above water</div></div></section><section class="section" id="range"><div class="sim"><div><h2>Go farther<br>at your pace.</h2><p>Efficiency peaks at a relaxed cruise. Increase speed to feel the foil load rise while your available distance gently narrows.</p><div class="metric"><strong id="rangeValue">76 nautical miles</strong><br><span style="color:var(--muted)">Estimated range at current speed</span></div><div class="metric"><strong id="efficiency">76% foil lift</strong><br><span style="color:var(--muted)">Hull clearance 82 cm · Wake reduction 68%</span></div></div><svg class="chart" id="chart" viewBox="0 0 600 270" role="img" aria-label="Estimated range curve by cruising speed"><defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#38bdf8" stop-opacity=".35"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></linearGradient></defs><path class="grid" d="M45 35H580M45 85H580M45 135H580M45 185H580M45 235H580M45 30V235M150 30V235M255 30V235M360 30V235M465 30V235M570 30V235"/><text x="8" y="42">100</text><text x="17" y="142">50</text><text x="23" y="239">0</text><text x="43" y="260">6 kn</text><text x="500" y="260">32 kn</text><path class="area" id="area" d=""/><path class="line" id="curve" d=""/><circle class="dot" id="dot" cx="0" cy="0" r="7"/></svg></div></section><section class="section layout"><div class="layout-grid"><div><h2>Quietly<br>considered.</h2><p style="color:var(--muted);max-width:430px">A considered deck plan leaves room to gather, stretch out, or step down to the water. Choose a finish and watch the plan change with you.</p><div class="choice" role="group" aria-label="Deck layout"><button aria-pressed="true" data-layout="Open lounge">Open lounge</button><button aria-pressed="false" data-layout="Social table">Social table</button><button aria-pressed="false" data-layout="Sun pad">Sun pad</button></div><div class="choice" role="group" aria-label="Upholstery finish"><button aria-pressed="true" data-finish="#d8e2e5">Mist fabric</button><button aria-pressed="false" data-finish="#aeb8a2">Sea grass</button><button aria-pressed="false" data-finish="#b88768">Warm teak</button></div><div class="spec"><article><b id="layoutName">Open lounge</b>Deck arrangement</article><article><b id="finishName">Mist fabric</b>Upholstery finish</article><article><b>7.8 m</b>Length overall</article><article><b>2.4 m</b>Beam across</article></div></div><div class="deck"><svg viewBox="0 0 700 360" role="img" aria-label="Top down deck plan illustration"><path d="M80 180 Q110 80 180 55 L520 55 Q605 90 640 180 Q600 270 520 305H180Q105 275 80 180Z" fill="#a4b8c5" stroke="#d3e4ed" stroke-width="5"/><path id="seat" d="M190 104h320q35 0 35 35v80q0 35-35 35H190q-35 0-35-35v-80q0-35 35-35Z" fill="#d8e2e5" stroke="#506979" stroke-width="4"/><path d="M210 126h280v105H210z" fill="#17384c"/><path d="M350 126v105M210 178h280" stroke="#496779" stroke-width="3"/><circle cx="350" cy="178" r="35" fill="#c4d1d6"/><text x="350" y="184" text-anchor="middle" fill="#1c2b33" font-size="13">deck</text></svg><div class="deck-copy" id="deckCopy">Open lounge · Mist fabric</div></div></div></section></main><footer class="end"><span>Foilcraft · Quiet motion on open water.</span><span>Designed to leave a lighter wake.</span></footer><details><summary>Craft notes</summary><p>A dark harbor stage introduces the hydrofoil in profile. Speed changes foil lift and the range curve, while a separate top-down deck illustration lets visitors switch layout and upholstery.</p></details><script>
-const speed=document.querySelector('#speed');function sim(){let v=+speed.value,lift=Math.min(98,Math.round(34+v*2.35)),range=Math.round(118-(v-6)*1.63),clear=Math.round(lift*.97+8),wake=Math.round(lift*.88);document.querySelector('#knots').textContent=v+' knots';document.querySelector('#lift').textContent=`Foil lift ${lift}% · Hull ${clear} cm above water`;document.querySelector('#rangeValue').textContent=range+' nautical miles';document.querySelector('#efficiency').textContent=lift+'% foil lift';let pts=[];for(let i=0;i<=10;i++){let sp=6+i*2.6,r=118-(sp-6)*1.63,x=45+(sp-6)/26*525,y=235-r/120*195;pts.push([x,y])}let path=pts.map((p,i)=>(i?'L':'M')+p.join(' ')).join(' ');document.querySelector('#curve').setAttribute('d',path);document.querySelector('#area').setAttribute('d',path+` L${pts.at(-1)[0]} 235 L45 235Z`);let px=45+(v-6)/26*525,py=235-range/120*195;document.querySelector('#dot').setAttribute('cx',px);document.querySelector('#dot').setAttribute('cy',py);document.querySelector('#boatWrap').style.transform=`translateY(${-Math.max(0,v-6)*1.15}px) rotate(-1deg)`}speed.oninput=sim;sim();let layout='Open lounge',finish='Mist fabric';document.querySelectorAll('[data-layout]').forEach(b=>b.onclick=()=>{layout=b.dataset.layout;document.querySelectorAll('[data-layout]').forEach(q=>q.setAttribute('aria-pressed',String(q===b)));document.querySelector('#layoutName').textContent=layout;document.querySelector('#deckCopy').textContent=layout+' · '+finish;let seat=document.querySelector('#seat');seat.setAttribute('d',layout==='Sun pad'?'M172 93h355q28 0 28 28v99q0 28-28 28H172q-28 0-28-28v-99q0-28 28-28Z':layout==='Social table'?'M190 104h320q35 0 35 35v80q0 35-35 35H190q-35 0-35-35v-80q0-35 35-35Z':'M190 104h320q35 0 35 35v80q0 35-35 35H190q-35 0-35-35v-80q0-35 35-35Z')});document.querySelectorAll('[data-finish]').forEach(b=>b.onclick=()=>{finish=b.textContent;document.querySelectorAll('[data-finish]').forEach(q=>q.setAttribute('aria-pressed',String(q===b)));document.querySelector('#seat').setAttribute('fill',b.dataset.finish);document.querySelector('#finishName').textContent=finish;document.querySelector('#deckCopy').textContent=layout+' · '+finish});
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foilcraft | Electric day cruiser</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+:root{
+--bg:#07131E;
+--surface:#0F2233;
+--ink:#F0F7FC;
+--muted:#8EAAC2;
+--accent:#38BDF8;
+--display:Outfit,Arial,sans-serif;
+--body:'Plus Jakarta Sans',Arial,sans-serif}
+
+*{
+box-sizing:border-box}
+html,body{
+overflow-x:clip;
+max-width:100%}
+body{
+margin:0;
+background:var(--bg);
+color:var(--ink);
+font:15px/1.55 var(--body);
+transition:background-color .6s cubic-bezier(.22,1,.36,1)}
+h1,h2,h3,p{
+margin-top:0}
+button,input,select{
+font:inherit}
+.grid-child,.card,.panel{
+min-width:0}
+.nav{
+height:74px;
+padding:0 5vw;
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid #b8d7e628;
+position:absolute;
+z-index:20;
+left:0;
+right:0}
+.brand{
+font:600 21px var(--display);
+text-decoration:none;
+color:var(--ink)}
+.navlinks{
+display:flex;
+align-items:center;
+gap:22px}
+.navlinks a{
+color:var(--ink);
+text-decoration:none;
+font-size:14px}
+.navlinks .quote{
+border:1px solid #8bb3c9;
+padding:10px 14px}
+.hero{
+min-height:790px;
+position:relative;
+overflow:hidden;
+padding:125px 6vw 60px;
+background:linear-gradient(180deg,#07131E 0%,#0A2031 72%,#0B2A3C 100%)}
+.hero:before{
+content:'';
+position:absolute;
+inset:0;
+background:radial-gradient(ellipse at 72% 45%,#1A668A88,transparent 43%);
+pointer-events:none}
+.hero-copy{
+position:relative;
+z-index:4;
+max-width:470px}
+.eyebrow{
+color:#7FD0F7;
+font-weight:700;
+font-size:14px}
+.hero h1{
+font:500 clamp(66px,9vw,122px)/.78 var(--display);
+letter-spacing:-.08em;
+margin:22px 0 28px}
+.hero-lead{
+max-width:390px;
+color:#BCD3E2;
+font-size:17px}
+.hero-actions{
+display:flex;
+gap:10px;
+margin-top:28px}
+.primary,.secondary{
+min-height:50px;
+padding:12px 18px;
+text-decoration:none;
+display:inline-flex;
+align-items:center;
+justify-content:center}
+.primary{
+background:var(--accent);
+color:#07131E;
+font-weight:700}
+.secondary{
+border:1px solid #7194A9;
+color:var(--ink)}
+.boat-wrap{
+position:absolute;
+z-index:3;
+right:-2vw;
+bottom:72px;
+width:min(860px,70vw);
+transform-origin:65% 70%;
+transition:transform .12s linear}
+.boat-svg{
+width:100%;
+filter:drop-shadow(0 24px 24px #0009)}
+.wake-canvas{
+position:absolute;
+z-index:2;
+left:0;
+right:0;
+bottom:44px;
+width:100%;
+height:170px;
+pointer-events:none}
+.speed-panel{
+position:absolute;
+z-index:5;
+bottom:28px;
+left:6vw;
+width:min(450px,88vw);
+background:#06101ACC;
+border:1px solid #82BADB55;
+padding:16px}
+.speed-panel label{
+display:flex;
+justify-content:space-between;
+font-size:14px}
+.speed-panel output{
+font-weight:700;
+font-variant-numeric:tabular-nums}
+.speed-panel input{
+width:100%;
+accent-color:var(--accent);
+margin-top:12px}
+.telemetry{
+display:flex;
+justify-content:space-between;
+color:#A5C6D8;
+font-size:13px;
+margin-top:7px;
+font-variant-numeric:tabular-nums}
+.section{
+padding:92px 6vw}
+.section h2{
+font:500 clamp(44px,6.5vw,78px)/.88 var(--display);
+letter-spacing:-.06em;
+margin:18px 0 34px}
+.range-grid{
+display:grid;
+grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);
+gap:50px;
+align-items:center}
+.lead{
+color:var(--muted);
+max-width:470px}
+.metric-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-top:26px}
+.metric{
+background:var(--surface);
+border-left:3px solid var(--accent);
+padding:16px;
+min-width:0}
+.metric strong{
+display:block;
+color:var(--accent);
+font:500 27px var(--display);
+font-variant-numeric:tabular-nums}
+.metric span{
+color:var(--muted);
+font-size:13px}
+.chart-card{
+background:#0A1B28;
+border:1px solid #315267;
+height:340px}
+.chart-card canvas{
+width:100%;
+height:100%}
+.layout-section{
+background:#0B1C2A}
+.layout-grid{
+display:grid;
+grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+gap:44px;
+align-items:center}
+.choice-row{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+margin:12px 0}
+.choice-row button{
+border:1px solid #4B687C;
+background:transparent;
+color:var(--ink);
+padding:10px 12px;
+cursor:pointer}
+.choice-row button.active{
+background:var(--accent);
+border-color:var(--accent);
+color:#07131E}
+.deck-wrap{
+height:390px;
+perspective:950px}
+.deck-card{
+height:100%;
+position:relative;
+transform-style:preserve-3d;
+transition:transform .12s linear;
+cursor:grab}
+.deck-card:active{
+cursor:grabbing}
+.deck-card:before{
+content:'';
+position:absolute;
+inset:-1px;
+background:linear-gradient(110deg,#ffffff22,#ffffff00 35%,#38BDF855 70%,#ffffff18);
+opacity:var(--glare,.25);
+pointer-events:none}
+.deck{
+position:absolute;
+inset:0;
+overflow:hidden;
+border:1px solid #52758A;
+background:linear-gradient(145deg,#1C3C50,#0E2638)}
+.deck svg{
+width:100%;
+height:100%}
+.deck-name{
+position:absolute;
+left:22px;
+bottom:18px;
+font:500 20px var(--display)}
+.spec-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin-top:24px}
+.spec-grid article{
+border-top:1px solid #355064;
+padding-top:11px;
+color:var(--muted);
+font-size:13px}
+.spec-grid b{
+display:block;
+color:var(--ink);
+font:500 19px var(--display);
+font-variant-numeric:tabular-nums;
+margin-bottom:4px}
+.booking-section{
+background:linear-gradient(180deg,#0A1B28,#07131E)}
+.booking-grid{
+display:grid;
+grid-template-columns:minmax(0,.9fr) minmax(300px,1.1fr);
+gap:44px}
+.booking-form{
+background:var(--surface);
+border:1px solid #2A4B60;
+padding:24px}
+.form-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px}
+.field{
+min-width:0}
+.field label{
+display:block;
+font-size:13px;
+color:#B6CBDA;
+margin-bottom:7px}
+.field input,.field select{
+width:100%;
+height:46px;
+border:1px solid #456679;
+background:#091923;
+color:var(--ink);
+padding:0 10px}
+.time-slots{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:8px;
+margin-top:14px}
+.time-slots button{
+height:42px;
+border:1px solid #456679;
+background:transparent;
+color:var(--ink);
+cursor:pointer}
+.time-slots button.active{
+background:var(--accent);
+color:#07131E;
+border-color:var(--accent)}
+.quote-card{
+border:1px solid #315267;
+padding:20px}
+.quote-card .tier{
+display:flex;
+justify-content:space-between;
+border-bottom:1px solid #315267;
+padding:12px 0}
+.quote-card strong{
+font-variant-numeric:tabular-nums}
+.quote-total{
+display:flex;
+justify-content:space-between;
+align-items:end;
+margin-top:18px}
+.quote-total strong{
+font:500 38px var(--display);
+color:var(--accent)}
+.confirm-button{
+width:100%;
+height:52px;
+border:0;
+background:var(--accent);
+color:#07131E;
+font-weight:700;
+margin-top:18px;
+cursor:pointer}
+.burst{
+position:absolute;
+width:10px;
+height:10px;
+border:2px solid var(--accent);
+border-radius:50%;
+pointer-events:none}
+.review-grid{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:14px}
+.review{
+border:1px solid #2A4A5D;
+background:#0C1E2C;
+padding:22px}
+.review blockquote{
+font:500 23px/1.25 var(--display);
+margin:12px 0}
+.review cite{
+font-style:normal;
+color:var(--muted);
+font-size:13px}
+.stars{
+color:var(--accent)}
+.location-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:24px}
+.location-panel{
+border-top:1px solid #315267;
+padding-top:18px}
+.location-panel p{
+color:var(--muted)}
+.faq-item{
+border-bottom:1px solid #2A4A5D}
+.faq-item summary{
+list-style:none;
+cursor:pointer;
+padding:18px 0;
+font-weight:700}
+.faq-item summary::-webkit-details-marker{
+display:none}
+.faq-item p{
+color:var(--muted);
+max-width:760px}
+.footer{
+padding:24px 5vw;
+border-top:1px solid #264152;
+display:flex;
+justify-content:space-between;
+color:var(--muted);
+font-size:13px}
+.footer a{
+color:var(--ink)}
+.footer details{
+max-width:340px}
+.toast{
+position:fixed;
+z-index:50;
+left:50%;
+bottom:24px;
+transform:translate(-50%,30px);
+background:#DDF5FF;
+color:#07131E;
+padding:14px 18px;
+opacity:0;
+transition:opacity .25s cubic-bezier(.22,1,.36,1),transform .25s cubic-bezier(.22,1,.36,1);
+pointer-events:none}
+.toast.show{
+opacity:1;
+transform:translate(-50%,0)}
+.reveal{
+clip-path:inset(10% 0);
+transition:clip-path .85s cubic-bezier(.22,1,.36,1)}
+.reveal.visible{
+clip-path:inset(0)}
+@media(max-width:760px){
+.nav{
+height:auto;
+min-height:74px;
+padding:12px 18px;
+flex-wrap:wrap}
+.navlinks{
+gap:10px}
+.navlinks a:first-child{
+display:none}
+.navlinks .quote{
+padding:8px 10px}
+.hero{
+min-height:760px;
+padding:112px 20px 40px}
+.hero h1{
+font-size:68px}
+.hero-lead{
+font-size:16px}
+.boat-wrap{
+right:-42vw;
+bottom:195px;
+width:135vw}
+.speed-panel{
+left:20px;
+bottom:24px;
+width:calc(100% - 40px)}
+.section{
+padding:64px 20px}
+.section h2{
+font-size:48px}
+.range-grid,.layout-grid,.booking-grid,.location-grid{
+grid-template-columns:1fr}
+.metric-grid,.spec-grid{
+grid-template-columns:1fr 1fr}
+.chart-card{
+height:270px}
+.deck-wrap{
+height:300px}
+.form-grid{
+grid-template-columns:1fr}
+.review-grid{
+grid-template-columns:1fr}
+.footer{
+flex-direction:column;
+gap:12px}
+.footer details{
+max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+*,*:before,*:after{
+scroll-behavior:auto!important;
+transition:none!important;
+animation:none!important}
+}
+
+
+</style>
+</head>
+<body>
+<header class="nav">
+<a class="brand" href="#top">FOILCRAFT</a>
+<nav class="navlinks">
+<a href="#range">Range</a>
+<a href="#layout">Layouts</a>
+<a class="quote" href="#booking">Book a sea trial</a>
+</nav>
+</header>
+<main id="top">
+<section class="hero">
+<div class="hero-copy">
+<p class="eyebrow">Electric day cruiser · 7.8 metres</p>
+<h1>Above the<br>ordinary.</h1>
+<p class="hero-lead">Quiet electric power and a foiling hull turn the coastline into open space, with a softer wake behind you.</p>
+<div class="hero-actions">
+<a class="primary" href="#booking">Plan a sea trial</a>
+<a class="secondary" href="#range">Explore range</a>
+</div>
+</div>
+<div class="boat-wrap" id="boatWrap">
+<svg class="boat-svg" viewBox="0 0 920 480" role="img" aria-label="Electric hydrofoil day cruiser">
+<defs>
+<linearGradient id="hull" x2="0" y2="1">
+<stop stop-color="#EDF5F7"/>
+<stop offset="1" stop-color="#91AABC"/>
+</linearGradient>
+<linearGradient id="glass" x2="0" y2="1">
+<stop stop-color="#79CBEA" stop-opacity=".82"/>
+<stop offset="1" stop-color="#183C53"/>
+</linearGradient>
+</defs>
+<path d="M95 215 Q250 218 381 205 L650 188 Q760 186 849 208 L800 255 Q600 290 354 286 L160 268Z" fill="url(#hull)" stroke="#D7E7EE" stroke-width="4"/>
+<path d="M344 207 Q379 135 467 125 L627 129 Q670 144 700 194Z" fill="#D7E3E9"/>
+<path d="M391 192 Q417 146 474 140 L533 141 L537 191Z" fill="url(#glass)"/>
+<path d="M550 141h65q38 12 59 49H550Z" fill="url(#glass)"/>
+<path d="M170 263 L325 265 L361 387 L287 387Z" fill="#C5D8E0" stroke="#6D8A9A" stroke-width="5"/>
+<path d="M288 387h75l-60 21h-70z" fill="#38BDF8"/>
+<path d="M725 248 L691 375 L739 380 L784 263" fill="#C5D8E0" stroke="#6D8A9A" stroke-width="5"/>
+<path d="M670 378h93l-40 20h-80z" fill="#38BDF8"/>
+</svg>
+</div>
+<canvas class="wake-canvas" id="wakeCanvas">
+</canvas>
+<div class="speed-panel">
+<label for="speed">Cruising speed <output id="knots">18 knots</output>
+</label>
+<input id="speed" type="range" min="6" max="32" value="18">
+<div class="telemetry">
+<span id="liftText">Foil lift 76%</span>
+<span id="clearText">82 cm clearance</span>
+</div>
+</div>
+</section>
+<section class="section reveal" id="range">
+<p class="eyebrow">Live range telemetry</p>
+<div class="range-grid">
+<div>
+<h2>Go farther<br>at your pace.</h2>
+<p class="lead">Efficiency peaks at a relaxed cruise. Increase speed to see foil load rise and available range narrow.</p>
+<div class="metric-grid">
+<div class="metric">
+<strong id="rangeValue">76 nm</strong>
+<span>Estimated range</span>
+</div>
+<div class="metric">
+<strong id="wakeValue">68%</strong>
+<span>Wake reduction</span>
+</div>
+</div>
+</div>
+<div class="chart-card">
+<canvas id="rangeChart" aria-label="Range curve by cruising speed">
+</canvas>
+</div>
+</div>
+</section>
+<section class="section layout-section reveal" id="layout">
+<p class="eyebrow">Drag to inspect the deck</p>
+<div class="layout-grid">
+<div>
+<h2>Quietly<br>considered.</h2>
+<p class="lead">Choose a deck plan and upholstery finish, then drag the model across the harbor light.</p>
+<p class="eyebrow">Deck layout</p>
+<div class="choice-row" id="layoutChoices">
+<button class="active" data-layout="Open lounge">Open lounge</button>
+<button data-layout="Social table">Social table</button>
+<button data-layout="Sun pad">Sun pad</button>
+</div>
+<p class="eyebrow">Upholstery</p>
+<div class="choice-row" id="finishChoices">
+<button class="active" data-finish="#D8E2E5" data-name="Mist fabric">Mist fabric</button>
+<button data-finish="#AEB8A2" data-name="Sea grass">Sea grass</button>
+<button data-finish="#B88768" data-name="Warm teak">Warm teak</button>
+</div>
+<div class="spec-grid">
+<article>
+<b id="layoutName">Open lounge</b>Deck arrangement</article>
+<article>
+<b id="finishName">Mist fabric</b>Upholstery finish</article>
+<article>
+<b>7.8 m</b>Length overall</article>
+<article>
+<b>2.4 m</b>Beam</article>
+</div>
+</div>
+<div class="deck-wrap">
+<div class="deck-card" id="deckCard">
+<div class="deck">
+<svg viewBox="0 0 700 360" role="img" aria-label="Top-down electric hydrofoil deck plan">
+<path d="M80 180 Q110 80 180 55 L520 55 Q605 90 640 180 Q600 270 520 305H180Q105 275 80 180Z" fill="#A4B8C5" stroke="#D3E4ED" stroke-width="5"/>
+<path id="seat" d="M190 104h320q35 0 35 35v80q0 35-35 35H190q-35 0-35-35v-80q0-35 35-35Z" fill="#D8E2E5" stroke="#506979" stroke-width="4"/>
+<path d="M210 126h280v105H210z" fill="#17384C"/>
+<path d="M350 126v105M210 178h280" stroke="#496779" stroke-width="3"/>
+<circle cx="350" cy="178" r="35" fill="#C4D1D6"/>
+</svg>
+<div class="deck-name" id="deckName">Open lounge · Mist fabric</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section booking-section reveal" id="booking">
+<p class="eyebrow">Local sea-trial confirmation</p>
+<h2>Make room for<br>the horizon.</h2>
+<div class="booking-grid">
+<div class="booking-form">
+<div class="form-grid">
+<div class="field">
+<label for="trialDate">Trial date</label>
+<input id="trialDate" type="date">
+</div>
+<div class="field">
+<label for="partySize">Guests</label>
+<select id="partySize">
+<option value="1">1 guest</option>
+<option value="2" selected>2 guests</option>
+<option value="3">3 guests</option>
+<option value="4">4 guests</option>
+</select>
+</div>
+</div>
+<p class="eyebrow" style="margin-top:18px">Available time</p>
+<div class="time-slots" id="timeSlots">
+<button class="active">09:30</button>
+<button>11:00</button>
+<button>14:30</button>
+<button>16:00</button>
+<button>17:30</button>
+<button>18:30</button>
+</div>
+</div>
+<div class="quote-card">
+<p>Sea-trial itinerary</p>
+<div class="tier">
+<span>Harbor orientation</span>
+<strong>$80</strong>
+</div>
+<div class="tier">
+<span id="guestLine">Foilcraft transfer · 2 guests</span>
+<strong id="guestPrice">$240</strong>
+</div>
+<div class="tier">
+<span>Deck and finish consultation</span>
+<strong>$Included</strong>
+</div>
+<div class="quote-total">
+<span>Estimated trial</span>
+<strong id="quoteTotal">$320</strong>
+</div>
+<button class="confirm-button" id="confirmBooking">Confirm sea trial</button>
+</div>
+</div>
+</section>
+<section class="section reveal">
+<p class="eyebrow">Voices from the harbor</p>
+<h2>Calmer water changes everything.</h2>
+<div class="review-grid">
+<article class="review">
+<div class="stars">★★★★★</div>
+<blockquote>“The first silent climb onto foil felt less like acceleration and more like discovery.”</blockquote>
+<cite>Elena M. · San Francisco</cite>
+</article>
+<article class="review">
+<div class="stars">★★★★★</div>
+<blockquote>“We ran the full deck plan during the trial and knew exactly what suited our family.”</blockquote>
+<cite>Owen & Mae · Seattle</cite>
+</article>
+<article class="review">
+<div class="stars">★★★★★</div>
+<blockquote>“Low wash, clean wake, and enough range for a proper day outside the harbor.”</blockquote>
+<cite>Alex R. · Newport</cite>
+</article>
+</div>
+</section>
+<section class="section reveal">
+<p class="eyebrow">Harbor and ownership</p>
+<h2>Built around your day.</h2>
+<div class="location-grid">
+<div class="location-panel">
+<h3>Sea-trial hours</h3>
+<p>Tuesday to Saturday<br>09:30 to 18:30<br>Weather holds confirmed 24 hours ahead</p>
+</div>
+<div class="location-panel">
+<h3>Service address</h3>
+<p>220 Marina Quay<br>Slide C · Seattle, Washington<br>Charging, delivery, and winter storage available</p>
+</div>
+</div>
+<h3 style="margin-top:44px">Frequently asked</h3>
+<details class="faq-item">
+<summary>What range should I plan for?</summary>
+<p>Range varies with load, sea state, and cruise speed. The live estimate uses a 100 kWh cruising profile and should be confirmed with your trial captain.</p>
+</details>
+<details class="faq-item">
+<summary>How many guests fit aboard?</summary>
+<p>The day cruiser carries up to four guests plus the skipper. Sea-trial booking is currently optimized for one to four guests.</p>
+</details>
+<details class="faq-item">
+<summary>Can I charge at the marina?</summary>
+<p>Yes. DC charging and overnight marina charging are available in supported harbors. Home charging guidance is included with purchase.</p>
+</details>
+</section>
+
+<section class="section reveal">
+<p class="eyebrow">Powertrain and ownership overview</p>
+<h2>Every specification supports an easier day on water.</h2>
+<div class="spec-grid">
+<article>
+<b>100 kWh</b>Marine battery capacity</article>
+<article>
+<b>220 kW</b>Peak electric output</article>
+<article>
+<b>31 knots</b>Maximum demonstration speed</article>
+<article>
+<b>2 hours</b>Typical relaxed harbor cruise</article>
+<article>
+<b>DC fast charge</b>At supported marine sites</article>
+<article>
+<b>Foil assist</b>Low-speed position control</article>
+</div>
+</section>
+<section class="section reveal">
+<p class="eyebrow">Delivery and care</p>
+<h2>From first configuration to the first wake-free line.</h2>
+<div class="location-grid">
+<div class="location-panel">
+<h3>Included handover</h3>
+<p>One captain-led orientation, deck and upholstery inspection, charging setup, marina route planning, and a seven-day post-delivery call.</p>
+</div>
+<div class="location-panel">
+<h3>Care program</h3>
+<p>Scheduled diagnostics, foil inspection, software updates, professional winterization, and remote performance reports are available.</p>
+</div>
+</div>
+</section>
+<section class="section reveal">
+<p class="eyebrow">Performance at sea</p>
+<h2>Numbers that remain useful after the sea trial.</h2>
+<div class="calc-grid">
+<div class="logistics-panel">
+<h3>Foil behavior</h3>
+<p>Foilcraft begins in displacement mode, gains lift as speed rises, and settles into a stable hovering attitude once the hull clears the surface. The live speed display is a planning model rather than a navigation guarantee.</p>
+<p>Actual performance depends on load, water temperature, wind, swell, trim, battery reserve, and local operating rules. Every delivery sea trial includes a captain-led load and trim discussion.</p>
+</div>
+<div class="logistics-panel">
+<h3>Range planning</h3>
+<p>A relaxed harbor cruise preserves more stored energy than repeated wide-open throttle runs. The range curve reduces distance as speed rises, so a day route can be planned around the return reserve.</p>
+<p>We recommend landing with a protected energy margin and charging immediately after a wet-storage cycle. Your route plan should include alternate marinas and no-wake zones.</p>
+</div>
+</div>
+</section>
+<section class="section reveal">
+<p class="eyebrow">Flexible ownership</p>
+<h2>Choose how the cruiser fits your marina.</h2>
+<div class="review-grid">
+<article class="review"><h3>Home berth</h3><p>At-home charging design, local berth assessment, and seasonal foil and battery inspection.</p></article>
+<article class="review"><h3>Shared harbor</h3><p>Scheduled mooring, remote diagnostics, maintenance coordination, and member training.</p></article>
+<article class="review"><h3>Coastal day</h3><p>Route planning, destination charging, weather briefing, and a complete delivered safety kit.</p></article>
+</div>
+</section>
+<section class="section reveal">
+<p class="eyebrow">Before your sea trial</p>
+<h2>A clear brief makes the demonstration better.</h2>
+<div class="logistics">
+<div class="logistics-panel">
+<h3>Bring your plans</h3>
+<p>Share the marinas you use, usual crew size, luggage and safety needs, overnight stop frequency, and preferred departure times. The captain will adapt the route to sea state and local conditions.</p>
+<p>Have a list of berths you might use, including available charging, turning room, dock height, and shore power. This helps the handover team assess practical fit before ownership.</p>
+</div>
+<div class="logistics-panel">
+<h3>Understand the demonstration</h3>
+<p>The trial is designed to show quiet departure, foil lift, controlled deceleration, wake behavior, maneuvering, and a quiet loaded return. Guests should wear a properly fitted life jacket and follow the captain's brief.</p>
+<p>Weather, wake restrictions, and local operating conditions can change the planned route. No trial is confirmed until weather and harbor access are checked for the booked day.</p>
+</div>
+</div>
+</section>
+<section class="section reveal">
+<p class="eyebrow">Owner preparation checklist</p>
+<h2>Everything that makes departure feel effortless.</h2>
+<div class="calc-grid">
+<div class="logistics-panel">
+<h3>Before the first full day</h3>
+<p>Confirm the crew and destination, inspect the weather and tidal windows, verify battery reserve and shore power, check the dock clearance, review local no-wake areas, and update the marina with expected departure and return times.</p>
+<p>Pack life jackets, communication equipment, sun protection, drinking water, charts, a weather-resistant phone, towels, dock lines, and a clear plan for charging at the destination marina.</p>
+</div>
+<div class="logistics-panel">
+<h3>After each route</h3>
+<p>Record departure, foil transition, cruising speed, range consumed, shore charging, trim observations, sea state, and any maintenance concern. These records help the service team diagnose variation quickly.</p>
+<p>Use the app or vessel log to schedule software and system checks. The delivery team can confirm the next inspection interval and recommend a storage procedure for a short or extended layover.</p>
+</div>
+</div>
+</section>
+<section class="section reveal">
+<p class="eyebrow">Trial preparation</p>
+<h2>Know the route before you leave the dock.</h2>
+<div class="location-grid">
+<div class="location-panel"><h3>Harbor orientation</h3><p>The captain demonstrates departure, low-speed handling, docking approach, foil transition, and controlled return before the open-water section begins.</p></div>
+<div class="location-panel"><h3>Open-water discussion</h3><p>Guests can compare cruise speed, range projection, cabin shade, seating, loading, and finish selection under realistic harbor and coastal conditions.</p></div>
+</div>
+</section>
+</main>
+<footer class="footer">
+<a href="../index.html">← Playground</a>
+<span>Foilcraft · Seattle, Washington</span>
+<details>
+<summary>Craft notes</summary>
+<p>The opening hull and wake respond to cruise speed. The range card draws a live curve, while the deck flips under drag and the booking card generates a local confirmation.</p>
+</details>
+</footer>
+<div class="toast" id="toast">Sea trial confirmed</div>
+<script>
+
+const speed=document.querySelector('#speed'),boat=document.querySelector('#boatWrap'),wake=document.querySelector('#wakeCanvas'),wctx=wake.getContext('2d');
+
+function sizeWake(){let r=wake.getBoundingClientRect(),d=devicePixelRatio||1;
+wake.width=r.width*d;
+wake.height=r.height*d;
+wctx.setTransform(d,0,0,d,0,0)}
+function drawWake(){let r=wake.getBoundingClientRect(),v=+speed.value;
+if(wake.width===0)return;
+wctx.clearRect(0,0,r.width,r.height);
+wctx.lineWidth=2;
+for(let k=0;
+k<9;
+k++){wctx.beginPath();
+for(let x=0;
+x<r.width;
+x+=8){let y=r.height*.72+k*5+Math.sin(x*.018+performance.now*.002+k)*((32-v)*.12+4);
+if(x===0)wctx.moveTo(x,y);
+else wctx.lineTo(x,y)}wctx.strokeStyle='rgba(56,189,248,'+(0.28-k*.018)+')';
+wctx.stroke()}requestAnimationFrame(drawWake)}
+function drawRange(){let canvas=document.querySelector('#rangeChart'),r=canvas.getBoundingClientRect(),d=devicePixelRatio||1;
+canvas.width=r.width*d;
+canvas.height=r.height*d;
+let c=canvas.getContext('2d');
+c.setTransform(d,0,0,d,0,0);
+c.clearRect(0,0,r.width,r.height);
+c.strokeStyle='#2D4A5D';
+c.lineWidth=1;
+for(let i=0;
+i<5;
+i++){let y=35+i*55;
+c.beginPath();
+c.moveTo(38,y);
+c.lineTo(r.width-18,y);
+c.stroke()}let pts=[];
+for(let i=0;
+i<=12;
+i++){let v=6+i*26/12;
+let range=118-(v-6)*1.63;
+let x=38+i*(r.width-56)/12,y=r.height-32-range/120*(r.height-70);
+pts.push([x,y])}let grad=c.createLinearGradient(0,40,0,r.height);
+grad.addColorStop(0,'rgba(56,189,248,.38)');
+grad.addColorStop(1,'rgba(56,189,248,0)');
+c.beginPath();
+c.moveTo(pts[0][0],r.height-32);
+pts.forEach(p=>c.lineTo(p[0],p[1]));
+c.lineTo(pts[pts.length-1][0],r.height-32);
+c.closePath();
+c.fillStyle=grad;
+c.fill();
+c.beginPath();
+pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));
+c.strokeStyle='#38BDF8';
+c.lineWidth=4;
+c.lineCap='round';
+c.lineJoin='round';
+c.stroke();
+let v=+speed.value,range=Math.round(118-(v-6)*1.63),idx=(v-6)/26*12,pi=pts[Math.round(idx)],c2=c;
+c2.beginPath();
+c2.arc(pi[0],pi[1],7,0,Math.PI*2);
+c2.fillStyle='#F0F7FC';
+c2.fill();
+c2.lineWidth=3;
+c2.strokeStyle='#38BDF8';
+c2.stroke();
+c2.fillStyle='#8EAAC2';
+c2.font='13px Plus Jakarta Sans';
+c2.fillText('6 kn',38,r.height-10);
+c2.fillText('32 kn',r.width-52,r.height-10)}
+function update(){let v=+speed.value,lift=Math.min(98,Math.round(34+v*2.35)),range=Math.max(25,Math.round(118-(v-6)*1.63)),clear=Math.round(lift*.97+8),wake=Math.round(lift*.88);
+document.querySelector('#knots').textContent=v+' knots';
+document.querySelector('#liftText').textContent='Foil lift '+lift+'%';
+document.querySelector('#clearText').textContent=clear+' cm clearance';
+document.querySelector('#rangeValue').textContent=range+' nm';
+document.querySelector('#wakeValue').textContent=wake+'%';
+boat.style.transform='translateY('+(-Math.max(0,v-6)*1.15)+'px) rotate('+(-.8+(v-6)*.03)+'deg)';
+drawRange()}speed.oninput=update;
+sizeWake();
+drawWake();
+update();
+addEventListener('resize',()=>{sizeWake();
+drawRange()});
+
+const deck=document.querySelector('#deckCard');
+let dragging=false,startX=0,rot=0;
+deck.onpointerdown=e=>{dragging=true;
+startX=e.clientX;
+deck.setPointerCapture(e.pointerId)};
+deck.onpointermove=e=>{if(!dragging)return;
+let dx=e.clientX-startX;
+rot=Math.max(-18,Math.min(18,dx*.12));
+let rect=deck.getBoundingClientRect(),px=(e.clientX-rect.left)/rect.width,glare=.12+Math.abs(px-.5)*.5;
+deck.style.transform='rotateY('+rot+'deg) rotateX(-2deg)';
+deck.style.setProperty('--glare',glare)};
+deck.onpointerup=()=>{dragging=false};
+
+let layout='Open lounge',finish='Mist fabric';
+document.querySelectorAll('#layoutChoices button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#layoutChoices button').forEach(x=>x.classList.remove('active'));
+b.classList.add('active');
+layout=b.dataset.layout;
+document.querySelector('#layoutName').textContent=layout;
+document.querySelector('#deckName').textContent=layout+' · '+finish;
+let seat=document.querySelector('#seat');
+seat.setAttribute('d',layout==='Sun pad'?'M172 93h355q28 0 28 28v99q0 28-28 28H172q-28 0-28-28v-99q0-28 28-28Z':'M190 104h320q35 0 35 35v80q0 35-35 35H190q-35 0-35-35v-80q0-35 35-35Z')});
+document.querySelectorAll('#finishChoices button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#finishChoices button').forEach(x=>x.classList.remove('active'));
+b.classList.add('active');
+finish=b.dataset.name;
+document.querySelector('#finishName').textContent=finish;
+document.querySelector('#deckName').textContent=layout+' · '+finish;
+document.querySelector('#seat').setAttribute('fill',b.dataset.finish)});
+
+const trialDate=document.querySelector('#trialDate');
+trialDate.value=new Date(Date.now()+86400000*3).toISOString().slice(0,10);
+document.querySelectorAll('#timeSlots button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#timeSlots button').forEach(x=>x.classList.remove('active'));
+b.classList.add('active')});
+const party=document.querySelector('#partySize');
+party.onchange=()=>{let n=+party.value,guest=n*120;
+document.querySelector('#guestLine').textContent='Foilcraft transfer · '+n+' guest'+(n===1?'':'s');
+document.querySelector('#guestPrice').textContent='$'+guest;
+document.querySelector('#quoteTotal').textContent='$'+(80+guest)};
+document.querySelector('#confirmBooking').onclick=e=>{let box=e.target.getBoundingClientRect();
+for(let i=0;
+i<16;
+i++){let dot=document.createElement('i');
+dot.className='burst';
+dot.style.left=(box.left+box.width/2)+'px';
+dot.style.top=(box.top+box.height/2)+'px';
+document.body.append(dot);
+let angle=i/16*Math.PI*2,dx=Math.cos(angle)*(55+Math.random()*45),dy=Math.sin(angle)*(55+Math.random()*45);
+dot.animate([{transform:'translate(0,0) scale(.4)',opacity:1},{transform:'translate('+dx+'px,'+dy+'px) scale(1)',opacity:0}],{duration:750,easing:'cubic-bezier(.22,1,.36,1)'}).onfinish=()=>dot.remove()}let toast=document.querySelector('#toast');
+toast.textContent='Sea trial confirmed for '+trialDate.value+' at '+document.querySelector('#timeSlots .active').textContent;
+toast.classList.add('show');
+setTimeout(()=>toast.classList.remove('show'),2600)};
+
+const chapters=[{at:.2,bg:'#07131E',glow:'#14527488'},{at:.5,bg:'#0A2031',glow:'#1A668A88'},{at:.78,bg:'#0B2635',glow:'#38BDF822'}];
+function atmosphere(){let y=scrollY/(document.documentElement.scrollHeight-innerHeight),idx=y<.42?0:y<.68?1:2;
+document.body.style.background=chapters[idx].bg}addEventListener('scroll',atmosphere);
+
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(e=>observer.observe(e));
+
+
+</script>
+</body>
+</html>
