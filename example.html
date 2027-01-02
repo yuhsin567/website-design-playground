@@ -1,14 +1,30 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Explore a useful, interactive mini-site from the Playground collection.">
-  <title>Playground — a little world</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="market.css">
-  <script defer src="data.js"></script><script defer src="example.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Opening website preview | Fieldwork</title>
 </head>
-<body class="market-site">
-  <a class="skip-link" href="#market-main">Skip to content</a>
-  <div id="site"></div>
-  <div class="market-toast" id="market-toast" role="status" aria-live="polite"></div>
+<body>
+  <main>
+    <p id="message">Opening the standalone website preview…</p>
+    <p><a id="fallback" href="index.html">Return to the Fieldwork catalog</a></p>
+  </main>
+  <script>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const rawId = params.get('id') || '';
+      const id = Number(rawId);
+      const valid = /^\d{1,3}$/.test(rawId) && Number.isInteger(id) && id >= 1 && id <= 100;
+      if (valid) {
+        const destination = 'sites/' + String(id).padStart(3, '0') + '.html';
+        document.querySelector('#fallback').href = destination;
+        location.replace('sites/' + String(id).padStart(3, '0') + '.html');
+      } else {
+        document.querySelector('#message').textContent = 'That preview number is not available.';
+      }
+    })();
+  </script>
 </body>
 </html>
