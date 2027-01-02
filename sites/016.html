@@ -1,511 +1,675 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Maison Vallee | Atelier horloger</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-    <style>
-      :root {
-        --bg: #0b0c10;
-        --surface: #161820;
-        --ink: #f5f2eb;
-        --muted: #a39e93;
-        --accent: #d4af63;
-        color: var(--ink);
-        background: var(--bg);
-        font:
-          14px Inter,
-          sans-serif;
-      }
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        background: radial-gradient(ellipse at 50% 35%, #25221b 0, transparent 55%), var(--bg);
-      }
-      a {
-        color: inherit;
-      }
-      .header {
-        position: absolute;
-        z-index: 2;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 72px;
-        padding: 0 4vw;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        border-bottom: 1px solid #d4af6338;
-      }
-      .header a {
-        text-decoration: none;
-      }
-      .brand {
-        font: 19px Cinzel;
-        letter-spacing: 0.08em;
-      }
-      .header nav {
-        display: flex;
-        gap: 24px;
-        color: var(--muted);
-        font-size: 12px;
-      }
-      .hero {
-        min-height: 760px;
-        height: 100svh;
-        max-height: 1000px;
-        position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        overflow: hidden;
-      }
-      .hero h1 {
-        position: absolute;
-        top: 15%;
-        left: 0;
-        right: 0;
-        text-align: center;
-        font: clamp(34px, 6vw, 80px) Cinzel;
-        letter-spacing: 0.06em;
-        margin: 0;
-        color: #e9dfca;
-      }
-      .hero p {
-        position: absolute;
-        bottom: 10%;
-        left: 0;
-        right: 0;
-        text-align: center;
-        color: var(--muted);
-        letter-spacing: 0.08em;
-      }
-      .watch {
-        width: min(47vw, 520px);
-        aspect-ratio: 1;
-        border-radius: 50%;
-        position: relative;
-        background: radial-gradient(circle, #272923 0 54%, #d0b779 55% 58%, #3a3323 59% 64%, #b39a5c 65% 67%, #15171a 68%);
-        box-shadow:
-          0 0 0 8px #26241f,
-          0 0 0 10px #8f7642,
-          0 30px 100px #000;
-        transform-style: preserve-3d;
-      }
-      .watch:before {
-        content: "";
-        position: absolute;
-        inset: 11%;
-        border: 1px solid #c8af6e;
-        border-radius: 50%;
-        box-shadow: inset 0 0 20px #000;
-      }
-      .dialface {
-        position: absolute;
-        inset: 15%;
-        border-radius: 50%;
-        background: radial-gradient(circle at 40% 33%, #32352d, #141614 75%);
-        overflow: hidden;
-      }
-      .dialface:after {
-        content: "MAISON\A VALLEE";
-        white-space: pre;
-        position: absolute;
-        top: 23%;
-        left: 0;
-        right: 0;
-        text-align: center;
-        font: 11px Cinzel;
-        line-height: 1.5;
-        letter-spacing: 0.12em;
-        color: #e8d7a1;
-      }
-      .tick {
-        position: absolute;
-        left: 50%;
-        top: 8%;
-        width: 2px;
-        height: 10px;
-        background: #d7bd7c;
-        transform-origin: 50% 210px;
-      }
-      .tick.major {
-        height: 17px;
-        width: 3px;
-      }
-      .hand {
-        position: absolute;
-        left: 50%;
-        top: 50%;
-        transform-origin: 50% 100%;
-        border-radius: 5px;
-      }
-      .hour {
-        height: 24%;
-        width: 4px;
-        background: #e5d4a6;
-        transform: translate(-50%, -100%) rotate(26deg);
-      }
-      .minute {
-        height: 34%;
-        width: 3px;
-        background: #ebdfbe;
-        transform: translate(-50%, -100%) rotate(145deg);
-      }
-      .second {
-        height: 38%;
-        width: 1px;
-        background: #e4a060;
-        transform: translate(-50%, -100%);
-      }
-      .hub {
-        position: absolute;
-        left: 50%;
-        top: 50%;
-        width: 9px;
-        height: 9px;
-        border-radius: 50%;
-        background: #d7bd7c;
-        transform: translate(-50%, -50%);
-      }
-      .gear {
-        position: absolute;
-        width: 58px;
-        height: 58px;
-        border: 2px dotted #d5bc79;
-        border-radius: 50%;
-        left: 18%;
-        bottom: 22%;
-        animation: spin 12s linear infinite;
-      }
-      .gear:before {
-        content: "";
-        position: absolute;
-        inset: 13px;
-        border: 1px solid #d5bc79;
-        border-radius: 50%;
-      }
-      @keyframes spin {
-        to {
-          transform: rotate(360deg);
-        }
-      }
-      .works {
-        padding: 72px 6vw 86px;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 5vw;
-        align-items: center;
-        background: #121318;
-      }
-      .works h2,
-      .custom h2 {
-        font: clamp(35px, 5vw, 64px) / 0.98 Cinzel;
-        letter-spacing: -0.035em;
-      }
-      .works p {
-        max-width: 440px;
-        line-height: 1.75;
-        color: var(--muted);
-      }
-      .specs {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 1px;
-        background: #46433a;
-        margin-top: 25px;
-      }
-      .spec {
-        padding: 16px;
-        background: #17191d;
-      }
-      .spec span {
-        display: block;
-        color: var(--muted);
-        font-size: 12px;
-        margin-bottom: 8px;
-      }
-      .spec b {
-        font-weight: 500;
-        font-variant-numeric: tabular-nums;
-      }
-      .custom {
-        padding: 75px 6vw;
-      }
-      .custom > p {
-        color: var(--muted);
-        max-width: 520px;
-        line-height: 1.65;
-      }
-      .config {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 50px;
-        margin-top: 35px;
-        align-items: center;
-      }
-      .mini {
-        width: min(330px, 70vw);
-        aspect-ratio: 1;
-        border-radius: 50%;
-        margin: auto;
-        background: radial-gradient(circle, #29302c 0 52%, #c9ad69 53% 58%, #31302c 59% 64%, #b69c5c 65% 68%, #16181b 69%);
-        box-shadow: 0 20px 55px #0009;
-      }
-      .options {
-        display: grid;
-        gap: 22px;
-      }
-      .options fieldset {
-        border: 0;
-        border-top: 1px solid #46433a;
-        padding: 15px 0 0;
-        margin: 0;
-      }
-      .options legend {
-        padding: 0 9px 0 0;
-        color: var(--muted);
-      }
-      .swatches {
-        display: flex;
-        gap: 10px;
-        margin-top: 10px;
-      }
-      .swatch {
-        width: 43px;
-        height: 43px;
-        border-radius: 50%;
-        border: 2px solid transparent;
-        cursor: pointer;
-      }
-      .swatch[aria-pressed="true"] {
-        outline: 2px solid var(--ink);
-        outline-offset: 3px;
-      }
-      .strap {
-        padding: 10px 14px;
-        background: transparent;
-        color: var(--ink);
-        border: 1px solid #59564c;
-        cursor: pointer;
-        margin: 5px;
-      }
-      .strap[aria-pressed="true"] {
-        border-color: var(--accent);
-        color: var(--accent);
-      }
-      .xray {
-        display: flex;
-        gap: 12px;
-        align-items: center;
-      }
-      .xray input {
-        accent-color: var(--accent);
-      }
-      .xray label {
-        color: var(--muted);
-      }
-      .summary {
-        color: var(--accent);
-        font: 18px Cinzel;
-      }
-      .craft {
-        margin: 0 6vw 24px;
-        border-top: 1px solid #3e3c35;
-        padding-top: 14px;
-        color: var(--muted);
-      }
-      .craft summary {
-        cursor: pointer;
-      }
-      .craft p {
-        max-width: 640px;
-        line-height: 1.65;
-      }
-      footer {
-        display: flex;
-        justify-content: space-between;
-        padding: 22px 6vw;
-        border-top: 1px solid #39372f;
-        color: var(--muted);
-      }
-      :focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 4px;
-      }
-      @media (max-width: 680px) {
-        .header nav {
-          gap: 10px;
-        }
-        .header nav a:nth-child(2) {
-          display: none;
-        }
-        .watch {
-          width: 78vw;
-        }
-        .hero {
-          min-height: 700px;
-        }
-        .works,
-        .config {
-          grid-template-columns: 1fr;
-        }
-        .works {
-          gap: 15px;
-        }
-        .mini {
-          width: 230px;
-        }
-        .hero h1 {
-          top: 17%;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        *,
-        *:before,
-        *:after {
-          animation: none !important;
-          scroll-behavior: auto !important;
-          transition: none !important;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <header class="header">
-      <a class="brand" href="#top">Maison Vallee</a>
-      <nav><a href="#movement">Movement</a><a href="#configure">Configure</a><a href="../index.html">← Playground</a></nav>
-    </header>
-    <main id="top">
-      <section class="hero">
-        <h1>Time, in good hands.</h1>
-        <div class="watch" id="watch" aria-label="Live mechanical watch dial">
-          <div class="dialface">
-            <span class="hand hour" id="hour"></span><span class="hand minute" id="minute"></span><span class="hand second" id="second"></span><span class="hub"></span><span class="gear"></span>
-          </div>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0c10">
+<meta name="description" content="Maison Vallee, independent mechanical watchmaking in the Vallée de Joux. Explore the MV-01, its movement and your own configuration.">
+<title>Maison Vallee | MV-01 atelier watch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0B0C10;
+  --surface: #161820;
+  --surface-2: #1d2028;
+  --ink: #F5F2EB;
+  --muted: #A39E93;
+  --accent: #D4AF63;
+  --line: #d4af6338;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  font-family: Inter, Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: clip; max-width: 100%; }
+body { margin: 0; overflow-x: clip; max-width: 100%; background: var(--bg); color: var(--ink); font-size: 14px; line-height: 1.6; }
+a { color: inherit; text-decoration: none; }
+button, input, select { font: inherit; }
+button { color: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.serif { font-family: Cinzel, Georgia, serif; }
+.header { position: absolute; z-index: 5; inset: 0 0 auto; min-height: 76px; padding: 0 5vw; display: flex; justify-content: space-between; align-items: center; gap: 24px; border-bottom: 1px solid #d4af6324; }
+.brand { font: 500 18px/1 Cinzel, Georgia, serif; letter-spacing: .035em; white-space: nowrap; }
+.brand small { display: block; margin-top: 5px; color: var(--muted); font: 13px/1.2 Inter, Arial, sans-serif; letter-spacing: .12em; }
+.nav { display: flex; align-items: center; gap: clamp(16px, 2.5vw, 38px); color: #c8c1b4; font-size: 13px; }
+.nav a { transition: color .25s var(--ease); }
+.nav a:hover { color: var(--accent); }
+.nav .playground { color: var(--ink); border-left: 1px solid var(--line); padding-left: 20px; }
+.hero { min-height: 810px; height: min(100svh, 1040px); position: relative; display: grid; place-items: center; overflow: hidden; isolation: isolate; background: radial-gradient(ellipse at 50% 51%, #443923 0, #201e19 20%, #111318 52%, #0b0c10 78%); }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg,#0b0c10b5,transparent 25%,transparent 75%,#0b0c10); }
+.hero::after { content: ""; position: absolute; z-index: -1; inset: 15% -20%; background: repeating-linear-gradient(110deg,transparent 0 6px,#ffffff04 7px,transparent 8px 18px); mask-image: radial-gradient(ellipse,#000,transparent 68%); }
+.hero-title { position: absolute; z-index: 2; top: 15%; left: 20px; right: 20px; margin: 0; text-align: center; font: 500 clamp(38px,6vw,78px)/1.04 Cinzel, Georgia, serif; letter-spacing: -.035em; text-shadow: 0 4px 30px #000; }
+.hero-title span { display: block; margin-top: 13px; color: var(--accent); font: 400 clamp(11px,1vw,14px)/1.5 Inter, Arial, sans-serif; letter-spacing: .16em; }
+.watch-stage { width: min(46vw, 510px); min-width: 300px; aspect-ratio: 1; position: relative; margin-top: 54px; display: grid; place-items: center; filter: drop-shadow(0 35px 42px #000b); }
+.watch-svg { width: 100%; height: 100%; overflow: visible; }
+.gear-motion { transform-box: fill-box; transform-origin: center; animation: gearTurn 12s linear infinite; }
+.gear-motion.reverse { animation-direction: reverse; animation-duration: 18s; }
+.balance { transform-box: fill-box; transform-origin: center; animation: balanceBeat .5s steps(2,end) infinite; }
+.second-hand { transform-box: view-box; transform-origin: 250px 250px; animation: sweep 60s linear infinite; }
+.watch-stage.paused .gear-motion, .watch-stage.paused .balance, .watch-stage.paused .second-hand { animation-play-state: paused; }
+@keyframes gearTurn { to { transform: rotate(360deg); } }
+@keyframes balanceBeat { 0%,100% { transform: rotate(-14deg); } 50% { transform: rotate(14deg); } }
+@keyframes sweep { to { transform: rotate(360deg); } }
+.hero-meta { position: absolute; left: 5vw; right: 5vw; bottom: 8%; display: flex; justify-content: space-between; align-items: end; gap: 20px; }
+.hero-meta p { max-width: 310px; margin: 0; color: #c4bcad; font-size: 14px; }
+.hero-meta strong { display: block; color: var(--accent); font: 500 12px Cinzel, Georgia, serif; letter-spacing: .07em; }
+.hero-cta { min-height: 47px; padding: 0 20px; display: inline-flex; justify-content: center; align-items: center; gap: 24px; border: 1px solid var(--accent); color: var(--bg); background: var(--accent); font-size: 13px; transition: background-color .25s var(--ease), color .25s var(--ease); }
+.hero-cta:hover { background: transparent; color: var(--accent); }
+.tick-readout { position: absolute; right: 5vw; top: 48%; color: #b6a57d; font: 13px Inter, Arial, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .12em; }
+.section { padding: clamp(76px,9vw,138px) max(6vw,calc((100vw - 1240px)/2)); border-top: 1px solid #ffffff0c; }
+.section-head { max-width: 1120px; margin: 0 auto 55px; display: grid; grid-template-columns: 1fr minmax(260px,.48fr); gap: 44px; align-items: end; }
+h2 { margin: 0; max-width: 790px; font: 500 clamp(36px,5vw,66px)/1.08 Cinzel, Georgia, serif; letter-spacing: -.04em; }
+.section-head p { max-width: 390px; margin: 0; color: var(--muted); font-size: 15px; }
+.eyebrow { margin: 0 0 16px; color: var(--accent); font-size: 13px; letter-spacing: .13em; }
+.movement-layout { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(280px,.85fr); gap: 20px; max-width: 1240px; margin: auto; }
+.movement-card { min-width: 0; border: 1px solid #ffffff16; background: radial-gradient(ellipse at 50% 38%,#38352b,#17191d 62%); overflow: hidden; }
+.movement-card-head { padding: 22px 24px; display: flex; justify-content: space-between; align-items: center; gap: 20px; border-bottom: 1px solid #ffffff14; }
+.movement-card-head h3 { margin: 0; font: 500 18px Cinzel, Georgia, serif; }
+.movement-card-head button { min-height: 38px; padding: 0 13px; border: 1px solid #d4af6380; background: transparent; color: var(--accent); cursor: pointer; transition: background-color .25s var(--ease), color .25s var(--ease); }
+.movement-card-head button:hover, .movement-card-head button[aria-pressed="true"] { background: var(--accent); color: #111; }
+.movement-illustration { width: 100%; max-height: 440px; display: block; }
+.spec-list { padding: 12px 24px 24px; }
+.spec-row { padding: 12px 0; display: grid; grid-template-columns: 1fr auto; gap: 16px; border-bottom: 1px solid #ffffff13; font-size: 13px; }
+.spec-row span:first-child { color: var(--muted); }
+.spec-row strong { font-weight: 500; text-align: right; }
+.data-note { padding: 18px 24px 22px; color: var(--muted); font-size: 12px; }
+.xray .movement-card { background: radial-gradient(ellipse at center,#17273a,#0d1119 68%); }
+.xray .movement-card svg .plate { opacity: .13; }
+.xray .movement-card svg .gear-line { stroke: #80c8d4; filter: drop-shadow(0 0 4px #78d8ef); }
+.xray .movement-card svg .jewel { fill: #ff7185; }
+.atelier { background: linear-gradient(135deg,#111319,#0b0c10 60%); }
+.custom-layout { max-width: 1240px; margin: auto; display: grid; grid-template-columns: minmax(0,1.08fr) minmax(300px,.92fr); gap: 44px; align-items: center; }
+.custom-preview { min-height: 520px; display: grid; place-items: center; position: relative; overflow: hidden; background: radial-gradient(ellipse,#34322a,#17191d 55%,#101115); border: 1px solid #ffffff18; }
+.custom-preview::after { content: ""; position: absolute; inset: 8%; border: 1px solid #d4af6328; border-radius: 50%; pointer-events: none; }
+.mini-watch { width: min(70%,370px); aspect-ratio: 1; position: relative; display: grid; place-items: center; }
+.mini-watch-face { position: absolute; inset: 13%; border-radius: 50%; border: 12px solid var(--bezel,#c7a45d); background: radial-gradient(circle at 45% 35%,#566877,var(--dial,#172630) 58%,#0b1117); box-shadow: 0 25px 45px #000a,inset 0 0 0 2px #ffffff50,inset 0 -14px 23px #0008; transition: background .35s var(--ease), border-color .35s var(--ease); }
+.mini-watch-face::before { content: "MAISON\A VALLEE"; white-space: pre; position: absolute; top: 25%; left: 0; right: 0; text-align: center; color: #f5e8c8; font: 500 clamp(10px,1.2vw,14px)/1.5 Cinzel, Georgia, serif; letter-spacing: .08em; }
+.mini-watch-face::after { content: "MV · 01"; position: absolute; bottom: 23%; left: 0; right: 0; text-align: center; color: #d4af63; font-size: 9px; letter-spacing: .15em; }
+.mini-strap { position: absolute; z-index: 0; left: 36%; right: 36%; height: 100%; border-radius: 20px; background: var(--strap,#272a30); box-shadow: inset 8px 0 9px #ffffff10,inset -8px 0 9px #0008; }
+.mini-watch-face { z-index: 1; width: 76%; height: 76%; inset: auto; }
+.custom-controls { display: grid; gap: 21px; }
+.control-block { padding: 0 0 19px; border-bottom: 1px solid #ffffff18; }
+.control-label { margin: 0 0 12px; display: flex; justify-content: space-between; gap: 12px; color: var(--ink); font-size: 14px; }
+.control-label output { color: var(--accent); }
+.swatches { display: flex; flex-wrap: wrap; gap: 10px; }
+.swatch { width: 42px; height: 42px; border-radius: 50%; border: 2px solid transparent; background: var(--swatch); cursor: pointer; transition: border-color .2s var(--ease), transform .2s var(--ease); }
+.swatch:hover { transform: scale(1.08); }
+.swatch[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 2px var(--bg),0 0 0 3px var(--accent); }
+.choice-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.choice { min-height: 42px; padding: 0 13px; border: 1px solid #ffffff30; background: transparent; color: var(--muted); cursor: pointer; transition: border-color .2s var(--ease), color .2s var(--ease), background-color .2s var(--ease); }
+.choice[aria-pressed="true"] { color: var(--ink); border-color: var(--accent); background: #d4af6314; }
+.config-summary { padding: 20px; background: var(--surface); border: 1px solid #ffffff19; }
+.config-summary strong { display: block; margin-bottom: 8px; font: 500 19px Cinzel, Georgia, serif; }
+.config-summary p { margin: 0; color: var(--muted); font-size: 13px; }
+.config-price { margin-top: 17px; display: flex; align-items: baseline; justify-content: space-between; gap: 20px; }
+.config-price b { font: 500 24px Cinzel, Georgia, serif; color: var(--accent); }
+.config-price span { color: var(--muted); font-size: 12px; }
+.reserve { width: 100%; min-height: 50px; margin-top: 16px; border: 0; background: var(--accent); color: #12120f; cursor: pointer; font-weight: 600; transition: filter .2s var(--ease); }
+.reserve:hover { filter: brightness(1.12); }
+.craft { background: #111319; }
+.craft-grid { max-width: 1240px; margin: auto; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1px; background: #ffffff18; border: 1px solid #ffffff18; }
+.craft-item { min-width: 0; padding: 32px 28px; background: #111319; }
+.craft-item svg { width: 38px; height: 38px; margin-bottom: 25px; stroke: var(--accent); fill: none; stroke-width: 1.3; }
+.craft-item h3 { margin: 0 0 12px; font: 500 20px Cinzel, Georgia, serif; }
+.craft-item p { margin: 0; color: var(--muted); font-size: 13px; }
+.atelier-story { max-width: 1240px; margin: 80px auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; }
+.atelier-story h3 { margin: 0; max-width: 500px; font: 500 clamp(28px,3.4vw,44px)/1.2 Cinzel, Georgia, serif; letter-spacing: -.03em; }
+.atelier-story p { max-width: 530px; margin: 0 0 16px; color: var(--muted); font-size: 15px; }
+.atelier-story a { display: inline-flex; margin-top: 8px; padding-bottom: 5px; color: var(--accent); border-bottom: 1px solid var(--accent); }
+.service { max-width: 1240px; margin: auto; display: grid; grid-template-columns: .72fr 1.28fr; gap: 70px; }
+.service-aside { padding-top: 4px; }
+.service-aside h2 { font-size: clamp(34px,4vw,52px); }
+.service-aside p { color: var(--muted); }
+.service-table { width: 100%; border-collapse: collapse; }
+.service-table th, .service-table td { padding: 17px 13px; border-bottom: 1px solid #ffffff1b; text-align: left; vertical-align: top; }
+.service-table th { color: var(--muted); font-size: 12px; font-weight: 500; }
+.service-table td:first-child { font-weight: 500; }
+.service-table td:last-child { color: var(--accent); white-space: nowrap; }
+.service-table tr { transition: background-color .2s var(--ease); }
+.service-table tbody tr:hover { background: #ffffff07; }
+.service-foot { margin-top: 20px; color: var(--muted); font-size: 12px; }
+.visit { background: linear-gradient(110deg,#17191f,#101115); }
+.visit-grid { max-width: 1240px; margin: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 70px; }
+.visit h2 { font-size: clamp(34px,4.3vw,58px); }
+.visit-copy { color: var(--muted); font-size: 15px; }
+.visit-copy address { margin: 28px 0; color: var(--ink); font-style: normal; line-height: 1.8; }
+.hours { display: grid; grid-template-columns: 1fr auto; max-width: 410px; gap: 9px 22px; font-size: 13px; }
+.hours span:nth-child(even) { color: var(--muted); text-align: right; }
+.visit-link { display: inline-flex; align-items: center; gap: 14px; margin-top: 28px; color: var(--accent); border-bottom: 1px solid var(--accent); padding-bottom: 6px; }
+.visit-plate { min-height: 340px; position: relative; overflow: hidden; display: grid; place-items: center; border: 1px solid #d4af6338; background: repeating-linear-gradient(0deg,transparent 0 31px,#ffffff08 32px),repeating-linear-gradient(90deg,transparent 0 31px,#ffffff08 32px),radial-gradient(ellipse,#36352d,#17191f 70%); }
+.visit-plate svg { width: min(78%,390px); }
+.footer { padding: 30px 5vw 36px; border-top: 1px solid #ffffff17; display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; color: var(--muted); font-size: 12px; }
+.footer .return { color: var(--ink); }
+.footer details { grid-column: 1/-1; max-width: 730px; }
+.footer summary { cursor: pointer; color: var(--ink); }
+.footer details p { margin: 10px 0 0; max-width: 680px; }
+.toast { position: fixed; z-index: 10; left: 50%; bottom: 24px; max-width: calc(100vw - 32px); padding: 13px 18px; transform: translate(-50%,20px); opacity: 0; pointer-events: none; background: #f5f2eb; color: #111318; box-shadow: 0 10px 34px #0008; transition: opacity .3s var(--ease), transform .3s var(--ease); }
+.toast.show { opacity: 1; transform: translate(-50%,0); }
+@media (max-width: 760px) {
+  .header { min-height: 88px; padding: 13px 5vw; flex-wrap: wrap; align-content: center; gap: 12px; }
+  .brand { font-size: 16px; }
+  .nav { gap: 14px; flex-wrap: wrap; font-size: 12px; }
+  .nav .playground { padding-left: 12px; }
+  .hero { min-height: 740px; height: 100svh; max-height: 900px; }
+  .hero-title { top: 17%; font-size: clamp(36px,10vw,58px); }
+  .watch-stage { width: min(86vw,440px); min-width: 0; margin-top: 35px; }
+  .tick-readout { top: auto; bottom: 25%; right: 7vw; }
+  .hero-meta { bottom: 5%; align-items: start; flex-direction: column; }
+  .hero-meta p { max-width: 300px; }
+  .section { padding: 76px 6vw; }
+  .section-head, .movement-layout, .custom-layout, .atelier-story, .service, .visit-grid { grid-template-columns: 1fr; gap: 28px; }
+  .section-head { margin-bottom: 35px; }
+  .section-head p { max-width: 520px; }
+  .custom-preview { min-height: 390px; }
+  .craft-grid { grid-template-columns: 1fr; }
+  .craft-item { padding: 24px; }
+  .atelier-story { margin-top: 55px; }
+  .service { gap: 30px; }
+  .visit-plate { min-height: 270px; }
+  .footer { grid-template-columns: 1fr; }
+  .footer details { grid-column: auto; }
+}
+@media (max-width: 420px) {
+  body { font-size: 13px; }
+  .header { padding-inline: 4vw; }
+  .nav { gap: 10px; font-size: 13px; }
+  .nav .playground { padding-left: 9px; }
+  .hero-meta { left: 6vw; right: 6vw; }
+  .movement-card-head { padding: 16px; }
+  .spec-list { padding-inline: 16px; }
+  .service-table th, .service-table td { padding: 13px 6px; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+<header class="header">
+  <a class="brand" href="#top" aria-label="Maison Vallee home">Maison Vallee<small>Independent watchmaking</small>
+</a>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="#movement">The movement</a>
+    <a href="#atelier">Configure</a>
+    <a href="#craft">Atelier</a>
+    <a href="#service">Care</a>
+    <a class="playground" href="../index.html">← Playground</a>
+  </nav>
+</header>
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <h1 class="hero-title" id="hero-title">Time, made tangible<span>MV–01 · hand-finished in Le Brassus</span>
+</h1>
+    <div class="watch-stage" id="liveWatch" aria-label="Animated mechanical watch movement">
+      <svg class="watch-svg" viewBox="0 0 500 500" role="img" aria-labelledby="dialTitle dialDesc">
+        <title id="dialTitle">Maison Vallee MV-01 live mechanical dial</title>
+        <desc id="dialDesc">A sapphire blue dial with applied markers, a sweeping seconds hand and visible balance wheel.</desc>
+        <defs>
+          <radialGradient id="dial" cx="38%" cy="28%">
+<stop stop-color="#566775"/>
+<stop offset=".55" stop-color="#1d303b"/>
+<stop offset="1" stop-color="#101820"/>
+</radialGradient>
+          <linearGradient id="case" x1="0" x2="1" y1="0" y2="1">
+<stop stop-color="#f5df9c"/>
+<stop offset=".23" stop-color="#7c6738"/>
+<stop offset=".48" stop-color="#d4af63"/>
+<stop offset=".75" stop-color="#4d422b"/>
+<stop offset="1" stop-color="#e7cb83"/>
+</linearGradient>
+          <filter id="softGlow">
+<feGaussianBlur stdDeviation="5" result="blur"/>
+<feMerge>
+<feMergeNode in="blur"/>
+<feMergeNode in="SourceGraphic"/>
+</feMerge>
+</filter>
+        </defs>
+        <circle cx="250" cy="250" r="224" fill="#07080a" stroke="#4a3f27" stroke-width="3"/>
+        <circle cx="250" cy="250" r="214" fill="url(#case)" stroke="#f2d991" stroke-width="2"/>
+        <circle cx="250" cy="250" r="195" fill="#121820" stroke="#65562f" stroke-width="2"/>
+        <circle cx="250" cy="250" r="181" fill="url(#dial)" stroke="#0a0e12" stroke-width="5"/>
+        <circle cx="250" cy="250" r="171" fill="none" stroke="#d7bd7c" stroke-opacity=".36"/>
+        <g id="dialMarks" fill="#e9dbb5">
+</g>
+        <g fill="#d4af63" font-family="Cinzel,Georgia,serif" font-size="16" text-anchor="middle">
+          <text x="250" y="130">XII</text>
+<text x="370" y="256">III</text>
+<text x="250" y="382">VI</text>
+<text x="130" y="256">IX</text>
+        </g>
+        <text x="250" y="183" fill="#f5f2eb" font-family="Cinzel,Georgia,serif" font-size="13" text-anchor="middle" letter-spacing="2">MAISON VALLEE</text>
+        <text x="250" y="201" fill="#d4af63" font-family="Inter,Arial,sans-serif" font-size="8" text-anchor="middle" letter-spacing="3">LE BRASSUS · SWISS</text>
+        <g opacity=".72" stroke="#d4af63" fill="none">
+          <circle cx="250" cy="302" r="46" stroke-width="1.5"/>
+          <circle cx="250" cy="302" r="35" stroke-width=".8" stroke-dasharray="2 3"/>
+        </g>
+        <g class="gear-motion" transform-origin="250px 302px" fill="none" stroke="#d4af63" stroke-width="2">
+          <circle cx="250" cy="302" r="28" stroke-dasharray="3 3"/>
+<circle cx="250" cy="302" r="12"/>
+<path d="M250 266v72M214 302h72M225 277l50 50M275 277l-50 50"/>
+        </g>
+        <g class="balance" fill="none" stroke="#e5cc8c" stroke-width="2.2">
+          <circle cx="250" cy="302" r="22"/>
+<circle cx="250" cy="302" r="5" fill="#e5cc8c"/>
+<path d="M250 280v17m0 10v17m-22-22h17m10 0h17"/>
+        </g>
+        <path d="M250 250L250 116" stroke="#e9e6dd" stroke-width="3" stroke-linecap="round"/>
+        <path d="M250 250L320 212" stroke="#d4af63" stroke-width="5" stroke-linecap="round"/>
+        <path d="M250 250L204 291" stroke="#eee7d7" stroke-width="2.3" stroke-linecap="round"/>
+        <path class="second-hand" d="M250 265L250 93" stroke="#c7644b" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="250" cy="250" r="8" fill="url(#case)" stroke="#eee1ba" stroke-width="2"/>
+        <circle cx="250" cy="250" r="2.5" fill="#15171a"/>
+      </svg>
+    </div>
+    <div class="tick-readout" aria-live="off">
+<span id="clockReadout">00:00:00</span>
+<br>Beat · 28,800 / hour</div>
+    <div class="hero-meta">
+      <p>
+<strong>MV–01 · Calibre V01</strong>Three hands, a hand-wound heart, and nothing between you and the passing hour.</p>
+      <a class="hero-cta" href="#atelier">Build your watch <span aria-hidden="true">↗</span>
+</a>
+    </div>
+  </section>
+
+  <section class="section" id="movement">
+    <div class="section-head">
+      <div>
+<p class="eyebrow">Calibre V01</p>
+<h2>A small machine with a long memory.</h2>
+</div>
+      <p>Every surface is finished for the pleasure of the next watchmaker who opens the case. Switch to the sapphire caseback view to see the wheel train at work.</p>
+    </div>
+    <div class="movement-layout" id="movementArea">
+      <article class="movement-card">
+        <div class="movement-card-head">
+<h3>Through the caseback</h3>
+<button id="xrayToggle" type="button" aria-pressed="false">Reveal the train</button>
+</div>
+        <svg class="movement-illustration" viewBox="0 0 640 430" role="img" aria-label="Technical illustration of the V01 movement">
+          <defs>
+<radialGradient id="plateFill">
+<stop stop-color="#77705b"/>
+<stop offset=".68" stop-color="#35352f"/>
+<stop offset="1" stop-color="#17191d"/>
+</radialGradient>
+<linearGradient id="bridge">
+<stop stop-color="#d2c49b"/>
+<stop offset=".5" stop-color="#746946"/>
+<stop offset="1" stop-color="#b4a77f"/>
+</linearGradient>
+</defs>
+          <circle class="plate" cx="320" cy="215" r="176" fill="url(#plateFill)" stroke="#c7aa6a" stroke-width="3"/>
+          <circle cx="320" cy="215" r="158" fill="none" stroke="#e0d0a0" stroke-opacity=".48" stroke-width="1" stroke-dasharray="2 5"/>
+          <g fill="none" stroke="#d4af63" stroke-width="1.4" opacity=".85">
+            <circle cx="224" cy="184" r="70"/>
+<circle cx="224" cy="184" r="58" stroke-dasharray="4 5"/>
+<circle cx="400" cy="178" r="51"/>
+<circle cx="400" cy="178" r="42" stroke-dasharray="3 4"/>
+<circle cx="354" cy="290" r="68"/>
+<circle cx="354" cy="290" r="58" stroke-dasharray="4 5"/>
+          </g>
+          <g class="gear-line" fill="none" stroke="#d4af63" stroke-width="2">
+            <g class="gear-motion">
+<circle cx="224" cy="184" r="48" stroke-dasharray="5 4"/>
+<circle cx="224" cy="184" r="8"/>
+<path d="M224 136v96M176 184h96M190 150l68 68M258 150l-68 68"/>
+</g>
+            <g class="gear-motion reverse">
+<circle cx="400" cy="178" r="34" stroke-dasharray="4 3"/>
+<circle cx="400" cy="178" r="7"/>
+<path d="M400 144v68M366 178h68M376 154l48 48M424 154l-48 48"/>
+</g>
+            <g class="gear-motion">
+<circle cx="354" cy="290" r="46" stroke-dasharray="4 3"/>
+<circle cx="354" cy="290" r="9"/>
+<path d="M354 244v92M308 290h92M322 258l64 64M386 258l-64 64"/>
+</g>
+            <circle cx="300" cy="128" r="16"/>
+<circle cx="300" cy="128" r="5"/>
+<path d="M300 112v32m-16-16h32"/>
+          </g>
+          <path d="M194 120Q224 99 257 126L279 146Q295 158 283 178L256 204Q240 216 221 205L191 187Q177 171 184 147Z" fill="url(#bridge)" fill-opacity=".72" stroke="#eee0b6" stroke-width="1.5"/>
+          <path d="M327 136Q361 112 391 132L428 151Q442 160 434 181L419 207Q407 222 385 212L358 200Q339 190 340 170Z" fill="url(#bridge)" fill-opacity=".7" stroke="#eee0b6" stroke-width="1.5"/>
+          <path d="M282 248Q301 227 326 240L342 252Q356 266 346 286L329 317Q317 330 300 318L278 303Q266 287 273 269Z" fill="url(#bridge)" fill-opacity=".7" stroke="#eee0b6" stroke-width="1.5"/>
+          <g class="jewel" fill="#b75d64" stroke="#f0a4a3" stroke-width="2">
+<circle cx="224" cy="184" r="5"/>
+<circle cx="400" cy="178" r="5"/>
+<circle cx="354" cy="290" r="5"/>
+<circle cx="300" cy="128" r="4"/>
+<circle cx="300" cy="300" r="4"/>
+</g>
+          <g fill="#e8dfc4" font-family="Inter,Arial,sans-serif" font-size="11">
+<text x="70" y="367">V01 · hand-wound · 21 jewels</text>
+<text x="473" y="64">Sapphire crystal</text>
+<text x="470" y="80" fill="#a39e93">Box profile · anti-reflective</text>
+</g>
+          <g stroke="#bca66d" stroke-width="1" fill="none">
+<path d="M468 86L436 115"/>
+<path d="M165 355L194 320"/>
+</g>
+        </svg>
+        <div class="data-note">The bridge layout is drawn from the atelier's service plate. The balance oscillates at 4 Hz while the seconds hand advances in discrete mechanical beats.</div>
+      </article>
+      <div class="movement-card">
+        <div class="movement-card-head">
+<h3>Workshop specification</h3>
+<span class="serif" style="color:var(--accent)">V01 / rev. 3</span>
+</div>
+        <div class="spec-list">
+          <div class="spec-row">
+<span>Architecture</span>
+<strong>Manual wind, 3 hands</strong>
+</div>
+          <div class="spec-row">
+<span>Frequency</span>
+<strong>28,800 vph · 4 Hz</strong>
+</div>
+          <div class="spec-row">
+<span>Power reserve</span>
+<strong>72 hours, tested minimum</strong>
+</div>
+          <div class="spec-row">
+<span>Jewels</span>
+<strong>21 synthetic ruby</strong>
+</div>
+          <div class="spec-row">
+<span>Regulation</span>
+<strong>Six positions, 5°C–35°C</strong>
+</div>
+          <div class="spec-row">
+<span>Rate target</span>
+<strong>−3 / +5 seconds per day</strong>
+</div>
+          <div class="spec-row">
+<span>Case water resistance</span>
+<strong>5 bar / 50 metres</strong>
+</div>
+          <div class="spec-row">
+<span>Case material</span>
+<strong>316L stainless steel</strong>
+</div>
+          <div class="spec-row">
+<span>Crystal</span>
+<strong>Domed sapphire, inner AR</strong>
+</div>
+          <div class="spec-row">
+<span>Diameter / thickness</span>
+<strong>39.5 mm / 10.8 mm</strong>
+</div>
         </div>
-        <p>Calibre MV-08 · Hand finished in Geneva</p>
-      </section>
-      <section class="works" id="movement">
-        <div>
-          <h2>Quiet precision<br />inside.</h2>
-          <p>The MV-08 is regulated by hand, then tested through six positions. Sapphire front and back let the light find the work.</p>
-          <div class="specs">
-            <div class="spec"><span>Power reserve</span><b>72 hours</b></div>
-            <div class="spec"><span>Frequency</span><b>28,800 vph</b></div>
-            <div class="spec"><span>Case</span><b>39 mm · grade 5 titanium</b></div>
-            <div class="spec"><span>Water resistance</span><b>100 metres</b></div>
-          </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section atelier" id="atelier">
+    <div class="section-head">
+      <div>
+<p class="eyebrow">Your specification</p>
+<h2>Choose the details you will live with.</h2>
+</div>
+      <p>Each MV–01 is assembled to order. Select a dial, metal finish and strap to see the watch take shape and the current atelier price.</p>
+    </div>
+    <div class="custom-layout">
+      <div class="custom-preview" aria-label="Watch configuration preview">
+        <div class="mini-watch">
+<div class="mini-strap" id="miniStrap">
+</div>
+<div class="mini-watch-face" id="miniFace">
+</div>
+</div>
+      </div>
+      <div class="custom-controls">
+        <div class="control-block">
+<p class="control-label">Dial colour <output id="dialOutput">Glacier blue</output>
+</p>
+<div class="swatches" role="group" aria-label="Choose dial colour">
+          <button class="swatch" type="button" style="--swatch:#172630" data-kind="dial" data-value="#172630" data-name="Glacier blue" aria-label="Glacier blue dial" aria-pressed="true">
+</button>
+          <button class="swatch" type="button" style="--swatch:#362622" data-kind="dial" data-value="#362622" data-name="Oxide brown" aria-label="Oxide brown dial" aria-pressed="false">
+</button>
+          <button class="swatch" type="button" style="--swatch:#27352c" data-kind="dial" data-value="#27352c" data-name="Pine enamel" aria-label="Pine enamel dial" aria-pressed="false">
+</button>
+          <button class="swatch" type="button" style="--swatch:#cec9b9" data-kind="dial" data-name="Porcelain" data-value="#b9b5a8" aria-label="Porcelain dial" aria-pressed="false">
+</button>
         </div>
-        <div>
-          <svg viewBox="0 0 450 390" role="img" aria-label="Engraved movement bridge diagram" style="width: 100%; max-height: 390px">
-            <defs>
-              <linearGradient id="metal" x2=".9" y2="1">
-                <stop stop-color="#b8a46b" />
-                <stop offset=".45" stop-color="#554e37" />
-                <stop offset="1" stop-color="#d5c58e" />
-              </linearGradient>
-            </defs>
-            <circle cx="225" cy="195" r="174" fill="#171a1d" stroke="url(#metal)" stroke-width="9" />
-            <circle cx="225" cy="195" r="150" fill="none" stroke="#93845b" />
-            <path d="M100 125Q225 39 350 125l-38 61H138zM127 245h196l26 42q-125 76-250 0z" fill="#34352f" stroke="#d0bb7b" stroke-width="2" />
-            <circle cx="225" cy="192" r="76" fill="#1a1d1d" stroke="#c6af68" stroke-width="3" />
-            <circle cx="225" cy="192" r="42" fill="none" stroke="#d9c98e" stroke-width="3" />
-            <circle cx="225" cy="192" r="12" fill="#c7ad67" />
-            <g fill="none" stroke="#c8b876" stroke-width="2">
-              <circle cx="158" cy="114" r="28" />
-              <circle cx="300" cy="260" r="34" />
-              <circle cx="144" cy="268" r="17" />
-              <path d="M158 86v56m-28-28h56m114 144h60m-30-30v60M130 268h28m-14-14v28" />
-            </g>
-            <g fill="#d5c790">
-              <circle cx="107" cy="105" r="4" />
-              <circle cx="340" cy="112" r="4" />
-              <circle cx="110" cy="292" r="4" />
-              <circle cx="338" cy="293" r="4" />
-            </g>
-            <text x="225" y="365" text-anchor="middle" fill="#c9ba88" font-family="Cinzel" font-size="11" letter-spacing="3">BRIDGE / CALIBRE MV-08</text>
-          </svg>
+</div>
+        <div class="control-block">
+<p class="control-label">Bezel finish <output id="bezelOutput">Brushed champagne</output>
+</p>
+<div class="choice-row" role="group" aria-label="Choose bezel finish">
+          <button class="choice" type="button" data-kind="bezel" data-value="#c7a45d" data-name="Brushed champagne" aria-pressed="true">Brushed champagne</button>
+          <button class="choice" type="button" data-kind="bezel" data-value="#aab0b4" data-name="Palladium" aria-pressed="false">Palladium</button>
+          <button class="choice" type="button" data-kind="bezel" data-value="#98634c" data-name="Warm rose" aria-pressed="false">Warm rose</button>
         </div>
-      </section>
-      <section class="custom" id="configure">
-        <h2>Make it yours.</h2>
-        <p>Select a dial, bezel and strap. Toggle the sapphire caseback to reveal the movement beneath the face.</p>
-        <div class="config">
-          <div class="mini" id="preview" aria-label="Watch configuration preview"></div>
-          <div class="options">
-            <fieldset>
-              <legend>Dial color</legend>
-              <div class="swatches">
-                <button class="swatch" style="background: #252a25" data-dial="#252a25" aria-label="Forest dial" aria-pressed="true"></button
-                ><button class="swatch" style="background: #173450" data-dial="#173450" aria-label="Navy dial" aria-pressed="false"></button
-                ><button class="swatch" style="background: #ede8dc" data-dial="#ede8dc" aria-label="Porcelain dial" aria-pressed="false"></button>
-              </div>
-            </fieldset>
-            <fieldset>
-              <legend>Strap</legend>
-              <button class="strap" data-strap="Alligator leather" aria-pressed="true">Alligator leather</button
-              ><button class="strap" data-strap="Brushed steel" aria-pressed="false">Brushed steel</button>
-            </fieldset>
-            <div class="xray"><input id="xray" type="checkbox" /><label for="xray">Show the movement through sapphire</label></div>
-            <div class="summary" id="selection">Forest dial · Alligator leather</div>
-          </div>
+</div>
+        <div class="control-block">
+<p class="control-label">Strap <output id="strapOutput">Graphite calf</output>
+</p>
+<div class="choice-row" role="group" aria-label="Choose strap">
+          <button class="choice" type="button" data-kind="strap" data-value="#272a30" data-name="Graphite calf" data-price="0" aria-pressed="true">Graphite calf</button>
+          <button class="choice" type="button" data-kind="strap" data-value="#53382c" data-name="Tobacco calf" data-price="0" aria-pressed="false">Tobacco calf</button>
+          <button class="choice" type="button" data-kind="strap" data-value="#263b35" data-name="Pine alligator" data-price="650" aria-pressed="false">Pine alligator</button>
+          <button class="choice" type="button" data-kind="strap" data-value="#d0c9b9" data-name="Sand canvas" data-price="120" aria-pressed="false">Sand canvas</button>
         </div>
-      </section>
-      <details class="craft">
-        <summary>Craft notes</summary>
-        <p>The hero is an SVG-inspired live clock face. The watch builder changes dial and strap finishes; the sapphire switch reveals a rotating gear train below the dial surface.</p>
-      </details>
-    </main>
-    <footer><span>Maison Vallee · Geneva</span><a href="../index.html">← Playground</a></footer>
-    <script>
-      const hour = document.querySelector("#hour"),
-        minute = document.querySelector("#minute"),
-        second = document.querySelector("#second");
-      function clock() {
-        let d = new Date(),
-          s = d.getSeconds() + d.getMilliseconds() / 1000,
-          m = d.getMinutes() + s / 60,
-          h = (d.getHours() % 12) + m / 60;
-        second.style.transform = `translate(-50%,-100%) rotate(${s * 6}deg)`;
-        minute.style.transform = `translate(-50%,-100%) rotate(${m * 6}deg)`;
-        hour.style.transform = `translate(-50%,-100%) rotate(${h * 30}deg)`;
-        requestAnimationFrame(clock);
-      }
-      clock();
-      let dial = "#252a25",
-        strap = "Alligator leather";
-      function update() {
-        document.querySelector("#selection").textContent = `${dial === "#252a25" ? "Forest" : dial === "#173450" ? "Navy" : "Porcelain"} dial · ${strap}`;
-      }
-      document.querySelectorAll("[data-dial]").forEach((b) =>
-        b.addEventListener("click", () => {
-          dial = b.dataset.dial;
-          document.querySelectorAll("[data-dial]").forEach((x) => x.setAttribute("aria-pressed", x === b));
-          document.querySelector("#preview").style.background = `radial-gradient(circle,${dial} 0 52%,#c9ad69 53% 58%,#31302c 59% 64%,#b69c5c 65% 68%,#16181b 69%)`;
-          update();
-        }),
-      );
-      document.querySelectorAll("[data-strap]").forEach((b) =>
-        b.addEventListener("click", () => {
-          strap = b.dataset.strap;
-          document.querySelectorAll("[data-strap]").forEach((x) => x.setAttribute("aria-pressed", x === b));
-          update();
-        }),
-      );
-      document.querySelector("#xray").addEventListener("change", (e) => {
-        let p = document.querySelector("#preview");
-        p.style.background = e.target.checked
-          ? "radial-gradient(circle,#252a25aa 0 42%,transparent 43%),radial-gradient(circle,#c9ad69 44% 49%,#31302c 50% 55%,#b69c5c 56% 60%,#16181b 61%)"
-          : `radial-gradient(circle,${dial} 0 52%,#c9ad69 53% 58%,#31302c 59% 64%,#b69c5c 65% 68%,#16181b 69%)`;
-        p.style.boxShadow = e.target.checked ? "inset 0 0 70px #d4af6370,0 20px 55px #0009" : "0 20px 55px #0009";
-      });
-    </script>
-  </body>
+</div>
+        <div class="config-summary">
+<strong id="configName">MV–01 · Glacier blue</strong>
+<p id="configDescription">39.5 mm steel case, brushed champagne bezel and graphite calf strap. Built and regulated for your wrist.</p>
+<div class="config-price">
+<b id="configPrice">$8,400</b>
+<span>Estimated delivery · 10–12 weeks</span>
+</div>
+<button class="reserve" id="reserveButton" type="button">Request an atelier appointment</button>
+</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section craft" id="craft">
+    <div class="section-head">
+<div>
+<p class="eyebrow">Made in the Vallée</p>
+<h2>Measured by hand. Finished to be seen.</h2>
+</div>
+<p>Our workshop is small by choice. Five watchmakers take each calibre from raw plate to final timing, with a record that travels with the watch.</p>
+</div>
+    <div class="craft-grid">
+      <article class="craft-item">
+<svg viewBox="0 0 40 40" aria-hidden="true">
+<circle cx="20" cy="20" r="15"/>
+<path d="M20 5v30M5 20h30M9 9l22 22M31 9 9 31"/>
+<circle cx="20" cy="20" r="5"/>
+</svg>
+<h3>Anglage by file</h3>
+<p>Bridge edges are bevelled by hand, then polished with progressively finer wood and abrasive. The inner corners remain crisp and reflective.</p>
+</article>
+      <article class="craft-item">
+<svg viewBox="0 0 40 40" aria-hidden="true">
+<path d="M7 29 29 7l4 4L11 33zM8 12l4-4 20 20-4 4z"/>
+<circle cx="20" cy="20" r="17"/>
+</svg>
+<h3>One watchmaker, one record</h3>
+<p>Assembly, beat error, amplitude and six-position rate are logged to the serial number. No movement leaves on an average alone.</p>
+</article>
+      <article class="craft-item">
+<svg viewBox="0 0 40 40" aria-hidden="true">
+<path d="M6 31h28M10 27V13l10-7 10 7v14M15 27V17h10v10M4 34h32"/>
+<path d="M20 2v6M5 12l5 2m25-2-5 2"/>
+</svg>
+<h3>Built for repair</h3>
+<p>Standard screws, serviceable jewels and a parts archive keep the V01 maintainable for generations. We reserve components for every serial.</p>
+</article>
+    </div>
+    <div class="atelier-story">
+<h3>From the bench on Rue de la Gare.</h3>
+<div>
+<p>Maison Vallee is an independent watchmaking studio in Le Brassus. We make one reference at a time, in batches small enough for the person who regulated it to sign the case.</p>
+<p>The MV–01 began as a practical brief: a legible daily watch, a movement worth opening, and dimensions that sit naturally under a cuff. The result is deliberately quiet from across the room and rewarding up close.</p>
+<a href="#visit">Meet the atelier <span aria-hidden="true">↗</span>
+</a>
+</div>
+</div>
+  </section>
+
+  <section class="section" id="service">
+    <div class="service">
+      <div class="service-aside">
+<p class="eyebrow">Ownership, without mystery</p>
+<h2>Care that keeps time.</h2>
+<p>Every watch is delivered with its regulation sheet, service history and a direct line to the workshop that made it.</p>
+</div>
+      <div>
+<table class="service-table">
+<thead>
+<tr>
+<th>Workshop service</th>
+<th>What we do</th>
+<th>From</th>
+</tr>
+</thead>
+<tbody>
+        <tr>
+<td>Timing check</td>
+<td>Rate in six positions, amplitude and beat error, with a written report.</td>
+<td>$180</td>
+</tr>
+        <tr>
+<td>Pressure test</td>
+<td>Dry air test to 5 bar with gasket inspection and crown check.</td>
+<td>$95</td>
+</tr>
+        <tr>
+<td>Complete service</td>
+<td>Disassembly, cleaning, lubrication, reassembly and 7-day timing observation.</td>
+<td>$780</td>
+</tr>
+        <tr>
+<td>Case refinishing</td>
+<td>Brushed planes restored with geometry preserved; polish only by request.</td>
+<td>$260</td>
+</tr>
+      </tbody>
+</table>
+<p class="service-foot">Typical complete service interval: 5–7 years, depending on use. Estimate confirmed after inspection; insured return shipping included within Switzerland.</p>
+</div>
+    </div>
+  </section>
+
+  <section class="section visit" id="visit">
+    <div class="visit-grid">
+      <div>
+<p class="eyebrow">The atelier</p>
+<h2>Come by the bench.</h2>
+<div class="visit-copy">
+<p>Try the MV–01 in person, compare dial samples in daylight and talk through a configuration with the watchmaker who will assemble it.</p>
+<address>Maison Vallee<br>Rue de la Gare 14<br>1348 Le Brassus, Switzerland</address>
+<div class="hours">
+<span>Tuesday–Friday</span>
+<span>10:00–17:30</span>
+<span>Saturday</span>
+<span>By appointment</span>
+<span>Monday / Sunday</span>
+<span>Closed</span>
+</div>
+<a class="visit-link" href="mailto:atelier@maisonvallee.example">Write to the atelier <span aria-hidden="true">↗</span>
+</a>
+</div>
+</div>
+      <div class="visit-plate" aria-label="Schematic map of the Vallée de Joux">
+<svg viewBox="0 0 430 310" role="img">
+<path d="M42 222C77 186 83 165 122 162s49-54 87-47 52 44 88 25 63 11 89-18" fill="none" stroke="#d4af6370" stroke-width="2"/>
+<path d="M32 255c61-25 81-4 119-30s71 10 108-19 76-6 133-39" fill="none" stroke="#a39e9350" stroke-width="1" stroke-dasharray="5 6"/>
+<path d="M77 81l44 25-17 23 39 29-23 21 44 28-28 24" fill="none" stroke="#e6ddc9" stroke-width="2"/>
+<circle cx="228" cy="116" r="8" fill="#d4af63"/>
+<circle cx="228" cy="116" r="17" fill="none" stroke="#d4af6380"/>
+<text x="249" y="120" fill="#f5f2eb" font-family="Inter,Arial,sans-serif" font-size="12">Le Brassus</text>
+<text x="38" y="70" fill="#a39e93" font-family="Cinzel,Georgia,serif" font-size="15">VALLÉE DE JOUX</text>
+<text x="38" y="285" fill="#a39e93" font-family="Inter,Arial,sans-serif" font-size="10">46°34′ N · 6°13′ E</text>
+</svg>
+</div>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+<a class="return" href="../index.html">← Playground</a>
+<span>Maison Vallee · Le Brassus · Switzerland</span>
+<details>
+<summary>Craft notes</summary>
+<p>The watch illustrations, movement plate and valley map are original inline SVG and CSS. The live seconds hand sweeps continuously; the small balance assembly oscillates to suggest the V01's 4 Hz beat. Interactive configuration values are indicative atelier pricing.</p>
+</details>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite">
+</div>
+<script>
+(() => {
+  const svg = document.querySelector('#dialMarks');
+  for (let i = 0; i < 60; i += 1) {
+    const angle = i * Math.PI / 30;
+    const major = i % 5 === 0;
+    const r1 = major ? 158 : 163;
+    const r2 = 170;
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    const x1 = 250 + Math.sin(angle) * r1;
+    const y1 = 250 - Math.cos(angle) * r1;
+    const x2 = 250 + Math.sin(angle) * r2;
+    const y2 = 250 - Math.cos(angle) * r2;
+    line.setAttribute('d', `M${x1.toFixed(2)} ${y1.toFixed(2)}L${x2.toFixed(2)} ${y2.toFixed(2)}`);
+    line.setAttribute('stroke', major ? '#e8dbb7' : '#d4af63');
+    line.setAttribute('stroke-width', major ? '2.4' : '1');
+    svg.append(line);
+  }
+  const clock = document.querySelector('#clockReadout');
+  const updateClock = () => {
+    const now = new Date();
+    clock.textContent = [now.getHours(), now.getMinutes(), now.getSeconds()].map(value => String(value).padStart(2, '0')).join(':');
+  };
+  updateClock();
+  window.setInterval(updateClock, 1000);
+  const movementArea = document.querySelector('#movementArea');
+  const xray = document.querySelector('#xrayToggle');
+  xray.addEventListener('click', () => {
+    const active = xray.getAttribute('aria-pressed') !== 'true';
+    xray.setAttribute('aria-pressed', String(active));
+    xray.textContent = active ? 'Return to steel' : 'Reveal the train';
+    movementArea.classList.toggle('xray', active);
+  });
+  const choices = { dial: { value: '#172630', name: 'Glacier blue' }, bezel: { value: '#c7a45d', name: 'Brushed champagne' }, strap: { value: '#272a30', name: 'Graphite calf', price: 0 } };
+  const price = document.querySelector('#configPrice');
+  const formatPrice = value => `$${value.toLocaleString('en-US')}`;
+  document.querySelectorAll('[data-kind]').forEach(button => button.addEventListener('click', () => {
+    const kind = button.dataset.kind;
+    document.querySelectorAll(`[data-kind="${kind}"]`).forEach(item => item.setAttribute('aria-pressed', 'false'));
+    button.setAttribute('aria-pressed', 'true');
+    choices[kind] = { value: button.dataset.value, name: button.dataset.name, price: Number(button.dataset.price || 0) };
+    const output = document.querySelector(`#${kind}Output`);
+    output.textContent = choices[kind].name;
+    if (kind === 'dial') document.querySelector('#miniFace').style.setProperty('--dial', choices.dial.value);
+    if (kind === 'bezel') document.querySelector('#miniFace').style.setProperty('--bezel', choices.bezel.value);
+    if (kind === 'strap') document.querySelector('#miniStrap').style.setProperty('--strap', choices.strap.value);
+    document.querySelector('#configName').textContent = `MV–01 · ${choices.dial.name}`;
+    document.querySelector('#configDescription').textContent = `39.5 mm steel case, ${choices.bezel.name.toLowerCase()} bezel and ${choices.strap.name.toLowerCase()} strap. Built and regulated for your wrist.`;
+    price.textContent = formatPrice(8400 + choices.strap.price);
+  }));
+  const toast = document.querySelector('#toast');
+  let toastTimer;
+  const showToast = message => {
+    toast.textContent = message;
+    toast.classList.add('show');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => toast.classList.remove('show'), 3800);
+  };
+  document.querySelector('#reserveButton').addEventListener('click', () => {
+    const subject = encodeURIComponent(`MV-01 atelier appointment: ${choices.dial.name}`);
+    const body = encodeURIComponent(`I would like to discuss an MV-01 in ${choices.dial.name}, ${choices.bezel.name} and ${choices.strap.name}. Indicative price: ${price.textContent}.`);
+    showToast('Your configuration is ready. Your email draft will include its details.');
+    window.location.href = `mailto:atelier@maisonvallee.example?subject=${subject}&body=${body}`;
+  });
+})();
+</script>
+</body>
 </html>
