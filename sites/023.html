@@ -22,6 +22,8 @@
       * {
         box-sizing: border-box;
       }
+      html, body { overflow-x: clip; max-width:100%; }
+      :root { font-variant-numeric:tabular-nums; --ease:cubic-bezier(0.22,1,0.36,1); }
       body {
         margin: 0;
         background: var(--bg);
@@ -295,6 +297,25 @@
           animation-duration: 0.01ms !important;
         }
       }
+      .act { padding:72px 2vw; border-top:1px solid #c7ccd2; }
+      .act-head { display:grid; grid-template-columns:1fr minmax(230px,.55fr); gap:32px; align-items:end; margin-bottom:28px; }
+      .act h2 { font:600 clamp(30px,4vw,54px)/1 'Plus Jakarta Sans',sans-serif; letter-spacing:-.05em; margin:0; }
+      .act p { color:var(--muted); line-height:1.68; }
+      .material-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+      .material-card { min-width:0; padding:20px; background:#f6f7f8; border:1px solid #c7ccd2; }
+      .material-card h3 { margin:10px 0 5px; font:600 20px 'Plus Jakarta Sans',sans-serif; letter-spacing:-.03em; }
+      .material-card p { margin:0; font-size:14px; }
+      .room-model { min-height:400px; display:grid; place-items:center; overflow:hidden; perspective:1000px; background:linear-gradient(#e8ebee,#d9dfe5 72%,#c7cdd4); border:1px solid #c4cad1; }
+      .model-shell { width:min(76%,700px); height:260px; position:relative; transform-style:preserve-3d; transform:rotateX(4deg) rotateY(-9deg); transition:transform .45s cubic-bezier(0.22,1,0.36,1); }
+      .model-back { position:absolute; inset:0; background:linear-gradient(135deg,#f7f8f9,#cfd5dc); border:1px solid #a8b0ba; box-shadow:20px 22px 32px #2530442d; transform:translateZ(-20px); }
+      .model-frame { position:absolute; inset:0; display:grid; grid-template-columns:repeat(4,1fr); grid-template-rows:repeat(3,1fr); transform:translateZ(10px); }
+      .model-frame i { border:2px solid #8c96a1; border-left-width:7px; border-top-width:5px; background:linear-gradient(150deg,#fff9,#aab4be20); box-shadow:inset 2px 2px 5px #fff; }
+      .model-floor { position:absolute; left:-10%; right:-10%; height:50px; bottom:-42px; transform:rotateX(72deg); background:linear-gradient(90deg,#d3d8de,#f1f2f4,#c7cdd4); }
+      .data-table { width:100%; border-collapse:collapse; text-align:left; }
+      .data-table th,.data-table td { padding:13px 10px; border-bottom:1px solid #c7ccd2; }
+      .data-table th { color:var(--muted); font-weight:500; }
+      .data-table td:last-child { color:var(--accent); }
+      @media(max-width:720px){ header { height:auto; min-height:58px; flex-wrap:wrap; gap:8px 14px; padding:11px 4vw; } .act-head,.material-grid { grid-template-columns:1fr; } .act { padding:48px 0; } .room-model { min-height:300px; } .model-shell { width:84%; height:200px; } .data-table { font-size:13px; } .data-table th,.data-table td { padding:9px 5px; } }
     </style>
   </head>
   <body>
@@ -308,7 +329,7 @@
         <h1>Build the wall you need.</h1>
         <p>Click any bay to add or remove a shelf.</p>
       </div>
-      <div class="workbench">
+      <div class="workbench" id="configurator">
         <section class="room" aria-label="Interactive shelf room preview">
           <div class="floor"></div>
           <div class="shelf" id="shelf"></div>
@@ -370,6 +391,107 @@
           </div>
         </div>
       </section>
+      <section class="act"><div class="act-head"><h2>Dimensions that respect the room.</h2><p>Our frame uses a repeatable 36 cm bay and adjustable feet. The wall width is a planning envelope, not a promise to fill every centimetre.</p></div><div class="room-model" aria-label="Dimensional 3D shelf frame; move pointer to view from another angle"><div class="model-shell" id="modelShell"><div class="model-back"></div><div class="model-frame"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="model-floor"></div></div></div><p>Hover or drag across the frame to inspect its depth.</p><table class="data-table"><thead><tr><th>Part</th><th>Standard measure</th><th>Material</th></tr></thead><tbody><tr><td>Bay pitch</td><td>36 cm</td><td>Powder-coated steel</td></tr><tr><td>Upright section</td><td>22 × 30 mm</td><td>Folded sheet steel</td></tr><tr><td>Shelf depth</td><td>28 cm</td><td>Birch veneer / steel</td></tr><tr><td>Rated shelf load</td><td>25 kg evenly distributed</td><td>Wall-fixed system</td></tr><tr><td>Floor clearance</td><td>18 mm levelling range</td><td>Adjustable foot</td></tr></tbody></table></section>
+      <section class="act"><div class="act-head"><h2>Three finishes, three kinds of light.</h2><p>The finish selector updates the live room model. Each surface is specified for daily handling and can be maintained with ordinary care.</p></div><div class="material-grid"><article class="material-card"><span class="swatch"></span><h3>Birch</h3><p>Clear sealed veneer with a pale grain. A soft, bright backdrop for paper, ceramics, and collected objects.</p></article><article class="material-card"><span class="swatch oak"></span><h3>Smoked oak</h3><p>Warm brown veneer with visible grain and a low-sheen hardwax surface. The darker option for rooms with generous daylight.</p></article><article class="material-card"><span class="swatch blue"></span><h3>Cobalt steel</h3><p>Ultramarine powder coat over formed steel. The crispest finish, with a fine texture that resists fingerprints.</p></article></div></section>
+      <section class="act"><div class="act-head"><h2>Plan once. Recompose for years.</h2><p>Open bays keep a collection visible. Add a book box where paper needs order, and reserve one bay for the objects that change with the season.</p></div><div class="material-grid"><article class="material-card"><h3>Wall check</h3><p>Measure skirting, sockets, and the clear height above the intended footprint. Leave 5 cm at each side for installation access.</p></article><article class="material-card"><h3>Load planning</h3><p>Place heavier books in the lower half and distribute weight along the full shelf. Fix every upright to a suitable wall substrate.</p></article><article class="material-card"><h3>Delivery and assembly</h3><p>Frames ship flat with numbered fixings and a paper drilling template. Two people can assemble a four-bay frame in about 70 minutes.</p></article></div><p>Indicative lead time is three to five weeks. A final wall fixing choice must match the material behind your plaster.</p></section>
+      <section class="act">
+        <div class="act-head">
+          <h2>A simple price, built from the plan.</h2>
+          <p>The estimate follows the size and module count in the room above. A specialist confirms the final specification and any delivery constraints before an order is placed.</p>
+        </div>
+        <table class="data-table">
+          <thead><tr><th>Included in the estimate</th><th>Basis</th><th>How it changes</th></tr></thead>
+          <tbody>
+            <tr><td>Frame and feet</td><td>Base order</td><td>One frame per assembly</td></tr>
+            <tr><td>Open shelf unit</td><td>Per active bay</td><td>Changes with every bay toggle</td></tr>
+            <tr><td>Wall span</td><td>Entered width</td><td>Longer runs need more uprights</td></tr>
+            <tr><td>System height</td><td>Entered height</td><td>Taller frames use longer uprights</td></tr>
+            <tr><td>Finish selection</td><td>Birch, oak, or steel</td><td>Material factor applies to the subtotal</td></tr>
+          </tbody>
+        </table>
+        <p>The live total is an indicative retail estimate in US dollars for this demo. It excludes local taxes, delivery, and wall-specific installation hardware.</p>
+      </section>
+      <section class="act">
+        <div class="act-head">
+          <h2>Made for moving, made to stay.</h2>
+          <p>Modular parts let the system follow a home through a move. Start with the objects you own and leave a little room for the things that will join them.</p>
+        </div>
+        <div class="material-grid">
+          <article class="material-card"><h3>Books and records</h3><p>Keep heavier volumes low. Check that shelf depth suits the largest record sleeve or book in the collection, then keep the load spread across the span.</p></article>
+          <article class="material-card"><h3>Objects and plants</h3><p>Use open bays for objects with a clear silhouette. Protect veneer from standing water and use a saucer under any plant pot.</p></article>
+          <article class="material-card"><h3>Room to change</h3><p>Book boxes and doors can be moved as the collection changes. Leave one bay open during planning so the frame has a visual pause.</p></article>
+        </div>
+        <p>Steel components are powder coated for a durable, repairable surface. Veneer panels use a sealed finish; wipe spills promptly and avoid abrasive pads.</p>
+      </section>
+      <section class="act">
+        <div class="act-head">
+          <h2>From flat pack to a quiet wall.</h2>
+          <p>The system arrives as a set of light, numbered parts. A careful layout makes the first assembly quicker and gives the shelves a clean line across the room.</p>
+        </div>
+        <div class="material-grid">
+          <article class="material-card"><h3>Mark the uprights</h3><p>Use the paper template to locate the first fixings. Check level from that upright before transferring the bay pitch to the rest of the wall.</p></article>
+          <article class="material-card"><h3>Join the frame</h3><p>Assemble the uprights and cross rails on a protected floor. Tighten fasteners only after the corners sit square and the frame stands without twist.</p></article>
+          <article class="material-card"><h3>Set the shelves</h3><p>Fit the lower shelves first, then work upward. Keep the heavier contents low and make the final wall fixings before loading the system.</p></article>
+        </div>
+        <p>Installation hardware varies by wall type. Masonry, timber studs, and hollow partitions each need a fixing designed for that substrate; use a qualified installer if the wall build is uncertain.</p>
+      </section>
+      <section class="act">
+        <div class="act-head">
+          <h2>Choose modules by what they hold.</h2>
+          <p>Start with the things that need a home. The grid gives order to books and objects while leaving the wall open enough to change with the room.</p>
+        </div>
+        <div class="material-grid">
+          <article class="material-card"><h3>Open bay</h3><p>A flexible space for a stack of books, a small speaker, or the everyday objects that are useful close to hand. Adjust shelf placement to make the most of the height.</p></article>
+          <article class="material-card"><h3>Book bay</h3><p>A dedicated place for paper and records. Put taller hardbacks or boxed sets in the lower part of the frame and keep the heaviest books distributed along the span.</p></article>
+          <article class="material-card"><h3>Tall bay</h3><p>Reserve a longer opening for a vase, a lamp, or an object that needs more breathing room. A single generous space makes the surrounding shelves feel lighter.</p></article>
+        </div>
+        <p>The current preview demonstrates a twelve-position composition. Each cell toggles independently, while the module controls add a new active bay to the composition and the count updates the estimate.</p>
+      </section>
+      <section class="act">
+        <div class="act-head">
+          <h2>Measure the wall before ordering.</h2>
+          <p>A clean plan is easier to install and easier to live with. Make a quick drawing with the nearby architectural details before committing to a layout.</p>
+        </div>
+        <div class="material-grid">
+          <article class="material-card"><h3>Width and edges</h3><p>Measure at floor, mid-wall, and near the ceiling. Note door trim, corner returns, and any surface that reduces the clear width where the frame will sit.</p></article>
+          <article class="material-card"><h3>Height and services</h3><p>Check the highest point of the planned frame against ceilings, pipes, and light switches. Keep an accessible route to outlets and avoid covering service panels.</p></article>
+          <article class="material-card"><h3>Floor and wall</h3><p>Look for a sloped floor or thick skirting before choosing the foot position. Find the wall construction and confirm the right fixings before drilling.</p></article>
+        </div>
+        <p>For a freestanding plan, check stability and secure the frame as directed. A tall storage wall should never be loaded before its required wall anchors are fitted.</p>
+      </section>
+      <section class="act">
+        <div class="act-head">
+          <h2>A few details worth knowing.</h2>
+          <p>Good storage is a relationship between the room and the things in it. These notes help make the first layout a useful one.</p>
+        </div>
+        <div class="material-grid">
+          <article class="material-card"><h3>Can the plan grow?</h3><p>Yes. Add compatible bays as your needs change, then remeasure the available wall and confirm that the new uprights can be anchored into suitable structure.</p></article>
+          <article class="material-card"><h3>Is the estimate final?</h3><p>No. The calculator is a planning guide. Final cost depends on the confirmed configuration, delivery location, and any specialist fitting required for the wall.</p></article>
+          <article class="material-card"><h3>Can one person assemble it?</h3><p>Small low frames can be handled by one careful installer, but a second person is recommended for taller runs and required when lifting a full assembled frame.</p></article>
+        </div>
+      </section>
+      <section class="act">
+        <div class="act-head">
+          <h2>Materials with a useful second life.</h2>
+          <p>Durability is part of a quieter kind of design. Common dimensions and replaceable parts make it possible to repair a frame or change its arrangement instead of replacing the whole wall.</p>
+        </div>
+        <p>The uprights and cross rails are made from formed steel, selected for strength in a relatively light section. Powder coating protects the surface and gives the cobalt finish its even color. Birch and oak panels use a stable core with a real wood veneer, so the grain remains present without relying on a thick slab of timber.</p>
+        <p>Each surface asks for different everyday care. Birch is bright and understated, and its pale grain makes dust easy to spot. Smoked oak brings more contrast and can sit alongside older furniture without competing for attention. Cobalt steel is a deliberate color plane that gives a room a stronger architectural line.</p>
+        <p>We design the visible parts to be useful for a long time: shelf panels can be swapped, feet can be replaced, and the open frame can accept a different mix of bays. If a room changes, keep the assembly notes and original measurements so a later extension can start with the parts already in hand.</p>
+        <p>The room planner is deliberately local. Dimensions and material choices stay in this page and are not sent to a service; use the estimate as a sketch for a conversation about the actual room.</p>
+      </section>
+      <section class="act">
+        <div class="act-head">
+          <h2>Care for a used surface.</h2>
+          <p>Natural materials gain character through use. A few uncomplicated habits keep the finish even and make individual pieces easy to repair.</p>
+        </div>
+        <div class="material-grid">
+          <article class="material-card"><h3>Birch veneer</h3><p>Dust with a soft cloth. For marks, use a barely damp cloth and dry the surface at once. Avoid soaking edges or leaving a wet glass on the panel.</p></article>
+          <article class="material-card"><h3>Smoked oak</h3><p>Wipe in the direction of the grain and keep direct heat away from the veneer. A small finish repair can be made to one panel without replacing the full frame.</p></article>
+          <article class="material-card"><h3>Cobalt coating</h3><p>Use mild soap and water on a soft cloth. Do not use scouring pads or strong solvent; a touch-up pen can cover a small edge mark.</p></article>
+        </div>
+        <p>Replacement shelves and feet are available as separate parts. Keep the original order reference with the room measurements to make a later extension easier.</p>
+      </section>
       <details>
         <summary>Craft notes</summary>
         <p>
@@ -378,7 +500,10 @@
         </p>
       </details>
     </main>
-    <footer>Kube Modular · Make room for a little more</footer>
+    <footer>
+      <a href="../index.html">← Playground</a> · Kube Modular · Make room for a little more
+      <details><summary>Craft notes</summary><p>Room dimensions and prices are planning estimates generated locally in the browser. Wall fixings must be selected for the actual wall substrate and installed according to the supplied guide.</p></details>
+    </footer>
     <script>
       const grid = document.querySelector("#shelf");
       let state = Array(12).fill(true),
@@ -424,6 +549,9 @@
               }[finish]),
           );
       }
+      const shell=document.querySelector("#modelShell");
+      shell.addEventListener("pointermove",(e)=>{const r=shell.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;shell.style.transform=`rotateX(${4-y*10}deg) rotateY(${x*20}deg)`;});
+      shell.addEventListener("pointerleave",()=>shell.style.transform="rotateX(4deg) rotateY(-9deg)");
       draw();
       document.querySelectorAll(".finishes button").forEach(
         (b) =>

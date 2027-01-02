@@ -21,6 +21,8 @@
       * {
         box-sizing: border-box;
       }
+      html, body { overflow-x: clip; max-width: 100%; }
+      :root { font-variant-numeric: tabular-nums; --ease: cubic-bezier(0.22, 1, 0.36, 1); }
       body {
         margin: 0;
         background: var(--bg);
@@ -283,6 +285,26 @@
           transition-duration: 0.01ms !important;
         }
       }
+      .act { padding:76px 0; border-top:1px solid #534339; }
+      .act-head { display:grid; grid-template-columns:1fr minmax(220px,.55fr); gap:30px; align-items:end; margin-bottom:30px; }
+      .act h2 { font:500 clamp(32px,5vw,58px)/.98 'Playfair Display',serif; letter-spacing:-.035em; margin:0; }
+      .act-head p,.act p { color:var(--muted); line-height:1.65; }
+      .craft-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+      .craft-card { min-width:0; padding:22px; background:linear-gradient(145deg,#30231a,#211812); border:1px solid #ffffff12; }
+      .craft-card h3 { margin:8px 0; font:500 22px 'Playfair Display',serif; }
+      .craft-card p { margin:0; font-size:14px; }
+      .spec-table { width:100%; border-collapse:collapse; text-align:left; }
+      .spec-table th,.spec-table td { padding:14px 10px; border-bottom:1px solid #ffffff1c; }
+      .spec-table th { color:var(--muted); font-weight:500; }
+      .spec-table td:last-child { color:var(--accent); }
+      .orbit-stage { min-height:350px; display:grid; place-items:center; overflow:hidden; perspective:900px; background:radial-gradient(ellipse at center,#49301d,#1a130f 68%); border:1px solid #ffffff18; }
+      .guitar-form { width:min(62vw,310px); aspect-ratio:.68; position:relative; transform-style:preserve-3d; transform:rotateX(9deg) rotateY(-12deg); transition:transform .5s cubic-bezier(0.22,1,0.36,1); }
+      .guitar-form::before { content:''; position:absolute; inset:0 10%; border-radius:48% 48% 42% 42%; background:radial-gradient(ellipse at 32% 24%,#efbb70,#9b4f1e 48%,#32190f 80%); box-shadow:inset 10px 4px 20px #ffd28a88,inset -12px -9px 22px #1a0909,18px 24px 40px #0009; transform:translateZ(10px); }
+      .guitar-form::after { content:''; position:absolute; width:38%; aspect-ratio:1; border-radius:50%; left:31%; top:35%; background:radial-gradient(circle,#080605 0 44%,#d8ae70 45% 47%,#613718 48% 54%,#f5d199 55% 57%,#552a15 58%); box-shadow:0 12px 22px #000a; transform:translateZ(24px); }
+      .string-line { position:absolute; z-index:2; top:10%; bottom:10%; width:1px; background:#f8e5bcaa; transform:translateZ(32px); }
+      .string-line:nth-child(1){left:37%}.string-line:nth-child(2){left:42%}.string-line:nth-child(3){left:47%}.string-line:nth-child(4){left:52%}.string-line:nth-child(5){left:57%}.string-line:nth-child(6){left:62%}
+      .tonewood-note { min-height:52px; }
+      @media(max-width:720px){ header { height:auto; min-height:58px; flex-wrap:wrap; gap:8px 14px; padding:12px 5vw; } .act-head,.craft-grid { grid-template-columns:1fr; } .act { padding:54px 0; } .spec-table { font-size:13px; } .spec-table th,.spec-table td { padding:10px 5px; } }
     </style>
   </head>
   <body>
@@ -299,7 +321,7 @@
           cedar-lined workshop.
         </p>
       </div>
-      <section class="instrument" aria-label="Playable guitar soundhole">
+      <section class="instrument" id="voice" aria-label="Playable guitar soundhole">
         <div class="soundhole" id="rosette"></div>
         <button
           class="pluck"
@@ -310,17 +332,17 @@
           >Tap the soundhole or use the strings below</span
         >
       </section>
-      <section class="controls">
+      <section class="controls" id="woods">
         <div>
           <h2>Hear the strings</h2>
           <div class="woodrow" id="strings">
-            <button data-f="110" data-note="A" aria-label="Pluck A string">
-              A</button
-            ><button data-f="147" data-note="D">D</button
-            ><button data-f="196" data-note="G">G</button
-            ><button data-f="247" data-note="C">C</button
-            ><button data-f="330" data-note="E">E</button
-            ><button data-f="440" data-note="A">A</button>
+            <button data-f="82.41" data-note="E2" aria-label="Pluck low E string">
+              E</button
+            ><button data-f="110" data-note="A2" aria-label="Pluck A string">A</button
+            ><button data-f="146.83" data-note="D3" aria-label="Pluck D string">D</button
+            ><button data-f="196" data-note="G3" aria-label="Pluck G string">G</button
+            ><button data-f="246.94" data-note="B3" aria-label="Pluck B string">B</button
+            ><button data-f="329.63" data-note="E4" aria-label="Pluck high E string">E</button>
           </div>
           <p class="tone" id="heard">A warm room, one note at a time.</p>
         </div>
@@ -345,6 +367,90 @@
           </div>
           <p class="tone">Select the carve that meets your hand.</p>
         </div>
+      </section>
+      <section class="act"><div class="act-head"><h2>Pair the voice to the player.</h2><p>Choose a soundboard character, then pair it with a back set. Every combination responds differently under the right hand.</p></div><div class="craft-grid"><article class="craft-card"><h3>Spruce top</h3><p>Stiff across the grain and light in mass. A broad dynamic ceiling rewards a player who moves from a soft arpeggio to a full strum.</p></article><article class="craft-card"><h3>Cedar top</h3><p>Lower initial stiffness brings an immediate, warm response at light touch. A thoughtful choice for fingerstyle and quiet rooms.</p></article><article class="craft-card"><h3>Back and sides</h3><p>Rosewood adds low-end depth and complex upper partials. Mahogany keeps the midrange direct, with a quick decay that leaves space between notes.</p></article></div><p class="tone tonewood-note" id="pairing">Selected pairing: Sitka spruce soundboard with East Indian rosewood back and sides.</p><label for="backwood">Back and side set</label> <select id="backwood"><option>East Indian rosewood</option><option>Mahogany</option><option>Maple</option><option>Walnut</option></select></section>
+      <section class="act"><div class="act-head"><h2>Small choices, measured carefully.</h2><p>Workshop specifications are starting points. Final voicing is tuned to the actual plates after joining and thicknessing.</p></div><div class="orbit-stage" aria-label="Dimensional guitar body model, move pointer to inspect"><div class="guitar-form" id="guitarModel"><i class="string-line"></i><i class="string-line"></i><i class="string-line"></i><i class="string-line"></i><i class="string-line"></i><i class="string-line"></i></div></div><p>Move across the body to inspect the carved rim and soundhole depth.</p><table class="spec-table"><thead><tr><th>Workshop measure</th><th>Studio 00</th><th>Concert OM</th></tr></thead><tbody><tr><td>Scale length</td><td>24.9 in</td><td>25.4 in</td></tr><tr><td>Nut width</td><td>1.75 in</td><td>1.75 in</td></tr><tr><td>Top graduation</td><td>2.4–2.7 mm</td><td>2.3–2.6 mm</td></tr><tr><td>Brace stock</td><td>Quartered Sitka</td><td>Quartered Sitka</td></tr><tr><td>Finish</td><td colspan="2">Thin satin nitrocellulose, hand-rubbed</td></tr></tbody></table></section>
+      <section class="act"><div class="act-head"><h2>A build has a rhythm.</h2><p>We take a limited number of commissions each season so each instrument can be voiced, fitted, and played in before it leaves the bench.</p></div><div class="craft-grid"><article class="craft-card"><h3>01 · Listen</h3><p>We talk through your repertoire, touch, tuning, and the instrument you already reach for.</p></article><article class="craft-card"><h3>02 · Select</h3><p>Matched, dry-stored sets are tapped and weighed together before the outline is chosen.</p></article><article class="craft-card"><h3>03 · Voice</h3><p>Brace shaping, setup, and a final fret dress happen in sequence, with a playable check at every stage.</p></article></div><p>Current lead time: approximately eight months from deposit to final setup. A case and first-year setup are included with every commission.</p></section>
+      <section class="act">
+        <div class="act-head">
+          <h2>Three ways to find your instrument.</h2>
+          <p>Our core shapes share the same careful setup. Body depth, air volume, and scale length give each model a distinct feel in the lap and under the picking hand.</p>
+        </div>
+        <table class="spec-table">
+          <thead><tr><th>Model</th><th>Body and voice</th><th>Scale</th><th>Starting price</th></tr></thead>
+          <tbody>
+            <tr><td>Studio 00</td><td>Compact body, focused mids, quick response</td><td>24.9 in</td><td>$3,200</td></tr>
+            <tr><td>Concert OM</td><td>Balanced register, comfortable long scale</td><td>25.4 in</td><td>$4,600</td></tr>
+            <tr><td>Grand auditorium</td><td>Wide headroom, fuller low end, cutaway option</td><td>25.4 in</td><td>$6,100</td></tr>
+          </tbody>
+        </table>
+        <p>Quoted prices include a fitted hard case, final setup, and a first-year adjustment. Figured sets and custom inlay are quoted after a wood selection call.</p>
+      </section>
+      <section class="act">
+        <div class="act-head">
+          <h2>Keep the wood comfortable.</h2>
+          <p>A solid-wood instrument moves with the seasons. A stable room and a little regular care preserve the setup and keep the top working freely.</p>
+        </div>
+        <div class="craft-grid">
+          <article class="craft-card"><h3>Room climate</h3><p>Aim for 40 to 55 percent relative humidity. A small case humidifier helps through dry heating months; check it weekly rather than relying on a fixed calendar.</p></article>
+          <article class="craft-card"><h3>After playing</h3><p>Wipe strings and the neck with a clean, dry cloth. Use a lightly damp cloth on the body only when needed, then buff dry with a separate cloth.</p></article>
+          <article class="craft-card"><h3>At the bench</h3><p>Bring the instrument for a setup when seasonal movement changes the action or a fret begins to buzz. Do not force a truss rod adjustment against resistance.</p></article>
+        </div>
+        <p>Our setup includes nut-slot inspection, relief measurement, saddle compensation, fret-end feel, and a final play test across the full register.</p>
+      </section>
+      <section class="act">
+        <div class="act-head">
+          <h2>What happens at the bench.</h2>
+          <p>Traditional work is a sequence of small, reversible decisions. These checkpoints keep the build legible from the first board to the final string height.</p>
+        </div>
+        <div class="craft-grid">
+          <article class="craft-card"><h3>Plate joining</h3><p>Edges are planed until the seam closes cleanly under hand pressure. The matched halves are joined, then left to settle before the outline is cut.</p></article>
+          <article class="craft-card"><h3>Top graduation</h3><p>Thickness is checked with a dial gauge and adjusted by feel around the lower bout. We leave extra support near the bridge and listen for an even tap response.</p></article>
+          <article class="craft-card"><h3>Neck geometry</h3><p>The neck angle is set against the actual rim and bridge height. A dry fit confirms the projection before glue is introduced.</p></article>
+        </div>
+        <div class="craft-grid">
+          <article class="craft-card"><h3>Fretwork</h3><p>Slots are cut to suit the fingerboard and frets are seated with consistent support. Crowning and polishing follow a level check under string tension.</p></article>
+          <article class="craft-card"><h3>Finish schedule</h3><p>Sealer, color where specified, and thin top coats are applied with cure time between passes. The final sheen is rubbed back by hand.</p></article>
+          <article class="craft-card"><h3>Setup record</h3><p>Relief, nut clearance, saddle height, and intonation are recorded at the final visit. The sheet travels with your instrument for future service.</p></article>
+        </div>
+        <p>Wood moves with humidity. Measurements are always read in the room where the instrument is resting, and a setup can shift slightly after a change of climate.</p>
+      </section>
+      <section class="act">
+        <div class="act-head">
+          <h2>Leave a little room for your voice.</h2>
+          <p>A commission begins with a conversation, not a menu of upgrades. The best decisions follow the way you play, the music you make, and the instrument that feels familiar in your hands.</p>
+        </div>
+        <div class="craft-grid">
+          <article class="craft-card"><h3>Playing touch</h3><p>A lighter touch can make a responsive cedar top feel immediate. A firmer strummer may appreciate spruce stiffness and a shape that keeps the low register clear at higher volume.</p></article>
+          <article class="craft-card"><h3>Neck in the hand</h3><p>We compare the depth and shoulder of C, V, and Soft V carves against your current guitar. The choice follows hand comfort, not a ranking of shapes.</p></article>
+          <article class="craft-card"><h3>Strings and tuning</h3><p>Gauge, tuning, and scale length work together. Tell us if you keep a guitar in an alternate tuning or use a capo for most of your playing.</p></article>
+        </div>
+        <div class="build-row">
+          <article class="craft-card"><h3>Before the first cut</h3><p>We confirm the body shape, wood set, neck carve, scale, binding, and finish in a written build note. The note becomes the shared reference for the whole commission.</p></article>
+          <article class="craft-card"><h3>During the build</h3><p>Short progress updates arrive at meaningful milestones: joined plates, closed box, neck fit, and finish cure. Photographs show the actual materials selected for your instrument.</p></article>
+        </div>
+        <p>Custom details are kept practical. A different nut width or a subtle side marker can make an instrument feel personal without complicating future maintenance.</p>
+      </section>
+      <section class="act">
+        <div class="act-head">
+          <h2>Questions from the first call.</h2>
+          <p>We want the right instrument to feel clear before the build begins. Here are the practical details players usually ask us to walk through.</p>
+        </div>
+        <div class="craft-grid">
+          <article class="craft-card"><h3>Can I visit the workshop?</h3><p>Visits are arranged by appointment during the selection stage. If travel is difficult, we can compare recorded taps and share current photos of the available sets.</p></article>
+          <article class="craft-card"><h3>Can the setup change later?</h3><p>Yes. Seasonal setup work is normal for a solid-wood instrument. We keep the original measurements so a later adjustment starts from a useful reference.</p></article>
+          <article class="craft-card"><h3>What arrives with it?</h3><p>Your guitar ships in a fitted hard case with a setup card, care notes, and a small cloth. The first-year check is included after the instrument has settled into your climate.</p></article>
+        </div>
+      </section>
+      <section class="act">
+        <div class="act-head">
+          <h2>A note on tonewood.</h2>
+          <p>Wood species offer useful tendencies, but no two boards behave in exactly the same way. Grain, density, stiffness, moisture, and the shape of the instrument all contribute to its finished voice.</p>
+        </div>
+        <p>We keep soundboard sets stickered and stored in a stable room. Before a set is chosen, we inspect the grain for runout, check the edges for damage, and compare weight and tap response. Those observations help us pair the plates to a body shape, but they do not replace the final work of carving and listening.</p>
+        <p>Spruce is a family of woods rather than a single sound. Sitka is common for its dependable strength and range; European spruce can feel quick and open; cedar often speaks with less effort under a light fingerstyle touch. Cedar is not simply a darker version of spruce, and it still has a wide dynamic range when the top is built for the player.</p>
+        <p>Back and side sets frame the instrument's response and add their own visual character. Rosewood is often selected for a wide spectrum and rich low register. Mahogany can feel direct and woody through the middle. Walnut sits between those familiar descriptions, with a clear center and a grain that rewards a simple finish.</p>
+        <p>Our pairing selector is a starting point for conversation. The finished instrument is assessed as a whole, with the braces, bridge, body volume, and strings all working together.</p>
       </section>
       <section class="specs">
         <div>
@@ -391,7 +497,10 @@
         </p>
       </details>
     </main>
-    <footer>Alder &amp; Spruce · A small shop for a long life of songs</footer>
+    <footer>
+      <a href="../index.html">← Playground</a> · Alder &amp; Spruce · A small shop for a long life of songs
+      <details><summary>Craft notes</summary><p>String tones are synthesized locally with Web Audio and are illustrative, not recordings. Wood descriptions are workshop guidance; individual sets vary in density and stiffness.</p></details>
+    </footer>
     <script>
       let ctx;
       function play(freq, duration = 0.9) {
@@ -419,7 +528,7 @@
           }),
       );
       document.querySelector("#pluck").onclick = () =>
-        [196, 247, 294, 330, 392].forEach((f, i) =>
+        [110, 164.81, 220, 277.18, 329.63].forEach((f, i) =>
           setTimeout(() => play(f, 1.3), i * 42),
         );
       const woods = {
@@ -438,6 +547,15 @@
               `${b.dataset.wood} · ${woods[b.dataset.wood]}`;
           }),
       );
+      document.querySelector("#backwood").onchange = (e) => {
+        document.querySelector("#pairing").textContent = `Selected pairing: ${document.querySelector('#wood button[aria-pressed="true"]').dataset.wood} soundboard with ${e.target.value} back and sides.`;
+      };
+      document.querySelectorAll("#wood button").forEach((b) => b.addEventListener("click", () => {
+        document.querySelector("#pairing").textContent = `Selected pairing: ${b.dataset.wood} soundboard with ${document.querySelector("#backwood").value} back and sides.`;
+      }));
+      const model=document.querySelector("#guitarModel");
+      model.addEventListener("pointermove",(e)=>{const r=model.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;model.style.transform=`rotateX(${8-y*18}deg) rotateY(${x*24}deg)`;});
+      model.addEventListener("pointerleave",()=>model.style.transform="rotateX(9deg) rotateY(-12deg)");
       document.querySelectorAll(".neck button").forEach(
         (b) =>
           (b.onclick = () => {
@@ -454,7 +572,7 @@
       document.querySelector("#build").onsubmit = (e) => {
         e.preventDefault();
         document.querySelector("#message").textContent =
-          `Build request noted · ${document.querySelector("#budget").selectedOptions[0].text} · ${document.querySelector("#scaleout").textContent} scale`;
+          `Build request noted · ${document.querySelector("#budget").selectedOptions[0].text} · ${document.querySelector("#scaleout").textContent} scale · ${document.querySelector('.neck button[aria-pressed="true"]').dataset.neck} neck`;
       };
     </script>
   </body>
