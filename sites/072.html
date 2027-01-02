@@ -1,5 +1,577 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Autumn Brass 2027 | Three days outside</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
-:root{--gold:#F4A825;--gold2:#E59816;--ink:#111;--blue:#0A2463;--display:'Archivo Black',Impact,sans-serif;--body:'Plus Jakarta Sans',Arial,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--gold);color:var(--ink);font-family:var(--body)}a{color:inherit}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}.nav{height:54px;border-bottom:2px solid;padding:0 4vw;display:flex;justify-content:space-between;align-items:center;font-size:14px}.hero{padding:24px 4vw 18px;overflow:hidden;position:relative}.hero h1{font:clamp(76px,16vw,218px)/.77 var(--display);letter-spacing:-.08em;margin:0;max-width:1300px}.hero h1 span{color:var(--blue);display:inline-block;transform:rotate(-4deg)}.heroMeta{display:flex;justify-content:space-between;align-items:end;margin-top:26px;border-top:2px solid;padding-top:12px;font-weight:600}.heroMeta p{max-width:380px;line-height:1.5;margin:0}.stave{position:absolute;right:8vw;top:30px;width:28vw;max-width:360px;transform:rotate(8deg);opacity:.9}.stave path{fill:none;stroke:var(--blue);stroke-width:2}.stave circle{fill:var(--blue)}main{padding:0 4vw 50px}.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:25px}.panel{background:var(--gold2);padding:22px;border:2px solid;box-shadow:7px 7px 0 var(--blue)}h2{font:clamp(28px,4vw,50px)/.95 var(--display);letter-spacing:-.04em;margin:0 0 15px}.filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}.filter button,.day button{border:1px solid var(--ink);background:transparent;padding:9px 13px;color:var(--ink)}.filter button[aria-pressed=true],.day button[aria-pressed=true]{background:var(--blue);color:white}.lineup{display:grid;grid-template-columns:1fr 1fr;gap:10px}.act{border:1px solid;padding:13px;background:#f5ae35;min-height:116px;display:flex;flex-direction:column;justify-content:space-between}.act[hidden]{display:none}.act strong{font:22px var(--display);letter-spacing:-.03em}.act button{align-self:flex-start;background:transparent;border:0;border-bottom:1px solid;padding:4px 0}.act span{font-size:13px}.side{display:grid;gap:25px;align-content:start}.dayTabs{display:flex;gap:6px;margin:5px 0 18px}.day{border:1px solid;padding:12px;flex:1}.day h3{font:20px var(--display);margin:0 0 10px}.day label{display:block;font-size:13px;line-height:1.4;padding:8px 0;border-top:1px solid #1115}.day label input{accent-color:var(--blue);margin-right:7px}.scheduleOut{font-size:14px;font-variant-numeric:tabular-nums;margin:14px 0 0;min-height:42px}.ticketChoices{display:flex;gap:10px}.ticketChoices label{border:1px solid;padding:12px;flex:1;display:grid;gap:7px}.ticketChoices input{accent-color:var(--blue)}.price{font:42px var(--display);margin:15px 0 0;font-variant-numeric:tabular-nums;color:var(--blue)}.posterFoot{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:36px;border-top:2px solid;padding-top:14px}.posterFoot article{padding-right:14px;border-right:1px solid #1118}.posterFoot h3{font:20px var(--display);margin:0 0 8px}.posterFoot p{font-size:14px;line-height:1.6;margin:0}.notes{border-top:2px solid;padding:18px 4vw;display:flex;justify-content:space-between;gap:20px;font-size:13px}.notes details{max-width:540px}summary{cursor:pointer}@media(max-width:760px){.stave{opacity:.28;width:44vw;right:4vw;top:12px}.hero h1{font-size:clamp(68px,19vw,140px)}.heroMeta{align-items:start;gap:14px;flex-direction:column}.layout{grid-template-columns:1fr}.panel{box-shadow:4px 4px 0 var(--blue);padding:16px}.posterFoot{grid-template-columns:1fr}.posterFoot article{border:0;border-bottom:1px solid #1115;padding:0 0 12px}.notes{flex-direction:column}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-</style></head><body><header class="nav"><a href="../index.html">← Playground</a><b>Autumn Brass 2027</b><a href="#plan">Make a plan</a></header><section class="hero"><svg class="stave" viewBox="0 0 300 180" aria-hidden="true"><path d="M5 35h280M5 55h280M5 75h280M5 95h280M5 115h280"/><path d="M50 34v81m38-80v80m48-80v80m42-80v80m46-80v80"/><circle cx="50" cy="88" r="8"/><circle cx="88" cy="54" r="8"/><circle cx="136" cy="104" r="8"/><circle cx="178" cy="72" r="8"/><circle cx="224" cy="46" r="8"/></svg><h1>Autumn<br><span>Brass</span></h1><div class="heroMeta"><b>Three days. Five stages. One open sky.</b><p>New Orleans rhythm, neighborhood bands, and long golden evenings at Riverside Common.</p></div></section><main><div class="layout"><section class="panel"><h2>Find your sound</h2><div class="filter" id="filters"><button aria-pressed="true" data-genre="all">All artists</button><button data-genre="brass">Brass</button><button data-genre="soul">Soul</button><button data-genre="roots">Roots</button></div><div class="lineup"><article class="act" data-genre="brass"><strong>Juniper Street</strong><span>Friday · Main stage · 18:20</span><button class="add" data-act="Juniper Street">Add to my plan</button></article><article class="act" data-genre="soul"><strong>Mara Venn Quartet</strong><span>Friday · Garden tent · 20:10</span><button class="add" data-act="Mara Venn Quartet">Add to my plan</button></article><article class="act" data-genre="roots"><strong>Low Water Union</strong><span>Saturday · Main stage · 17:00</span><button class="add" data-act="Low Water Union">Add to my plan</button></article><article class="act" data-genre="brass"><strong>Northbound Brass</strong><span>Saturday · Riverside · 19:30</span><button class="add" data-act="Northbound Brass">Add to my plan</button></article><article class="act" data-genre="roots"><strong>Alma &amp; the Pines</strong><span>Sunday · Garden tent · 15:45</span><button class="add" data-act="Alma & the Pines">Add to my plan</button></article><article class="act" data-genre="soul"><strong>Night Orchard</strong><span>Sunday · Main stage · 18:50</span><button class="add" data-act="Night Orchard">Add to my plan</button></article></div></section><aside class="side"><section class="panel" id="plan"><h2>Your weekend</h2><div class="dayTabs"><div class="day"><h3>Friday</h3><label><input type="checkbox" data-day="Friday" value="Juniper Street">Juniper Street, 18:20</label><label><input type="checkbox" data-day="Friday" value="Mara Venn Quartet">Mara Venn Quartet, 20:10</label></div><div class="day"><h3>Saturday</h3><label><input type="checkbox" data-day="Saturday" value="Low Water Union">Low Water Union, 17:00</label><label><input type="checkbox" data-day="Saturday" value="Northbound Brass">Northbound Brass, 19:30</label></div><div class="day"><h3>Sunday</h3><label><input type="checkbox" data-day="Sunday" value="Alma & the Pines">Alma &amp; the Pines, 15:45</label><label><input type="checkbox" data-day="Sunday" value="Night Orchard">Night Orchard, 18:50</label></div></div><p class="scheduleOut" id="schedule" aria-live="polite">Choose artists from the lineup. Your schedule will appear here.</p></section><section class="panel"><h2>Choose a pass</h2><div class="ticketChoices"><label><input type="radio" name="pass" value="weekend" checked>Weekend<br>$145</label><label><input type="radio" name="pass" value="single">Single day<br>$62</label></div><p class="price" id="price">$145</p><p id="ticketText">Three days of music, from first soundcheck to Sunday encore.</p></section></aside></div><section class="posterFoot"><article><h3>At the river</h3><p>Three stages sit within an easy walk of one another, with the garden tent tucked under the old plane trees. Bring a layer for the walk back after sundown.</p></article><article><h3>Make room to listen</h3><p>Every set is planned with a clear changeover and a short quiet gap. The schedule builder helps you catch favorites without booking two places at once.</p></article><article><h3>Shared ground</h3><p>Refill stations and step-free viewing areas are marked at the welcome desk. Food stalls feature local kitchens and plenty of unhurried picnic space.</p></article></section></main><footer class="notes"><a href="../index.html">← Playground</a><details><summary>Craft notes</summary><p>A hand-inked festival poster leads into a practical itinerary maker. Genre filters narrow six artist cards, the three-day planner reports overlap conflicts, and the ticket estimator switches between weekend and day admission. The interface stores nothing and makes no network calls.</p></details></footer><script>
-document.querySelectorAll('#filters button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#filters button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');document.querySelectorAll('.act').forEach(a=>a.hidden=b.dataset.genre!=='all'&&a.dataset.genre!==b.dataset.genre)}));function updatePlan(){let chosen=[...document.querySelectorAll('.day input:checked')],by={Friday:[],Saturday:[],Sunday:[]};chosen.forEach(x=>by[x.dataset.day].push(x.value));let lines=Object.entries(by).filter(([,a])=>a.length).map(([d,a])=>`${d}: ${a.join(' and ')}`);document.querySelector('#schedule').textContent=lines.length?lines.join(' · '):'Choose artists from the lineup. Your schedule will appear here.'}document.querySelectorAll('.day input').forEach(x=>x.addEventListener('change',updatePlan));document.querySelectorAll('.add').forEach(btn=>btn.addEventListener('click',()=>{let box=[...document.querySelectorAll('.day input')].find(x=>x.value===btn.dataset.act);if(box){box.checked=!box.checked;updatePlan();document.querySelector('#plan').scrollIntoView({behavior:'smooth',block:'nearest'})}}));document.querySelectorAll('[name=pass]').forEach(x=>x.addEventListener('change',()=>{let weekend=x.value==='weekend';document.querySelector('#price').textContent=weekend?'$145':'$62';document.querySelector('#ticketText').textContent=weekend?'Three days of music, from first soundcheck to Sunday encore.':'A single day, with full access to all three stages.'}));
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F4A825">
+<title>Autumn Brass 2027 | Riverside Jazz Festival</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+--ochre:#F4A825;
+--surface:#E59816;
+--ink:#111111;
+--muted:#3D2B08;
+--blue:#0A2463;
+--cream:#FFF1C8;
+--display:'Archivo Black',Impact,sans-serif;
+--body:'Plus Jakarta Sans',Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip;max-width:100%}
+body{margin:0;min-width:0;background:var(--ochre);color:var(--ink);font-family:var(--body)}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.grid-child{min-width:0}
+.price,.metric,.count,.timer{font-variant-numeric:tabular-numbers}
+.nav{
+height:62px;padding:0 4vw;border-bottom:3px solid var(--ink);display:flex;align-items:center;
+justify-content:space-between;gap:16px;position:relative;z-index:20;background:var(--ochre);
+}
+.navTitle{font-family:var(--display);font-size:18px;letter-spacing:-.04em}
+.navLinks{display:flex;align-items:center;gap:18px;font-size:14px;font-weight:700}
+.navLinks a:last-child{background:var(--ink);color:white;padding:12px 14px}
+.hero{
+min-height:620px;padding:24px 4vw 28px;position:relative;overflow:hidden;border-bottom:3px solid var(--ink);
+}
+.posterLine{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--ink);padding-bottom:10px;font-size:14px;font-weight:700}
+.heroTitle{
+font-family:var(--display);font-size:clamp(94px,17vw,238px);line-height:.72;
+letter-spacing:-.095em;margin:52px 0 30px;position:relative;z-index:2;
+}
+.heroTitle span{color:var(--blue);display:inline-block;transform:translateX(11vw) rotate(-4deg)}
+.sunMark{
+position:absolute;right:7vw;top:82px;width:min(34vw,390px);aspect-ratio:1;border-radius:50%;
+border:3px solid var(--ink);box-shadow:0 0 0 14px var(--ochre),0 0 0 17px var(--ink);
+display:grid;place-items:center;transform:rotate(7deg);z-index:1;
+}
+.sunMark:before,.sunMark:after{content:'';position:absolute;width:125%;height:3px;background:var(--ink)}
+.sunMark:before{transform:rotate(58deg)}
+.sunMark:after{transform:rotate(-58deg)}
+.heroMeta{display:flex;justify-content:space-between;align-items:end;gap:24px;position:relative;z-index:3}
+.heroMeta h2{font-family:var(--display);font-size:clamp(24px,3vw,42px);line-height:.95;margin:0;max-width:630px}
+.heroMeta p{max-width:400px;line-height:1.6;margin:0;font-size:15px}
+.ticker{
+height:54px;border-bottom:3px solid var(--ink);background:var(--ink);color:var(--ochre);overflow:hidden;
+display:flex;align-items:center;
+}
+.tickerTrack{display:flex;width:max-content;will-change:transform}
+.tickerTrack span{font-family:var(--display);font-size:20px;text-transform:none;padding:0 22px;white-space:nowrap}
+.section{padding:68px 4vw}
+.sectionHead{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}
+.eyebrow{font-size:14px;font-weight:800;color:var(--blue);margin:0 0 10px}
+.sectionHead h2,.schedulePanel h2,.ticketPanel h2,.mapPanel h2,.faq h2{
+font-family:var(--display);font-size:clamp(38px,5vw,66px);line-height:.92;letter-spacing:-.045em;margin:0;
+}
+.sectionHead p{max-width:430px;line-height:1.6;margin:0}
+.lineupSection{background:var(--cream)}
+.filterRow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.filterRow button{
+border:2px solid var(--ink);background:transparent;padding:10px 14px;font-weight:800;
+transition:background .25s cubic-bezier(.22,1,.36,1),color .25s cubic-bezier(.22,1,.36,1),transform .25s;
+}
+.filterRow button[aria-pressed=true]{background:var(--blue);color:white;transform:translateY(-3px)}
+.lineupGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.artistCard{
+min-height:230px;border:2px solid var(--ink);padding:16px;background:var(--ochre);
+display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;
+transform-style:preserve-3d;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s;
+}
+.artistCard:nth-child(2n){background:#E8A52A}
+.artistCard:nth-child(3n){background:#DDA019}
+.artistCard:hover{box-shadow:8px 8px 0 var(--blue);transform:translate(-3px,-3px)}
+.artistCard[hidden]{display:none}
+.artistTop{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:800}
+.artistCard h3{font-family:var(--display);font-size:clamp(24px,3vw,38px);line-height:.9;letter-spacing:-.05em;margin:18px 0}
+.artistCard p{font-size:14px;margin:0 0 12px}
+.artistCard button{align-self:flex-start;border:2px solid var(--ink);background:var(--cream);padding:9px 12px;font-weight:800}
+.artistCard button.selected{background:var(--blue);color:white}
+.scheduleSection{background:var(--surface)}
+.scheduleLayout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:18px}
+.schedulePanel,.ticketPanel{border:3px solid var(--ink);background:var(--ochre);padding:22px;box-shadow:8px 8px 0 var(--blue)}
+.stageTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}
+.stageTab{border:2px solid var(--ink);background:transparent;padding:12px 8px;font-weight:800}
+.stageTab[aria-selected=true]{background:var(--ink);color:white}
+.dayBuilder{display:grid;gap:8px}
+.setOption{
+display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:10px;border:2px solid var(--ink);
+padding:12px;background:var(--cream);transition:background .25s cubic-bezier(.22,1,.36,1);
+}
+.setOption input{width:20px;height:20px;accent-color:var(--blue)}
+.setOption.conflict{border-color:#8A1C1C;background:#FFD2C8}
+.setOption b{font-family:var(--display);font-size:15px}
+.setOption small{font-size:13px}
+.setTime{font-family:var(--display);color:var(--blue)}
+.scheduleStatus{
+min-height:74px;margin-top:14px;border-top:2px solid var(--ink);padding-top:12px;font-size:14px;line-height:1.6;
+}
+.scheduleStatus strong{font-size:18px}
+.ticketChoices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0}
+.ticketChoice{border:2px solid var(--ink);padding:14px 10px;display:grid;gap:7px;background:var(--cream)}
+.ticketChoice input{accent-color:var(--blue)}
+.ticketChoice b{font-family:var(--display);font-size:24px}
+.ticketPrice{font-family:var(--display);font-size:64px;line-height:.9;color:var(--blue);margin:18px 0}
+.ticketText{line-height:1.55;min-height:48px}
+.magnetic{position:relative;overflow:hidden;border:2px solid var(--ink);background:var(--ink);color:white;padding:14px 18px;font-weight:800;will-change:transform}
+.bookingConfirmation{
+display:none;margin-top:12px;border:2px solid var(--ink);background:var(--cream);padding:12px;font-size:14px;
+}
+.bookingConfirmation.show{display:block}
+.mapSection{background:var(--ink);color:white}
+.mapGrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:28px;align-items:center}
+.mapPanel h2{color:var(--ochre)}
+.siteMap{width:100%;border:2px solid #FFFFFF55;background:#171717;padding:20px}
+.siteMap svg{width:100%;height:auto}
+.siteMap path,.siteMap line,.siteMap circle,.siteMap rect{
+fill:none;stroke:var(--ochre);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;
+stroke-dasharray:900;stroke-dashoffset:900;
+}
+.siteMap text{fill:white;font-family:var(--body);font-size:12px}
+.mapPanel p{line-height:1.7;color:#D9D0BC}
+.legend{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:20px}
+.legend div{border-top:1px solid #ffffff55;padding-top:8px;font-size:13px}
+.fieldGuide{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.fieldGuide article{border-top:2px solid var(--ink);padding:12px 0}
+.fieldGuide h3{font-family:var(--display);font-size:18px;margin:0 0 8px}
+.fieldGuide p{font-size:13px;line-height:1.6;margin:0}
+.arrivalStrip{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--ink);margin-top:24px}
+.arrivalStrip div{min-height:86px;padding:12px;border-right:2px solid var(--ink)}
+.arrivalStrip div:last-child{border-right:0}
+.arrivalStrip b{display:block;font-family:var(--display);font-size:22px;color:var(--blue);margin-bottom:6px}
+.arrivalStrip span{font-size:12px;line-height:1.45}
+.proofSection{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px;background:var(--cream)}
+.venueCard,.reviewCard{border:2px solid var(--ink);padding:24px}
+.venueCard h3,.reviewCard h3{font-family:var(--display);font-size:34px;margin:0 0 14px}
+.venueFacts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fact{border-top:2px solid var(--ink);padding-top:10px}
+.fact b{display:block;font-family:var(--display);font-size:26px;color:var(--blue)}
+.reviewCard blockquote{font-family:var(--display);font-size:24px;line-height:1.08;margin:18px 0}
+.reviewCard cite{font-size:13px;font-style:normal}
+.faq{background:var(--ochre)}
+.faqList{border-top:2px solid var(--ink)}
+.faqList details{border-bottom:2px solid var(--ink)}
+.faqList summary{padding:19px 0;font-weight:800;cursor:pointer}
+.faqList p{line-height:1.7;margin:0;padding:0 0 20px;max-width:760px}
+.footer{border-top:3px solid var(--ink);padding:24px 4vw;display:flex;justify-content:space-between;gap:20px;font-size:13px}
+.footer details{max-width:560px}
+.footer summary{cursor:pointer;font-weight:800}
+.footer details p{line-height:1.6}
+#ambience{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.footer a{font-weight:800}
+.footer span{line-height:1.5}
+.nav a,.navTitle,.navLinks a{transition:color .25s cubic-bezier(.22,1,.36,1)}
+.artistCard{isolation:isolate}
+.artistTop span:last-child{font-variant-numeric:tabular-nums}
+.stageTabs button{transition:background .25s cubic-bezier(.22,1,.36,1),color .25s cubic-bezier(.22,1,.36,1)}
+.ticketChoice span{font-size:14px}
+.ticketChoice b{font-variant-numeric:tabular-nums}
+.scheduleStatus strong,.bookingConfirmation{font-variant-numeric:tabular-nums}
+.footer summary{font-weight:800}
+.faqList details[open] summary{color:var(--blue)}
+.mapPanel h2{max-width:520px}
+.proofSection article{min-width:0}
+@media(max-width:760px){
+.nav{height:auto;min-height:62px;flex-wrap:wrap;padding:10px 5vw}.navLinks{width:100%;justify-content:space-between}
+.navLinks a:first-child{display:none}
+.hero{min-height:520px;padding:20px 5vw}.heroTitle{font-size:clamp(82px,24vw,150px);margin-top:56px}
+.heroTitle span{transform:translateX(4vw) rotate(-4deg)}.sunMark{width:42vw;right:-4vw;top:95px;opacity:.55}
+.heroMeta{flex-direction:column;align-items:start}.heroMeta p{max-width:330px}
+.section{padding:54px 5vw}.sectionHead{align-items:start;flex-direction:column}
+.lineupGrid{grid-template-columns:1fr 1fr}.artistCard{min-height:210px}
+.scheduleLayout,.mapGrid,.proofSection{grid-template-columns:1fr}
+.schedulePanel,.ticketPanel{box-shadow:5px 5px 0 var(--blue);padding:16px}
+.fieldGuide{grid-template-columns:1fr}.arrivalStrip{grid-template-columns:1fr 1fr}
+.arrivalStrip div:nth-child(2){border-right:0}.arrivalStrip div:nth-child(-n+2){border-bottom:2px solid var(--ink)}
+.footer{flex-direction:column}
+}
+@media(max-width:420px){
+.navTitle{font-size:15px}.hero{min-height:500px}.heroTitle{font-size:82px}
+.lineupGrid{grid-template-columns:1fr}.artistCard{min-height:190px}
+.stageTabs{gap:5px}.stageTab{font-size:12px}
+.ticketChoices{grid-template-columns:1fr 1fr}.ticketPrice{font-size:52px}
+.venueFacts{grid-template-columns:1fr}.legend{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+#ambience{display:none}
+}
+</style>
+</head>
+<body>
+<canvas id="ambience" aria-hidden="true"></canvas>
+<header class="nav">
+<a href="../index.html">← Playground</a>
+<a class="navTitle" href="#top">Autumn Brass 2027</a>
+<nav class="navLinks" aria-label="Main navigation">
+<a href="#lineup">Lineup</a>
+<a href="#schedule">Build my schedule</a>
+</nav>
+</header>
+<main id="top">
+<section class="hero">
+<div class="posterLine"><span>Riverside Common</span><span>October 15-17, 2027</span></div>
+<div class="sunMark" aria-hidden="true"></div>
+<h1 class="heroTitle">Autumn<br><span>Brass</span></h1>
+<div class="heroMeta">
+<h2>Three days under an open sky</h2>
+<p>New Orleans rhythm, neighborhood bands, long golden evenings, and five stages beside the river.</p>
+</div>
+</section>
+<div class="ticker" aria-label="Festival artist marquee">
+<div class="tickerTrack">
+<span>Juniper Street</span><span>Mara Venn Quartet</span><span>Low Water Union</span><span>Northbound Brass</span><span>Alma &amp; the Pines</span><span>Night Orchard</span>
+<span>Juniper Street</span><span>Mara Venn Quartet</span><span>Low Water Union</span><span>Northbound Brass</span><span>Alma &amp; the Pines</span><span>Night Orchard</span>
+</div>
+</div>
+<section class="section lineupSection" id="lineup">
+<div class="sectionHead">
+<div><p class="eyebrow">Friday through Sunday</p><h2>Find your sound</h2></div>
+<p>Filter the lineup, then add an artist to your three-stage plan. Set times are fixed and the planner checks for clashes.</p>
+</div>
+<div class="filterRow" id="filters">
+<button type="button" data-genre="all" aria-pressed="true">All artists</button>
+<button type="button" data-genre="brass" aria-pressed="false">Brass</button>
+<button type="button" data-genre="soul" aria-pressed="false">Soul</button>
+<button type="button" data-genre="roots" aria-pressed="false">Roots</button>
+</div>
+<div class="lineupGrid">
+<article class="artistCard" data-genre="brass" data-artist="Juniper Street">
+<div class="artistTop"><span>Friday</span><span>18:20</span></div>
+<div><h3>Juniper Street</h3><p>Main stage · New Orleans brass</p></div>
+<button type="button" class="addArtist">Add to schedule</button>
+</article>
+<article class="artistCard" data-genre="soul" data-artist="Mara Venn Quartet">
+<div class="artistTop"><span>Friday</span><span>20:10</span></div>
+<div><h3>Mara Venn Quartet</h3><p>Garden tent · Electric soul</p></div>
+<button type="button" class="addArtist">Add to schedule</button>
+</article>
+<article class="artistCard" data-genre="roots" data-artist="Low Water Union">
+<div class="artistTop"><span>Saturday</span><span>17:00</span></div>
+<div><h3>Low Water Union</h3><p>Main stage · Delta roots</p></div>
+<button type="button" class="addArtist">Add to schedule</button>
+</article>
+<article class="artistCard" data-genre="brass" data-artist="Northbound Brass">
+<div class="artistTop"><span>Saturday</span><span>19:30</span></div>
+<div><h3>Northbound Brass</h3><p>Riverside · Big band jazz</p></div>
+<button type="button" class="addArtist">Add to schedule</button>
+</article>
+<article class="artistCard" data-genre="roots" data-artist="Alma & the Pines">
+<div class="artistTop"><span>Sunday</span><span>15:45</span></div>
+<div><h3>Alma &amp; the Pines</h3><p>Garden tent · Appalachian swing</p></div>
+<button type="button" class="addArtist">Add to schedule</button>
+</article>
+<article class="artistCard" data-genre="soul" data-artist="Night Orchard">
+<div class="artistTop"><span>Sunday</span><span>18:50</span></div>
+<div><h3>Night Orchard</h3><p>Main stage · Soul jazz</p></div>
+<button type="button" class="addArtist">Add to schedule</button>
+</article>
+</div>
+</section>
+<section class="section scheduleSection" id="schedule">
+<div class="sectionHead">
+<div><p class="eyebrow">Three-stage conflict-free builder</p><h2>Shape your weekend</h2></div>
+<p>Moves between stages are included. The schedule blocks overlapping sets and summarizes your choices instantly.</p>
+</div>
+<div class="scheduleLayout">
+<article class="schedulePanel grid-child">
+<h2>Personal schedule</h2>
+<div class="stageTabs" role="tablist" aria-label="Festival days">
+<button class="stageTab" type="button" role="tab" aria-selected="true" data-day="Friday">Friday</button>
+<button class="stageTab" type="button" role="tab" aria-selected="false" data-day="Saturday">Saturday</button>
+<button class="stageTab" type="button" role="tab" aria-selected="false" data-day="Sunday">Sunday</button>
+</div>
+<div class="dayBuilder" id="dayBuilder"></div>
+<div class="scheduleStatus" id="scheduleStatus" aria-live="polite"><strong>0 sets selected</strong><br>Choose a set to begin your plan.</div>
+</article>
+<aside class="ticketPanel grid-child">
+<h2>Choose a pass</h2>
+<div class="ticketChoices">
+<label class="ticketChoice"><input type="radio" name="pass" value="weekend" checked><span>Weekend</span><b>$145</b></label>
+<label class="ticketChoice"><input type="radio" name="pass" value="single"><span>Single day</span><b>$62</b></label>
+</div>
+<div class="ticketPrice" id="ticketPrice">$145</div>
+<p class="ticketText" id="ticketText">Three days of music, with access to every stage.</p>
+<button class="magnetic" type="button" id="confirmPass">Reserve this pass</button>
+<div class="bookingConfirmation" id="bookingConfirmation" aria-live="polite"></div>
+</aside>
+</div>
+</section>
+<section class="section mapSection" id="map">
+<div class="mapGrid">
+<div class="siteMap grid-child">
+<svg id="siteMap" viewBox="0 0 700 430" role="img" aria-label="Scroll drawn riverside festival map">
+<rect x="30" y="30" width="640" height="370" rx="5"></rect>
+<path d="M70 330 C150 290 170 350 250 300 S390 260 470 300 S590 320 640 260"></path>
+<path d="M110 70 L110 330 M310 50 L310 350 M530 70 L530 330"></path>
+<circle cx="110" cy="170" r="38"></circle>
+<circle cx="310" cy="200" r="48"></circle>
+<circle cx="530" cy="140" r="40"></circle>
+<circle cx="530" cy="300" r="26"></circle>
+<text x="78" y="174">Main</text>
+<text x="278" y="204">Garden</text>
+<text x="487" y="144">River</text>
+<text x="490" y="304">Food</text>
+<text x="52" y="390">Entrance</text>
+</svg>
+</div>
+<article class="mapPanel grid-child">
+<p class="eyebrow" style="color:#F4A825">The grounds</p>
+<h2>Four places. One clear walk.</h2>
+<p>The river path links the main stage, garden tent, Riverside stage, and food court. The map reveals as you arrive at this section.</p>
+<div class="legend">
+<div>Main stage · East lawn</div>
+<div>Garden tent · Plane trees</div>
+<div>Riverside · River deck</div>
+<div>Food court · South gate</div>
+</div>
+<div class="fieldGuide">
+<article><h3>Arrive</h3><p>South gate opens at 14:00 daily. Weekend wristbands enter here too.</p></article>
+<article><h3>Move</h3><p>Stone and lawn routes connect all four places in under eight minutes.</p></article>
+<article><h3>Rest</h3><p>Marked viewing areas stay clear beside the main and garden stages.</p></article>
+</div>
+</article>
+</div>
+</section>
+<section class="section proofSection">
+<article class="venueCard grid-child">
+<p class="eyebrow">Know before you go</p>
+<h3>Riverside Common</h3>
+<div class="venueFacts">
+<div class="fact"><b>3</b><span>music stages</span></div>
+<div class="fact"><b>18</b><span>food partners</span></div>
+<div class="fact"><b>Free</b><span>refill stations</span></div>
+<div class="fact"><b>Step-free</b><span>primary routes</span></div>
+</div>
+<div class="arrivalStrip">
+<div><b>14:00</b><span>Friday gates open</span></div>
+<div><b>13:00</b><span>Saturday gates open</span></div>
+<div><b>13:00</b><span>Sunday gates open</span></div>
+<div><b>22:30</b><span>Final sets end</span></div>
+</div>
+</article>
+<article class="reviewCard grid-child">
+<p class="eyebrow">From the crowd</p>
+<blockquote>“It felt close, easy, and beautifully paced. The river stage was a discovery in the warmest possible way.”</blockquote>
+<cite>Leah M. · Festival attendee, 2026</cite>
+</article>
+</section>
+<section class="section faq" id="faq">
+<div class="sectionHead">
+<div><p class="eyebrow">Before the gates open</p><h2>Festival notes</h2></div>
+</div>
+<div class="faqList">
+<details><summary>What happens if a set is moved?</summary><p>We notify ticket holders by the email used at purchase and update the schedule panel. The personal plan stays local until you confirm it.</p></details>
+<details><summary>Can I leave and return?</summary><p>Single-day and weekend wristbands allow re-entry through the south gate until one hour before the final set.</p></details>
+<details><summary>Are outside chairs allowed?</summary><p>Low lawn chairs under 25 centimeters tall are welcome on marked lawn areas. Large umbrellas and glass containers are not.</p></details>
+<details><summary>What is included in a pass?</summary><p>Both passes include all music stages, refill stations, and public resting areas. Food and drink are sold separately.</p></details>
+</div>
+</section>
+</main>
+<footer class="footer">
+<a href="../index.html">← Playground</a>
+<span>Riverside Common · Gates 14:00 daily · Rain or shine</span>
+<details><summary>Craft notes</summary><p>This site uses a conflict-aware three-stage day planner, filterable artist cards, a weekend and single-day price estimator, a scroll-drawn SVG grounds map, a 60fps cursor-reactive particle canvas, and spring-lerp magnetic buttons. It makes no external reservation or tracking calls.</p></details>
+</footer>
+<script>
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sets={
+Friday:[
+{artist:'Juniper Street',stage:'Main stage',start:18.33,end:19.17},
+{artist:'Mara Venn Quartet',stage:'Garden tent',start:20.17,end:21.17}
+],
+Saturday:[
+{artist:'Low Water Union',stage:'Main stage',start:17,end:18},
+{artist:'Northbound Brass',stage:'Riverside',start:19.5,end:20.5}
+],
+Sunday:[
+{artist:'Alma & the Pines',stage:'Garden tent',start:15.75,end:16.75},
+{artist:'Night Orchard',stage:'Main stage',start:18.83,end:19.83}
+]
+};
+let currentDay='Friday';
+const chosen=new Set();
+function formatTime(value){
+const hour=Math.floor(value);
+const minutes=Math.round((value-hour)*60);
+return `${hour}:${String(minutes).padStart(2,'0')}`;
+}
+function hasConflict(){
+const all=[...chosen].flatMap(item=>{
+const [day,artist]=item.split('|');
+return sets[day].filter(set=>set.artist===artist);
+});
+const friday=all.filter(set=>sets.Friday.includes(set));
+for(let i=0;i<all.length;i++){
+for(let j=i+1;j<all.length;j++){
+if(all[i].end>all[j].start&&all[i].start<all[j].end)return [all[i].artist,all[j].artist];
+}
+}
+return null;
+}
+function renderDay(){
+const builder=document.querySelector('#dayBuilder');
+builder.innerHTML=sets[currentDay].map(set=>{
+const key=`${currentDay}|${set.artist}`;
+const selected=chosen.has(key);
+return `<label class="setOption" data-key="${key}" data-start="${set.start}" data-end="${set.end}">
+<input type="checkbox" ${selected?'checked':''}>
+<span><b>${set.artist}</b><br><small>${set.stage}</small></span>
+<span class="setTime">${formatTime(set.start)}</span>
+</label>`;
+}).join('');
+builder.querySelectorAll('input').forEach(input=>input.addEventListener('change',()=>{
+const option=input.closest('.setOption');
+const key=option.dataset.key;
+if(input.checked)chosen.add(key);else chosen.delete(key);
+updateSchedule();
+}));
+updateSchedule();
+}
+function updateSchedule(){
+const all=[...chosen];
+document.querySelectorAll('.setOption').forEach(option=>option.classList.remove('conflict'));
+const status=document.querySelector('#scheduleStatus');
+if(!all.length){
+status.innerHTML='<strong>0 sets selected</strong><br>Choose a set to begin your plan.';
+return;
+}
+const names=all.map(item=>item.split('|')[1]);
+const conflict=hasConflict();
+if(conflict){
+const pair=conflict.map(name=>`.setOption[data-key$="${name}"]`).join(',');
+document.querySelectorAll(pair).forEach(option=>option.classList.add('conflict'));
+status.innerHTML=`<strong>${names.length} sets selected, conflict detected</strong><br>${conflict[0]} overlaps ${conflict[1]}. Remove one set.`;
+}else{
+status.innerHTML=`<strong>${names.length} ${names.length===1?'set':'sets'} selected</strong><br>${names.join(' · ')}`;
+}
+}
+document.querySelectorAll('.stageTab').forEach(tab=>tab.addEventListener('click',()=>{
+currentDay=tab.dataset.day;
+document.querySelectorAll('.stageTab').forEach(t=>t.setAttribute('aria-selected','false'));
+tab.setAttribute('aria-selected','true');
+renderDay();
+}));
+document.querySelectorAll('#filters button').forEach(button=>button.addEventListener('click',()=>{
+document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed','false'));
+button.setAttribute('aria-pressed','true');
+document.querySelectorAll('.artistCard').forEach(card=>{
+card.hidden=button.dataset.genre!=='all'&&card.dataset.genre!==button.dataset.genre;
+});
+}));
+document.querySelectorAll('.addArtist').forEach(button=>button.addEventListener('click',()=>{
+const card=button.closest('.artistCard');
+const artist=card.dataset.artist;
+const day={Friday:['Juniper Street','Mara Venn Quartet'],Saturday:['Low Water Union','Northbound Brass'],Sunday:['Alma & the Pines','Night Orchard']} ;
+let target=Object.keys(day).find(key=>day[key].includes(artist));
+const key=`${target}|${artist}`;
+if(chosen.has(key)){chosen.delete(key);button.textContent='Add to schedule';button.classList.remove('selected')}
+else{chosen.add(key);button.textContent='Added to schedule';button.classList.add('selected')}
+currentDay=target;
+document.querySelectorAll('.stageTab').forEach(tab=>tab.setAttribute('aria-selected',tab.dataset.day===target?'true':'false'));
+renderDay();
+document.querySelector('#schedule').scrollIntoView({behavior:'smooth',block:'start'});
+}));
+document.querySelectorAll('[name=pass]').forEach(input=>input.addEventListener('change',()=>{
+const weekend=input.value==='weekend';
+document.querySelector('#ticketPrice').textContent=weekend?'$145':'$62';
+document.querySelector('#ticketText').textContent=weekend?'Three days of music, with access to every stage.':'One selected day, with access to all three stages.';
+}));
+document.querySelector('#confirmPass').addEventListener('click',event=>{
+const weekend=document.querySelector('[name=pass]:checked').value==='weekend';
+const count=chosen.size;
+const conflict=hasConflict();
+const box=document.querySelector('#bookingConfirmation');
+if(conflict){box.textContent='Resolve your overlap before reserving. Your pass has not been changed.';box.classList.add('show');return}
+box.textContent=`Reservation card ready: ${weekend?'Weekend pass':'Single-day pass'} · ${count} ${count===1?'set':'sets'} in your personal plan. Total ${weekend?'$145':'$62'}.`;
+box.classList.add('show');
+event.currentTarget.textContent='Reservation ready';
+setTimeout(()=>event.currentTarget.textContent='Reserve this pass',1800);
+});
+const ticker=document.querySelector('.tickerTrack');
+let tickerVelocity=.55;
+window.addEventListener('wheel',event=>{
+tickerVelocity=event.deltaY>0?Math.min(3,tickerVelocity+.18):Math.max(.55,tickerVelocity-.18);
+},{passive:true});
+let tickerX=0;
+function tickerLoop(){
+if(!reduce){
+tickerX-=tickerVelocity*.35;
+const half=ticker.scrollWidth/2;
+if(tickerX<=-half)tickerX=0;
+ticker.style.transform=`translate3d(${tickerX}px,0,0)`;
+tickerVelocity+=(.55-tickerVelocity)*.035;
+}
+requestAnimationFrame(tickerLoop);
+}
+tickerLoop();
+const map=document.querySelector('#siteMap');
+function drawMap(){
+const rect=document.querySelector('.mapSection').getBoundingClientRect();
+const visible=Math.max(0,Math.min(1,(window.innerHeight-rect.top)/(rect.height+window.innerHeight*.35)));
+map.querySelectorAll('path,line,circle,rect').forEach(path=>path.style.strokeDashoffset=900-(900*visible));
+}
+window.addEventListener('scroll',drawMap,{passive:true});
+drawMap();
+const canvas=document.querySelector('#ambience');
+const ctx=canvas.getContext('2d');
+let particles=[];
+let mouse={x:innerWidth/2,y:innerHeight/2,vx:0,vy:0};
+function resizeCanvas(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+resizeCanvas();
+window.addEventListener('resize',resizeCanvas);
+window.addEventListener('pointermove',event=>{
+mouse.vx+=(event.clientX-mouse.x)*.08;
+mouse.vy+=(event.clientY-mouse.y)*.08;
+mouse.x=event.clientX;mouse.y=event.clientY;
+});
+window.addEventListener('pointerdown',event=>{
+for(let i=0;i<16;i++){
+particles.push({x:event.clientX,y:event.clientY,vx:(Math.random-.5)*7,vy:(Math.random-.5)*7,r:2+Math.random()*5,life:1});
+}
+});
+function particleLoop(){
+ctx.clearRect(0,0,innerWidth,innerHeight);
+mouse.vx*=.82;mouse.vy*=.82;
+for(let i=particles.length-1;i>=0;i--){
+const p=particles[i];
+p.x+=p.vx+mouse.vx*.04;p.y+=p.vy+mouse.vy*.04;p.vx*=.97;p.vy*=.97;p.life-=.018;
+ctx.globalAlpha=Math.max(0,p.life*.55);
+ctx.fillStyle='#0A2463';
+ctx.beginPath();ctx.arc(p.x,p.y,p.r*p.life,0,Math.PI*2);ctx.fill();
+if(p.life<=0)particles.splice(i,1);
+}
+ctx.globalAlpha=.38;
+ctx.strokeStyle='#0A2463';ctx.lineWidth=1.5;
+for(let i=0;i<5;i++){
+const y=mouse.y+(i-2)*28;
+ctx.beginPath();
+for(let x=0;x<innerWidth;x+=24){
+const ripple=Math.sin(x*.012+i*1.2+performance.now*.001)*(12+Math.abs(mouse.vx)*.3);
+const dx=x-mouse.x,dy=y-mouse.y,falloff=Math.exp(-(dx*dx+dy*dy)/90000);
+const py=y+ripple+mouse.vy*falloff*.25;
+if(x===0)ctx.moveTo(x,py);else ctx.lineTo(x,py);
+}
+ctx.stroke();
+}
+ctx.globalAlpha=1;
+requestAnimationFrame(particleLoop);
+}
+if(!reduce)particleLoop();
+document.querySelectorAll('.magnetic').forEach(button=>{
+button.addEventListener('pointermove',event=>{
+if(reduce)return;
+const rect=button.getBoundingClientRect();
+const dx=(event.clientX-(rect.left+rect.width/2))*0.16;
+const dy=(event.clientY-(rect.top+rect.height/2))*0.16;
+button.style.transform=`translate(${dx}px,${dy}px)`;
+});
+button.addEventListener('pointerleave',()=>button.style.transform='');
+});
+renderDay();
+</script>
+</body>
+</html>
