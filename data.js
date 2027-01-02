@@ -1873,29 +1873,29 @@ window.PLAYGROUND_SITES = [
   },
   {
     "id": 73,
-    "slug": "architecture-journal",
+    "slug": "kissa-onda",
     "file": "sites/073.html",
-    "name": "Section & Plan",
-    "scene": "Online Architecture & Urbanism Magazine",
-    "style": "Stark Editorial White & Blueprint Ink",
+    "name": "Kissa Onda",
+    "scene": "Boutique Japanese Specialty Cafe & Dessert Bar",
+    "style": "Warm Cedar, Espresso Ink & Cream Porcelain",
     "palette": {
-      "bg": "#FFFFFF",
-      "surface": "#F3F4F6",
-      "ink": "#0F1115",
-      "muted": "#525866",
-      "accent": "#1D4ED8"
+      "bg": "#F7F3EC",
+      "surface": "#ECE4D8",
+      "ink": "#1D1713",
+      "muted": "#65584E",
+      "accent": "#B84A24"
     },
     "fonts": {
-      "display": "Newsreader",
-      "body": "Inter"
+      "display": "Cormorant Garamond",
+      "body": "Plus Jakarta Sans"
     },
-    "opening": "Newspaper-style front page opening straight into lead architectural essay and issue index",
+    "opening": "Full-bleed warm kissaten counter stage opening into seasonal pour-over menu and live seating queue",
     "techniques": [
-      "Grid vs. Index compact view toggle for essays",
-      "Interactive architectural scale-bar comparison (m / ft)",
-      "Issue archive filter by city and building typology"
+      "Interactive coffee & handmade pastry pairing menu with dietary filters",
+      "Live counter seat waitlist & takeaway order bag drawer",
+      "3D tilt seasonal dessert showcase with flavor intensity bars"
     ],
-    "summary": "Architectural magazine opening directly into lead criticism, city filters, and a dual-view issue index."
+    "summary": "Japanese specialty cafe and dessert bar with seasonal pour-over pairings, live seat queue, and pastry pre-order."
   },
   {
     "id": 74,
@@ -1925,29 +1925,29 @@ window.PLAYGROUND_SITES = [
   },
   {
     "id": 75,
-    "slug": "soundscape-lab",
+    "slug": "sora-reformer",
     "file": "sites/075.html",
-    "name": "Drift Mixer",
-    "scene": "Browser Ambient Focus Soundscape Mixer",
-    "style": "Deep Dusk Slate & Soft Teal Glow",
+    "name": "Sora Reformer",
+    "scene": "Boutique Pilates & Movement Studio",
+    "style": "Soft Architectural Stone, Warm Clay & Deep Charcoal",
     "palette": {
-      "bg": "#0D141C",
-      "surface": "#162230",
-      "ink": "#EBF3FA",
-      "muted": "#8FA5BA",
-      "accent": "#2DD4BF"
+      "bg": "#F6F4F0",
+      "surface": "#EAE5DD",
+      "ink": "#1C1B19",
+      "muted": "#635F58",
+      "accent": "#A65238"
     },
     "fonts": {
-      "display": "Plus Jakarta Sans",
-      "body": "Inter"
+      "display": "Fraunces",
+      "body": "Manrope"
     },
-    "opening": "Direct multi-channel ambient audio fader console playable immediately above the fold",
+    "opening": "Editorial studio hero leading directly into live weekly reformer class schedule and trial pass booking",
     "techniques": [
-      "Real Web Audio API procedural soundscape mixer (Rain, Wind, Brown Noise, Soft Drone)",
-      "Interactive vertical channel faders with preset scenes (Library, Storm, Night Train)",
-      "Sleep fade-out countdown timer & canvas wave feedback"
+      "Interactive weekly class timetable filterable by intensity and instructor",
+      "Class pack & unlimited membership per-session savings calculator",
+      "One-click trial reformer spot reservation drawer with instant confirmation"
     ],
-    "summary": "Procedural browser ambient mixer using Web Audio synthesis with vertical faders and mood presets."
+    "summary": "Boutique reformer pilates studio with a live class timetable, membership calculator, and instant trial booking."
   },
   {
     "id": 76,
@@ -2055,29 +2055,29 @@ window.PLAYGROUND_SITES = [
   },
   {
     "id": 80,
-    "slug": "open-data-city",
+    "slug": "osteria-brava",
     "file": "sites/080.html",
-    "name": "Civic Transit Pulse",
-    "scene": "City Bike-Share & Transit Open Data Portal",
-    "style": "Clean Civic White & Metro Line Multi-Hue",
+    "name": "Osteria Brava",
+    "scene": "Wood-Fired Italian Bistro & Natural Wine Bar",
+    "style": "Deep Tuscan Oxblood, Warm Travertine & Olive Ink",
     "palette": {
-      "bg": "#FFFFFF",
-      "surface": "#F3F5F7",
-      "ink": "#111827",
-      "muted": "#525C6A",
-      "accent": "#0284C7"
+      "bg": "#1A1110",
+      "surface": "#291B19",
+      "ink": "#F7EFE6",
+      "muted": "#C4B1A6",
+      "accent": "#D95D39"
     },
     "fonts": {
-      "display": "Inter",
-      "body": "IBM Plex Sans"
+      "display": "Playfair Display",
+      "body": "Work Sans"
     },
-    "opening": "Direct live municipal transit metrics table and interactive metro-line status strip",
+    "opening": "Candlelit wood-fired bistro stage opening into seasonal antipasti/pasta menu and live table reservation",
     "techniques": [
-      "Interactive SVG metro/bike-share network diagram with clickable stations",
-      "Peak-hour ridership bar chart with weekday/weekend toggle",
-      "Carbon-saved commuter calculator (Bike/Rail vs. Car)"
+      "Interactive multi-course dinner menu with natural wine pairing recommender",
+      "Live date, party size, and dining room/bar table reservation flow",
+      "Private dining & chef tasting menu per-guest estimator"
     ],
-    "summary": "Civic transit open-data portal with an interactive station diagram, ridership chart, and CO2 calculator."
+    "summary": "Wood-fired Italian bistro featuring a wine pairing guide, seasonal dinner menu, and live table reservation."
   },
   {
     "id": 81,
@@ -2185,55 +2185,55 @@ window.PLAYGROUND_SITES = [
   },
   {
     "id": 85,
-    "slug": "language-deck",
+    "slug": "solis-eyewear",
     "file": "sites/085.html",
-    "name": "Kana Sprint",
-    "scene": "Interactive Japanese Hiragana & Phrase Trainer",
-    "style": "Crisp Paper White & Vermilion Stamp Red",
+    "name": "Solis Eyewear",
+    "scene": "Independent Architectural Eyewear D2C Store",
+    "style": "Crisp Optical Gallery White, Matte Black & Amber Tortoise",
     "palette": {
-      "bg": "#FAF9F6",
-      "surface": "#EFECE4",
-      "ink": "#18181B",
-      "muted": "#5C5C66",
-      "accent": "#DC2626"
+      "bg": "#FAFAFA",
+      "surface": "#EFEFED",
+      "ink": "#121212",
+      "muted": "#5A5A56",
+      "accent": "#C45A1A"
     },
     "fonts": {
-      "display": "Shippori Mincho",
-      "body": "Plus Jakarta Sans"
+      "display": "Syne",
+      "body": "Inter"
     },
-    "opening": "Direct interactive 3D-flip flashcard trainer opening immediately for instant practice",
+    "opening": "Sculptural oversized frame hero leading straight into interactive colorway, lens tint, and face-shape matcher",
     "techniques": [
-      "CSS 3D perspective flip flashcards with streak & mastery progress bar",
-      "Web Audio / Speech-cue pitch-accent visual contour diagram",
-      "Category deck switcher (Cafe, Train, Greetings, Numbers)"
+      "Interactive 3D tilt eyewear frame colorway & sun/prescription lens tint switcher",
+      "Face-shape & bridge-width fit recommender with millimeter specs",
+      "Prescription lens tier configurator with slide-over shopping cart"
     ],
-    "summary": "Interactive Japanese phrase and kana trainer with 3D flip cards, pitch contours, and mastery tracking."
+    "summary": "Direct-to-consumer architectural eyewear brand with live lens tint previews, fit finder, and prescription cart."
   },
   {
     "id": 86,
-    "slug": "solar-watch-studio",
+    "slug": "verve-brunch",
     "file": "sites/086.html",
-    "name": "Worldtime 24",
-    "scene": "Live Multi-Timezone Analog & Digital World Clock",
-    "style": "Matte Aviation Charcoal & Instrument Amber",
+    "name": "Verve Roastery & Brunch",
+    "scene": "All-Day Specialty Brunch Cafe & Coffee Roaster",
+    "style": "Sunlit Buttercream, Forest Espresso & Terracotta",
     "palette": {
-      "bg": "#111317",
-      "surface": "#1B1F26",
-      "ink": "#F1F5F9",
-      "muted": "#94A3B8",
-      "accent": "#F59E0B"
+      "bg": "#FAF6EE",
+      "surface": "#EFE6D5",
+      "ink": "#1C241E",
+      "muted": "#5B645C",
+      "accent": "#2D6A4F"
     },
     "fonts": {
-      "display": "Space Grotesk",
-      "body": "IBM Plex Mono"
+      "display": "Bricolage Grotesque",
+      "body": "Plus Jakarta Sans"
     },
-    "opening": "Direct aviation-grade 24-hour world clock workspace with live meeting overlap scrubber",
+    "opening": "Vibrant sunlit cafe editorial opening straight into all-day brunch menu, coffee beans shop, and weekend table booking",
     "techniques": [
-      "Live real-time SVG analog + digital clocks across selectable global cities",
-      "Interactive 24-hour UTC time-overlap meeting finder slider",
-      "Daylight/night terminator visualization across cities"
+      "Interactive brunch & espresso menu with vegan/gluten-free filters and order bag",
+      "House roast coffee subscription frequency & grind configurator",
+      "Weekend brunch table reservation & live wait-time board"
     ],
-    "summary": "Global team timezone workbench with live analog clocks and an interactive 24-hour meeting overlap finder."
+    "summary": "All-day brunch cafe and coffee roaster with dietary menu filtering, weekend table booking, and bean subscriptions."
   },
   {
     "id": 87,
@@ -2263,29 +2263,29 @@ window.PLAYGROUND_SITES = [
   },
   {
     "id": 88,
-    "slug": "micro-gallery",
+    "slug": "maison-verre",
     "file": "sites/088.html",
-    "name": "Room 04",
-    "scene": "Minimalist Photography Exhibition Space",
-    "style": "Pure Gallery White & Archival Black",
+    "name": "Maison Verre",
+    "scene": "Luxury Botanical Skincare & Serum E-Commerce",
+    "style": "Frosted Alabaster, Deep Botanical Slate & Copper",
     "palette": {
-      "bg": "#FFFFFF",
-      "surface": "#F6F6F6",
-      "ink": "#111111",
-      "muted": "#666666",
-      "accent": "#111111"
+      "bg": "#F8F7F5",
+      "surface": "#ECEAE5",
+      "ink": "#181C1B",
+      "muted": "#5C6360",
+      "accent": "#8F5B3C"
     },
     "fonts": {
       "display": "Cormorant Garamond",
-      "body": "Inter"
+      "body": "Manrope"
     },
-    "opening": "Horizontal gallery-wall exhibition strip with calm spatial breathing room and clean captions",
+    "opening": "Editorial apothecary glass serum stage with interactive morning/evening skincare ritual builder",
     "techniques": [
-      "Horizontal smooth gallery exhibition scroll with arrow-key stepping",
-      "Full-screen lightbox inspection mode with EXIF camera telemetry",
-      "Framed print size & paper edition price selector"
+      "Interactive 3-step skin concern & AM/PM routine builder with bundle discount",
+      "Active ingredient concentration breakdown & clinical efficacy chart",
+      "Refillable bottle subscription toggle and slide-over luxury shopping bag"
     ],
-    "summary": "Minimalist photography gallery featuring a horizontal exhibition wall, lightbox EXIF view, and print editions."
+    "summary": "Luxury botanical skincare e-commerce with an interactive routine builder, clinical ingredient guide, and refill bag."
   },
   {
     "id": 89,
@@ -2341,29 +2341,29 @@ window.PLAYGROUND_SITES = [
   },
   {
     "id": 91,
-    "slug": "personal-finance-fire",
+    "slug": "nomad-carry",
     "file": "sites/091.html",
-    "name": "Compound Arc",
-    "scene": "Interactive Compound Growth & Retirement Planner",
-    "style": "Crisp Slate White & Financial Teal",
+    "name": "Nomad Carry",
+    "scene": "Technical Travel Luggage & Carry-On D2C Flagship",
+    "style": "Matte Titanium Silver, Graphite & Aviation Signal Orange",
     "palette": {
-      "bg": "#F6F8FA",
-      "surface": "#FFFFFF",
-      "ink": "#0F172A",
-      "muted": "#475569",
-      "accent": "#0D9488"
+      "bg": "#F3F4F6",
+      "surface": "#E4E7EC",
+      "ink": "#111418",
+      "muted": "#525B66",
+      "accent": "#E85D04"
     },
     "fonts": {
-      "display": "Plus Jakarta Sans",
+      "display": "Space Grotesk",
       "body": "Inter"
     },
-    "opening": "Direct interactive compound-interest curve workbench opening straight into live sliders",
+    "opening": "Precision industrial carry-on showcase with interactive 3D hardshell angle rotation and airline cabin-fit checker",
     "techniques": [
-      "Real-time SVG stacked area chart (Principal vs. Compound Growth)",
-      "Interactive sliders for monthly deposit, annual return %, and years",
-      "Inflation-adjusted toggle & milestone year callouts"
+      "Interactive 3D-tilting polycarbonate suitcase colorway & size comparer (38L / 68L / 95L)",
+      "Airline overhead-bin compatibility checker across 12 major carriers",
+      "Interior compression packing volume breakdown & slide-over bundle cart"
     ],
-    "summary": "Local financial planner opening straight into an interactive compound-growth area chart and sliders."
+    "summary": "Direct-to-consumer travel luggage brand with a 3D shell customizer, airline cabin checker, and set builder."
   },
   {
     "id": 92,
@@ -2393,29 +2393,29 @@ window.PLAYGROUND_SITES = [
   },
   {
     "id": 93,
-    "slug": "independent-radio",
+    "slug": "izakaya-kuro",
     "file": "sites/093.html",
-    "name": "FM 88.9 Static",
-    "scene": "Experimental Community Radio & Archive",
-    "style": "Brutalist Signal Yellow, Black & Tape Grey",
+    "name": "Izakaya Kuro",
+    "scene": "Modern Charcoal Yakitori & Sake Dining Bar",
+    "style": "Binchotan Charcoal Black, Ember Red & Hinoki Warmth",
     "palette": {
-      "bg": "#111111",
-      "surface": "#1C1C1C",
-      "ink": "#F5F5F0",
-      "muted": "#9C9C94",
-      "accent": "#FFD600"
+      "bg": "#121010",
+      "surface": "#1E1A19",
+      "ink": "#F6EFE8",
+      "muted": "#B5A69B",
+      "accent": "#E04F2E"
     },
     "fonts": {
-      "display": "Space Grotesk",
-      "body": "IBM Plex Mono"
+      "display": "Shippori Mincho",
+      "body": "Plus Jakarta Sans"
     },
-    "opening": "Interactive retro FM frequency dial tuner spanning full-width above the fold",
+    "opening": "Atmospheric binchotan ember glow opening into chef yakitori skewer board, sake flight selector, and counter booking",
     "techniques": [
-      "Draggable FM dial tuner (88.1–107.9 MHz) with Web Audio static & station tones",
-      "Live broadcast schedule grid with timezone conversion",
-      "Mixtape archive filterable by BPM and mood"
+      "Interactive yakitori cut & sake dryness/aroma pairing explorer",
+      "Chef omakase course vs. a-la-carte skewer order estimator",
+      "Counter seat vs. private horigotatsu booth reservation selector"
     ],
-    "summary": "Community radio archive with a draggable FM frequency dial, synthesized station audio, and show grid."
+    "summary": "Modern charcoal yakitori and sake bar with a skewer-sake pairing guide, omakase estimator, and counter booking."
   },
   {
     "id": 94,
@@ -2523,80 +2523,80 @@ window.PLAYGROUND_SITES = [
   },
   {
     "id": 98,
-    "slug": "color-contrast-tool",
+    "slug": "atelier-blanc",
     "file": "sites/098.html",
-    "name": "Ratio Check",
-    "scene": "WCAG Color Contrast & Design Token Checker",
-    "style": "Crisp Utility White & Live Tested Foreground/Background",
+    "name": "Atelier Blanc",
+    "scene": "Bespoke Tailoring & Modern Bridal Studio",
+    "style": "Gallery Ivory Silk, Jet Ink & Champagne Gold",
     "palette": {
-      "bg": "#FFFFFF",
-      "surface": "#F3F4F6",
-      "ink": "#111827",
-      "muted": "#4B5563",
-      "accent": "#2563EB"
+      "bg": "#FCFBF9",
+      "surface": "#F1EEE8",
+      "ink": "#161514",
+      "muted": "#615D57",
+      "accent": "#9A7B4F"
     },
     "fonts": {
-      "display": "Inter",
-      "body": "IBM Plex Mono"
+      "display": "Bodoni Moda",
+      "body": "Plus Jakarta Sans"
     },
-    "opening": "Direct live foreground/background contrast workbench computing exact WCAG AA/AAA ratios",
+    "opening": "High-fashion editorial atelier showcase leading into bespoke fabric swatches, fitting timeline, and consultation booking",
     "techniques": [
-      "Real-time hex/color-picker WCAG 2.1 contrast ratio math engine",
-      "Instant AA / AAA / Large Text pass-fail indicators with one-click swap",
-      "Auto-suggest nearest passing accessible shade + CSS token copy"
+      "Interactive garment silhouette & Italian wool/silk swatch selector with 3D drape tilt",
+      "Custom tailoring lead-time & fitting milestone timeline calculator",
+      "Private showroom fitting appointment booking with measurement brief"
     ],
-    "summary": "Accessibility utility workbench computing live WCAG contrast ratios with instant accessible shade fixes."
+    "summary": "Bespoke tailoring and modern bridal atelier with interactive fabric swatches, fitting timeline, and showroom booking."
   },
   {
     "id": 99,
-    "slug": "space-mission",
+    "slug": "kurokawa-hotel",
     "file": "sites/099.html",
-    "name": "Orbital Patch",
-    "scene": "Interactive Deep-Space Mission Telemetry Brief",
-    "style": "Mission Control Obsidian & Telemetry Emerald-Amber",
+    "name": "Kurokawa Hotel Kyoto",
+    "scene": "Boutique Design Resort & Onsen Direct Booking",
+    "style": "Deep Moss Night, Warm Limestone & Lantern Gold",
     "palette": {
-      "bg": "#090D12",
-      "surface": "#121A24",
-      "ink": "#ECF4FA",
-      "muted": "#889EB3",
-      "accent": "#10B981"
+      "bg": "#111613",
+      "surface": "#1B231E",
+      "ink": "#F4F1EA",
+      "muted": "#A3AEA6",
+      "accent": "#D4A359"
     },
     "fonts": {
-      "display": "Orbitron",
-      "body": "IBM Plex Mono"
+      "display": "Cormorant Garamond",
+      "body": "Inter"
     },
-    "opening": "Live orbital trajectory HTML5 Canvas simulation with mission elapsed time counter",
+    "opening": "Serene Kyoto courtyard pavilion hero opening into direct suite comparison, seasonal rates, and private spa add-ons",
     "techniques": [
-      "Interactive HTML5 Canvas elliptical orbit simulation with speed multiplier",
-      "Mission phase timeline switcher (Launch, TLI, Orbit Insertion, Landing)",
-      "Interactive spacecraft subsystem telemetry inspector"
+      "Interactive check-in/check-out & guest count direct-booking suite rate calculator",
+      "Suite floorplan & garden-view 3D perspective preview switcher",
+      "Curated stay add-ons (Kaiseki dinner, private onsen, airport transfer) with live total"
     ],
-    "summary": "Spaceflight telemetry showcase featuring a live orbital canvas simulation and mission phase timeline."
+    "summary": "Boutique Kyoto design hotel featuring direct suite booking, interactive floorplans, and bespoke stay add-ons."
   },
   {
     "id": 100,
-    "slug": "generative-garden",
+    "slug": "forma-home",
     "file": "sites/100.html",
-    "name": "Seed 100",
-    "scene": "Interactive Generative Botanical Art Playground",
-    "style": "Museum Matte Black & Luminous Botanical Palette",
+    "name": "Forma Home",
+    "scene": "Direct-to-Consumer Modern Sofa & Living Room Flagship Store",
+    "style": "Warm Architectural White, Walnut Oak & Deep Cobalt",
     "palette": {
-      "bg": "#0C100E",
-      "surface": "#161E1A",
-      "ink": "#F2F7F4",
-      "muted": "#95A89E",
-      "accent": "#74C69D"
+      "bg": "#F9F8F6",
+      "surface": "#ECEAE4",
+      "ink": "#15171A",
+      "muted": "#5B6068",
+      "accent": "#1D4ED8"
     },
     "fonts": {
-      "display": "Instrument Serif",
-      "body": "Plus Jakarta Sans"
+      "display": "Plus Jakarta Sans",
+      "body": "Inter"
     },
-    "opening": "Full-bleed interactive HTML5 Canvas where every click plants and grows a unique recursive botanical stem",
+    "opening": "Flagship architectural living-room showcase opening into interactive modular sofa configurator and fabric studio",
     "techniques": [
-      "Interactive click-to-plant recursive generative HTML5 Canvas flora",
-      "Live wind, branching angle, and seasonal palette controls",
-      "One-click PNG poster export directly from the canvas"
+      "Interactive modular sofa configuration builder (2-seat, 3-seat, L-chaise, U-sectional) with 3D isometric preview",
+      "Live upholstery fabric swatch & leg finish switcher updating dimensions and price",
+      "Room-width fit checker, white-glove delivery estimator, and slide-over cart"
     ],
-    "summary": "Interactive generative art canvas where every click grows unique recursive flora exportable as a poster."
+    "summary": "Direct-to-consumer modern furniture flagship with a live modular sofa builder, fabric studio, and room-fit checker."
   }
 ];
