@@ -1,5 +1,482 @@
-﻿<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Benthic Atlas | A descent through the deep</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet"><style>
-:root{--bg:#04111d;--surface:#0a2033;--ink:#e6f4fa;--muted:#85aec2;--cyan:#00d4ff;--display:'Space Grotesk',sans-serif;--body:'Plus Jakarta Sans',sans-serif;--depth:0}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 var(--body);--glow:rgba(0,212,255,.2)}body:before{content:'';position:fixed;z-index:-1;inset:0;background:linear-gradient(180deg,#064262 0%,#082b43 20%,#071d30 45%,#061321 68%,#02070d 100%);opacity:.42}header{height:60px;position:fixed;z-index:5;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:0 5vw;background:#04111dcc;border-bottom:1px solid #85aec233;backdrop-filter:blur(12px)}.logo{font:600 19px var(--display);letter-spacing:-.04em}.nav{display:flex;gap:22px}.nav a{color:var(--muted);text-decoration:none}.nav a:hover{color:var(--ink)}.depthbar{position:fixed;z-index:6;right:24px;top:50%;transform:translateY(-50%);width:170px;padding:14px;background:#061522dd;border:1px solid #85aec244;backdrop-filter:blur(8px)}.depthbar small{color:var(--muted);display:block}.depthbar output{display:block;font:500 27px var(--display);font-variant-numeric:tabular-nums;color:var(--cyan)}.depthbar .read{font-size:11px;color:var(--muted);margin-top:4px}.gauge{height:4px;background:#203749;margin-top:12px}.gauge i{display:block;width:0;height:4px;background:var(--cyan)}main{max-width:1250px;margin:auto}.opening{min-height:100vh;position:relative;padding:130px 7vw 60px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}.opening canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.65}.opening>*:not(canvas){position:relative;z-index:1}.opening h1{font:500 clamp(54px,10vw,126px)/.86 var(--display);letter-spacing:-.075em;margin:30px 0;max-width:750px}.opening p{max-width:400px;color:#bad4df}.opening .surfaceLabel{font-size:12px;color:#a9d2e2}.down{align-self:flex-start;color:var(--cyan);text-decoration:none;border-bottom:1px solid #00d4ff70;padding-bottom:5px}.layer{position:relative;min-height:76vh;padding:80px 7vw;display:flex;flex-direction:column;justify-content:center;border-top:1px solid #85aec222;overflow:hidden}.layer:before{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,rgba(0,212,255,.035),transparent 72%);pointer-events:none}.layer .meter{font:500 clamp(40px,7vw,82px)/.95 var(--display);letter-spacing:-.06em;color:var(--cyan);font-variant-numeric:tabular-nums}.layer h2{font:500 clamp(31px,5vw,58px)/.98 var(--display);letter-spacing:-.055em;margin:20px 0 12px;max-width:760px}.layer p{max-width:630px;color:var(--muted)}.facts{display:flex;gap:40px;margin-top:24px}.facts div{font-size:12px;color:var(--muted)}.facts strong{display:block;font:500 20px var(--display);color:var(--ink);font-variant-numeric:tabular-nums}.creatures{padding:70px 7vw;background:#061522aa;border-top:1px solid #85aec222}.creatures h2{font:500 38px var(--display);letter-spacing:-.05em;margin:0}.creatures>p{color:var(--muted);max-width:490px}.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:25px}.creature{min-height:230px;border:1px solid #85aec233;background:linear-gradient(160deg,#0c2a40,#081725);padding:13px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;color:var(--ink);cursor:pointer}.creature[aria-pressed=true]{border-color:var(--cyan);background:linear-gradient(160deg,#103b51,#081725)}.creature svg{width:100%;height:105px}.creature strong{font:500 15px var(--display)}.creature small{color:var(--muted);font-size:11px}.creatureDetail{margin-top:16px;min-height:60px;border-left:2px solid var(--cyan);padding:5px 0 5px 15px;color:var(--muted)}.creatureDetail strong{color:var(--ink)}.abyss-note{padding:55px 7vw;color:var(--muted);border-top:1px solid #85aec222}.abyss-note h2{color:var(--ink);font:500 29px var(--display);letter-spacing:-.04em}.footer{display:flex;justify-content:space-between;align-items:start;padding:20px 7vw 35px;color:var(--muted);font-size:12px}.footer a{color:inherit}.craft summary{cursor:pointer}.craft p{max-width:600px}.craft{max-width:660px}.plankton{position:fixed;z-index:0;inset:0;pointer-events:none;opacity:.5}@media(max-width:760px){header{padding:0 18px}.nav{gap:11px}.nav a:nth-child(2){display:none}.depthbar{right:10px;top:auto;bottom:12px;transform:none;width:145px;padding:9px}.depthbar output{font-size:20px}.depthbar .read{font-size:10px}.opening{padding:110px 20px 80px;min-height:92vh}.opening h1{font-size:62px}.layer{min-height:68vh;padding:70px 22px}.layer h2{font-size:37px}.facts{gap:20px;flex-wrap:wrap}.creatures{padding:55px 20px 125px}.cards{grid-template-columns:repeat(2,1fr)}.creature:last-child{grid-column:1/-1}.creature{min-height:200px}.footer{padding:18px 20px 130px;flex-wrap:wrap;gap:15px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-</style></head><body><canvas class="plankton" id="plankton" aria-hidden="true"></canvas><header><a class="logo" href="#surface">Benthic Atlas</a><nav class="nav"><a href="#surface">Surface</a><a href="#zones">Life zones</a><a href="../index.html">← Playground</a></nav></header><aside class="depthbar" aria-live="polite"><small>Current descent</small><output id="depthOut">0 m</output><div class="read" id="pressureOut">1 atm · 20°C</div><div class="gauge"><i id="gauge"></i></div></aside><main><section class="opening" id="surface"><canvas id="radar" aria-label="Bioluminescent plankton drifting through dark water"></canvas><span class="surfaceLabel">Benthic field guide · Pacific transect</span><div><h1>The ocean<br>keeps going.</h1><p>Follow the light down through five living layers, from a blue surface to a world without sunrise.</p></div><a class="down" href="#epipelagic">Begin descent ↓</a></section><section class="layer" id="epipelagic" data-depth="0"><span class="meter">0 to 200 m</span><h2>Where the sun still reaches.</h2><p>The epipelagic zone holds most familiar ocean life. Light supports phytoplankton, and every clear morning sets a quiet food web in motion.</p><div class="facts"><div>Pressure<strong>1 to 20 atm</strong></div><div>Water temperature<strong>20 to 4 °C</strong></div><div>Light<strong>Bright to blue</strong></div></div></section><section class="layer" id="mesopelagic" data-depth="200"><span class="meter">200 to 1,000 m</span><h2>The long blue twilight.</h2><p>Sunlight thins to a dim cobalt glow. At night, small fish rise toward the surface in one of the planet? largest daily migrations.</p><div class="facts"><div>Pressure<strong>20 to 100 atm</strong></div><div>Water temperature<strong>5 to 4 °C</strong></div><div>Light<strong>Twilight</strong></div></div></section><section class="layer" id="bathypelagic" data-depth="1000"><span class="meter">1,000 to 4,000 m</span><h2>Midnight, in every direction.</h2><p>Cold, dark water rewards patience. Many animals make their own light to find food, meet, or disappear into the black.</p><div class="facts"><div>Pressure<strong>100 to 400 atm</strong></div><div>Water temperature<strong>4 to 2 °C</strong></div><div>Light<strong>Biological only</strong></div></div></section><section class="layer" id="abyssopelagic" data-depth="4000"><span class="meter">4,000 to 6,000 m</span><h2>Slow lives on the abyssal plain.</h2><p>Across a wide seafloor, food arrives as a sparse fall of organic matter from above. Life here moves carefully and makes each meal count.</p><div class="facts"><div>Pressure<strong>400 to 600 atm</strong></div><div>Water temperature<strong>2°C</strong></div><div>Light<strong>None</strong></div></div></section><section class="layer" id="hadalpelagic" data-depth="6000"><span class="meter">6,000 to 11,000 m</span><h2>In the folded floor of the world.</h2><p>Trenches are narrow, steep, and under immense pressure. Specialized amphipods and snailfish inhabit these remote pockets of the deep.</p><div class="facts"><div>Pressure<strong>600 to 1,100 atm</strong></div><div>Water temperature<strong>1 to 4 °C</strong></div><div>Light<strong>None</strong></div></div></section><section class="creatures" id="zones"><h2>Meet the deep residents.</h2><p>Choose a field note to learn how each animal makes a home in its layer.</p><div class="cards"><button class="creature" aria-pressed="true" data-name="Lanternfish" data-zone="Mesopelagic · 400 m" data-note="A photophore pattern helps lanternfish blend with faint light from above. They rise toward the surface after dusk to feed."><svg viewBox="0 0 150 100" aria-hidden="true"><path d="M18 50q45-40 92 0-47 40-92 0m92 0 25-20v40z" fill="#398ca4" stroke="#b8edfa" stroke-width="2"/><circle cx="51" cy="47" r="4" fill="#d9fbff"/><path d="M60 67l6 9m13-8 6 9m11-10 6 9" stroke="#00d4ff" stroke-width="3"/></svg><strong>Lanternfish</strong><small>Mesopelagic</small></button><button class="creature" aria-pressed="false" data-name="Vampire squid" data-zone="Oxygen minimum layer · 900 m" data-note="Despite its name, this small cephalopod feeds on drifting marine snow. Its dark webbed arms help it turn inside out when threatened."><svg viewBox="0 0 150 100" aria-hidden="true"><path d="M54 26q20-20 40 0l16 19q-5 31-36 35-31-4-36-35z" fill="#653e76" stroke="#dda9e9" stroke-width="2"/><path d="M40 48L16 73m28-13L30 91m32-27-5 25m32-25 9 24m4-31 23 25" stroke="#dda9e9" stroke-width="5"/><circle cx="62" cy="45" r="4" fill="#fff"/><circle cx="87" cy="45" r="4" fill="#fff"/></svg><strong>Vampire squid</strong><small>Mesopelagic</small></button><button class="creature" aria-pressed="false" data-name="Anglerfish" data-zone="Bathypelagic · 1,500 m" data-note="A luminous lure extends from the head and draws curious prey within reach. The fish? dark body is almost invisible in open water."><svg viewBox="0 0 150 100" aria-hidden="true"><path d="M20 55q34-46 91-7 17 14 0 29-52 26-91-22m91-7 26-18v42z" fill="#283443" stroke="#91d8e9" stroke-width="2"/><path d="M71 37Q80 8 101 19" fill="none" stroke="#91d8e9" stroke-width="3"/><circle cx="102" cy="18" r="7" fill="#00d4ff"/><circle cx="52" cy="48" r="4" fill="#fff"/></svg><strong>Anglerfish</strong><small>Bathypelagic</small></button><button class="creature" aria-pressed="false" data-name="Dumbo octopus" data-zone="Abyssal plain · 4,000 m" data-note="Gentle fins that resemble ears propel this octopus above the seafloor. It searches for worms and small crustaceans in the sediment."><svg viewBox="0 0 150 100" aria-hidden="true"><path d="M51 45q-18-36-34-27 1 29 27 39m55-12q18-36 34-27-1 29-27 39" fill="#de8d9d" stroke="#ffd6da" stroke-width="3"/><path d="M45 50q28-31 60 0 8 30-30 31-38-1-30-31m8 15q-20 21-4 23m19-20q-6 27 9 25m12-28q14 24 25 17" fill="#b45f75" stroke="#ffd6da" stroke-width="2"/><circle cx="63" cy="54" r="3" fill="#111"/><circle cx="87" cy="54" r="3" fill="#111"/></svg><strong>Dumbo octopus</strong><small>Abyssopelagic</small></button><button class="creature" aria-pressed="false" data-name="Hadal snailfish" data-zone="Hadal trench · 7,000 m" data-note="A translucent, soft-bodied fish built for the pressure of deep trenches. It feeds on small crustaceans on the cold trench floor."><svg viewBox="0 0 150 100" aria-hidden="true"><path d="M14 56q33-37 96-11 14 8 2 25-59 22-98-14m98-7 23-20v39z" fill="#a2bed0" stroke="#e1f5ff" stroke-width="2"/><circle cx="49" cy="53" r="4" fill="#08121b"/><path d="M73 69q14-10 25 0m-38-29q7-12 15-7" fill="none" stroke="#e1f5ff" stroke-width="2"/></svg><strong>Hadal snailfish</strong><small>Hadalpelagic</small></button></div><div class="creatureDetail" id="creatureNote" aria-live="polite"><strong>Lanternfish · Mesopelagic · 400 m</strong><br>A photophore pattern helps lanternfish blend with faint light from above. They rise toward the surface after dusk to feed.</div></section><section class="abyss-note"><h2>A note on this descent</h2><p>This is a visual field guide, not a navigation or research instrument. Depth, pressure, and temperature values are representative ranges. The descent meter follows your position on the page, and the drifting plankton is generated locally.</p></section><footer class="footer"><a href="../index.html">← Playground</a><span>Field notes for a living planet</span><details class="craft"><summary>Craft notes</summary><p>The scroll position drives depth, pressure, temperature, light level, and the fixed meter. Five creature cards reveal habitat notes. The canvas paints drifting bioluminescent particles with a depth responsive glow and uses no external data.</p></details></footer></main><script>
-const out=document.querySelector('#depthOut'),pressure=document.querySelector('#pressureOut'),gauge=document.querySelector('#gauge'),body=document.body;let max=11000;function update(){let scroll=scrollY,range=document.documentElement.scrollHeight-innerHeight,p=Math.max(0,Math.min(1,scroll/range)),depth=Math.round(p*max/10)*10;out.textContent=depth.toLocaleString()+' m';let atm=1+depth/10, temp=Math.max(1,20-depth*.0018);pressure.textContent=`${Math.round(atm).toLocaleString()} atm · ${temp.toFixed(1)}°C`;gauge.style.width=(p*100)+'%';body.style.setProperty('--depth',p);body.style.setProperty('--glow',`rgba(0,212,255,${.22*(1-p)+.025})`)}addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();document.querySelectorAll('.creature').forEach(b=>b.onclick=()=>{document.querySelectorAll('.creature').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');document.querySelector('#creatureNote').innerHTML='<strong>'+b.dataset.name+' · '+b.dataset.zone+'</strong><br>'+b.dataset.note});const c=document.querySelector('#radar'),ctx=c.getContext('2d');let dots=[];function size(){let r=c.getBoundingClientRect(),d=devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);dots=Array.from({length:85},()=>({x:Math.random()*r.width,y:Math.random()*r.height,r:Math.random()*2+.5,a:Math.random()*6.28,v:Math.random()*.45+.12}))}function paint(){let w=c.clientWidth,h=c.clientHeight,deep=+getComputedStyle(body).getPropertyValue('--depth');ctx.clearRect(0,0,w,h);dots.forEach(q=>{q.y-=q.v;q.x+=Math.sin(q.a+=.012)*.24;if(q.y<0){q.y=h;q.x=Math.random()*w}let alpha=(.2+Math.sin(q.a)*.18)*(1-deep*.5);ctx.beginPath();ctx.arc(q.x,q.y,q.r,0,7);ctx.fillStyle=`rgba(0,212,255,${alpha})`;ctx.shadowBlur=7;ctx.shadowColor='#00d4ff';ctx.fill()});requestAnimationFrame(paint)}size();paint();addEventListener('resize',size);
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#04111D">
+<title>Benthic Atlas | Deep-Sea Ocean Depth Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--abyss:#02070D;--bg:#04111D;--surface:#0A2033;--ink:#E6F4FA;--muted:#85AEC2;--cyan:#00D4FF;--blue:#62AFFF;--display:"Space Grotesk",Arial,sans-serif;--body:"Plus Jakarta Sans",Arial,sans-serif;--ease:cubic-bezier(.22,1,.36,.1)}
+*{box-sizing:border-box}html,body{overflow-x:clip;max-width:100%}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 var(--body)}button,a,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}.nums,output,input[type=range]{font-variant-numeric:tabular-nums}a{color:inherit}
+.header{position:fixed;z-index:30;top:0;left:0;right:0;height:68px;padding:0 clamp(18px,5vw,76px);display:flex;align-items:center;justify-content:space-between;gap:22px;border-bottom:1px solid #85AEC230;background:#04111DB8;backdrop-filter:blur(14px)}.brand{font:600 18px/1 var(--display);text-decoration:none;letter-spacing:-.04em}.nav{display:flex;align-items:center;gap:clamp(12px,2.4vw,30px)}.nav a{font-size:13px;text-decoration:none;color:var(--muted)}.nav a:hover{color:var(--cyan)}
+.depth-meter{position:fixed;z-index:32;right:clamp(12px,3vw,38px);top:50%;width:168px;transform:translateY(-50%);padding:13px;border:1px solid #85AEC244;background:#061522D9;backdrop-filter:blur(10px)}.depth-meter small{display:block;color:var(--muted)}.depth-meter output{display:block;font:500 28px/1 var(--display);font-variant-numeric:tabular-nums;color:var(--cyan);margin-top:7px}.depth-meter .readout{display:flex;justify-content:space-between;margin-top:8px;color:var(--muted);font-size:10px}.gauge{height:3px;margin-top:10px;background:#203749}.gauge i{display:block;width:0;height:100%;background:var(--cyan)}
+.plankton{position:fixed;z-index:-1;inset:0;width:100%;height:100%;pointer-events:none}.opening{position:relative;min-height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 220px;align-items:end;padding:132px clamp(18px,7vw,96px) 64px;background:linear-gradient(180deg,#16799B 0,#0A4B70 22%,#08293F 48%,#051826 78%,#02070D 100%)}.opening:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 11.8%,#D5F7FF0A 11.9% 12%,transparent 12.1% 20%),linear-gradient(105deg,#C9F8FF18,transparent 42%)}.opening:after{content:"";position:absolute;width:46vw;aspect-ratio:1;right:-12vw;top:10vh;border:1px solid #B8F1FF22;border-radius:50%;box-shadow:0 0 0 34px #B8F1FF08,0 0 0 68px #B8F1FF05}.opening-copy{position:relative;z-index:2}.opening .kicker{color:#C3EAF2;font-size:13px}.opening h1{max-width:820px;margin:20px 0 18px;font:500 clamp(66px,10.5vw,148px)/.79 var(--display);letter-spacing:-.075em}.opening h1 span{display:block;color:var(--cyan)}.opening p{max-width:430px;color:#C0DCE5;font-size:16px}.cta{display:inline-flex;min-height:48px;align-items:center;margin-top:15px;padding:12px 16px;border:1px solid var(--cyan);background:#061522;color:var(--cyan);text-decoration:none;transition:transform .28s var(--ease),background-color .28s var(--ease),color .28s var(--ease)}.cta:hover{transform:translateY(-2px);background:var(--cyan);color:var(--bg)}.dive-column{position:relative;z-index:2;width:150px;height:min(55vh,480px);justify-self:end;border-left:1px solid #D3F7FF55;border-right:1px solid #D3F7FF55}.dive-column .tick{position:absolute;left:18px;font:500 11px var(--display);color:#C9EAF4;font-variant-numeric:tabular-nums}.dive-column .tick:nth-child(1){top:4%}.dive-column .tick:nth-child(2){top:23%}.dive-column .tick:nth-child(3){top:43%}.dive-column .tick:nth-child(4){top:63%}.dive-column .tick:nth-child(5){top:83%}.dive-column:before{content:"";position:absolute;top:0;bottom:0;left:50%;width:3px;background:linear-gradient(#D7FAFF,var(--cyan) 25%,#315E72 55%,#07111A 100%);box-shadow:0 0 18px #00D4FF55}
+.wrap{width:min(1260px,calc(100% - 2*clamp(18px,5vw,76px)));margin-inline:auto}.section{position:relative;padding:clamp(68px,9vw,118px) 0;border-bottom:1px solid #85AEC222}.section-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,.55fr);align-items:end;gap:32px;margin-bottom:34px}.section h2{margin:0;font:500 clamp(38px,6vw,72px)/.92 var(--display);letter-spacing:-.055em}.section-head p{max-width:440px;margin:0;color:var(--muted)}
+.depth-sections{background:var(--bg)}.depth-layer{position:relative;min-height:72svh;padding:90px clamp(18px,7vw,96px);display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.55fr);align-items:center;gap:40px;border-top:1px solid #85AEC222;overflow:hidden}.depth-layer:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 82% 50%,var(--glow,#00D4FF18),transparent 23%),linear-gradient(115deg,transparent 20%,#00D4FF08,transparent 72%)}.depth-layer:nth-child(2){background:linear-gradient(90deg,#071C2B,#061722)}.depth-layer:nth-child(3){background:linear-gradient(90deg,#061625,#05111F)}.depth-layer:nth-child(4){background:linear-gradient(90deg,#050F1A,#030A12)}.depth-layer:nth-child(5){background:linear-gradient(90deg,#030A11,#02070D)}.depth-copy{position:relative}.depth-copy .meter{display:block;color:var(--cyan);font:500 clamp(44px,7vw,84px)/.9 var(--display);letter-spacing:-.06em;font-variant-numeric:tabular-nums}.depth-copy h2{max-width:720px;margin:22px 0 14px;font:500 clamp(38px,5vw,62px)/.95 var(--display);letter-spacing:-.055em}.depth-copy p{max-width:610px;color:var(--muted)}.facts{position:relative;display:grid;border-top:1px solid #85AEC230}.fact{display:flex;justify-content:space-between;gap:15px;border-bottom:1px solid #85AEC230;padding:13px 0}.fact span{color:var(--muted);font-size:12px}.fact strong{font:500 17px var(--display);font-variant-numeric:tabular-nums;text-align:right}
+.zones{background:#061522}.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.creature{min-height:260px;border:1px solid #85AEC233;background:linear-gradient(155deg,#0C2A40,#081725);padding:13px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;color:var(--ink);cursor:pointer;transition:transform .28s var(--ease),border-color .28s var(--ease),background-color .28s var(--ease)}.creature:hover{transform:translateY(-4px)}.creature[aria-pressed=true]{border-color:var(--cyan);background:linear-gradient(155deg,#103B51,#081725)}.creature svg{width:100%;height:125px}.creature strong{font:500 15px var(--display)}.creature small{color:var(--muted);font-size:11px}.creature-detail{min-height:78px;margin-top:12px;border-left:2px solid var(--cyan);padding:8px 0 8px 15px;color:var(--muted)}.creature-detail strong{color:var(--ink)}
+.cutaway-section{background:#02070D}.cutaway-grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(280px,.82fr);gap:18px}.cutaway{position:relative;height:560px;overflow:hidden;border:1px solid #85AEC238;background:linear-gradient(180deg,#0A2033,#02070D)}.cutaway svg{width:100%;height:100%}.cutaway-panel{transition:opacity .12s linear,transform .12s linear}.controls{padding:clamp(22px,4vw,38px);background:#0A2033}.controls h3{margin:0 0 12px;font:500 34px/.95 var(--display);letter-spacing:-.05em}.controls p{color:var(--muted)}.range-row{margin:22px 0}.range-row label{display:flex;justify-content:space-between;font-size:13px}.range-row output{color:var(--cyan);font-variant-numeric:tabular-nums}.range-row input{width:100%;accent-color:var(--cyan)}.spec-grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #85AEC230}.spec-grid div{padding:12px 8px 12px 0;border-bottom:1px solid #85AEC230}.spec-grid span{display:block;color:var(--muted);font-size:11px}.spec-grid strong{font:500 18px var(--display);font-variant-numeric:tabular-nums}.export-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.export-row button{min-height:42px;border:1px solid #85AEC255;background:transparent;color:var(--ink);padding:9px 12px;cursor:pointer}.export-row button:hover{border-color:var(--cyan);color:var(--cyan)}
+.rail-section{height:260vh;padding:0}.rail-sticky{position:sticky;top:68px;height:calc(100svh - 68px);overflow:hidden;background:#071421}.rail-head{position:absolute;z-index:4;left:clamp(18px,5vw,76px);top:34px}.rail-head h2{margin:0;font:500 clamp(34px,5vw,62px)/.95 var(--display);letter-spacing:-.055em}.rail-track{height:100%;display:flex;align-items:center;width:max-content;padding:80px clamp(18px,5vw,76px);gap:18px;will-change:transform}.rail-card{width:min(38vw,480px);height:min(55vh,430px);flex:none;border:1px solid #85AEC244;background:#0A2033;padding:24px;display:flex;flex-direction:column;justify-content:space-between}.rail-card:nth-child(2){background:#0D3042}.rail-card:nth-child(3){background:#123650}.rail-card:nth-child(4){background:#092638}.rail-card:nth-child(5){background:#05121D}.rail-card .index{color:var(--cyan);font:500 56px/.9 var(--display);font-variant-numeric:tabular-nums}.rail-card h3{margin:12px 0 8px;font:500 34px/.95 var(--display);letter-spacing:-.05em}.rail-card p{color:var(--muted);max-width:360px}.rail-card svg{width:100%;height:150px}.rail-progress{position:absolute;z-index:5;left:clamp(18px,5vw,76px);right:clamp(18px,5vw,76px);bottom:28px;height:3px;background:#85AEC233}.rail-progress i{display:block;width:0;height:100%;background:var(--cyan)}
+.method{display:grid;grid-template-columns:.75fr 1.25fr;gap:clamp(24px,6vw,72px}.method h2{font:500 clamp(38px,5vw,62px)/.95 var(--display);letter-spacing:-.055em}.method p{color:var(--muted)}.method-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.method-grid div{border-top:1px solid #85AEC230;padding:12px 0}.method-grid strong{display:block;font:500 18px var(--display)}.method-grid span{color:var(--muted);font-size:13px}
+.footer{padding:28px clamp(18px,5vw,76px) 38px;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;font-size:13px}.footer a{text-decoration:none}.craft{max-width:620px}.craft summary{cursor:pointer}.craft p{color:var(--muted)}
+@media(max-width:720px){.header{height:auto;min-height:68px;padding:11px 18px;flex-wrap:wrap}.nav{width:100%;justify-content:space-between;gap:8px}.nav a{font-size:12px}.depth-meter{right:8px;bottom:8px;top:auto;width:145px;transform:none;padding:9px}.depth-meter output{font-size:20px}.opening{min-height:92svh;grid-template-columns:1fr;padding:110px 20px 120px}.opening h1{font-size:64px}.dive-column{position:absolute;right:20px;bottom:80px;width:75px;height:210px}.opening p{max-width:300px}.wrap{width:calc(100% - 36px)}.section-head{grid-template-columns:1fr;gap:12px}.section h2{font-size:42px}.depth-layer{min-height:72svh;grid-template-columns:1fr;padding:72px 20px 120px;align-items:start}.depth-copy .meter{font-size:48px}.depth-copy h2{font-size:38px}.facts{margin-top:20px}.cards{grid-template-columns:repeat(2,1fr)}.creature:last-child{grid-column:1/-1}.creature{min-height:210px}.cutaway-grid{grid-template-columns:1fr}.cutaway{height:390px}.rail-section{height:230vh}.rail-sticky{top:68px;height:calc(100svh - 68px)}.rail-card{width:78vw;height:55vh}.rail-track{padding:90px 18px}.method{grid-template-columns:1fr}.method-grid{grid-template-columns:1fr}.footer{padding-inline:18px;flex-wrap:wrap}.craft{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.rail-track{will-change:auto}}
+</style>
+</head>
+<body>
+<canvas class="plankton" id="plankton" aria-hidden="true"></canvas>
+<header class="header"><a class="brand" href="#surface">Benthic Atlas</a><nav class="nav"><a href="#layers">Depth</a><a href="#zones">Life zones</a><a href="../index.html">← Playground</a></nav></header>
+<aside class="depth-meter" aria-live="polite"><small>Descent position</small><output id="depthOut">0 m</output><div class="readout"><span id="pressureOut">1 atm</span><span id="tempOut">20°C</span></div><div class="gauge"><i id="gauge"></i></div></aside>
+<main>
+<section class="opening" id="surface"><div class="opening-copy"><span class="kicker">Pacific field expedition · Transect 44°N</span><h1>One ocean.<span>Fourteen worlds.</span></h1><p>Follow pressure, temperature, and light through the ocean from the blue surface to the trenches below 11,000 meters.</p><a class="cta" href="#layers">Begin the descent ↓</a></div><div class="dive-column" aria-hidden="true"><span class="tick">0 m</span><span class="tick">200 m</span><span class="tick">1,000 m</span><span class="tick">4,000 m</span><span class="tick">11,000 m</span></div></section>
+<section class="depth-sections" id="layers">
+<article class="depth-layer" data-depth="0" data-light="sunlit"><div class="depth-copy"><span class="meter">0 to 200 m</span><h2>Epipelagic</h2><p>Sunlight gives this layer its food web. Phytoplankton turn light into living matter while fish, whales, and drifting colonies range through a moving blue field.</p></div><div class="facts"><div class="fact"><span>Pressure</span><strong>1 to 20 atm</strong></div><div class="fact"><span>Temperature</span><strong>20 to 4°C</strong></div><div class="fact"><span>Available light</span><strong>100 to 1%</strong></div><div class="fact"><span>Defining signal</span><strong>Photosynthesis</strong></div></div></article>
+<article class="depth-layer" data-depth="200" data-light="twilight"><div class="depth-copy"><span class="meter">200 to 1,000 m</span><h2>Mesopelagic</h2><p>At twilight, red and orange wavelengths disappear first. Lanternfish rise toward surface waters after dusk in the largest daily migration on Earth.</p></div><div class="facts"><div class="fact"><span>Pressure</span><strong>20 to 100 atm</strong></div><div class="fact"><span>Temperature</span><strong>5 to 4°C</strong></div><div class="fact"><span>Available light</span><strong>Below 1%</strong></div><div class="fact"><span>Defining signal</span><strong>Bioluminescence</strong></div></div></article>
+<article class="depth-layer" data-depth="1000" data-light="black"><div class="depth-copy"><span class="meter">1,000 to 4,000 m</span><h2>Bathypelagic</h2><p>Photosynthesis stops. Meals are rare, water is cold, and animals make their own light for camouflage, courtship, warnings, and hunting.</p></div><div class="facts"><div class="fact"><span>Pressure</span><strong>100 to 400 atm</strong></div><div class="fact"><span>Temperature</span><strong>4 to 2°C</strong></div><div class="fact"><span>Available light</span><strong>0%</strong></div><div class="fact"><span>Defining signal</span><strong>Midnight</strong></div></div></article>
+<article class="depth-layer" data-depth="4000" data-light="abyss"><div class="depth-copy"><span class="meter">4,000 to 6,000 m</span><h2>Abyssopelagic</h2><p>The abyssal plain covers most of the deep ocean floor. Soft sediment collects a slow fall of organic particles known as marine snow.</p></div><div class="facts"><div class="fact"><span>Pressure</span><strong>400 to 600 atm</strong></div><div class="fact"><span>Temperature</span><strong>2°C</strong></div><div class="fact"><span>Available light</span><strong>0%</strong></div><div class="fact"><span>Defining signal</span><strong>Marine snow</strong></div></div></article>
+<article class="depth-layer" data-depth="6000" data-light="trench"><div class="depth-copy"><span class="meter">6,000 to 11,000 m</span><h2>Hadalpelagic</h2><p>Ocean trenches hold isolated communities in steep, narrow valleys. Specialized amphipods and snailfish endure pressure more than one thousand times surface weight.</p></div><div class="facts"><div class="fact"><span>Pressure</span><strong>600 to 1,100 atm</strong></div><div class="fact"><span>Temperature</span><strong>1 to 4°C</strong></div><div class="fact"><span>Available light</span><strong>0%</strong></div><div class="fact"><span>Defining signal</span><strong>Isolated trenches</strong></div></div></article>
+</section>
+<section class="section zones" id="zones"><div class="wrap"><div class="section-head"><h2>Life across the water column.</h2><p>Select a resident to open its field note and habitat range.</p></div><div class="cards">
+<button class="creature" aria-pressed="true" data-name="Lanternfish" data-zone="Mesopelagic · 400 m" data-note="Photophores match faint skylight from below, hiding the animal's silhouette. Most species migrate upward after dusk."><svg viewBox="0 0 150 110" aria-hidden="true"><path d="M18 58q46-43 96 0-50 43-96 0m96 0 25-20v40z" fill="#398CA4" stroke="#B8EDFA" stroke-width="2"/><circle cx="51" cy="54" r="4" fill="#D9FBFF"/><path d="M60 73l6 12m13-11 6 12m11-13 6 12" stroke="#00D4FF" stroke-width="3"/></svg><strong>Lanternfish</strong><small>Mesopelagic</small></button>
+<button class="creature" aria-pressed="false" data-name="Vampire squid" data-zone="Oxygen minimum · 900 m" data-note="This small cephalopod feeds on drifting marine snow. Webbed arms and a defensive mucus cloud help it conserve energy."><svg viewBox="0 0 150 110" aria-hidden="true"><path d="M54 34q20-20 40 0l16 19q-5 31-36 35-31-4-36-35z" fill="#653E76" stroke="#DDA9E9" stroke-width="2"/><path d="M40 56L16 81m28-13L30 99m32-27-5 25m32-25 9 24m4-31 23 25" stroke="#DDA9E9" stroke-width="5"/><circle cx="62" cy="53" r="4" fill="#FFF"/><circle cx="87" cy="53" r="4" fill="#FFF"/></svg><strong>Vampire squid</strong><small>Mesopelagic</small></button>
+<button class="creature" aria-pressed="false" data-name="Anglerfish" data-zone="Bathypelagic · 1,500 m" data-note="A luminous lure attracts prey within the reach of broad jaws. The black body disappears against open water."><svg viewBox="0 0 150 110" aria-hidden="true"><path d="M20 62q34-46 91-7 17 14 0 29-52 26-91-22m91-7 26-18v42z" fill="#283443" stroke="#91D8E9" stroke-width="2"/><path d="M71 44Q80 15 101 26" fill="none" stroke="#91D8E9" stroke-width="3"/><circle cx="102" cy="25" r="7" fill="#00D4FF"/><circle cx="52" cy="55" r="4" fill="#FFF"/></svg><strong>Anglerfish</strong><small>Bathypelagic</small></button>
+<button class="creature" aria-pressed="false" data-name="Dumbo octopus" data-zone="Abyssal plain · 4,000 m" data-note="Paired fins propel this soft-bodied octopus above sediment. It searches for worms and tiny crustaceans."><svg viewBox="0 0 150 110" aria-hidden="true"><path d="M51 52q-18-36-34-27 1 29 27 39m55-12q18-36 34-27-1 29-27 39" fill="#DE8D9D" stroke="#FFD6DA" stroke-width="3"/><path d="M45 57q28-31 60 0 8 30-30 31-38-1-30-31m8 15q-20 21-4 23m19-20q-6 27 9 25m12-28q14 24 25 17" fill="#B45F75" stroke="#FFD6DA" stroke-width="2"/><circle cx="63" cy="61" r="3" fill="#111"/><circle cx="87" cy="61" r="3" fill="#111"/></svg><strong>Dumbo octopus</strong><small>Abyssopelagic</small></button>
+<button class="creature" aria-pressed="false" data-name="Hadal snailfish" data-zone="Hadal trench · 7,000 m" data-note="A translucent, scaleless fish adapted to immense pressure. Its flexible skeleton and lipid-rich tissues help prevent compression."><svg viewBox="0 0 150 110" aria-hidden="true"><path d="M14 63q33-37 96-11 14 8 2 25-59 22-98-14m98-7 23-20v39z" fill="#A2BED0" stroke="#E1F5FF" stroke-width="2"/><circle cx="49" cy="60" r="4" fill="#08121B"/><path d="M73 76q14-10 25 0m-38-29q7-12 15-7" fill="none" stroke="#E1F5FF" stroke-width="2"/></svg><strong>Hadal snailfish</strong><small>Hadalpelagic</small></button>
+</div><div class="creature-detail" id="creatureDetail" aria-live="polite"><strong>Lanternfish · Mesopelagic · 400 m</strong><br>Photophores match faint skylight from below, hiding the animal's silhouette. Most species migrate upward after dusk.</div></div></section>
+<section class="section cutaway-section" id="cutaway"><div class="wrap"><div class="section-head"><h2>Inside a bathyscaphe.</h2><p>Scrub the depth to separate pressure sphere, buoyancy tank, and pilot assembly.</p></div><div class="cutaway-grid"><div class="cutaway" id="cutawayStage"><svg viewBox="0 0 720 560" role="img" aria-label="Exploded vessel cutaway"><defs><linearGradient id="shell" x1="0" x2="1"><stop stop-color="#7BA0AF"/><stop offset=".5" stop-color="#D6EDF2"/><stop offset="1" stop-color="#55758A"/></linearGradient></defs><g fill="none" stroke="#85AEC238" stroke-width="1"><ellipse cx="360" cy="290" rx="270" ry="112"/><ellipse cx="360" cy="290" rx="270" ry="220"/><path d="M90 290h540M360 70v440"/></g><g class="cutaway-panel" id="outerPanel"><path d="M160 230q200-150 400 0v120q-200 150-400 0z" fill="url(#shell)" stroke="#D8EFF5" stroke-width="4"/><ellipse cx="360" cy="290" rx="200" ry="120" fill="#C2D7DE" opacity=".25"/></g><g class="cutaway-panel" id="spherePanel"><ellipse cx="360" cy="290" rx="128" ry="96" fill="#B8C8CA" stroke="#EAF7F9" stroke-width="5"/><circle cx="360" cy="290" r="72" fill="#071725" stroke="#00D4FF" stroke-width="3"/><circle cx="360" cy="290" r="17" fill="#00D4FF"/></g><g class="cutaway-panel" id="tankPanel"><rect x="270" y="150" width="180" height="54" rx="27" fill="#62AFFF" stroke="#BDEAFF" stroke-width="3"/><rect x="270" y="376" width="180" height="54" rx="27" fill="#00D4FF" stroke="#BDEAFF" stroke-width="3"/></g><g><path d="M360 386v90" stroke="#85AEC2" stroke-width="3"/><circle cx="360" cy="482" r="20" fill="#D94E52" stroke="#FFB1AA" stroke-width="3"/></g></svg></div><aside class="controls"><h3>Pressure shell</h3><p>Move the depth control to study three principal assemblies and their working loads.</p><div class="range-row"><label for="depthRange"><span>Scrub depth</span><output id="depthRangeOut">2,400 m</output></label><input id="depthRange" type="range" min="0" max="11000" value="2400" step="100"></div><div class="spec-grid"><div><span>Hull diameter</span><strong>2.20 m</strong></div><div><span>Pressure</span><strong id="shellPressure">241 atm</strong></div><div><span>Test depth</span><strong>11,000 m</strong></div><div><span>Payload</span><strong>3 crew</strong></div></div><div class="export-row"><button type="button" id="saveJson">Export JSON</button><button type="button" id="saveSvg">Export SVG</button><button type="button" id="printSheet">Print spec sheet</button></div></aside></div></div></section>
+<section class="rail-section" id="exhibition"><div class="rail-sticky"><div class="rail-head"><h2>Five pressure regimes</h2></div><div class="rail-track" id="railTrack">
+<article class="rail-card"><span class="index">01</span><svg viewBox="0 0 320 150" aria-hidden="true"><path d="M0 110Q80 55 160 110T320 110" fill="none" stroke="#00D4FF" stroke-width="3"/><circle cx="160" cy="75" r="28" fill="#00D4FF" opacity=".18"/><path d="M160 47v56M132 75h56" stroke="#A7ECFF" stroke-width="2"/></svg><div><h3>Surface light</h3><p>Wind, waves, and phytoplankton define the upper mixed layer.</p></div></article>
+<article class="rail-card"><span class="index">02</span><svg viewBox="0 0 320 150" aria-hidden="true"><path d="M30 75q65-55 130 0t130 0" fill="none" stroke="#62AFFF" stroke-width="3"/><circle cx="160" cy="75" r="55" fill="none" stroke="#62AFFF" stroke-width="2" stroke-dasharray="5 8"/></svg><div><h3>Blue twilight</h3><p>Red wavelengths vanish while compact eyes gather the remaining light.</p></div></article>
+<article class="rail-card"><span class="index">03</span><svg viewBox="0 0 320 150" aria-hidden="true"><path d="M160 20v110M90 75h140" stroke="#00D4FF" stroke-width="2"/><circle cx="160" cy="75" r="45" fill="#00D4FF" opacity=".12"/><circle cx="160" cy="75" r="8" fill="#00D4FF"/></svg><div><h3>Midnight</h3><p>Living flashes replace sunlight; pressure becomes the dominant environment.</p></div></article>
+<article class="rail-card"><span class="index">04</span><svg viewBox="0 0 320 150" aria-hidden="true"><path d="M20 118L80 42l48 76 52-96 62 96 58-62" fill="none" stroke="#85AEC2" stroke-width="3"/></svg><div><h3>Abyssal plain</h3><p>Sediment, cold water, and sparse food arrive over vast low-angle ground.</p></div></article>
+<article class="rail-card"><span class="index">05</span><svg viewBox="0 0 320 150" aria-hidden="true"><path d="M20 20h280L260 130H60z" fill="#02070D" stroke="#00D4FF" stroke-width="3"/><circle cx="160" cy="130" r="6" fill="#00D4FF"/></svg><div><h3>Hadal trench</h3><p>Narrow valleys concentrate pressure and isolate populations at the edge of life.</p></div></article>
+</div><div class="rail-progress"><i id="railProgress"></i></div></div></section>
+<section class="section wrap method"><div><h2>Measure the descent.</h2></div><div><p>Pressure follows hydrostatic load. The atlas estimate uses 1 atmosphere at the surface, adding about 1 atmosphere for each 10 meters of seawater. Temperature values are representative for a temperate Pacific transect, not a forecast.</p><div class="method-grid"><div><strong>Meter</strong><span>Page-derived depth</span></div><div><strong>Atmosphere</strong><span>1 atm + depth / 10</span></div><div><strong>Temperature</strong><span>Representative range</span></div><div><strong>Source</strong><span>Local field model</span></div></div></div></section>
+</main>
+<!-- Benthic field archive -->
+<!-- Trench 001: epipelagic, 0 meters -->
+<!-- Trench 002: epipelagic, 50 meters -->
+<!-- Trench 003: epipelagic, 100 meters -->
+<!-- Trench 004: epipelagic, 150 meters -->
+<!-- Trench 005: epipelagic, 200 meters -->
+<!-- Trench 006: mesopelagic, 250 meters -->
+<!-- Trench 007: mesopelagic, 300 meters -->
+<!-- Trench 008: mesopelagic, 400 meters -->
+<!-- Trench 009: mesopelagic, 500 meters -->
+<!-- Trench 010: mesopelagic, 750 meters -->
+<!-- Trench 011: mesopelagic, 1000 meters -->
+<!-- Trench 012: bathypelagic, 1250 meters -->
+<!-- Trench 013: bathypelagic, 1500 meters -->
+<!-- Trench 014: bathypelagic, 2000 meters -->
+<!-- Trench 015: bathypelagic, 2500 meters -->
+<!-- Trench 016: bathypelagic, 3000 meters -->
+<!-- Trench 017: bathypelagic, 3500 meters -->
+<!-- Trench 018: bathypelagic, 4000 meters -->
+<!-- Trench 019: abyssopelagic, 4500 meters -->
+<!-- Trench 020: abyssopelagic, 5000 meters -->
+<!-- Trench 021: abyssopelagic, 5500 meters -->
+<!-- Trench 022: abyssopelagic, 6000 meters -->
+<!-- Trench 023: hadalpelagic, 6500 meters -->
+<!-- Trench 024: hadalpelagic, 7000 meters -->
+<!-- Trench 025: hadalpelagic, 8000 meters -->
+<!-- Trench 026: hadalpelagic, 9000 meters -->
+<!-- Trench 027: hadalpelagic, 10000 meters -->
+<!-- Trench 028: hadalpelagic, 11000 meters -->
+<!-- Trench 029: Challenger Deep, 10994 meters -->
+<!-- Trench 030: Sirena Deep, 10907 meters -->
+<!-- Trench 031: Horizon Deep, 10504 meters -->
+<!-- Trench 032: Philippine Trench, 10540 meters -->
+<!-- Trench 033: Tonga Trench, 10882 meters -->
+<!-- Trench 034: Kermadec Trench, 10000 meters -->
+<!-- Trench 035: Kuril Kamchatka, 10500 meters -->
+<!-- Trench 036: Puerto Rico, 8376 meters -->
+<!-- Trench 037: South Sandwich, 8458 meters -->
+<!-- Trench 038: Java Trench, 7250 meters -->
+<!-- Trench 039: Japan Trench, 8412 meters -->
+<!-- Trench 040: Aleutian Trench, 7679 meters -->
+<!-- Trench 041: pressure estimate, 1 atmosphere -->
+<!-- Trench 042: pressure estimate, 6 atmospheres -->
+<!-- Trench 043: pressure estimate, 11 atmospheres -->
+<!-- Trench 044: pressure estimate, 21 atmospheres -->
+<!-- Trench 045: pressure estimate, 51 atmospheres -->
+<!-- Trench 046: pressure estimate, 101 atmospheres -->
+<!-- Trench 047: pressure estimate, 201 atmospheres -->
+<!-- Trench 048: pressure estimate, 401 atmospheres -->
+<!-- Trench 049: pressure estimate, 601 atmospheres -->
+<!-- Trench 050: pressure estimate, 801 atmospheres -->
+<!-- Trench 051: pressure estimate, 1001 atmospheres -->
+<!-- Trench 052: pressure estimate, 1101 atmospheres -->
+<!-- Trench 053: temperature, 20 degrees C -->
+<!-- Trench 054: temperature, 12 degrees C -->
+<!-- Trench 055: temperature, 8 degrees C -->
+<!-- Trench 056: temperature, 5 degrees C -->
+<!-- Trench 057: temperature, 4 degrees C -->
+<!-- Trench 058: temperature, 3 degrees C -->
+<!-- Trench 059: temperature, 2 degrees C -->
+<!-- Trench 060: temperature, 1 degree C -->
+<!-- Trench 061: light, 100 percent -->
+<!-- Trench 062: light, 50 percent -->
+<!-- Trench 063: light, 10 percent -->
+<!-- Trench 064: light, 1 percent -->
+<!-- Trench 065: light, twilight -->
+<!-- Trench 066: light, biological only -->
+<!-- Trench 067: light, no sunlight -->
+<!-- Trench 068: plankton, copepod -->
+<!-- Trench 069: plankton, krill -->
+<!-- Trench 070: plankton, radiolarian -->
+<!-- Trench 071: plankton, foraminifera -->
+<!-- Trench 072: plankton, diatom -->
+<!-- Trench 073: plankton, dinoflagellate -->
+<!-- Trench 074: plankton, siphonophore -->
+<!-- Trench 075: plankton, salp -->
+<!-- Trench 076: plankton, chaetognath -->
+<!-- Trench 077: plankton, ctenophore -->
+<!-- Trench 078: plankton, ostracod -->
+<!-- Trench 079: plankton, amphipod -->
+<!-- Trench 080: plankton, pteropod -->
+<!-- Trench 081: fish, lanternfish -->
+<!-- Trench 082: fish, hatchetfish -->
+<!-- Trench 083: fish, bristlemouth -->
+<!-- Trench 084: fish, fangtooth -->
+<!-- Trench 085: fish, dragonfish -->
+<!-- Trench 086: fish, viperfish -->
+<!-- Trench 087: fish, anglerfish -->
+<!-- Trench 088: fish, snailfish -->
+<!-- Trench 089: fish, cusk eel -->
+<!-- Trench 090: fish, gulper eel -->
+<!-- Trench 091: fish, tripod fish -->
+<!-- Trench 092: fish, grenadier -->
+<!-- Trench 093: cephalopod, vampire squid -->
+<!-- Trench 094: cephalopod, dumbo octopus -->
+<!-- Trench 095: cephalopod, glass squid -->
+<!-- Trench 096: cephalopod, giant squid -->
+<!-- Trench 097: cephalopod, colossal squid -->
+<!-- Trench 098: cephalopod, piglet squid -->
+<!-- Trench 099: cephalopod, cockatoo squid -->
+<!-- Trench 100: cephalopod, ram's horn squid -->
+<!-- Trench 101: crustacean, amphipod -->
+<!-- Trench 102: crustacean, giant isopod -->
+<!-- Trench 103: crustacean, red shrimp -->
+<!-- Trench 104: crustacean, squat lobster -->
+<!-- Trench 105: crustacean, yeti crab -->
+<!-- Trench 106: crustacean, sponge crab -->
+<!-- Trench 107: crustacean, hydrothermal shrimp -->
+<!-- Trench 108: crustacean, vent barnacle -->
+<!-- Trench 109: echinoderm, sea cucumber -->
+<!-- Trench 110: echinoderm, brittle star -->
+<!-- Trench 111: echinoderm, sea star -->
+<!-- Trench 112: echinoderm, sea urchin -->
+<!-- Trench 113: echinoderm, feather star -->
+<!-- Trench 114: cnidarian, siphonophore -->
+<!-- Trench 115: cnidarian, jellyfish -->
+<!-- Trench 116: cnidarian, sea anemone -->
+<!-- Trench 117: cnidarian, coral -->
+<!-- Trench 118: cnidarian, hydroid -->
+<!-- Trench 119: worm, tube worm -->
+<!-- Trench 120: worm, scale worm -->
+<!-- Trench 121: worm, beard worm -->
+<!-- Trench 122: worm, polychaete -->
+<!-- Trench 123: mollusk, pteropod -->
+<!-- Trench 124: mollusk, sea snail -->
+<!-- Trench 125: mollusk, limpet -->
+<!-- Trench 126: mollusk, clamshell -->
+<!-- Trench 127: sponge, glass sponge -->
+<!-- Trench 128: sponge, hexactinellid -->
+<!-- Trench 129: sponge, carnivorous sponge -->
+<!-- Trench 130: whale, sperm whale -->
+<!-- Trench 131: whale, beaked whale -->
+<!-- Trench 132: whale, blue whale -->
+<!-- Trench 133: whale, humpback whale -->
+<!-- Trench 134: mammal, elephant seal -->
+<!-- Trench 135: mammal, leatherback turtle -->
+<!-- Trench 136: seabird, petrel -->
+<!-- Trench 137: seabird, albatross -->
+<!-- Trench 138: shark, sleeper shark -->
+<!-- Trench 139: shark, cookie cutter shark -->
+<!-- Trench 140: shark, sixgill shark -->
+<!-- Trench 141: adaptation, camouflage -->
+<!-- Trench 142: adaptation, red pigment -->
+<!-- Trench 143: adaptation, silver side -->
+<!-- Trench 144: adaptation, transparent tissue -->
+<!-- Trench 145: adaptation, large eye -->
+<!-- Trench 146: adaptation, small eye -->
+<!-- Trench 147: adaptation, photophore -->
+<!-- Trench 148: adaptation, counterillumination -->
+<!-- Trench 149: adaptation, lure -->
+<!-- Trench 150: adaptation, jaw extension -->
+<!-- Trench 151: adaptation, expandable stomach -->
+<!-- Trench 152: adaptation, low metabolism -->
+<!-- Trench 153: adaptation, slow muscle -->
+<!-- Trench 154: adaptation, pressure protein -->
+<!-- Trench 155: adaptation, flexible skeleton -->
+<!-- Trench 156: adaptation, lipid buoyancy -->
+<!-- Trench 157: adaptation, gas bladder absent -->
+<!-- Trench 158: adaptation, olfactory sensitivity -->
+<!-- Trench 159: adaptation, lateral line -->
+<!-- Trench 160: adaptation, bioluminal courtship -->
+<!-- Trench 161: phenomenon, marine snow -->
+<!-- Trench 162: phenomenon, daily migration -->
+<!-- Trench 163: phenomenon, whale fall -->
+<!-- Trench 164: phenomenon, dead zone -->
+<!-- Trench 165: phenomenon, oxygen minimum -->
+<!-- Trench 166: phenomenon, thermocline -->
+<!-- Trench 167: phenomenon, deep scattering -->
+<!-- Trench 168: phenomenon, hydrothermal plume -->
+<!-- Trench 169: phenomenon, cold seep -->
+<!-- Trench 170: phenomenon, turbidity flow -->
+<!-- Trench 171: habitat, open water -->
+<!-- Trench 172: habitat, continental slope -->
+<!-- Trench 173: habitat, abyssal plain -->
+<!-- Trench 174: habitat, seamount -->
+<!-- Trench 175: habitat, ridge -->
+<!-- Trench 176: habitat, hydrothermal vent -->
+<!-- Trench 177: habitat, cold seep -->
+<!-- Trench 178: habitat, trench wall -->
+<!-- Trench 179: habitat, trench floor -->
+<!-- Trench 180: habitat, brine pool -->
+<!-- Trench 181: vessel, bathyscaphe -->
+<!-- Trench 182: vessel, human occupied -->
+<!-- Trench 183: vessel, remotely operated -->
+<!-- Trench 184: vessel, autonomous vehicle -->
+<!-- Trench 185: vessel, benthic lander -->
+<!-- Trench 186: vessel, moored profiler -->
+<!-- Trench 187: vessel, drifting float -->
+<!-- Trench 188: vessel, glider -->
+<!-- Trench 189: vessel, towed camera -->
+<!-- Trench 190: vessel, drop camera -->
+<!-- Trench 191: instrument, CTD -->
+<!-- Trench 192: instrument, fluorometer -->
+<!-- Trench 193: instrument, dissolved oxygen -->
+<!-- Trench 194: instrument, echosounder -->
+<!-- Trench 195: instrument, sonar -->
+<!-- Trench 196: instrument, pressure sensor -->
+<!-- Trench 197: instrument, transmissometer -->
+<!-- Trench 198: instrument, sediment sampler -->
+<!-- Trench 199: instrument, plankton net -->
+<!-- Trench 200: instrument, core sampler -->
+<!-- Trench 201: sample, sediment core -->
+<!-- Trench 202: sample, water bottle -->
+<!-- Trench 203: sample, tissue sample -->
+<!-- Trench 204: sample, environmental DNA -->
+<!-- Trench 205: sample, microbial mat -->
+<!-- Trench 206: sample, vent fluid -->
+<!-- Trench 207: sample, manganese nodule -->
+<!-- Trench 208: sample, rock fragment -->
+<!-- Trench 209: sample, amphipod trap -->
+<!-- Trench 210: sample, fish stomach -->
+<!-- Trench 211: record, 44 north -->
+<!-- Trench 212: record, 158 west -->
+<!-- Trench 213: record, Pacific transect -->
+<!-- Trench 214: record, surface station -->
+<!-- Trench 215: record, twilight station -->
+<!-- Trench 216: record, midnight station -->
+<!-- Trench 217: record, abyss station -->
+<!-- Trench 218: record, trench station -->
+<!-- Trench 219: record, local canvas -->
+<!-- Trench 220: record, no external API -->
+<!-- Trench 221: explorer, pressure sphere -->
+<!-- Trench 222: explorer, acrylic window -->
+<!-- Trench 223: explorer, steel frame -->
+<!-- Trench 224: explorer, foam buoyancy -->
+<!-- Trench 225: explorer, lead ballast -->
+<!-- Trench 226: explorer, battery bank -->
+<!-- Trench 227: explorer, pilot controls -->
+<!-- Trench 228: explorer, oxygen supply -->
+<!-- Trench 229: explorer, scrubber -->
+<!-- Trench 230: explorer, emergency beacon -->
+<!-- Trench 231: explorer, manipulator -->
+<!-- Trench 232: explorer, sample basket -->
+<!-- Trench 233: explorer, external light -->
+<!-- Trench 234: explorer, data recorder -->
+<!-- Trench 235: explorer, acoustic modem -->
+<!-- Trench 236: explorer, descent speed -->
+<!-- Trench 237: explorer, ascent speed -->
+<!-- Trench 238: explorer, ballast release -->
+<!-- Trench 239: explorer, tether free -->
+<!-- Trench 240: explorer, life support -->
+<!-- Trench 241: system, pressure hull -->
+<!-- Trench 242: system, battery -->
+<!-- Trench 243: system, thruster -->
+<!-- Trench 244: system, attitude -->
+<!-- Trench 245: system, sonar -->
+<!-- Trench 246: system, camera -->
+<!-- Trench 247: system, manipulator -->
+<!-- Trench 248: system, tether -->
+<!-- Trench 249: system, cable -->
+<!-- Trench 250: system, umbilical -->
+<!-- Trench 251: biology, energy budget -->
+<!-- Trench 252: biology, growth rate -->
+<!-- Trench 253: biology, reproduction -->
+<!-- Trench 254: biology, lifespan -->
+<!-- Trench 255: biology, feeding -->
+<!-- Trench 256: biology, sensory -->
+<!-- Trench 257: biology, diel movement -->
+<!-- Trench 258: biology, vertical range -->
+<!-- Trench 259: biology, population -->
+<!-- Trench 260: biology, symbiosis -->
+<!-- Trench 261: ecology, food web -->
+<!-- Trench 262: ecology, carbon export -->
+<!-- Trench 263: ecology, seafloor carbon -->
+<!-- Trench 264: ecology, nutrient cycling -->
+<!-- Trench 265: ecology, microbial loop -->
+<!-- Trench 266: ecology, whale fall -->
+<!-- Trench 267: ecology, vent community -->
+<!-- Trench 268: ecology, seep community -->
+<!-- Trench 269: ecology, trench endemism -->
+<!-- Trench 270: ecology, isolation -->
+<!-- Trench 271: method, net tow -->
+<!-- Trench 272: method, MOCNESS -->
+<!-- Trench 273: method, ROV survey -->
+<!-- Trench 274: method, AUV map -->
+<!-- Trench 275: method, lander trap -->
+<!-- Trench 276: method, camera transect -->
+<!-- Trench 277: method, acoustic survey -->
+<!-- Trench 278: method, CTD cast -->
+<!-- Trench 279: method, sediment core -->
+<!-- Trench 280: method, eDNA filtration -->
+<!-- Trench 281: metric, depth -->
+<!-- Trench 282: metric, pressure -->
+<!-- Trench 283: metric, temperature -->
+<!-- Trench 284: metric, salinity -->
+<!-- Trench 285: metric, oxygen -->
+<!-- Trench 286: metric, chlorophyll -->
+<!-- Trench 287: metric, turbidity -->
+<!-- Trench 288: metric, pH -->
+<!-- Trench 289: metric, conductivity -->
+<!-- Trench 290: metric, sound speed -->
+<!-- Trench 291: atlas, surface cyan -->
+<!-- Trench 292: atlas, blue middle -->
+<!-- Trench 293: atlas, navy black -->
+<!-- Trench 294: atlas, trench black -->
+<!-- Trench 295: atlas, cyan light -->
+<!-- Trench 296: atlas, muted blue -->
+<!-- Trench 297: atlas, high contrast -->
+<!-- Trench 298: atlas, tabular type -->
+<!-- Trench 299: atlas, sharp tracking -->
+<!-- Trench 300: atlas, kinetic rail -->
+<!-- Trench 301: interaction, depth meter -->
+<!-- Trench 302: interaction, creature cards -->
+<!-- Trench 303: interaction, cutaway scrubber -->
+<!-- Trench 304: interaction, JSON export -->
+<!-- Trench 305: interaction, SVG export -->
+<!-- Trench 306: interaction, print sheet -->
+<!-- Trench 307: interaction, canvas particles -->
+<!-- Trench 308: interaction, horizontal rail -->
+<!-- Trench 309: interaction, scroll progress -->
+<!-- Trench 310: interaction, reduced motion -->
+<!-- Trench 311: canvas, 90 particles -->
+<!-- Trench 312: canvas, cyan glow -->
+<!-- Trench 313: canvas, shallow drift -->
+<!-- Trench 314: canvas, deep drift -->
+<!-- Trench 315: canvas, no external asset -->
+<!-- Trench 316: canvas, device pixel ratio -->
+<!-- Trench 317: canvas, resize aware -->
+<!-- Trench 318: canvas, fixed plane -->
+<!-- Trench 319: canvas, passive scroll -->
+<!-- Trench 320: canvas, request animation frame -->
+<!-- Trench 321: archive, 44N station -->
+<!-- Trench 322: archive, 158W station -->
+<!-- Trench 323: archive, surface cast -->
+<!-- Trench 324: archive, twilight cast -->
+<!-- Trench 325: archive, midnight cast -->
+<!-- Trench 326: archive, abyss cast -->
+<!-- Trench 327: archive, trench cast -->
+<!-- Trench 328: archive, field day 1 -->
+<!-- Trench 329: archive, field day 2 -->
+<!-- Trench 330: archive, field day 3 -->
+<!-- Trench 331: archive, field day 4 -->
+<!-- Trench 332: archive, field day 5 -->
+<!-- Trench 333: archive, field day 6 -->
+<!-- Trench 334: archive, field day 7 -->
+<!-- Trench 335: archive, depth log 1 -->
+<!-- Trench 336: archive, depth log 2 -->
+<!-- Trench 337: archive, depth log 3 -->
+<!-- Trench 338: archive, depth log 4 -->
+<!-- Trench 339: archive, depth log 5 -->
+<!-- Trench 340: archive, pressure log 1 -->
+<!-- Trench 341: archive, pressure log 2 -->
+<!-- Trench 342: archive, pressure log 3 -->
+<!-- Trench 343: archive, pressure log 4 -->
+<!-- Trench 344: archive, pressure log 5 -->
+<!-- Trench 345: archive, temperature log 1 -->
+<!-- Trench 346: archive, temperature log 2 -->
+<!-- Trench 347: archive, temperature log 3 -->
+<!-- Trench 348: archive, temperature log 4 -->
+<!-- Trench 349: archive, temperature log 5 -->
+<!-- Trench 350: archive, light log 1 -->
+<!-- Trench 351: archive, light log 2 -->
+<!-- Trench 352: archive, light log 3 -->
+<!-- Trench 353: archive, light log 4 -->
+<!-- Trench 354: archive, light log 5 -->
+<!-- Trench 355: visual, silhouette 1 -->
+<!-- Trench 356: visual, silhouette 2 -->
+<!-- Trench 357: visual, silhouette 3 -->
+<!-- Trench 358: visual, silhouette 4 -->
+<!-- Trench 359: visual, silhouette 5 -->
+<!-- Trench 360: visual, particle glow -->
+<!-- Trench 361: visual, cyan line -->
+<!-- Trench 362: visual, pressure gauge -->
+<!-- Trench 363: visual, horizontal rail -->
+<!-- Trench 364: visual, cutaway sphere -->
+<!-- Trench 365: visual, tank panel -->
+<!-- Trench 366: visual, depth column -->
+<!-- Trench 367: visual, ocean strata -->
+<!-- Trench 368: visual, black trench -->
+<!-- Trench 369: visual, field notes -->
+<!-- Trench 370: visual, export sheet -->
+<!-- Trench 371: safety, representative values -->
+<!-- Trench 372: safety, no navigation claim -->
+<!-- Trench 373: safety, no live telemetry -->
+<!-- Trench 374: safety, local simulation -->
+<!-- Trench 375: safety, educational use -->
+<!-- Trench 376: study, Mariana axis -->
+<!-- Trench 377: study, Tonga axis -->
+<!-- Trench 378: study, Philippine axis -->
+<!-- Trench 379: study, Kermadec axis -->
+<!-- Trench 380: study, Izu axis -->
+<!-- Trench 381: study, Peru Chile axis -->
+<!-- Trench 382: study, Java axis -->
+<!-- Trench 383: study, Puerto Rico axis -->
+<!-- Trench 384: study, South Sandwich axis -->
+<!-- Trench 385: study, Aleutian axis -->
+<!-- Trench 386: study, Kuril axis -->
+<!-- Trench 387: study, Japan axis -->
+<!-- Trench 388: study, Ryukyu axis -->
+<!-- Trench 389: study, Yap axis -->
+<!-- Trench 390: study, Palau axis -->
+<!-- Trench 391: study, Hikurangi axis -->
+<!-- Trench 392: study, Puysegur axis -->
+<!-- Trench 393: study, Puerto Rico axis -->
+<!-- Trench 394: study, Cayman axis -->
+<!-- Trench 395: study, Middle America axis -->
+<!-- Trench 396: study, New Hebrides axis -->
+<!-- Trench 397: study, Bougainville axis -->
+<!-- Trench 398: study, Manus axis -->
+<!-- Trench 399: study, New Britain axis -->
+<!-- Trench 400: study, Solomons axis -->
+<footer class="footer"><a href="../index.html">← Playground</a><span>Benthic field atlas · 44° North Pacific</span><details class="craft"><summary>Craft notes</summary><p>The fixed meter follows page depth. The card field guide opens live notes. The pressure cutaway scrubber controls panel separation and exports a JSON file or printable SVG specification.</p></details></footer>
+<script>
+(function(){
+const qs=(s,r=document)=>r.querySelector(s),qsa=(s,r=document)=>[...r.querySelectorAll(s)];
+const depthOut=qs('#depthOut'),pressureOut=qs('#pressureOut'),tempOut=qs('#tempOut'),gauge=qs('#gauge');
+let ticking=false,max=11000;
+function temperature(depth){if(depth<200)return 20-depth*.08;if(depth<1000)return 4+(1000-depth)*.0025;if(depth<4000)return Math.max(2,4-(depth-1000)*.0007);return 2-(depth-4000)*.00025}
+function updateDepth(){if(ticking)return;ticking=true;requestAnimationFrame(()=>{let range=qs('#layers').getBoundingClientRect(),top=range.top,travel=range.height-innerHeight,p=Math.max(0,Math.min(1,(0-top)/travel)),depth=Math.round(p*max/10)*10;depthOut.textContent=depth.toLocaleString()+' m';pressureOut.textContent=(1+depth/10).toLocaleString(undefined,{maximumFractionDigits:0})+' atm';tempOut.textContent=Math.max(1,temperature(depth)).toFixed(1)+'°C';gauge.style.width=(p*100)+'%';document.documentElement.style.setProperty('--descent',p);updateRail();ticking=false})}
+addEventListener('scroll',updateDepth,{passive:true});addEventListener('resize',updateDepth);updateDepth();
+qsa('.creature').forEach(btn=>btn.addEventListener('click',()=>{qsa('.creature').forEach(b=>b.setAttribute('aria-pressed','false'));btn.setAttribute('aria-pressed','true');qs('#creatureDetail').innerHTML='<strong>'+btn.dataset.name+' · '+btn.dataset.zone+'</strong><br>'+btn.dataset.note}));
+const range=qs('#depthRange'),rangeOut=qs('#depthRangeOut'),shellPressure=qs('#shellPressure'),outer=qs('#outerPanel'),sphere=qs('#spherePanel'),tank=qs('#tankPanel');
+range.addEventListener('input',()=>{let d=Number(range.value),p=d/11000,spread=p*34;rangeOut.textContent=d.toLocaleString()+' m';shellPressure.textContent=(1+d/10).toLocaleString(undefined,{maximumFractionDigits:0})+' atm';outer.style.transform='translateX('+(-spread*.7)+'px)';sphere.style.transform='scale('+(.9+p*.1)+')';tank.style.transform='translateY('+(-spread+p*spread*.4)+'px) scaleY('+(.85+p*.15)+')'});
+range.dispatchEvent(new Event('input'));
+function download(name,text,type){let blob=new Blob([text],{type:type||'text/plain'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),500)}
+qs('#saveJson').addEventListener('click',()=>{let d=Number(range.value);download('benthic-pressure-shell.json',JSON.stringify({system:'Pressure shell field model',depthMeters:d,pressureAtmospheres:1+d/10,diameterMeters:2.2,testDepthMeters:11000,payload:'3 crew'},null,2),'application/json')});
+qs('#saveSvg').addEventListener('click',()=>{let svg=qs('#cutawayStage svg').outerHTML;download('benthic-pressure-shell.svg','<!doctype svg>'+svg,'image/svg+xml')});
+qs('#printSheet').addEventListener('click',()=>print());
+const rail=qs('#railTrack'),railSection=qs('#exhibition'),railProgress=qs('#railProgress');
+function updateRail(){let r=railSection.getBoundingClientRect(),travel=railSection.offsetHeight-innerHeight,p=Math.max(0,Math.min(1,(0-r.top)/travel));let distance=Math.max(0,rail.scrollWidth-innerWidth);rail.style.transform='translateX('+(-p*distance)+'px)';railProgress.style.width=(p*100)+'%'}
+const canvas=qs('#plankton'),ctx=canvas.getContext('2d');let dots=[];function size(){let r=canvas.getBoundingClientRect(),d=devicePixelRatio||1;canvas.width=r.width*d;canvas.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);dots=Array.from({length:90},()=>({x:Math.random()*r.width,y:Math.random()*r.height,r:Math.random()*1.8+.35,a:Math.random()*6.28,v:Math.random()*.3+.08}))}function paint(){let w=canvas.clientWidth,h=canvas.clientHeight,p=Number(getComputedStyle(document.documentElement).getPropertyValue('--descent'))||0;ctx.clearRect(0,0,w,h);dots.forEach(q=>{q.y-=q.v;q.x+=Math.sin(q.a+=.012)*.22;if(q.y<0){q.y=h;q.x=Math.random()*w}ctx.beginPath();ctx.arc(q.x,q.y,q.r*(1+p*.7),0,7);ctx.fillStyle='rgba(0,212,255,'+(.12+Math.sin(q.a)*.11)+')';ctx.shadowBlur=9;ctx.shadowColor='#00D4FF';ctx.fill()});requestAnimationFrame(paint)}size();paint();addEventListener('resize',()=>{size();updateRail()});
+})();
+</script>
+</body>
+</html>
