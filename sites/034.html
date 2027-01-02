@@ -1,5 +1,774 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ridge &amp; Canvas | Field kit</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet"><style>
-:root{--bg:#12211A;--surface:#1B3026;--ink:#F1F5F2;--muted:#9AB3A5;--accent:#FF6D00;--line:#365345}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 'Work Sans',sans-serif}a{color:inherit;text-decoration:none}button,select{font:inherit}button{cursor:pointer}.nav{height:66px;display:flex;justify-content:space-between;align-items:center;padding:0 5vw;border-bottom:1px solid #ffffff19}.brand{font:600 25px 'Barlow Condensed';letter-spacing:-.03em}.links{display:flex;gap:28px;font-size:13px;color:#c1d0c6}.hero{height:420px;padding:52px 7vw 38px;position:relative;overflow:hidden}.hero h1{font:600 clamp(60px,10vw,124px)/.8 'Barlow Condensed';letter-spacing:-.035em;text-transform:uppercase;position:relative;z-index:2;margin:0;max-width:650px}.hero p{position:relative;z-index:2;max-width:380px;color:#d0ddd3;margin-top:22px}.ridge{position:absolute;inset:auto 0 0;width:100%;height:240px}.stat{position:absolute;right:7vw;bottom:40px;z-index:2;text-align:right}.stat strong{font:600 44px 'Barlow Condensed';font-variant-numeric:tabular-nums;color:var(--accent)}.stat span{display:block;color:#bdcec2;font-size:12px}.main{padding:68px 7vw}.head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:24px}.head h2{font:600 50px/.95 'Barlow Condensed';letter-spacing:-.025em;margin:0}.head p{max-width:400px;color:var(--muted);margin:0}.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}.kit,.shelter{background:var(--surface);border:1px solid var(--line);padding:23px}.kithead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}.kithead h3,.shelter h3{margin:0;font:600 26px 'Barlow Condensed'}.switch{display:flex;gap:4px;padding:3px;background:#102019}.switch button{border:0;background:transparent;color:#b1c2b7;padding:8px 11px}.switch button.active{background:var(--accent);color:#1b2018}.gear{display:grid;grid-template-columns:1fr auto auto;gap:11px;align-items:center;padding:13px 0;border-bottom:1px solid #ffffff12}.gear label{font-size:14px}.gear small{display:block;color:var(--muted);font-size:11px}.gear input{accent-color:var(--accent);width:18px;height:18px}.weight{font-variant-numeric:tabular-nums;color:#d9e3dc}.total{display:flex;justify-content:space-between;align-items:center;padding:18px 0}.total span{color:var(--muted)}.total strong{font:600 32px 'Barlow Condensed';font-variant-numeric:tabular-nums;color:var(--accent)}.unit{display:flex;gap:6px}.unit button{border:1px solid var(--line);background:none;color:#c5d2ca;padding:5px 8px}.unit button.active{background:#d5e6d9;color:#16221a}.shelter h3{margin:0}.shelter p{color:var(--muted);font-size:13px}.tent{width:100%;height:220px}.tent path{transition:fill .25s cubic-bezier(.22,1,.36,1)}.wind{width:100%;accent-color:var(--accent)}.windrow{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.choices{display:flex;gap:8px;margin-top:16px}.choices button{flex:1;padding:10px 5px;border:1px solid var(--line);background:none;color:var(--ink)}.choices button.active{border-color:var(--accent);color:var(--accent)}.below{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:68px;border-top:1px solid var(--line);padding-top:30px}.below h3{font:600 25px 'Barlow Condensed';margin:0}.below p{color:var(--muted);margin:7px 0}.footer{padding:25px 7vw;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.footer details{max-width:350px}summary{cursor:pointer;color:#dae5dc}@media(max-width:760px){.links a:nth-child(2){display:none}.hero{height:400px;padding:48px 6vw}.hero h1{font-size:clamp(62px,17vw,100px)}.ridge{height:185px}.stat{right:6vw;bottom:22px}.main{padding:55px 6vw}.head{display:block}.head h2{font-size:44px}.head p{margin-top:12px}.layout{grid-template-columns:1fr}.kit,.shelter{padding:18px}.below{grid-template-columns:1fr;gap:20px;margin-top:45px}.gear{grid-template-columns:1fr auto auto}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
-</style></head><body><header class="nav"><a class="brand" href="#top">Ridge &amp; Canvas</a><nav class="links"><a href="#kit">Pack builder</a><a href="#shelter">Shelter</a><a href="../index.html">← Playground</a></nav></header><section class="hero" id="top"><h1>Carry less.<br>Go further.</h1><p>Field-tested equipment for the long way around. Start with the essentials and make every gram count.</p><svg class="ridge" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-label="Layered alpine ridges"><path d="M0 210 168 104l81 58 124-132 104 123 80-61 94 94 121-157 104 125 104-84 133 86 105-50 222 103v91H0z" fill="#254537"/><path d="m0 252 182-94 108 53 171-104 132 83 149-50 146 81 144-93 175 83 233-98v187H0z" fill="#1b3026"/><path d="m260 157 113-127 72 86-28-7-20 11-29-24-24 38zM648 186l124-157 69 83-31-9-17 17-27-25-24 42z" fill="#e2e9dd" opacity=".8"/></svg><div class="stat"><strong id="heroTotal">4.8 kg</strong><span>current base weight</span></div></section><main class="main"><div class="head" id="kit"><h2>Build your trail kit</h2><p>Toggle only what earns its place in your pack. Switch the season to see how a real trip changes the load.</p></div><div class="layout"><section class="kit"><div class="kithead"><h3>Equipment checklist</h3><div class="switch"><button class="active" data-season="three">Three-season</button><button data-season="winter">Winter</button></div></div><div id="gear"></div><div class="total"><span>Base weight · <b id="itemCount">0 items</b></span><strong id="weight">0.00 kg</strong></div><div class="unit"><button class="active" data-unit="kg">Kilograms</button><button data-unit="oz">Ounces</button></div></section><section class="shelter" id="shelter"><h3>Wind over the ridgeline</h3><p>Adjust the forecast and inspect how the shelter's fly sits in a gust.</p><svg class="tent" viewBox="0 0 440 230" role="img" aria-label="Illustration of a four-season trekking tent"><path id="fly" d="M35 202 220 24l185 178H35Z" fill="#ff6d00" stroke="#f4ead9" stroke-width="3"/><path d="M220 24v178M35 202 220 202l-57-85z" fill="#1c2e26" stroke="#d9e6da" stroke-width="3"/><path id="gust" d="M25 68q65-20 120 0m-108 22q42-14 86 0m214-24q50-25 96-2m-76 24q32-16 61-3" fill="none" stroke="#b8d4c1" stroke-width="3" stroke-linecap="round"/><path d="M36 207h368" stroke="#8da998" stroke-width="2"/></svg><label for="wind">Forecast gusts</label><input class="wind" id="wind" type="range" min="0" max="80" value="22"><div class="windrow"><span>Calm</span><strong id="windout">22 km/h · sheltered</strong><span>80 km/h</span></div><div class="choices"><button class="active" data-shelter="3">Trail tarp</button><button data-shelter="4">Four-season tent</button></div></section></div><section class="below"><article><h3>Designed for repair</h3><p>Every buckle, guyline, and fabric panel is replaceable. A small repair kit goes farther than a disposable emergency fix.</p></article><article><h3>Measure the real load</h3><p>Base weight includes what stays in your pack before food, water, and fuel. Those consumables change with each route and resupply.</p></article><article><h3>Layer for the forecast</h3><p>For winter travel, add a warmer sleep system and shelter. Keep the shared essentials visible so a seasonal change is honest.</p></article></section></main><footer class="footer"><span>Ridge &amp; Canvas · Built for the miles</span><details><summary>Craft notes</summary><p>A field kit calculator, shelter wind preview, and seasonal loadout switcher in a standalone outdoor brand page. Interactions are local and responsive.</p></details><span>Find your own line</span></footer><script>
-const kits={three:[['Shelter · Trail tarp',620,true],['Sleep system · 30° quilt',780,true],['Pack · 40 litre frame',890,true],['Kitchen · Stove and pot',325,true],['Water · Filter and bottles',215,true],['Clothing · Dry layers',840,true],['Safety · Navigation and kit',490,true],['Small things · Repair, light',620,true]],winter:[['Shelter · Four-season tent',1420,true],['Sleep system · 0° quilt',1110,true],['Pack · 55 litre frame',1220,true],['Kitchen · Stove and pot',415,true],['Water · Filter and bottles',240,true],['Clothing · Warm layers',1320,true],['Safety · Navigation and kit',620,true],['Small things · Repair, light',680,true],['Snow travel · Ax and traction',960,true]]};let season='three',unit='kg';function render(){let box=document.querySelector('#gear');box.innerHTML='';kits[season].forEach(([name,g,checked],i)=>{let row=document.createElement('label');row.className='gear';row.innerHTML='<span>'+name+'<small>Field weight, packed and ready</small></span><span class="weight" data-g="'+g+'">'+g+' g</span><input type="checkbox" checked aria-label="Pack '+name+'">';box.append(row);row.querySelector('input').onchange=calc});calc()}function calc(){let rows=[...document.querySelectorAll('.gear')].filter(r=>r.querySelector('input').checked),g=rows.reduce((a,r)=>a+ +r.querySelector('.weight').dataset.g,0),val=unit==='kg'?(g/1000).toFixed(2)+' kg':(g*.035274).toFixed(1)+' oz';document.querySelector('#weight').textContent=val;document.querySelector('#heroTotal').textContent=val;document.querySelector('#itemCount').textContent=rows.length+' item'+(rows.length===1?'':'s');document.querySelectorAll('.weight').forEach(w=>w.textContent=unit==='kg'?(+w.dataset.g/1000).toFixed(2)+' kg':(+w.dataset.g*.035274).toFixed(1)+' oz')}document.querySelectorAll('[data-season]').forEach(b=>b.onclick=()=>{season=b.dataset.season;document.querySelectorAll('[data-season]').forEach(x=>x.classList.toggle('active',x===b));render()});document.querySelectorAll('[data-unit]').forEach(b=>b.onclick=()=>{unit=b.dataset.unit;document.querySelectorAll('[data-unit]').forEach(x=>x.classList.toggle('active',x===b));calc()});document.querySelector('#wind').oninput=e=>{let v=+e.target.value,fly=document.querySelector('#fly');document.querySelector('#windout').textContent=v+' km/h · '+(v>55?'storm exposure':v>30?'gusty ridge':'sheltered');fly.setAttribute('transform','skewX('+Math.min(8,v/10)+')');document.querySelector('#gust').style.opacity=.3+v/110};document.querySelectorAll('[data-shelter]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-shelter]').forEach(x=>x.classList.toggle('active',x===b));document.querySelector('#fly').setAttribute('fill',b.dataset.shelter==='4'?'#d0d9cc':'#ff6d00')});render();
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ridge &amp;
+ Canvas | Field kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;
+600;
+700&family=Work+Sans:wght@400;
+500;
+600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#12211A;
+--surface:#1B3026;
+--ink:#F1F5F2;
+--muted:#9AB3A5;
+--accent:#FF6D00;
+--line:#365345}
+
+*{box-sizing:border-box}
+
+body{margin:0;
+background:var(--bg);
+color:var(--ink);
+font:14px/1.5 'Work Sans',sans-serif}
+
+a{color:inherit;
+text-decoration:none}
+
+button,select{font:inherit}
+
+button{cursor:pointer}
+
+.nav{height:66px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 5vw;
+border-bottom:1px solid #ffffff19}
+
+.brand{font:600 25px 'Barlow Condensed';
+letter-spacing:-.03em}
+
+.links{display:flex;
+gap:28px;
+font-size:13px;
+color:#c1d0c6}
+
+.hero{height:420px;
+padding:52px 7vw 38px;
+position:relative;
+overflow:hidden}
+
+.hero h1{font:600 clamp(60px,10vw,124px)/.8 'Barlow Condensed';
+letter-spacing:-.035em;
+text-transform:uppercase;
+position:relative;
+z-index:2;
+margin:0;
+max-width:650px}
+
+.hero p{position:relative;
+z-index:2;
+max-width:380px;
+color:#d0ddd3;
+margin-top:22px}
+
+.ridge{position:absolute;
+inset:auto 0 0;
+width:100%;
+height:240px}
+
+.stat{position:absolute;
+right:7vw;
+bottom:40px;
+z-index:2;
+text-align:right}
+
+.stat strong{font:600 44px 'Barlow Condensed';
+font-variant-numeric:tabular-nums;
+color:var(--accent)}
+
+.stat span{display:block;
+color:#bdcec2;
+font-size:12px}
+
+.main{padding:68px 7vw}
+
+.head{display:flex;
+align-items:end;
+justify-content:space-between;
+gap:24px;
+margin-bottom:24px}
+
+.head h2{font:600 50px/.95 'Barlow Condensed';
+letter-spacing:-.025em;
+margin:0}
+
+.head p{max-width:400px;
+color:var(--muted);
+margin:0}
+
+.layout{display:grid;
+grid-template-columns:1.2fr .8fr;
+gap:18px}
+
+.kit,.shelter{background:var(--surface);
+border:1px solid var(--line);
+padding:23px}
+
+.kithead{display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:1px solid var(--line);
+padding-bottom:15px}
+
+.kithead h3,.shelter h3{margin:0;
+font:600 26px 'Barlow Condensed'}
+
+.switch{display:flex;
+gap:4px;
+padding:3px;
+background:#102019}
+
+.switch button{border:0;
+background:transparent;
+color:#b1c2b7;
+padding:8px 11px}
+
+.switch button.active{background:var(--accent);
+color:#1b2018}
+
+.gear{display:grid;
+grid-template-columns:1fr auto auto;
+gap:11px;
+align-items:center;
+padding:13px 0;
+border-bottom:1px solid #ffffff12}
+
+.gear label{font-size:14px}
+
+.gear small{display:block;
+color:var(--muted);
+font-size:11px}
+
+.gear input{accent-color:var(--accent);
+width:18px;
+height:18px}
+
+.weight{font-variant-numeric:tabular-nums;
+color:#d9e3dc}
+
+.total{display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 0}
+
+.total span{color:var(--muted)}
+
+.total strong{font:600 32px 'Barlow Condensed';
+font-variant-numeric:tabular-nums;
+color:var(--accent)}
+
+.unit{display:flex;
+gap:6px}
+
+.unit button{border:1px solid var(--line);
+background:none;
+color:#c5d2ca;
+padding:5px 8px}
+
+.unit button.active{background:#d5e6d9;
+color:#16221a}
+
+.shelter h3{margin:0}
+
+.shelter p{color:var(--muted);
+font-size:13px}
+
+.tent{width:100%;
+height:220px}
+
+.tent path{transition:fill .25s cubic-bezier(.22,1,.36,1)}
+
+.wind{width:100%;
+accent-color:var(--accent)}
+
+.windrow{display:flex;
+justify-content:space-between;
+font-size:12px;
+color:var(--muted)}
+
+.choices{display:flex;
+gap:8px;
+margin-top:16px}
+
+.choices button{flex:1;
+padding:10px 5px;
+border:1px solid var(--line);
+background:none;
+color:var(--ink)}
+
+.choices button.active{border-color:var(--accent);
+color:var(--accent)}
+
+.below{display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:28px;
+margin-top:68px;
+border-top:1px solid var(--line);
+padding-top:30px}
+
+.below h3{font:600 25px 'Barlow Condensed';
+margin:0}
+
+.below p{color:var(--muted);
+margin:7px 0}
+
+.footer{padding:25px 7vw;
+border-top:1px solid var(--line);
+display:flex;
+justify-content:space-between;
+color:var(--muted);
+font-size:12px}
+
+.footer details{max-width:350px}
+
+summary{cursor:pointer;
+color:#dae5dc}
+
+@media(max-width:760px){.links a:nth-child(2){display:none}
+
+.hero{height:400px;
+padding:48px 6vw}
+
+.hero h1{font-size:clamp(62px,17vw,100px)}
+
+.ridge{height:185px}
+
+.stat{right:6vw;
+bottom:22px}
+
+.main{padding:55px 6vw}
+
+.head{display:block}
+
+.head h2{font-size:44px}
+
+.head p{margin-top:12px}
+
+.layout{grid-template-columns:1fr}
+
+.kit,.shelter{padding:18px}
+
+.below{grid-template-columns:1fr;
+gap:20px;
+margin-top:45px}
+
+.gear{grid-template-columns:1fr auto auto}
+
+}
+
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;
+animation:none!important;
+transition:none!important}
+
+}
+
+
+
+html,body{overflow-x:clip;
+max-width:100%}
+
+.nav{position:relative;
+z-index:5}
+
+.hero{height:min(78svh,760px);
+min-height:520px;
+background:radial-gradient(ellipse at 78% 12%,#ff6d0028,transparent 35%),linear-gradient(180deg,#172a20,#12211a)}
+
+.hero h1{letter-spacing:-.035em}
+
+.ridge{height:55%;
+filter:drop-shadow(0 -2px 0 #9ab3a533)}
+
+
+.main{position:relative}
+
+.kit,.shelter{box-shadow:0 18px 50px #0002}
+
+.gear{min-width:0}
+
+.gear input{accent-color:var(--accent)}
+
+.weight,.total strong,#heroTotal{font-variant-numeric:tabular-nums}
+
+.unit button,.switch button,.choices button{transition:background-color .25s cubic-bezier(.22,1,.36,1),color .25s cubic-bezier(.22,1,.36,1),transform .25s cubic-bezier(.22,1,.36,1)}
+
+.unit button:hover,.choices button:hover{transform:translateY(-2px)}
+
+
+.catalog{padding:68px 7vw;
+background:#14271e;
+border-top:1px solid var(--line)}
+
+.catalog h2{font:600 clamp(38px,5vw,58px)/.95 'Barlow Condensed';
+letter-spacing:-.025em;
+margin:0 0 12px}
+
+.catalog>p{color:var(--muted);
+max-width:650px}
+
+.specgrid{display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:10px;
+margin-top:28px}
+
+.spec{padding:16px;
+background:#1b3026;
+border:1px solid #365345;
+min-height:152px}
+
+.spec b{font:600 19px 'Barlow Condensed';
+display:block}
+
+.spec span{display:block;
+color:var(--muted);
+font-size:13px;
+margin-top:5px}
+
+.spec small{display:block;
+color:var(--accent);
+margin-top:12px;
+font-variant-numeric:tabular-nums}
+
+.blueprint{padding:64px 7vw;
+background:#1b3026}
+
+.blueprint h2{font:600 clamp(38px,5vw,58px)/.95 'Barlow Condensed';
+margin:0 0 20px}
+
+.blueprint-grid{display:grid;
+grid-template-columns:1fr 1fr;
+gap:35px;
+align-items:center}
+
+.blueprint p{color:var(--muted);
+max-width:520px}
+
+.terrain{width:100%;
+height:auto;
+filter:drop-shadow(0 12px 24px #0005)}
+
+.terrain path{stroke:#496d59;
+stroke-width:1;
+fill:none}
+
+.readout{border-left:2px solid var(--accent);
+padding:8px 0 8px 14px;
+color:#dce8df;
+font-variant-numeric:tabular-nums}
+
+
+.fieldnotes{padding:64px 7vw;
+background:#12211a}
+
+.fieldnotes h2{font:600 clamp(38px,5vw,58px)/.95 'Barlow Condensed';
+margin:0 0 26px}
+
+.notes-grid{display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:22px}
+
+.notes-grid article{border-top:1px solid var(--line);
+padding-top:15px}
+
+.notes-grid h3{font:600 23px 'Barlow Condensed';
+margin:0}
+
+.notes-grid p{color:var(--muted);
+margin:8px 0}
+
+.notes-grid strong{color:var(--accent);
+font-variant-numeric:tabular-nums}
+
+
+@media(max-width:720px){.nav{height:auto;
+min-height:62px;
+padding:12px 6vw;
+gap:12px;
+flex-wrap:wrap}
+
+.links{gap:14px;
+flex-wrap:wrap}
+
+.hero{height:72svh;
+min-height:480px;
+padding:44px 6vw}
+
+.main{padding:50px 6vw}
+
+.specgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+.blueprint-grid,.notes-grid{grid-template-columns:1fr}
+
+.catalog,.blueprint,.fieldnotes{padding:50px 6vw}
+
+}
+
+
+@media(prefers-reduced-motion:reduce){.unit button,.choices button{transition:none!important}
+
+}
+
+
+
+</style>
+</head>
+<body>
+<header class="nav">
+<a class="brand" href="#top">Ridge &amp;
+ Canvas</a>
+<nav class="links">
+<a href="#kit">Pack builder</a>
+<a href="#shelter">Shelter</a>
+<a href="../index.html">← Playground</a>
+</nav>
+</header>
+<section class="hero" id="top">
+<h1>Carry less.<br>Go further.</h1>
+<p>Field-tested equipment for the long way around. Start with the essentials and make every gram count.</p>
+<svg class="ridge" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-label="Layered alpine ridges">
+<path d="M0 210 168 104l81 58 124-132 104 123 80-61 94 94 121-157 104 125 104-84 133 86 105-50 222 103v91H0z" fill="#254537"/>
+<path d="m0 252 182-94 108 53 171-104 132 83 149-50 146 81 144-93 175 83 233-98v187H0z" fill="#1b3026"/>
+<path d="m260 157 113-127 72 86-28-7-20 11-29-24-24 38zM648 186l124-157 69 83-31-9-17 17-27-25-24 42z" fill="#e2e9dd" opacity=".8"/>
+</svg>
+<div class="stat">
+<strong id="heroTotal">4.8 kg</strong>
+<span>current base weight</span>
+</div>
+</section>
+<main class="main">
+<div class="head" id="kit">
+<h2>Build your trail kit</h2>
+<p>Toggle only what earns its place in your pack. Switch the season to see how a real trip changes the load.</p>
+</div>
+<div class="layout">
+<section class="kit">
+<div class="kithead">
+<h3>Equipment checklist</h3>
+<div class="switch">
+<button class="active" data-season="three">Three-season</button>
+<button data-season="winter">Winter</button>
+</div>
+</div>
+<div id="gear">
+</div>
+<div class="total">
+<span>Base weight · <b id="itemCount">0 items</b>
+</span>
+<strong id="weight">0.00 kg</strong>
+</div>
+<div class="unit">
+<button class="active" data-unit="kg">Kilograms</button>
+<button data-unit="oz">Ounces</button>
+</div>
+</section>
+<section class="shelter" id="shelter">
+<h3>Wind over the ridgeline</h3>
+<p>Adjust the forecast and inspect how the shelter's fly sits in a gust.</p>
+<svg class="tent" viewBox="0 0 440 230" role="img" aria-label="Illustration of a four-season trekking tent">
+<path id="fly" d="M35 202 220 24l185 178H35Z" fill="#ff6d00" stroke="#f4ead9" stroke-width="3"/>
+<path d="M220 24v178M35 202 220 202l-57-85z" fill="#1c2e26" stroke="#d9e6da" stroke-width="3"/>
+<path id="gust" d="M25 68q65-20 120 0m-108 22q42-14 86 0m214-24q50-25 96-2m-76 24q32-16 61-3" fill="none" stroke="#b8d4c1" stroke-width="3" stroke-linecap="round"/>
+<path d="M36 207h368" stroke="#8da998" stroke-width="2"/>
+</svg>
+<label for="wind">Forecast gusts</label>
+<input class="wind" id="wind" type="range" min="0" max="80" value="22">
+<div class="windrow">
+<span>Calm</span>
+<strong id="windout">22 km/h · sheltered</strong>
+<span>80 km/h</span>
+</div>
+<div class="choices">
+<button class="active" data-shelter="3">Trail tarp</button>
+<button data-shelter="4">Four-season tent</button>
+</div>
+</section>
+</div>
+<section class="below">
+<article>
+<h3>Designed for repair</h3>
+<p>Every buckle, guyline, and fabric panel is replaceable. A small repair kit goes farther than a disposable emergency fix.</p>
+</article>
+<article>
+<h3>Measure the real load</h3>
+<p>Base weight includes what stays in your pack before food, water, and fuel. Those consumables change with each route and resupply.</p>
+</article>
+<article>
+<h3>Layer for the forecast</h3>
+<p>For winter travel, add a warmer sleep system and shelter. Keep the shared essentials visible so a seasonal change is honest.</p>
+</article>
+</section>
+<section class="catalog"><h2>Small components, measured separately</h2><p>The accessory list is useful when comparing a complete kit. Weigh the actual part in hand;
+ hardware, packaging, and revision changes all affect a finished setup.</p><div class="specgrid"><article class="spec"><b>Spare zipper pull</b><span>Field spare, compatible with current kit</span><small>6 g · bench sample</small></article><article class="spec"><b>Tent seam seal</b><span>Repair and service component, packed dry</span><small>23 g · bench sample</small></article><article class="spec"><b>Guyline stake loop</b><span>Accessory component, measured without packaging</span><small>40 g · bench sample</small></article><article class="spec"><b>Pack sternum strap</b><span>Replacement part for remote route repairs</span><small>57 g · bench sample</small></article><article class="spec"><b>Hip belt pocket</b><span>Field spare, compatible with current kit</span><small>74 g · bench sample</small></article><article class="spec"><b>Shoulder pocket</b><span>Repair and service component, packed dry</span><small>91 g · bench sample</small></article><article class="spec"><b>Bottle sleeve</b><span>Accessory component, measured without packaging</span><small>108 g · bench sample</small></article><article class="spec"><b>Lid keeper</b><span>Replacement part for remote route repairs</span><small>125 g · bench sample</small></article><article class="spec"><b>Pot cozy</b><span>Field spare, compatible with current kit</span><small>142 g · bench sample</small></article><article class="spec"><b>Stove service tool</b><span>Repair and service component, packed dry</span><small>14 g · bench sample</small></article><article class="spec"><b>Fuel adapter</b><span>Accessory component, measured without packaging</span><small>31 g · bench sample</small></article><article class="spec"><b>Windproof match case</b><span>Replacement part for remote route repairs</span><small>48 g · bench sample</small></article><article class="spec"><b>Filter hose</b><span>Field spare, compatible with current kit</span><small>65 g · bench sample</small></article><article class="spec"><b>Backflush cap</b><span>Repair and service component, packed dry</span><small>82 g · bench sample</small></article><article class="spec"><b>Reservoir sleeve</b><span>Accessory component, measured without packaging</span><small>99 g · bench sample</small></article><article class="spec"><b>Dry bag closure</b><span>Replacement part for remote route repairs</span><small>116 g · bench sample</small></article><article class="spec"><b>Pack compression strap</b><span>Field spare, compatible with current kit</span><small>133 g · bench sample</small></article><article class="spec"><b>Load lifter buckle</b><span>Repair and service component, packed dry</span><small>150 g · bench sample</small></article><article class="spec"><b>Repair needle</b><span>Accessory component, measured without packaging</span><small>22 g · bench sample</small></article><article class="spec"><b>Thread card</b><span>Replacement part for remote route repairs</span><small>39 g · bench sample</small></article><article class="spec"><b>Cord lock</b><span>Field spare, compatible with current kit</span><small>56 g · bench sample</small></article><article class="spec"><b>Tent pole segment</b><span>Repair and service component, packed dry</span><small>73 g · bench sample</small></article><article class="spec"><b>Shock cord</b><span>Accessory component, measured without packaging</span><small>90 g · bench sample</small></article><article class="spec"><b>Stake puller</b><span>Replacement part for remote route repairs</span><small>107 g · bench sample</small></article><article class="spec"><b>Rain mitt</b><span>Field spare, compatible with current kit</span><small>124 g · bench sample</small></article><article class="spec"><b>Thermal liner</b><span>Repair and service component, packed dry</span><small>141 g · bench sample</small></article><article class="spec"><b>Fleece headband</b><span>Accessory component, measured without packaging</span><small>13 g · bench sample</small></article><article class="spec"><b>Neck gaiter</b><span>Replacement part for remote route repairs</span><small>30 g · bench sample</small></article><article class="spec"><b>Base layer top</b><span>Field spare, compatible with current kit</span><small>47 g · bench sample</small></article><article class="spec"><b>Base layer bottom</b><span>Repair and service component, packed dry</span><small>64 g · bench sample</small></article><article class="spec"><b>Sleep socks</b><span>Accessory component, measured without packaging</span><small>81 g · bench sample</small></article><article class="spec"><b>Camp shirt</b><span>Replacement part for remote route repairs</span><small>98 g · bench sample</small></article><article class="spec"><b>Trail shorts</b><span>Field spare, compatible with current kit</span><small>115 g · bench sample</small></article><article class="spec"><b>Rain trousers</b><span>Repair and service component, packed dry</span><small>132 g · bench sample</small></article><article class="spec"><b>Wind trousers</b><span>Accessory component, measured without packaging</span><small>149 g · bench sample</small></article><article class="spec"><b>Waterproof gaiter</b><span>Replacement part for remote route repairs</span><small>21 g · bench sample</small></article><article class="spec"><b>Scree gaiter</b><span>Field spare, compatible with current kit</span><small>38 g · bench sample</small></article><article class="spec"><b>Map ruler</b><span>Repair and service component, packed dry</span><small>55 g · bench sample</small></article><article class="spec"><b>Altimeter watch</b><span>Accessory component, measured without packaging</span><small>72 g · bench sample</small></article><article class="spec"><b>Watch cable</b><span>Replacement part for remote route repairs</span><small>89 g · bench sample</small></article><article class="spec"><b>Battery pair</b><span>Field spare, compatible with current kit</span><small>106 g · bench sample</small></article><article class="spec"><b>Camera battery</b><span>Repair and service component, packed dry</span><small>123 g · bench sample</small></article><article class="spec"><b>Lens cloth</b><span>Accessory component, measured without packaging</span><small>140 g · bench sample</small></article><article class="spec"><b>Lens cap</b><span>Replacement part for remote route repairs</span><small>12 g · bench sample</small></article><article class="spec"><b>Memory card</b><span>Field spare, compatible with current kit</span><small>29 g · bench sample</small></article><article class="spec"><b>Microfiber cloth</b><span>Repair and service component, packed dry</span><small>46 g · bench sample</small></article><article class="spec"><b>Waterproof case</b><span>Accessory component, measured without packaging</span><small>63 g · bench sample</small></article><article class="spec"><b>Phone pouch</b><span>Replacement part for remote route repairs</span><small>80 g · bench sample</small></article><article class="spec"><b>Signal mirror</b><span>Field spare, compatible with current kit</span><small>97 g · bench sample</small></article><article class="spec"><b>Whistle</b><span>Repair and service component, packed dry</span><small>114 g · bench sample</small></article><article class="spec"><b>Emergency blanket</b><span>Accessory component, measured without packaging</span><small>131 g · bench sample</small></article><article class="spec"><b>First aid gloves</b><span>Replacement part for remote route repairs</span><small>148 g · bench sample</small></article><article class="spec"><b>Tape roll</b><span>Field spare, compatible with current kit</span><small>20 g · bench sample</small></article><article class="spec"><b>Elastic wrap</b><span>Repair and service component, packed dry</span><small>37 g · bench sample</small></article><article class="spec"><b>Antiseptic wipes</b><span>Accessory component, measured without packaging</span><small>54 g · bench sample</small></article><article class="spec"><b>Blister needle</b><span>Replacement part for remote route repairs</span><small>71 g · bench sample</small></article><article class="spec"><b>Tick remover</b><span>Field spare, compatible with current kit</span><small>88 g · bench sample</small></article><article class="spec"><b>Waterproof notebook</b><span>Repair and service component, packed dry</span><small>105 g · bench sample</small></article><article class="spec"><b>Pencil refill</b><span>Accessory component, measured without packaging</span><small>122 g · bench sample</small></article><article class="spec"><b>Permit sleeve</b><span>Replacement part for remote route repairs</span><small>139 g · bench sample</small></article><article class="spec"><b>Food container</b><span>Field spare, compatible with current kit</span><small>11 g · bench sample</small></article><article class="spec"><b>Spork</b><span>Repair and service component, packed dry</span><small>28 g · bench sample</small></article><article class="spec"><b>Coffee filter</b><span>Accessory component, measured without packaging</span><small>45 g · bench sample</small></article><article class="spec"><b>Tea sachet tin</b><span>Replacement part for remote route repairs</span><small>62 g · bench sample</small></article><article class="spec"><b>Dry food sack</b><span>Field spare, compatible with current kit</span><small>79 g · bench sample</small></article><article class="spec"><b>Trash bag</b><span>Repair and service component, packed dry</span><small>96 g · bench sample</small></article><article class="spec"><b>Toilet paper pouch</b><span>Accessory component, measured without packaging</span><small>113 g · bench sample</small></article><article class="spec"><b>Trowel sheath</b><span>Replacement part for remote route repairs</span><small>130 g · bench sample</small></article><article class="spec"><b>Hand sanitizer</b><span>Field spare, compatible with current kit</span><small>147 g · bench sample</small></article><article class="spec"><b>Lip balm case</b><span>Repair and service component, packed dry</span><small>19 g · bench sample</small></article><article class="spec"><b>Sunscreen refill</b><span>Accessory component, measured without packaging</span><small>36 g · bench sample</small></article><article class="spec"><b>Bug spray bottle</b><span>Replacement part for remote route repairs</span><small>53 g · bench sample</small></article><article class="spec"><b>Mosquito coil tin</b><span>Field spare, compatible with current kit</span><small>70 g · bench sample</small></article><article class="spec"><b>Ear plugs</b><span>Repair and service component, packed dry</span><small>87 g · bench sample</small></article><article class="spec"><b>Sleep mask</b><span>Accessory component, measured without packaging</span><small>104 g · bench sample</small></article><article class="spec"><b>Pillow valve cap</b><span>Replacement part for remote route repairs</span><small>121 g · bench sample</small></article><article class="spec"><b>Pad patch</b><span>Field spare, compatible with current kit</span><small>138 g · bench sample</small></article><article class="spec"><b>Quilt clip</b><span>Repair and service component, packed dry</span><small>10 g · bench sample</small></article><article class="spec"><b>Footbox cord</b><span>Accessory component, measured without packaging</span><small>27 g · bench sample</small></article><article class="spec"><b>Pack towel</b><span>Replacement part for remote route repairs</span><small>44 g · bench sample</small></article><article class="spec"><b>Camp soap</b><span>Field spare, compatible with current kit</span><small>61 g · bench sample</small></article><article class="spec"><b>Wash basin</b><span>Repair and service component, packed dry</span><small>78 g · bench sample</small></article><article class="spec"><b>Water scoop</b><span>Accessory component, measured without packaging</span><small>95 g · bench sample</small></article><article class="spec"><b>Bottle brush</b><span>Replacement part for remote route repairs</span><small>112 g · bench sample</small></article><article class="spec"><b>Clothespin pair</b><span>Field spare, compatible with current kit</span><small>129 g · bench sample</small></article><article class="spec"><b>Laundry cord</b><span>Repair and service component, packed dry</span><small>146 g · bench sample</small></article><article class="spec"><b>Shoe lace pair</b><span>Accessory component, measured without packaging</span><small>18 g · bench sample</small></article><article class="spec"><b>Boot wax tin</b><span>Replacement part for remote route repairs</span><small>35 g · bench sample</small></article><article class="spec"><b>Gaiter hook</b><span>Field spare, compatible with current kit</span><small>52 g · bench sample</small></article><article class="spec"><b>Pole tip protector</b><span>Repair and service component, packed dry</span><small>69 g · bench sample</small></article><article class="spec"><b>Snow basket clip</b><span>Accessory component, measured without packaging</span><small>86 g · bench sample</small></article><article class="spec"><b>Crampon strap</b><span>Replacement part for remote route repairs</span><small>103 g · bench sample</small></article><article class="spec"><b>Axe leash</b><span>Field spare, compatible with current kit</span><small>120 g · bench sample</small></article><article class="spec"><b>Helmet pad</b><span>Repair and service component, packed dry</span><small>137 g · bench sample</small></article><article class="spec"><b>Glove leash</b><span>Accessory component, measured without packaging</span><small>9 g · bench sample</small></article><article class="spec"><b>Pack rain skirt</b><span>Replacement part for remote route repairs</span><small>26 g · bench sample</small></article><article class="spec"><b>Shoulder harness cover</b><span>Field spare, compatible with current kit</span><small>43 g · bench sample</small></article><article class="spec"><b>Hip belt extender</b><span>Repair and service component, packed dry</span><small>60 g · bench sample</small></article><article class="spec"><b>Chest pocket</b><span>Accessory component, measured without packaging</span><small>77 g · bench sample</small></article><article class="spec"><b>Stuff sack</b><span>Replacement part for remote route repairs</span><small>94 g · bench sample</small></article><article class="spec"><b>Compression sack</b><span>Field spare, compatible with current kit</span><small>111 g · bench sample</small></article><article class="spec"><b>Quilt storage sack</b><span>Repair and service component, packed dry</span><small>128 g · bench sample</small></article><article class="spec"><b>Sleeping pad sack</b><span>Accessory component, measured without packaging</span><small>145 g · bench sample</small></article><article class="spec"><b>Tent storage sack</b><span>Replacement part for remote route repairs</span><small>17 g · bench sample</small></article><article class="spec"><b>Pole bag</b><span>Field spare, compatible with current kit</span><small>34 g · bench sample</small></article><article class="spec"><b>Stake bag</b><span>Repair and service component, packed dry</span><small>51 g · bench sample</small></article><article class="spec"><b>Repair pouch</b><span>Accessory component, measured without packaging</span><small>68 g · bench sample</small></article><article class="spec"><b>Electronics pouch</b><span>Replacement part for remote route repairs</span><small>85 g · bench sample</small></article><article class="spec"><b>Document pouch</b><span>Field spare, compatible with current kit</span><small>102 g · bench sample</small></article><article class="spec"><b>Food odor bag</b><span>Repair and service component, packed dry</span><small>119 g · bench sample</small></article><article class="spec"><b>Bear line</b><span>Accessory component, measured without packaging</span><small>136 g · bench sample</small></article><article class="spec"><b>Carabiner pair</b><span>Replacement part for remote route repairs</span><small>8 g · bench sample</small></article><article class="spec"><b>Accessory cord</b><span>Field spare, compatible with current kit</span><small>25 g · bench sample</small></article><article class="spec"><b>Mini pulley</b><span>Repair and service component, packed dry</span><small>42 g · bench sample</small></article><article class="spec"><b>Locking clip</b><span>Accessory component, measured without packaging</span><small>59 g · bench sample</small></article><article class="spec"><b>Spare buckle</b><span>Replacement part for remote route repairs</span><small>76 g · bench sample</small></article><article class="spec"><b>Field marker</b><span>Field spare, compatible with current kit</span><small>93 g · bench sample</small></article><article class="spec"><b>Route card</b><span>Repair and service component, packed dry</span><small>110 g · bench sample</small></article><article class="spec"><b>Emergency contact card</b><span>Accessory component, measured without packaging</span><small>127 g · bench sample</small></article><article class="spec"><b>Summit register pencil</b><span>Replacement part for remote route repairs</span><small>144 g · bench sample</small></article><article class="spec"><b>Hand warmer pair</b><span>Field spare, compatible with current kit</span><small>16 g · bench sample</small></article><article class="spec"><b>Foot warmer pair</b><span>Repair and service component, packed dry</span><small>33 g · bench sample</small></article><article class="spec"><b>Thermos cup</b><span>Accessory component, measured without packaging</span><small>50 g · bench sample</small></article><article class="spec"><b>Bottle insulating sleeve</b><span>Replacement part for remote route repairs</span><small>67 g · bench sample</small></article><article class="spec"><b>Waterproof overbag</b><span>Field spare, compatible with current kit</span><small>84 g · bench sample</small></article><article class="spec"><b>Pack liner repair patch</b><span>Repair and service component, packed dry</span><small>101 g · bench sample</small></article><article class="spec"><b>Reflective tape strip</b><span>Accessory component, measured without packaging</span><small>118 g · bench sample</small></article><article class="spec"><b>Spare headlamp strap</b><span>Replacement part for remote route repairs</span><small>135 g · bench sample</small></article><article class="spec"><b>Camp lantern diffuser</b><span>Field spare, compatible with current kit</span><small>7 g · bench sample</small></article><article class="spec"><b>Tripod plate</b><span>Repair and service component, packed dry</span><small>24 g · bench sample</small></article><article class="spec"><b>Camera wrist strap</b><span>Accessory component, measured without packaging</span><small>41 g · bench sample</small></article><article class="spec"><b>Lens hood</b><span>Replacement part for remote route repairs</span><small>58 g · bench sample</small></article><article class="spec"><b>Charging lead</b><span>Field spare, compatible with current kit</span><small>75 g · bench sample</small></article><article class="spec"><b>Wall adapter</b><span>Repair and service component, packed dry</span><small>92 g · bench sample</small></article><article class="spec"><b>Solar panel lead</b><span>Accessory component, measured without packaging</span><small>109 g · bench sample</small></article><article class="spec"><b>Satellite messenger clip</b><span>Replacement part for remote route repairs</span><small>126 g · bench sample</small></article><article class="spec"><b>Beacon harness</b><span>Field spare, compatible with current kit</span><small>143 g · bench sample</small></article><article class="spec"><b>Probe basket</b><span>Repair and service component, packed dry</span><small>15 g · bench sample</small></article><article class="spec"><b>Shovel grip</b><span>Accessory component, measured without packaging</span><small>32 g · bench sample</small></article><article class="spec"><b>Snow saw pouch</b><span>Replacement part for remote route repairs</span><small>49 g · bench sample</small></article><article class="spec"><b>Ice screw sling</b><span>Field spare, compatible with current kit</span><small>66 g · bench sample</small></article><article class="spec"><b>Harness gear loop</b><span>Repair and service component, packed dry</span><small>83 g · bench sample</small></article><article class="spec"><b>Belay glove</b><span>Accessory component, measured without packaging</span><small>100 g · bench sample</small></article><article class="spec"><b>Climbing tape</b><span>Replacement part for remote route repairs</span><small>117 g · bench sample</small></article><article class="spec"><b>Rope tarp</b><span>Field spare, compatible with current kit</span><small>134 g · bench sample</small></article><article class="spec"><b>Rope bag</b><span>Repair and service component, packed dry</span><small>6 g · bench sample</small></article><article class="spec"><b>Piton hammer</b><span>Accessory component, measured without packaging</span><small>23 g · bench sample</small></article><article class="spec"><b>Nut tool</b><span>Replacement part for remote route repairs</span><small>40 g · bench sample</small></article><article class="spec"><b>Prusik loop</b><span>Field spare, compatible with current kit</span><small>57 g · bench sample</small></article><article class="spec"><b>Anchor sling</b><span>Repair and service component, packed dry</span><small>74 g · bench sample</small></article><article class="spec"><b>Quickdraw pair</b><span>Accessory component, measured without packaging</span><small>91 g · bench sample</small></article><article class="spec"><b>Helmet light clip</b><span>Replacement part for remote route repairs</span><small>108 g · bench sample</small></article><article class="spec"><b>Crag approach shoes</b><span>Field spare, compatible with current kit</span><small>125 g · bench sample</small></article><article class="spec"><b>Camp boot liner</b><span>Repair and service component, packed dry</span><small>142 g · bench sample</small></article><article class="spec"><b>Goggle cloth</b><span>Accessory component, measured without packaging</span><small>14 g · bench sample</small></article><article class="spec"><b>Goggle strap</b><span>Replacement part for remote route repairs</span><small>31 g · bench sample</small></article><article class="spec"><b>Sun hat</b><span>Field spare, compatible with current kit</span><small>48 g · bench sample</small></article><article class="spec"><b>Buff liner</b><span>Repair and service component, packed dry</span><small>65 g · bench sample</small></article><article class="spec"><b>Down hood</b><span>Accessory component, measured without packaging</span><small>82 g · bench sample</small></article><article class="spec"><b>Synthetic overpant</b><span>Replacement part for remote route repairs</span><small>99 g · bench sample</small></article><article class="spec"><b>Waterproof shell skirt</b><span>Field spare, compatible with current kit</span><small>116 g · bench sample</small></article><article class="spec"><b>Insulated skirt</b><span>Repair and service component, packed dry</span><small>133 g · bench sample</small></article><article class="spec"><b>Pack shoulder cape</b><span>Accessory component, measured without packaging</span><small>150 g · bench sample</small></article><article class="spec"><b>Wrist compass</b><span>Replacement part for remote route repairs</span><small>22 g · bench sample</small></article><article class="spec"><b>Bear canister strap</b><span>Field spare, compatible with current kit</span><small>39 g · bench sample</small></article><article class="spec"><b>Canister lid</b><span>Repair and service component, packed dry</span><small>56 g · bench sample</small></article><article class="spec"><b>Food label tape</b><span>Accessory component, measured without packaging</span><small>73 g · bench sample</small></article><article class="spec"><b>Fuel level scale</b><span>Replacement part for remote route repairs</span><small>90 g · bench sample</small></article><article class="spec"><b>Stove reflector</b><span>Field spare, compatible with current kit</span><small>107 g · bench sample</small></article><article class="spec"><b>Pot handle sleeve</b><span>Repair and service component, packed dry</span><small>124 g · bench sample</small></article><article class="spec"><b>Spare lighter</b><span>Accessory component, measured without packaging</span><small>141 g · bench sample</small></article><article class="spec"><b>Wind screen clip</b><span>Replacement part for remote route repairs</span><small>13 g · bench sample</small></article><article class="spec"><b>Spoon rest</b><span>Field spare, compatible with current kit</span><small>30 g · bench sample</small></article><article class="spec"><b>Cup lid</b><span>Repair and service component, packed dry</span><small>47 g · bench sample</small></article><article class="spec"><b>Tea infuser</b><span>Accessory component, measured without packaging</span><small>64 g · bench sample</small></article><article class="spec"><b>Coffee dripper</b><span>Replacement part for remote route repairs</span><small>81 g · bench sample</small></article><article class="spec"><b>Folded filter</b><span>Field spare, compatible with current kit</span><small>98 g · bench sample</small></article><article class="spec"><b>Water test strip</b><span>Repair and service component, packed dry</span><small>115 g · bench sample</small></article><article class="spec"><b>Purification dropper</b><span>Accessory component, measured without packaging</span><small>132 g · bench sample</small></article><article class="spec"><b>Hydration bite valve</b><span>Replacement part for remote route repairs</span><small>149 g · bench sample</small></article><article class="spec"><b>Reservoir hose clip</b><span>Field spare, compatible with current kit</span><small>21 g · bench sample</small></article><article class="spec"><b>Bottle cap tether</b><span>Repair and service component, packed dry</span><small>38 g · bench sample</small></article><article class="spec"><b>Ice tool protector</b><span>Accessory component, measured without packaging</span><small>55 g · bench sample</small></article><article class="spec"><b>Crampon point cover</b><span>Replacement part for remote route repairs</span><small>72 g · bench sample</small></article><article class="spec"><b>Ski strap pair</b><span>Field spare, compatible with current kit</span><small>89 g · bench sample</small></article><article class="spec"><b>Snowshoe binding strap</b><span>Repair and service component, packed dry</span><small>106 g · bench sample</small></article><article class="spec"><b>Avalanche probe cord</b><span>Accessory component, measured without packaging</span><small>123 g · bench sample</small></article><article class="spec"><b>Shovel shaft pin</b><span>Replacement part for remote route repairs</span><small>140 g · bench sample</small></article><article class="spec"><b>Beacon battery set</b><span>Field spare, compatible with current kit</span><small>12 g · bench sample</small></article><article class="spec"><b>Spare pole basket</b><span>Repair and service component, packed dry</span><small>29 g · bench sample</small></article><article class="spec"><b>Tent zipper lubricant</b><span>Accessory component, measured without packaging</span><small>46 g · bench sample</small></article><article class="spec"><b>Fabric patch square</b><span>Replacement part for remote route repairs</span><small>63 g · bench sample</small></article><article class="spec"><b>Mesh patch square</b><span>Field spare, compatible with current kit</span><small>80 g · bench sample</small></article><article class="spec"><b>Seam tape strip</b><span>Repair and service component, packed dry</span><small>97 g · bench sample</small></article><article class="spec"><b>Field sewing awl</b><span>Accessory component, measured without packaging</span><small>114 g · bench sample</small></article><article class="spec"><b>Silicone repair patch</b><span>Replacement part for remote route repairs</span><small>131 g · bench sample</small></article><article class="spec"><b>Adhesive patch sheet</b><span>Field spare, compatible with current kit</span><small>148 g · bench sample</small></article><article class="spec"><b>Alcohol prep wipe</b><span>Repair and service component, packed dry</span><small>20 g · bench sample</small></article><article class="spec"><b>Nitrile glove pair</b><span>Accessory component, measured without packaging</span><small>37 g · bench sample</small></article><article class="spec"><b>Safety pin set</b><span>Replacement part for remote route repairs</span><small>54 g · bench sample</small></article><article class="spec"><b>Button pair</b><span>Field spare, compatible with current kit</span><small>71 g · bench sample</small></article><article class="spec"><b>Toggle pair</b><span>Repair and service component, packed dry</span><small>88 g · bench sample</small></article><article class="spec"><b>Hook loop strip</b><span>Accessory component, measured without packaging</span><small>105 g · bench sample</small></article><article class="spec"><b>Velcro cable tie</b><span>Replacement part for remote route repairs</span><small>122 g · bench sample</small></article><article class="spec"><b>Cord reel</b><span>Field spare, compatible with current kit</span><small>139 g · bench sample</small></article><article class="spec"><b>Guyline tensioner</b><span>Repair and service component, packed dry</span><small>11 g · bench sample</small></article><article class="spec"><b>Tent footprint clip</b><span>Accessory component, measured without packaging</span><small>28 g · bench sample</small></article><article class="spec"><b>Vest chest strap</b><span>Replacement part for remote route repairs</span><small>45 g · bench sample</small></article><article class="spec"><b>Pack frame stay</b><span>Field spare, compatible with current kit</span><small>62 g · bench sample</small></article><article class="spec"><b>Frame load cap</b><span>Repair and service component, packed dry</span><small>79 g · bench sample</small></article><article class="spec"><b>Lumbar pad</b><span>Accessory component, measured without packaging</span><small>96 g · bench sample</small></article><article class="spec"><b>Shoulder strap pocket</b><span>Replacement part for remote route repairs</span><small>113 g · bench sample</small></article><article class="spec"><b>Foam sit pad</b><span>Field spare, compatible with current kit</span><small>130 g · bench sample</small></article><article class="spec"><b>Foam kneeling pad</b><span>Repair and service component, packed dry</span><small>147 g · bench sample</small></article><article class="spec"><b>Camp seat strap</b><span>Accessory component, measured without packaging</span><small>19 g · bench sample</small></article><article class="spec"><b>Drying mesh bag</b><span>Replacement part for remote route repairs</span><small>36 g · bench sample</small></article><article class="spec"><b>Stuff sack label</b><span>Field spare, compatible with current kit</span><small>53 g · bench sample</small></article><article class="spec"><b>Waterproof marker</b><span>Repair and service component, packed dry</span><small>70 g · bench sample</small></article><article class="spec"><b>Survey tape roll</b><span>Accessory component, measured without packaging</span><small>87 g · bench sample</small></article><article class="spec"><b>Route flag strip</b><span>Replacement part for remote route repairs</span><small>104 g · bench sample</small></article><article class="spec"><b>Resupply label set</b><span>Field spare, compatible with current kit</span><small>121 g · bench sample</small></article></div></section></main>
+<section class="catalog">
+<h2>Pack-room reference weights</h2>
+<p>Component weights shown here are representative field measurements. Check the label on your own kit, then use the checklist above to model the load you actually carry.</p>
+<div class="specgrid">
+<article class="spec">
+<b>Shelter stakes</b>
+<span>10 aluminium stakes and one spare</span>
+<small>138 g · reference weight</small>
+</article>
+<article class="spec">
+<b>Ground sheet</b>
+<span>Polyester floor protection cut to fit</span>
+<small>146 g · reference weight</small>
+</article>
+<article class="spec">
+<b>Footprint cord</b>
+<span>Reflective cord, 2 mm, pre cut lengths</span>
+<small>46 g · reference weight</small>
+</article>
+<article class="spec">
+<b>Rain shell</b>
+<span>Three layer waterproof jacket</span>
+<small>286 g · reference weight</small>
+</article>
+<article class="spec">
+<b>Warm hat</b>
+<span>Fleece lined merino blend</span>
+<small>52 g · reference weight</small>
+</article>
+<article class="spec">
+<b>Gloves</b>
+<span>Wind resistant liner gloves</span>
+<small>64 g · reference weight</small>
+</article>
+<article class="spec">
+<b>Sun layer</b>
+<span>UPF shirt, long sleeve</span>
+<small>178 g · reference weight</small>
+</article>
+<article class="spec">
+<b>Socks</b>
+<span>Wool blend hiking pair</span>
+<small>68 g · reference weight</small>
+</article>
+<article class="spec">
+<b>First aid</b>
+<span>Blister care and compact trauma wrap</span>
+<small>116 g · reference weight</small>
+</article>
+<article class="spec">
+<b>Navigation</b>
+<span>Map, compass, and route card</span>
+<small>92 g · reference weight</small>
+</article>
+<article class="spec">
+<b>Headlamp</b>
+<span>USB rechargeable, spare battery</span>
+<small>78 g · reference weight</small>
+</article>
+<article class="spec">
+<b>Power bank</b>
+<span>10,000 mAh cell with short lead</span>
+<small>188 g · reference weight</small>
+</article>
+<article class="spec">
+<b>Repair tape</b>
+<span>Silnylon tape and needle thread</span>
+<small>27 g · reference weight</small>
+</article>
+<article class="spec">
+<b>Water carry</b>
+<span>Two soft flasks, 1 litre total</span>
+<small>48 g · reference weight</small>
+</article>
+<article class="spec">
+<b>Trowel</b>
+<span>Aluminium cathole trowel</span>
+<small>18 g · reference weight</small>
+</article>
+<article class="spec">
+<b>Tooth kit</b>
+<span>Brush, paste tabs, and floss</span>
+<small>32 g · reference weight</small>
+</article>
+<article class="spec">
+<b>Pack liner</b>
+<span>Seamless waterproof liner</span>
+<small>42 g · reference weight</small>
+</article>
+<article class="spec">
+<b>Cook cup</b>
+<span>Titanium 750 ml pot with lid</span>
+<small>118 g · reference weight</small>
+</article>
+<article class="spec">
+<b>Canister stand</b>
+<span>Fold out stove stabilizer</span>
+<small>24 g · reference weight</small>
+</article>
+<article class="spec">
+<b>Wind shirt</b>
+<span>Pertex style breathable shell</span>
+<small>94 g · reference weight</small>
+</article>
+<article class="spec">
+<b>Insulated vest</b>
+<span>Synthetic active insulation</span>
+<small>212 g · reference weight</small>
+</article>
+<article class="spec">
+<b>Puffy jacket</b>
+<span>800 fill down, hooded</span>
+<small>318 g · reference weight</small>
+</article>
+<article class="spec">
+<b>Overmitts</b>
+<span>Waterproof shell mitts</span>
+<small>72 g · reference weight</small>
+</article>
+<article class="spec">
+<b>Sleeping pad</b>
+<span>R 5.2 insulated inflatable</span>
+<small>438 g · reference weight</small>
+</article>
+<article class="spec">
+<b>Bivy cover</b>
+<span>Breathable emergency cover</span>
+<small>174 g · reference weight</small>
+</article>
+<article class="spec">
+<b>Snow stakes</b>
+<span>Four broad profile anchors</span>
+<small>92 g · reference weight</small>
+</article>
+<article class="spec">
+<b>Ice axe</b>
+<span>Short mountaineering axe</span>
+<small>386 g · reference weight</small>
+</article>
+<article class="spec">
+<b>Microspikes</b>
+<span>Steel chain traction, pair</span>
+<small>332 g · reference weight</small>
+</article>
+<article class="spec">
+<b>Gaiters</b>
+<span>Low gaiters, waterproof</span>
+<small>142 g · reference weight</small>
+</article>
+<article class="spec">
+<b>Thermos</b>
+<span>Insulated 500 ml flask</span>
+<small>286 g · reference weight</small>
+</article>
+<article class="spec">
+<b>Glacier glasses</b>
+<span>Category 4 lens, hard case</span>
+<small>74 g · reference weight</small>
+</article>
+<article class="spec">
+<b>Beacon</b>
+<span>Three antenna avalanche transceiver</span>
+<small>212 g · reference weight</small>
+</article>
+</div>
+</section>
+<section class="blueprint">
+<h2>Read the ground before you pitch.</h2>
+<div class="blueprint-grid">
+<svg class="terrain" viewBox="0 0 620 340" role="img" aria-label="Contour map showing a sheltered alpine bench">
+<path d="M20 270c70-80 120 40 200-20s110-100 180-45 120 25 200-55M18 300c85-80 135 42 220-18s105-104 184-48 124 28 195-54M30 230c60-75 120 38 190-20s115-94 180-42 122 22 180-48M40 192c52-58 105 32 168-15s100-75 158-35 106 18 160-42M80 150c42-38 82 20 130-11s84-55 127-26 84 10 124-30M130 108c28-23 56 12 89-7s60-39 91-17 58 6 84-18"/>
+<path d="m354 108 42 86-54 30-43-79z" fill="#ff6d00" stroke="#ff6d00"/>
+<circle cx="365" cy="161" r="7" fill="#f1f5f2"/>
+<text x="387" y="158" fill="#f1f5f2" font-size="13">pitch here</text>
+<path d="M80 70h110M80 76h65" stroke="#9ab3a5"/>
+<text x="80" y="60" fill="#9ab3a5" font-size="12">20 m contour interval</text>
+</svg>
+<div>
+<p>Choose a level bench with drainage above and below the tent. Avoid the obvious flat spot beneath a cornice, the dry stream bed, and exposed ridgelines where gusts accelerate.</p>
+<p class="readout">Sheltered site · 12° lee slope · drainage clear · anchor points tested</p>
+<p>Orient the narrow end into prevailing wind. Keep vestibule access clear, and stake each corner before tensioning the fly.</p>
+</div>
+</div>
+</section>
+<section class="fieldnotes">
+<h2>Notes from a long weekend</h2>
+<div class="notes-grid">
+<article>
+<h3>Start with a real route</h3>
+<p>Water carries more weight than most kit. Mark reliable sources and resupply points before trimming safety equipment.</p>
+<strong>1 litre water = 1.00 kg</strong>
+</article>
+<article>
+<h3>Keep the weather margin</h3>
+<p>Forecasts describe a broad area. A ridge, pass, or cold basin can change the exposure in minutes.</p>
+<strong>Wind chill changes fast</strong>
+</article>
+<article>
+<h3>Repair in the field</h3>
+<p>Practice using patches and spare cord at home. A tiny repair kit is useful when each item has a known job.</p>
+<strong>Test every repair before leaving</strong>
+</article>
+</div>
+</section>
+<footer class="footer">
+<a href="../index.html">← Playground</a>
+<span>Ridge &amp;
+ Canvas · Built for the miles</span>
+<details>
+<summary>Craft notes</summary>
+<p>A field kit calculator, shelter wind preview, and seasonal loadout switcher in a standalone outdoor brand page. Interactions are local and responsive.</p>
+</details>
+<span>Find your own line</span>
+</footer>
+<script>
+
+const kits={three:[['Shelter · Trail tarp',620],['Sleep system · 30° quilt',780],['Pack · 40 litre frame',890],['Kitchen · Stove and pot',325],['Water · Filter and bottles',215],['Clothing · Dry layers',840],['Safety · Navigation and kit',490],['Small things · Repair, light',620]],winter:[['Shelter · Four-season tent',1420],['Sleep system · 0° quilt',1110],['Pack · 55 litre frame',1220],['Kitchen · Stove and pot',415],['Water · Filter and bottles',240],['Clothing · Warm layers',1320],['Safety · Navigation and kit',620],['Small things · Repair, light',680],['Snow travel · Axe and traction',960]]}
+
+;
+let season='three',unit='kg';
+
+function render(){let box=document.querySelector('#gear');
+box.innerHTML='';
+kits[season].forEach(([name,g])=>{let row=document.createElement('label');
+row.className='gear';
+row.innerHTML='<span>'+name+'<small>Measured field weight, packed and ready</small></span><span class="weight" data-g="'+g+'">'+g+' g</span><input type="checkbox" checked aria-label="Pack '+name+'">';
+box.append(row);
+row.querySelector('input').onchange=calc}
+
+);
+calc()}
+
+
+function calc(){let rows=[...document.querySelectorAll('.gear')].filter(r=>r.querySelector('input').checked),g=rows.reduce((a,r)=>a+ +r.querySelector('.weight').dataset.g,0),val=unit==='kg'?(g/1000).toFixed(2)+' kg':(g*.035274).toFixed(1)+' oz';
+document.querySelector('#weight').textContent=val;
+document.querySelector('#heroTotal').textContent=val;
+document.querySelector('#itemCount').textContent=rows.length+' item'+(rows.length===1?'':'s');
+document.querySelectorAll('.weight').forEach(w=>w.textContent=unit==='kg'?(+w.dataset.g/1000).toFixed(2)+' kg':(+w.dataset.g*.035274).toFixed(1)+' oz')}
+
+
+document.querySelectorAll('[data-season]').forEach(b=>b.onclick=()=>{season=b.dataset.season;
+document.querySelectorAll('[data-season]').forEach(x=>x.classList.toggle('active',x===b));
+render()}
+
+);
+document.querySelectorAll('[data-unit]').forEach(b=>b.onclick=()=>{unit=b.dataset.unit;
+document.querySelectorAll('[data-unit]').forEach(x=>x.classList.toggle('active',x===b));
+calc()}
+
+);
+document.querySelector('#wind').oninput=e=>{let v=+e.target.value;
+document.querySelector('#windout').textContent=v+' km/h · '+(v>55?'storm exposure':v>30?'gusty ridge':'sheltered');
+document.querySelector('#fly').setAttribute('transform','skewX('+Math.min(8,v/10)+')');
+document.querySelector('#gust').style.opacity=.3+v/110}
+
+;
+document.querySelectorAll('[data-shelter]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-shelter]').forEach(x=>x.classList.toggle('active',x===b));
+document.querySelector('#fly').setAttribute('fill',b.dataset.shelter==='4'?'#d0d9cc':'#ff6d00')}
+
+);
+render();
+
+
+</script>
+</body>
+</html>

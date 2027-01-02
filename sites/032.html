@@ -1,5 +1,1075 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Piazza Fredda | Gelateria</title><meta name="description" content="Build a cup of Roman gelato and explore today's seasonal flavors."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet"><style>
-:root{--bg:#F4FBF6;--surface:#E1F2E6;--ink:#1B2E22;--muted:#506E5B;--accent:#D8315B;--lime:#B6D77A;--display:Fraunces,Georgia,serif;--body:'DM Sans',sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}.head{height:72px;padding:0 5vw;display:flex;justify-content:space-between;align-items:center}.logo{font:600 22px var(--display);letter-spacing:-.04em}.nav{display:flex;gap:26px;font-size:13px;color:#34503d}.nav a:hover{color:var(--accent)}.nav .back{color:var(--muted)}.mast{padding:30px 5vw 58px;display:grid;grid-template-columns:.8fr 1.2fr;gap:5vw;align-items:center}.title h1{font:600 clamp(55px,8vw,112px)/.86 var(--display);letter-spacing:-.07em;margin:0}.title p{max-width:390px;color:var(--muted);font-size:16px;margin:24px 0 0}.art{height:440px;position:relative;overflow:hidden;background:#f3c6d2;display:grid;place-items:center}.art:before,.art:after{content:"";position:absolute;width:75%;height:30%;background:#f6df9b;transform:rotate(-29deg);left:-10%;top:12%}.art:after{background:#9ccdb1;left:48%;top:60%;transform:rotate(25deg)}.cone{position:relative;z-index:1;width:220px;height:340px;filter:drop-shadow(12px 16px 8px #243a2530)}.cone svg{width:100%;height:100%;overflow:visible}.tagline{position:absolute;z-index:2;bottom:22px;left:24px;font:500 15px var(--display);background:var(--bg);padding:7px 12px}.builder{background:var(--surface);padding:76px 7vw}.section-title{display:flex;justify-content:space-between;align-items:end;margin-bottom:28px;gap:25px}.section-title h2{font:600 clamp(34px,5vw,58px)/1 var(--display);letter-spacing:-.05em;margin:0}.section-title p{max-width:390px;margin:0;color:var(--muted)}.work{display:grid;grid-template-columns:1.1fr .9fr;gap:30px}.preview{min-height:430px;background:#f7f6ec;display:grid;place-items:center;position:relative;overflow:hidden}.preview:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,#fff 0 22%,transparent 23%)}#scoops{height:310px;width:270px;position:relative;z-index:1}.cup{position:absolute;bottom:5px;left:48px;width:174px;height:104px;background:linear-gradient(110deg,#f5e2c5,#fff4dc 40%,#d4ad80);clip-path:polygon(0 0,100% 0,82% 100%,18% 100%);border-radius:0 0 24px 24px}.scoop{position:absolute;width:135px;height:126px;border-radius:50% 50% 45% 45%;left:68px;bottom:72px;background:#6e9e49;box-shadow:inset -15px -10px 0 #0000000c,inset 12px 8px 0 #ffffff35;transition:transform .35s cubic-bezier(.22,1,.36,1)}.scoop:nth-child(2){bottom:145px;left:25px;background:#dd7890}.scoop:nth-child(3){bottom:208px;left:108px;background:#f1d78c}.scoop.hidden{display:none}.control{background:#fff;padding:26px}.control h3{font:600 24px var(--display);margin:0 0 18px}.control label{display:block;margin:16px 0 8px}.stepper{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stepper button{padding:12px 8px;border:1px solid #b4c7b8;background:#fff;color:var(--ink)}.stepper button.active{background:var(--ink);color:#fff;border-color:var(--ink)}.swatches{display:flex;gap:10px}.swatch{width:38px;height:38px;border:2px solid transparent;border-radius:50%;background:var(--c);cursor:pointer}.swatch.active{outline:2px solid var(--ink);outline-offset:3px}.price{border-top:1px solid #d8e5db;margin-top:24px;padding-top:20px;display:flex;justify-content:space-between;align-items:center}.price strong{font:600 36px var(--display);font-variant-numeric:tabular-nums}.price button{background:var(--accent);color:white;border:0;padding:13px 18px}.flavors{padding:80px 7vw}.filterrow{display:flex;gap:9px;margin:22px 0 28px}.filterrow button{border:1px solid #bac9bd;background:transparent;padding:9px 14px;color:var(--ink)}.filterrow button[aria-pressed="true"]{background:var(--ink);color:#fff}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.flavor{background:white;padding:18px;min-height:190px;position:relative;border-top:4px solid var(--color)}.flavor[hidden]{display:none}.flavor h3{font:600 22px var(--display);margin:30px 0 7px}.flavor p{color:var(--muted);font-size:13px;margin:0}.flavor small{color:#34493a}.wheel{padding:75px 7vw;background:#1d3327;color:#f4fbf6}.wheelgrid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}.wheel h2{font:600 clamp(37px,5vw,60px)/.98 var(--display);letter-spacing:-.055em;margin:0 0 15px}.wheel p{color:#b6cdbb;max-width:440px}.wheel-svg{width:min(100%,380px);justify-self:center}.wheel-svg path{cursor:pointer;stroke:#1d3327;stroke-width:3;transition:opacity .2s}.wheel-svg path:hover{opacity:.7}.pairing{font-size:14px;color:#deebdd}.story{padding:75px 7vw;display:grid;grid-template-columns:1fr 1fr;gap:35px}.story h2{font:600 40px var(--display);letter-spacing:-.04em;margin:0}.story p{color:var(--muted)}.footer{border-top:1px solid #d6e2d8;padding:28px 5vw;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}.footer details{max-width:380px}summary{cursor:pointer;color:var(--ink)}@media(max-width:760px){.head{height:62px}.nav a:nth-child(2){display:none}.mast{grid-template-columns:1fr;padding:25px 6vw 45px;gap:25px}.title h1{font-size:clamp(58px,15vw,90px)}.art{height:300px}.cone{transform:scale(.75)}.builder{padding:60px 6vw}.work{grid-template-columns:1fr}.preview{min-height:340px}.cards{grid-template-columns:1fr 1fr}.wheelgrid,.story{grid-template-columns:1fr}.wheel-svg{width:280px}.section-title{display:block}.section-title p{margin-top:12px}.footer{flex-wrap:wrap;gap:18px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
-</style></head><body><header class="head"><a class="logo" href="#top">Piazza Fredda</a><nav class="nav"><a href="#build">Make a cup</a><a href="#flavors">Today's flavors</a><a class="back" href="../index.html">← Playground</a></nav></header><main><section class="mast" id="top"><div class="title"><h1>A little<br>dolce vita.</h1><p>Slow-churned each morning, scooped with a generous Roman spirit.</p></div><div class="art"><div class="cone"><svg viewBox="0 0 220 340" role="img" aria-label="Pistachio gelato in a wafer cone"><defs><linearGradient id="wafer" x2="1"><stop stop-color="#bd8050"/><stop offset=".5" stop-color="#edc48b"/><stop offset="1" stop-color="#ad7042"/></linearGradient></defs><path d="M48 172h124L110 336z" fill="url(#wafer)" stroke="#915d39" stroke-width="3"/><path d="m60 190 95 89m-82-113 83 78m-54-50 44 40m-88-31 58 54m-46-8 30 29m41-101-82 79m100-91-94 91m78-95-67 65m49-66-38 37" stroke="#9e663d" stroke-width="3" opacity=".6"/><circle cx="81" cy="154" r="50" fill="#84a954"/><circle cx="140" cy="148" r="49" fill="#e78b9d"/><circle cx="110" cy="99" r="48" fill="#f3dc9e"/><path d="M58 137q19-34 45-25M121 89q19-20 35-5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="7" stroke-linecap="round"/></svg></div><span class="tagline">Made slowly, served joyfully</span></div></section><section class="builder" id="build"><div class="section-title"><h2>Your cup, your way</h2><p>Choose your vessel, then stack up to three flavors. Every scoop is spun in our little laboratorio.</p></div><div class="work"><div class="preview" aria-label="Live gelato preview"><div id="scoops"><div class="scoop" data-n="1"></div><div class="scoop" data-n="2"></div><div class="scoop" data-n="3"></div><div class="cup" id="cup"></div></div></div><div class="control"><h3>Build a gelato</h3><label>How many scoops?</label><div class="stepper"><button data-count="1">One scoop</button><button data-count="2" class="active">Two scoops</button><button data-count="3">Three scoops</button></div><label>First flavor</label><div class="swatches"><button class="swatch active" style="--c:#83a94e" data-color="#83a94e" aria-label="Pistachio"></button><button class="swatch" style="--c:#e27c92" data-color="#e27c92" aria-label="Wild strawberry"></button><button class="swatch" style="--c:#eacb7b" data-color="#eacb7b" aria-label="Zabaione"></button><button class="swatch" style="--c:#80624d" data-color="#80624d" aria-label="Dark chocolate"></button></div><label for="vessel">Vessel</label><select id="vessel"><option value="0">Crisp waffle cone</option><option value="2">Ceramic cup</option><option value="1">Paper cup</option></select><div class="price"><strong id="price">€4.50</strong><button id="add">Add to my order</button></div><p id="cartmsg" aria-live="polite" class="notes">A sweet pause, ready when you are.</p></div></div></section><section class="flavors" id="flavors"><div class="section-title"><h2>Today's flavor board</h2><p>Small batches, good ingredients, no hurry. Filters help you find the scoop that feels right.</p></div><div class="filterrow" role="group" aria-label="Filter flavors"><button aria-pressed="true" data-filter="all">All flavors</button><button aria-pressed="false" data-filter="dairy">Dairy free</button><button aria-pressed="false" data-filter="nut">Nut free</button></div><div class="cards"><article class="flavor" data-tags="dairy" style="--color:#829d51"><small>Green and fragrant</small><h3>Pistachio Bronte</h3><p>Sicilian nuts, milk from the hills, sea salt.</p></article><article class="flavor" data-tags="nut" style="--color:#d77b90"><small>Bright and seasonal</small><h3>Fragola</h3><p>Wild strawberries folded into a cool sorbet.</p></article><article class="flavor" data-tags="dairy nut" style="--color:#c88751"><small>Deep and rounded</small><h3>Cioccolato 70%</h3><p>Single-origin cacao with a soft bitter finish.</p></article><article class="flavor" data-tags="nut" style="--color:#dfc777"><small>Silky and golden</small><h3>Limone Amalfi</h3><p>Sun-bright lemon, water, and a little sugar.</p></article></div></section><section class="wheel"><div class="wheelgrid"><div><h2>Follow your flavor</h2><p>Tap a tasting note on our little pairing wheel to find a partner scoop. The best combinations balance a familiar note with a lovely surprise.</p><p class="pairing" id="pairing">Choose a note in the wheel to see a pairing.</p></div><svg class="wheel-svg" viewBox="0 0 320 320" role="img" aria-label="Flavor pairing wheel"><circle cx="160" cy="160" r="42" fill="#f4fbf6"/><text x="160" y="165" fill="#1b2e22" text-anchor="middle" font-family="DM Sans" font-size="12">Pair by note</text><g><path data-note="Nutty" d="M160 9A151 151 0 0 1 267 53L190 130A42 42 0 0 0 160 118Z" fill="#a8be78"/><path data-note="Berry" d="M274 61a151 151 0 0 1 37 99H202a42 42 0 0 0-12-30z" fill="#e9859a"/><path data-note="Citrus" d="M311 168a151 151 0 0 1-44 106l-77-77a42 42 0 0 0 12-29z" fill="#ebd17d"/><path data-note="Roasted" d="M260 282a151 151 0 0 1-100 38V211a42 42 0 0 0 30-14z" fill="#a67d61"/><path data-note="Floral" d="M152 320a151 151 0 0 1-107-44l77-77a42 42 0 0 0 30 12z" fill="#c997c5"/><path data-note="Creamy" d="M39 267A151 151 0 0 1 9 160h109a42 42 0 0 0 12 30z" fill="#f1e5bd"/><path data-note="Herbal" d="M9 152A151 151 0 0 1 53 53l77 77a42 42 0 0 0-12 30z" fill="#74b99b"/><path data-note="Spiced" d="M60 46A151 151 0 0 1 152 9v109a42 42 0 0 0-30 12z" fill="#d68854"/></g></svg></div></section><section class="story"><div><h2>Made here, every day.</h2></div><div><p>We make our gelato in small batches with seasonal fruit, fresh dairy, and carefully chosen ingredients. The slow churn keeps the texture dense and soft without hiding the flavor.</p><p>Come by for a cone on the piazza, take a cup for the walk, or ask us what's just come out of the batch freezer.</p></div></section></main><footer class="footer"><span>Piazza Fredda · Roma</span><details><summary>Craft notes</summary><p>A Roman gelateria concept with a scoop stacker, dietary filters, and a clickable tasting wheel. It uses local SVG and browser interactions without storing data.</p></details><span>Open daily, 12:00–22:00</span></footer><script>
-const scoopEls=[...document.querySelectorAll('.scoop')];let count=2;function setCount(n){count=n;scoopEls.forEach((s,i)=>s.classList.toggle('hidden',i>=n));document.querySelectorAll('[data-count]').forEach(b=>b.classList.toggle('active',+b.dataset.count===n));document.querySelector('#price').textContent='€'+(3+n*1.25).toFixed(2)}document.querySelectorAll('[data-count]').forEach(b=>b.onclick=()=>setCount(+b.dataset.count));document.querySelectorAll('.swatch').forEach(b=>b.onclick=()=>{document.querySelectorAll('.swatch').forEach(x=>x.classList.remove('active'));b.classList.add('active');scoopEls[0].style.background=b.dataset.color});document.querySelector('#vessel').onchange=e=>{let c=document.querySelector('#cup');c.style.borderRadius=e.target.value==='2'?'0 0 40px 40px':'0 0 24px 24px';c.style.background=e.target.value==='1'?'linear-gradient(110deg,#f4efe4,#fff)': 'linear-gradient(110deg,#f5e2c5,#fff4dc 40%,#d4ad80)';c.style.transform=e.target.value==='2'?'scaleX(1.18)':''};document.querySelector('#add').onclick=()=>document.querySelector('#cartmsg').textContent=count+' scoop'+(count>1?'s':'')+' saved to your order. Add another or head to the counter.';document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');document.querySelectorAll('.flavor').forEach(card=>card.hidden=b.dataset.filter!=='all'&&!card.dataset.tags.split(' ').includes(b.dataset.filter))});let pairs={Nutty:'Try pistachio with a ribbon of dark chocolate.',Berry:'A small scoop of lemon brightens wild strawberry.',Citrus:'Pair Amalfi lemon with creamy zabaione.',Roasted:'Dark chocolate and pistachio make a round, toasted pairing.',Floral:'Wild strawberry brings a soft lift to floral notes.',Creamy:'A spoon of lemon cuts through a creamy base.',Herbal:'Pistachio deepens the green, fresh finish.',Spiced:'Pair spiced notes with smooth, mellow zabaione.'};document.querySelectorAll('.wheel-svg path').forEach(p=>p.onclick=()=>document.querySelector('#pairing').textContent=pairs[p.dataset.note]);
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Piazza Fredda | Gelateria</title>
+<meta name="description" content="Build a cup of Roman gelato and explore today's seasonal flavors.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;
+500;
+600;
+700&family=Fraunces:opsz,wght@9..144,500;
+9..144,600;
+9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4FBF6;
+--surface:#E1F2E6;
+--ink:#1B2E22;
+--muted:#506E5B;
+--accent:#D8315B;
+--lime:#B6D77A;
+--display:Fraunces,Georgia,serif;
+--body:'DM Sans',sans-serif}
+
+*{box-sizing:border-box}
+
+body{margin:0;
+background:var(--bg);
+color:var(--ink);
+font:15px/1.55 var(--body)}
+
+a{color:inherit;
+text-decoration:none}
+
+button,input{font:inherit}
+
+button{cursor:pointer}
+
+.head{height:72px;
+padding:0 5vw;
+display:flex;
+justify-content:space-between;
+align-items:center}
+
+.logo{font:600 22px var(--display);
+letter-spacing:-.04em}
+
+.nav{display:flex;
+gap:26px;
+font-size:13px;
+color:#34503d}
+
+.nav a:hover{color:var(--accent)}
+
+.nav .back{color:var(--muted)}
+
+.mast{padding:30px 5vw 58px;
+display:grid;
+grid-template-columns:.8fr 1.2fr;
+gap:5vw;
+align-items:center}
+
+.title h1{font:600 clamp(55px,8vw,112px)/.86 var(--display);
+letter-spacing:-.07em;
+margin:0}
+
+.title p{max-width:390px;
+color:var(--muted);
+font-size:16px;
+margin:24px 0 0}
+
+.art{height:440px;
+position:relative;
+overflow:hidden;
+background:#f3c6d2;
+display:grid;
+place-items:center}
+
+.art:before,.art:after{content:"";
+position:absolute;
+width:75%;
+height:30%;
+background:#f6df9b;
+transform:rotate(-29deg);
+left:-10%;
+top:12%}
+
+.art:after{background:#9ccdb1;
+left:48%;
+top:60%;
+transform:rotate(25deg)}
+
+.cone{position:relative;
+z-index:1;
+width:220px;
+height:340px;
+filter:drop-shadow(12px 16px 8px #243a2530)}
+
+.cone svg{width:100%;
+height:100%;
+overflow:visible}
+
+.tagline{position:absolute;
+z-index:2;
+bottom:22px;
+left:24px;
+font:500 15px var(--display);
+background:var(--bg);
+padding:7px 12px}
+
+.builder{background:var(--surface);
+padding:76px 7vw}
+
+.section-title{display:flex;
+justify-content:space-between;
+align-items:end;
+margin-bottom:28px;
+gap:25px}
+
+.section-title h2{font:600 clamp(34px,5vw,58px)/1 var(--display);
+letter-spacing:-.05em;
+margin:0}
+
+.section-title p{max-width:390px;
+margin:0;
+color:var(--muted)}
+
+.work{display:grid;
+grid-template-columns:1.1fr .9fr;
+gap:30px}
+
+.preview{min-height:430px;
+background:#f7f6ec;
+display:grid;
+place-items:center;
+position:relative;
+overflow:hidden}
+
+.preview:before{content:"";
+position:absolute;
+inset:0;
+background:radial-gradient(ellipse at 50% 35%,#fff 0 22%,transparent 23%)}
+
+#scoops{height:310px;
+width:270px;
+position:relative;
+z-index:1}
+
+.cup{position:absolute;
+bottom:5px;
+left:48px;
+width:174px;
+height:104px;
+background:linear-gradient(110deg,#f5e2c5,#fff4dc 40%,#d4ad80);
+clip-path:polygon(0 0,100% 0,82% 100%,18% 100%);
+border-radius:0 0 24px 24px}
+
+.scoop{position:absolute;
+width:135px;
+height:126px;
+border-radius:50% 50% 45% 45%;
+left:68px;
+bottom:72px;
+background:#6e9e49;
+box-shadow:inset -15px -10px 0 #0000000c,inset 12px 8px 0 #ffffff35;
+transition:transform .35s cubic-bezier(.22,1,.36,1)}
+
+.scoop:nth-child(2){bottom:145px;
+left:25px;
+background:#dd7890}
+
+.scoop:nth-child(3){bottom:208px;
+left:108px;
+background:#f1d78c}
+
+.scoop.hidden{display:none}
+
+.control{background:#fff;
+padding:26px}
+
+.control h3{font:600 24px var(--display);
+margin:0 0 18px}
+
+.control label{display:block;
+margin:16px 0 8px}
+
+.stepper{display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:8px}
+
+.stepper button{padding:12px 8px;
+border:1px solid #b4c7b8;
+background:#fff;
+color:var(--ink)}
+
+.stepper button.active{background:var(--ink);
+color:#fff;
+border-color:var(--ink)}
+
+.swatches{display:flex;
+gap:10px}
+
+.swatch{width:38px;
+height:38px;
+border:2px solid transparent;
+border-radius:50%;
+background:var(--c);
+cursor:pointer}
+
+.swatch.active{outline:2px solid var(--ink);
+outline-offset:3px}
+
+.price{border-top:1px solid #d8e5db;
+margin-top:24px;
+padding-top:20px;
+display:flex;
+justify-content:space-between;
+align-items:center}
+
+.price strong{font:600 36px var(--display);
+font-variant-numeric:tabular-nums}
+
+.price button{background:var(--accent);
+color:white;
+border:0;
+padding:13px 18px}
+
+.flavors{padding:80px 7vw}
+
+.filterrow{display:flex;
+gap:9px;
+margin:22px 0 28px}
+
+.filterrow button{border:1px solid #bac9bd;
+background:transparent;
+padding:9px 14px;
+color:var(--ink)}
+
+.filterrow button[aria-pressed="true"]{background:var(--ink);
+color:#fff}
+
+.cards{display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:14px}
+
+.flavor{background:white;
+padding:18px;
+min-height:190px;
+position:relative;
+border-top:4px solid var(--color)}
+
+.flavor[hidden]{display:none}
+
+.flavor h3{font:600 22px var(--display);
+margin:30px 0 7px}
+
+.flavor p{color:var(--muted);
+font-size:13px;
+margin:0}
+
+.flavor small{color:#34493a}
+
+.wheel{padding:75px 7vw;
+background:#1d3327;
+color:#f4fbf6}
+
+.wheelgrid{display:grid;
+grid-template-columns:1fr 1fr;
+gap:50px;
+align-items:center}
+
+.wheel h2{font:600 clamp(37px,5vw,60px)/.98 var(--display);
+letter-spacing:-.055em;
+margin:0 0 15px}
+
+.wheel p{color:#b6cdbb;
+max-width:440px}
+
+.wheel-svg{width:min(100%,380px);
+justify-self:center}
+
+.wheel-svg path{cursor:pointer;
+stroke:#1d3327;
+stroke-width:3;
+transition:opacity .2s}
+
+.wheel-svg path:hover{opacity:.7}
+
+.pairing{font-size:14px;
+color:#deebdd}
+
+.story{padding:75px 7vw;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:35px}
+
+.story h2{font:600 40px var(--display);
+letter-spacing:-.04em;
+margin:0}
+
+.story p{color:var(--muted)}
+
+.footer{border-top:1px solid #d6e2d8;
+padding:28px 5vw;
+display:flex;
+justify-content:space-between;
+align-items:center;
+color:var(--muted);
+font-size:13px}
+
+.footer details{max-width:380px}
+
+summary{cursor:pointer;
+color:var(--ink)}
+
+@media(max-width:760px){.head{height:62px}
+
+.nav a:nth-child(2){display:none}
+
+.mast{grid-template-columns:1fr;
+padding:25px 6vw 45px;
+gap:25px}
+
+.title h1{font-size:clamp(58px,15vw,90px)}
+
+.art{height:300px}
+
+.cone{transform:scale(.75)}
+
+.builder{padding:60px 6vw}
+
+.work{grid-template-columns:1fr}
+
+.preview{min-height:340px}
+
+.cards{grid-template-columns:1fr 1fr}
+
+.wheelgrid,.story{grid-template-columns:1fr}
+
+.wheel-svg{width:280px}
+
+.section-title{display:block}
+
+.section-title p{margin-top:12px}
+
+.footer{flex-wrap:wrap;
+gap:18px}
+
+}
+
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;
+animation:none!important;
+transition:none!important}
+
+}
+
+
+
+html,body{overflow-x:clip;
+max-width:100%}
+
+
+.head{position:relative;
+z-index:5;
+border-bottom:1px solid #1b2e2214}
+
+
+.mast{min-height:calc(100svh - 72px);
+padding-top:40px;
+background:linear-gradient(112deg,#f4fbf6 0 37%,#f2c5d0 37% 70%,#b6d77a 70%)}
+
+
+.art{height:min(68vh,590px);
+min-height:390px;
+border:10px solid #fff9;
+box-shadow:18px 20px 0 #1b2e2212;
+perspective:900px}
+
+
+.cone{transform-style:preserve-3d;
+will-change:transform;
+transition:transform .35s cubic-bezier(.22,1,.36,1)}
+
+
+.builder{position:relative;
+overflow:hidden}
+
+.builder:after{content:"";
+position:absolute;
+inset:0;
+opacity:.08;
+pointer-events:none;
+background:repeating-linear-gradient(35deg,transparent 0 5px,#1b2e22 5px 6px)}
+
+
+.control{box-shadow:10px 10px 0 #1b2e2214}
+
+.control select{width:100%;
+padding:11px;
+border:1px solid #b4c7b8;
+background:white;
+color:var(--ink)}
+
+
+.flavor{transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s cubic-bezier(.22,1,.36,1)}
+
+.flavor:hover{transform:translateY(-5px);
+box-shadow:0 14px 30px #1b2e2219}
+
+
+.ledger{padding:60px 7vw;
+background:#d8315b;
+color:white}
+
+.ledger h2{font:600 clamp(37px,5vw,62px)/.98 var(--display);
+letter-spacing:-.05em;
+margin:0 0 24px}
+
+
+.ledger-grid{display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:1px;
+background:#fff6}
+
+.ledger article{padding:22px;
+background:#d8315b;
+min-height:190px}
+
+.ledger h3{font:600 24px var(--display);
+margin:10px 0}
+
+.ledger p{max-width:290px;
+margin:0;
+color:#ffe4e9}
+
+
+.method{padding:76px 7vw;
+display:grid;
+grid-template-columns:.7fr 1.3fr;
+gap:50px;
+background:#e1f2e6}
+
+.method h2,.visit h2{font:600 clamp(38px,5vw,62px)/.98 var(--display);
+letter-spacing:-.05em;
+margin:0}
+
+
+.method-list{display:grid;
+grid-template-columns:1fr 1fr;
+gap:24px}
+
+.method-list article{border-top:1px solid #506e5b66;
+padding-top:14px}
+
+.method-list h3{font:600 22px var(--display);
+margin:0 0 7px}
+
+.method-list p{color:var(--muted);
+margin:0}
+
+
+.visit{padding:76px 7vw;
+background:#f4fbf6;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+align-items:center}
+
+.visit p{color:var(--muted);
+max-width:430px}
+
+.visit-card{padding:26px;
+background:white;
+border:1px solid #d6e2d8;
+box-shadow:8px 9px 0 #1b2e2210}
+
+.visit-card h3{font:600 24px var(--display);
+margin:0 0 15px}
+
+
+.visit-card dl{display:grid;
+grid-template-columns:1fr auto;
+gap:10px;
+margin:0}
+
+.visit-card dt{color:var(--muted)}
+
+.visit-card dd{margin:0;
+font-variant-numeric:tabular-nums}
+
+
+.field{margin-top:30px;
+height:150px;
+position:relative;
+overflow:hidden;
+background:#e1f2e6;
+border:1px solid #b9d4c0}
+
+#crumbs{position:absolute;
+inset:0;
+width:100%;
+height:100%;
+touch-action:none}
+
+.field-label{position:absolute;
+left:12px;
+bottom:8px;
+background:#f4fbf6e8;
+padding:5px 8px;
+font-size:13px}
+
+
+.footer{align-items:flex-start;
+flex-wrap:wrap}
+
+
+@media(max-width:720px){.head{height:auto;
+min-height:62px;
+padding:12px 6vw;
+gap:12px;
+flex-wrap:wrap}
+
+.nav{gap:15px;
+flex-wrap:wrap}
+
+.mast{min-height:auto;
+grid-template-columns:1fr;
+padding:30px 6vw 38px;
+gap:22px}
+
+.art{height:340px;
+min-height:0}
+
+.ledger-grid,.method,.visit{grid-template-columns:1fr}
+
+.method-list{grid-template-columns:1fr 1fr}
+
+.builder,.flavors,.wheel,.ledger,.method,.visit{padding:56px 6vw}
+
+}
+
+
+@media(prefers-reduced-motion:reduce){.cone,.flavor{transition:none!important}
+
+.cone{transform:none!important}
+
+}
+
+
+
+</style>
+</head>
+<body>
+<header class="head">
+<a class="logo" href="#top">Piazza Fredda</a>
+<nav class="nav">
+<a href="#build">Make a cup</a>
+<a href="#flavors">Today's flavors</a>
+<a class="back" href="../index.html">← Playground</a>
+</nav>
+</header>
+<main>
+<section class="mast" id="top">
+<div class="title">
+<h1>A little<br>dolce vita.</h1>
+<p>Slow-churned each morning, scooped with a generous Roman spirit.</p>
+</div>
+<div class="art">
+<div class="cone">
+<svg viewBox="0 0 220 340" role="img" aria-label="Pistachio gelato in a wafer cone">
+<defs>
+<linearGradient id="wafer" x2="1">
+<stop stop-color="#bd8050"/>
+<stop offset=".5" stop-color="#edc48b"/>
+<stop offset="1" stop-color="#ad7042"/>
+</linearGradient>
+</defs>
+<path d="M48 172h124L110 336z" fill="url(#wafer)" stroke="#915d39" stroke-width="3"/>
+<path d="m60 190 95 89m-82-113 83 78m-54-50 44 40m-88-31 58 54m-46-8 30 29m41-101-82 79m100-91-94 91m78-95-67 65m49-66-38 37" stroke="#9e663d" stroke-width="3" opacity=".6"/>
+<circle cx="81" cy="154" r="50" fill="#84a954"/>
+<circle cx="140" cy="148" r="49" fill="#e78b9d"/>
+<circle cx="110" cy="99" r="48" fill="#f3dc9e"/>
+<path d="M58 137q19-34 45-25M121 89q19-20 35-5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="7" stroke-linecap="round"/>
+</svg>
+</div>
+<span class="tagline">Made slowly, served joyfully</span>
+</div>
+</section>
+<section class="builder" id="build">
+<div class="section-title">
+<h2>Your cup, your way</h2>
+<p>Choose your vessel, then stack up to three flavors. Every scoop is spun in our little laboratorio.</p>
+</div>
+<div class="work">
+<div class="preview" aria-label="Live gelato preview">
+<div id="scoops">
+<div class="scoop" data-n="1">
+</div>
+<div class="scoop" data-n="2">
+</div>
+<div class="scoop" data-n="3">
+</div>
+<div class="cup" id="cup">
+</div>
+</div>
+</div>
+<div class="control">
+<h3>Build a gelato</h3>
+<label>How many scoops?</label>
+<div class="stepper">
+<button data-count="1">One scoop</button>
+<button data-count="2" class="active">Two scoops</button>
+<button data-count="3">Three scoops</button>
+</div>
+<label>First flavor</label>
+<div class="swatches">
+<button class="swatch active" style="--c:#83a94e" data-color="#83a94e" aria-label="Pistachio">
+</button>
+<button class="swatch" style="--c:#e27c92" data-color="#e27c92" aria-label="Wild strawberry">
+</button>
+<button class="swatch" style="--c:#eacb7b" data-color="#eacb7b" aria-label="Zabaione">
+</button>
+<button class="swatch" style="--c:#80624d" data-color="#80624d" aria-label="Dark chocolate">
+</button>
+</div>
+<label for="vessel">Vessel</label>
+<select id="vessel">
+<option value="0">Crisp waffle cone</option>
+<option value="2">Ceramic cup</option>
+<option value="1">Paper cup</option>
+</select>
+<div class="price">
+<strong id="price">€4.50</strong>
+<button id="add">Add to my order</button>
+</div>
+<p id="cartmsg" aria-live="polite" class="notes">A sweet pause, ready when you are.</p>
+</div>
+</div>
+</section>
+<section class="flavors" id="flavors">
+<div class="section-title">
+<h2>Today's flavor board</h2>
+<p>Small batches, good ingredients, no hurry. Filters help you find the scoop that feels right.</p>
+</div>
+<div class="filterrow" role="group" aria-label="Filter flavors">
+<button aria-pressed="true" data-filter="all">All flavors</button>
+<button aria-pressed="false" data-filter="dairy">Dairy free</button>
+<button aria-pressed="false" data-filter="nut">Nut free</button>
+</div>
+<div class="cards">
+<article class="flavor" data-tags="dairy" style="--color:#829d51">
+<small>Green and fragrant</small>
+<h3>Pistachio Bronte</h3>
+<p>Sicilian nuts, milk from the hills, sea salt.</p>
+</article>
+<article class="flavor" data-tags="nut" style="--color:#d77b90">
+<small>Bright and seasonal</small>
+<h3>Fragola</h3>
+<p>Wild strawberries folded into a cool sorbet.</p>
+</article>
+<article class="flavor" data-tags="dairy nut" style="--color:#c88751">
+<small>Deep and rounded</small>
+<h3>Cioccolato 70%</h3>
+<p>Single-origin cacao with a soft bitter finish.</p>
+</article>
+<article class="flavor" data-tags="nut" style="--color:#dfc777">
+<small>Silky and golden</small>
+<h3>Limone Amalfi</h3>
+<p>Sun-bright lemon, water, and a little sugar.</p>
+</article>
+</div>
+</section>
+<section class="wheel">
+<div class="wheelgrid">
+<div>
+<h2>Follow your flavor</h2>
+<p>Tap a tasting note on our little pairing wheel to find a partner scoop. The best combinations balance a familiar note with a lovely surprise.</p>
+<p class="pairing" id="pairing">Choose a note in the wheel to see a pairing.</p>
+</div>
+<svg class="wheel-svg" viewBox="0 0 320 320" role="img" aria-label="Flavor pairing wheel">
+<circle cx="160" cy="160" r="42" fill="#f4fbf6"/>
+<text x="160" y="165" fill="#1b2e22" text-anchor="middle" font-family="DM Sans" font-size="12">Pair by note</text>
+<g>
+<path data-note="Nutty" d="M160 9A151 151 0 0 1 267 53L190 130A42 42 0 0 0 160 118Z" fill="#a8be78"/>
+<path data-note="Berry" d="M274 61a151 151 0 0 1 37 99H202a42 42 0 0 0-12-30z" fill="#e9859a"/>
+<path data-note="Citrus" d="M311 168a151 151 0 0 1-44 106l-77-77a42 42 0 0 0 12-29z" fill="#ebd17d"/>
+<path data-note="Roasted" d="M260 282a151 151 0 0 1-100 38V211a42 42 0 0 0 30-14z" fill="#a67d61"/>
+<path data-note="Floral" d="M152 320a151 151 0 0 1-107-44l77-77a42 42 0 0 0 30 12z" fill="#c997c5"/>
+<path data-note="Creamy" d="M39 267A151 151 0 0 1 9 160h109a42 42 0 0 0 12 30z" fill="#f1e5bd"/>
+<path data-note="Herbal" d="M9 152A151 151 0 0 1 53 53l77 77a42 42 0 0 0-12 30z" fill="#74b99b"/>
+<path data-note="Spiced" d="M60 46A151 151 0 0 1 152 9v109a42 42 0 0 0-30 12z" fill="#d68854"/>
+</g>
+</svg>
+</div>
+</section>
+<section class="story">
+<div>
+<h2>Made here, every day.</h2>
+</div>
+<div>
+<p>We make our gelato in small batches with seasonal fruit, fresh dairy, and carefully chosen ingredients. The slow churn keeps the texture dense and soft without hiding the flavor.</p>
+<p>Come by for a cone on the piazza, take a cup for the walk, or ask us what's just come out of the batch freezer.</p>
+</div>
+</section>
+<section class="method"><h2>The cabinet follows the market.</h2><div class="method-list"><article><h3>January</h3><p>Citrus, roasted nuts, warm chocolate, and slow custards set the winter board.</p></article><article><h3>February</h3><p>Blood oranges arrive at their sharpest, paired with cocoa and toasted sesame.</p></article><article><h3>March</h3><p>The first herbs meet young strawberries as the days stretch longer.</p></article><article><h3>April</h3><p>Rhubarb, pear, and soft floral notes move into the front of the cabinet.</p></article><article><h3>May</h3><p>The strawberry season starts with smaller fragrant fruit and a brighter sorbet.</p></article><article><h3>June</h3><p>Apricot, peach, basil, and lemon keep the summer cabinet lively.</p></article><article><h3>July</h3><p>Melon and stone fruit are churned in shorter runs during the hot hours.</p></article><article><h3>August</h3><p>Figs and late peaches bring deeper sweetness to the afternoon board.</p></article><article><h3>September</h3><p>Grapes, plums, and roasted nuts mark the shift toward cooler evenings.</p></article><article><h3>October</h3><p>Quince, apple, and gentle spice give the autumn board its rounder shape.</p></article><article><h3>November</h3><p>Persimmon, chestnut, and dark cacao offer a richer finish.</p></article><article><h3>December</h3><p>Mandarin and honey bring brightness back to the winter cabinet.</p></article></div></section></main>
+<section class="flavors archive">
+<div class="section-title">
+<h2>From the seasons before</h2>
+<p>Our board follows the market. This tasting ledger keeps the combinations that return when their fruit is ready again.</p>
+</div>
+<div class="cards">
+<article class="flavor" data-tags="nut dairy" style="--color:#829d51">
+<small>Seasonal ledger · Dairy free</small>
+<h3>Mandorla gentile</h3>
+<p>Piedmont hazelnut, toasted almond, and a restrained honey finish.</p>
+</article>
+<article class="flavor" data-tags="dairy" style="--color:#d77b90">
+<small>Seasonal ledger · Dairy free</small>
+<h3>Fico settembrino</h3>
+<p>Late summer fig, lemon zest, and a soft green note from the skin.</p>
+</article>
+<article class="flavor" data-tags="dairy nut" style="--color:#c88751">
+<small>Seasonal ledger · Dairy free</small>
+<h3>Pera e rosmarino</h3>
+<p>Pear sorbet with a brief rosemary infusion and a clean finish.</p>
+</article>
+<article class="flavor" data-tags="nut" style="--color:#dfc777">
+<small>Seasonal ledger · Milk base</small>
+<h3>Caffè della casa</h3>
+<p>Short espresso, milk, and a little raw cane sugar.</p>
+</article>
+<article class="flavor" data-tags="nut" style="--color:#829d51">
+<small>Seasonal ledger · Milk base</small>
+<h3>Ricotta e miele</h3>
+<p>Sheep ricotta with wildflower honey from the Lazio hills.</p>
+</article>
+<article class="flavor" data-tags="dairy nut" style="--color:#d77b90">
+<small>Seasonal ledger · Dairy free</small>
+<h3>Pesca bianca</h3>
+<p>White peach sorbet made with ripe fruit and a squeeze of lemon.</p>
+</article>
+<article class="flavor" data-tags="dairy nut" style="--color:#c88751">
+<small>Seasonal ledger · Dairy free</small>
+<h3>Pino e limone</h3>
+<p>Pine bud infusion balanced with Amalfi lemon juice.</p>
+</article>
+<article class="flavor" data-tags="dairy nut" style="--color:#dfc777">
+<small>Seasonal ledger · Dairy free</small>
+<h3>Cacao e sale</h3>
+<p>Seventy percent cacao with a measured pinch of sea salt.</p>
+</article>
+<article class="flavor" data-tags="dairy nut" style="--color:#829d51">
+<small>Seasonal ledger · Dairy free</small>
+<h3>Melone retato</h3>
+<p>Cantaloupe sorbet, ripe and fragrant, churned before lunch.</p>
+</article>
+<article class="flavor" data-tags="nut" style="--color:#d77b90">
+<small>Seasonal ledger · Milk base</small>
+<h3>Crema al limone</h3>
+<p>Egg yolk custard brightened with fresh lemon peel.</p>
+</article>
+<article class="flavor" data-tags="dairy nut" style="--color:#c88751">
+<small>Seasonal ledger · Dairy free</small>
+<h3>Ciliegia tardiva</h3>
+<p>Dark cherry sorbet with its natural fruit acidity intact.</p>
+</article>
+<article class="flavor" data-tags="dairy nut" style="--color:#dfc777">
+<small>Seasonal ledger · Dairy free</small>
+<h3>Riso e cannella</h3>
+<p>Slow cooked rice milk with cinnamon and orange peel.</p>
+</article>
+<article class="flavor" data-tags="dairy nut" style="--color:#829d51">
+<small>Seasonal ledger · Dairy free</small>
+<h3>Uva fragola</h3>
+<p>Strawberry grape sorbet from the autumn market crates.</p>
+</article>
+<article class="flavor" data-tags="dairy" style="--color:#d77b90">
+<small>Seasonal ledger · Dairy free</small>
+<h3>Nocciola tostata</h3>
+<p>Piedmont hazelnut paste, lightly toasted in house.</p>
+</article>
+<article class="flavor" data-tags="dairy nut" style="--color:#c88751">
+<small>Seasonal ledger · Dairy free</small>
+<h3>Mandarino tardivo</h3>
+<p>Late mandarin sorbet with a small amount of bitter peel.</p>
+</article>
+<article class="flavor" data-tags="nut" style="--color:#dfc777">
+<small>Seasonal ledger · Milk base</small>
+<h3>Zabaione al marsala</h3>
+<p>Egg yolk custard warmed with a careful measure of Marsala.</p>
+</article>
+<article class="flavor" data-tags="nut" style="--color:#829d51">
+<small>Seasonal ledger · Milk base</small>
+<h3>Amarena e yogurt</h3>
+<p>Sour cherry ripple through tangy cultured dairy.</p>
+</article>
+<article class="flavor" data-tags="dairy nut" style="--color:#d77b90">
+<small>Seasonal ledger · Dairy free</small>
+<h3>Mela cotogna</h3>
+<p>Quince poached until fragrant, then churned as a water ice.</p>
+</article>
+<article class="flavor" data-tags="dairy nut" style="--color:#c88751">
+<small>Seasonal ledger · Dairy free</small>
+<h3>Pera e cioccolato</h3>
+<p>Pear sorbet with dark chocolate shards added at the draw.</p>
+</article>
+<article class="flavor" data-tags="dairy" style="--color:#dfc777">
+<small>Seasonal ledger · Dairy free</small>
+<h3>Sesamo nero</h3>
+<p>Black sesame paste folded into a mellow milk base.</p>
+</article>
+<article class="flavor" data-tags="dairy nut" style="--color:#829d51">
+<small>Seasonal ledger · Dairy free</small>
+<h3>Prugna e alloro</h3>
+<p>Damson plum and a restrained bay leaf infusion.</p>
+</article>
+<article class="flavor" data-tags="dairy nut" style="--color:#d77b90">
+<small>Seasonal ledger · Dairy free</small>
+<h3>Arancia rossa</h3>
+<p>Blood orange sorbet, pressed fresh and served bright.</p>
+</article>
+<article class="flavor" data-tags="nut" style="--color:#c88751">
+<small>Seasonal ledger · Milk base</small>
+<h3>Crema di vaniglia</h3>
+<p>Madagascar vanilla steeped overnight in fresh milk.</p>
+</article>
+<article class="flavor" data-tags="dairy nut" style="--color:#dfc777">
+<small>Seasonal ledger · Dairy free</small>
+<h3>Cioccolato fondente</h3>
+<p>Single origin cacao, water, and a glossy slow churn.</p>
+</article>
+<article class="flavor" data-tags="dairy nut" style="--color:#829d51">
+<small>Seasonal ledger · Dairy free</small>
+<h3>Fragolina di bosco</h3>
+<p>Wild woodland strawberry with a splash of lemon.</p>
+</article>
+<article class="flavor" data-tags="dairy" style="--color:#d77b90">
+<small>Seasonal ledger · Dairy free</small>
+<h3>Pistacchio salato</h3>
+<p>Sicilian pistachio with a fine sea salt finish.</p>
+</article>
+<article class="flavor" data-tags="dairy nut" style="--color:#c88751">
+<small>Seasonal ledger · Dairy free</small>
+<h3>Cocco e lime</h3>
+<p>Coconut milk and lime zest in a dairy free base.</p>
+</article>
+<article class="flavor" data-tags="dairy nut" style="--color:#dfc777">
+<small>Seasonal ledger · Dairy free</small>
+<h3>Rabarbaro rosa</h3>
+<p>Rhubarb cooked gently to keep its tart, floral edge.</p>
+</article>
+<article class="flavor" data-tags="nut" style="--color:#829d51">
+<small>Seasonal ledger · Milk base</small>
+<h3>Crema al miele</h3>
+<p>Fresh cream and local honey, churned to a soft peak.</p>
+</article>
+<article class="flavor" data-tags="dairy nut" style="--color:#d77b90">
+<small>Seasonal ledger · Dairy free</small>
+<h3>Albicocca arrosto</h3>
+<p>Apricot briefly roasted to concentrate the fruit sugars.</p>
+</article>
+<article class="flavor" data-tags="dairy nut" style="--color:#c88751">
+<small>Seasonal ledger · Dairy free</small>
+<h3>Basilico e fragola</h3>
+<p>Basil leaves steeped cold with ripe strawberry pulp.</p>
+</article>
+<article class="flavor" data-tags="nut" style="--color:#dfc777">
+<small>Seasonal ledger · Milk base</small>
+<h3>Pane e cioccolato</h3>
+<p>Milk gelato with crisp toasted bread crumbs and cacao.</p>
+</article>
+</div>
+</section>
+<section class="ledger">
+<h2>A small batch has a short life.</h2>
+<div class="ledger-grid">
+<article>
+<b>12:15 · First churn</b>
+<h3>Morning milk, slow turn</h3>
+<p>Fresh base rests overnight, then meets the batch freezer in small, measured runs.</p>
+</article>
+<article>
+<b>15:30 · Fruit arrives</b>
+<h3>Ripe, never rushed</h3>
+<p>Strawberries are tasted before they are folded in. The day’s fruit decides the sugar.</p>
+</article>
+<article>
+<b>Until close · Keep it cold</b>
+<h3>Scoop to order</h3>
+<p>Our wells stay just below the serving point, keeping texture soft without melting the edges.</p>
+</article>
+</div>
+</section>
+<section class="method">
+<h2>Good gelato is a matter of balance.</h2>
+<div class="method-list">
+<article>
+<h3>Less air, more flavor</h3>
+<p>A slower draw gives each spoonful a dense, satin finish. We churn only what the cabinet can sell fresh.</p>
+</article>
+<article>
+<h3>Fruit sets the recipe</h3>
+<p>Seasonal fruit changes in water and sweetness. Each batch is tasted and adjusted before it is frozen.</p>
+</article>
+<article>
+<h3>Read the board closely</h3>
+<p>Our dairy free recipes use water, fruit, or dark chocolate. Ask us to confirm ingredients for allergies.</p>
+</article>
+<article>
+<h3>Serve at the right moment</h3>
+<p>A short temper lets the aroma open. The first bite should be cool, yielding, and clear.</p>
+</article>
+</div>
+</section>
+<section class="visit">
+<div>
+<h2>Meet us on the piazza.</h2>
+<p>Take a cone for the evening passeggiata or sit a while with a little cup. The board changes with the market.</p>
+<a class="primary" href="#flavors">See today’s board</a>
+</div>
+<div class="visit-card">
+<h3>At the counter</h3>
+<dl>
+<dt>Monday to Friday</dt>
+<dd>12:00–22:00</dd>
+<dt>Saturday and Sunday</dt>
+<dd>11:30–23:00</dd>
+<dt>Small cup · two tastes</dt>
+<dd>€4.50</dd>
+<dt>Waffle cone · three tastes</dt>
+<dd>€6.75</dd>
+</dl>
+<div class="field">
+<canvas id="crumbs">
+</canvas>
+<span class="field-label">Move a hand through the flavor dust</span>
+</div>
+</div>
+</section>
+<footer class="footer">
+<a href="../index.html">← Playground</a>
+<span>Piazza Fredda · Roma</span>
+<details>
+<summary>Craft notes</summary>
+<p>A Roman gelateria concept with a scoop stacker, dietary filters, and a clickable tasting wheel. It uses local SVG and browser interactions without storing data.</p>
+</details>
+<span>Open daily, 12:00–22:00</span>
+</footer>
+<script>
+
+const scoopEls=[...document.querySelectorAll('.scoop')];
+let count=2;
+
+function setCount(n){count=n;
+scoopEls.forEach((s,i)=>s.classList.toggle('hidden',i>=n));
+document.querySelectorAll('[data-count]').forEach(b=>b.classList.toggle('active',+b.dataset.count===n));
+document.querySelector('#price').textContent='€'+(3+n*1.25).toFixed(2)}
+
+
+document.querySelectorAll('[data-count]').forEach(b=>b.onclick=()=>setCount(+b.dataset.count));
+
+document.querySelectorAll('.swatch').forEach(b=>b.onclick=()=>{document.querySelectorAll('.swatch').forEach(x=>x.classList.remove('active'));
+b.classList.add('active');
+scoopEls[0].style.background=b.dataset.color}
+
+);
+
+document.querySelector('#vessel').onchange=e=>{let c=document.querySelector('#cup');
+c.style.borderRadius=e.target.value==='2'?'0 0 40px 40px':'0 0 24px 24px';
+c.style.background=e.target.value==='1'?'linear-gradient(110deg,#f4efe4,#fff)':'linear-gradient(110deg,#f5e2c5,#fff4dc 40%,#d4ad80)';
+c.style.transform=e.target.value==='2'?'scaleX(1.18)':''}
+
+;
+
+document.querySelector('#add').onclick=()=>document.querySelector('#cartmsg').textContent=count+' scoop'+(count>1?'s':'')+' saved to your order.';
+
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed','false'));
+b.setAttribute('aria-pressed','true');
+document.querySelectorAll('.flavor').forEach(card=>card.hidden=b.dataset.filter!=='all'&&!card.dataset.tags.split(' ').includes(b.dataset.filter))}
+
+);
+
+const pairs={Nutty:'Try pistachio with dark chocolate.',Berry:'Lemon brightens wild strawberry.',Citrus:'Pair Amalfi lemon with zabaione.',Roasted:'Dark chocolate and pistachio make a toasted pairing.',Floral:'Wild strawberry lifts floral notes.',Creamy:'A spoon of lemon cuts through a creamy base.',Herbal:'Pistachio deepens the green finish.',Spiced:'Pair warm spice with mellow zabaione.'}
+
+;
+document.querySelectorAll('.wheel-svg path').forEach(p=>{p.setAttribute('tabindex','0');
+p.setAttribute('role','button');
+p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();
+p.click()}
+
+}
+
+);
+p.onclick=()=>document.querySelector('#pairing').textContent=pairs[p.dataset.note]}
+
+);
+
+const cone=document.querySelector('.cone'),art=document.querySelector('.art');
+let drag=null,rx=0,ry=0;
+art.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];
+art.setPointerCapture(e.pointerId)}
+
+);
+art.addEventListener('pointermove',e=>{if(!drag)return;
+ry+=(e.clientX-drag[0])*.45;
+rx-=(e.clientY-drag[1])*.4;
+drag=[e.clientX,e.clientY];
+cone.style.transform='rotateX('+rx+'deg) rotateY('+ry+'deg)'}
+
+);
+art.addEventListener('pointerup',()=>drag=null);
+
+const c=document.querySelector('#crumbs'),ctx=c.getContext('2d');
+let dust=[],pt={x:-200,y:-200,vx:0,vy:0}
+
+,raf=0;
+function resize(){let d=Math.min(devicePixelRatio||1,2),r=c.getBoundingClientRect();
+c.width=r.width*d;
+c.height=r.height*d;
+ctx.setTransform(d,0,0,d,0,0);
+dust=Array.from({length:60}
+
+,()=>({x:Math.random()*r.width,y:Math.random()*r.height,ox:Math.random()*r.width,oy:Math.random()*r.height,r:1+Math.random()*3,h:Math.random()*360}
+
+))}
+
+function draw(){raf=0;
+let r=c.getBoundingClientRect();
+ctx.clearRect(0,0,r.width,r.height);
+dust.forEach(p=>{let dx=p.x-pt.x,dy=p.y-pt.y,dist=Math.hypot(dx,dy)||1;
+if(dist<90){p.x+=dx/dist*4+pt.vx*.03;
+p.y+=dy/dist*4+pt.vy*.03}
+
+p.x+=(p.ox-p.x)*.02;
+p.y+=(p.oy-p.y)*.02;
+ctx.fillStyle='hsla('+p.h+',45%,48%,.5)';
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,7);
+ctx.fill()}
+
+);
+pt.vx*=.85;
+pt.vy*=.85}
+
+function tick(){if(!raf)raf=requestAnimationFrame(draw)}
+
+c.onpointermove=e=>{let r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+pt.vx=x-pt.x;
+pt.vy=y-pt.y;
+pt.x=x;
+pt.y=y;
+tick()}
+
+;
+c.onpointerleave=()=>{pt.x=-200;
+pt.y=-200}
+
+;
+c.onpointerdown=e=>{let r=c.getBoundingClientRect();
+for(let i=0;
+i<8;
+i++)dust.push({x:e.clientX-r.left,y:e.clientY-r.top,ox:Math.random()*r.width,oy:Math.random()*r.height,r:2+Math.random()*3,h:Math.random()*360}
+
+);
+dust=dust.slice(-70);
+tick()}
+
+;
+new ResizeObserver(resize).observe(c);
+resize();
+
+</script>
+</body>
+</html>
