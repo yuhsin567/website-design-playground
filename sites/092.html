@@ -3,428 +3,486 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wheel & Slip | Make room for clay</title>
+<meta name="theme-color" content="#FBF4F0">
+<title>Wheel & Slip | Drop-in pottery studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-
-:root{
---bg:#FBF4F0;
---surface:#F0E2DA;
---ink:#241B18;
---muted:#6B5852;
---accent:#1D4ED8;
---clay:#bc765c;
---cream:#ead2c4}
-*{
-box-sizing:border-box}
-body{
-margin:0;
-background:var(--bg);
-color:var(--ink);
-font:15px 'Work Sans',Arial,sans-serif}
-header{
-height:74px;
-padding:0 5vw;
-display:flex;
-align-items:center;
-justify-content:space-between;
-border-bottom:1px solid #241b1819}
-header .wordmark{
-font:700 20px 'Bricolage Grotesque';
-letter-spacing:-.04em}
-header nav{
-display:flex;
-gap:27px}
-a{
-color:inherit;
-text-decoration:none}
-header nav a,.back{
-font-size:13px;
-color:var(--muted)}
-main{
-max-width:1240px;
-margin:auto;
-padding:32px 28px 70px}
-.intro{
-display:flex;
-align-items:baseline;
-justify-content:space-between}
-.intro h1{
-font:700 clamp(31px,4.1vw,52px)/1 'Bricolage Grotesque';
-letter-spacing:-.05em;
-margin:6px 0 9px}
-.intro p{
-color:var(--muted);
-margin:0;
-max-width:600px}
-.studio{
-margin-top:25px;
-display:grid;
-grid-template-columns:1.2fr .8fr;
-min-height:480px;
-border-radius:5px;
-overflow:hidden;
-background:var(--surface)}
-.wheelSide{
-position:relative;
-display:grid;
-place-items:center;
-min-height:460px;
-background:radial-gradient(ellipse at 48% 72%,#fff5ed 0,#ead9ce 36%,#dfc8ba 73%,#d7b8a8 100%);
-touch-action:none}
-.wheelText{
-position:absolute;
-left:25px;
-top:22px;
-color:#624a40;
-font-size:13px}
-.wheel{
-width:min(84%,530px);
-aspect-ratio:1;
-position:relative;
-border-radius:50%;
-display:grid;
-place-items:center;
-filter:drop-shadow(0 18px 11px #47291d28)}
-.wheel canvas{
-width:100%;
-height:100%;
-position:absolute;
-inset:0;
-touch-action:none}
-.wheelSide:after{
-content:'';
-position:absolute;
-bottom:11%;
-width:48%;
-height:8px;
-border-radius:50%;
-background:#6c4e3d24;
-filter:blur(5px)}
-.motion{
-position:absolute;
-bottom:20px;
-font-size:13px;
-color:#644d42}
-.tools{
-padding:29px clamp(22px,4vw,50px);
-display:flex;
-flex-direction:column;
-justify-content:center}
-.tools h2{
-font:700 26px 'Bricolage Grotesque';
-letter-spacing:-.04em;
-margin:0 0 6px}
-.tools>p{
-color:var(--muted);
-line-height:1.55;
-margin:0 0 24px}
-.label{
-font-size:13px;
-color:#54433c;
-display:flex;
-justify-content:space-between;
-margin-bottom:8px}
-.label output{
-font-weight:600;
-font-variant-numeric:tabular-nums}
-.tools input[type=range]{
-width:100%;
-accent-color:var(--accent)}
-.hint{
-font-size:13px;
-color:var(--muted);
-line-height:1.5}
-.trackTitle{
-font-size:13px;
-color:var(--muted);
-margin:23px 0 9px}
-.tracks{
-display:grid;
-gap:7px}
-.track{
-background:#fff9;
-border:1px solid #563c311b;
-padding:11px 13px;
-text-align:left;
-color:var(--ink);
-display:flex;
-justify-content:space-between;
-border-radius:3px}
-.track[aria-pressed=true]{
-border-color:var(--accent);
-box-shadow:inset 3px 0 var(--accent);
-background:#fff}
-.track small{
-color:var(--muted)}
-.seat{
-border-top:1px solid #241b1822;
-padding-top:15px;
-margin-top:18px;
-font-size:13px;
-display:flex;
-justify-content:space-between}
-.seat strong{
-font-variant-numeric:tabular-nums;
-color:var(--accent)}
-.below{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:26px;
-margin-top:42px}
-.below h2{
-font:600 23px 'Bricolage Grotesque';
-letter-spacing:-.035em;
-margin:0 0 12px}
-.below p{
-line-height:1.65;
-color:var(--muted)}
-.schedule{
-border-top:1px solid #241b1826}
-.row{
-display:grid;
-grid-template-columns:90px 1fr auto;
-gap:12px;
-border-bottom:1px solid #241b1826;
-padding:13px 0;
-font-size:13px}
-.row span{
-color:var(--muted)}
-.craft{
-max-width:1240px;
-margin:auto;
-padding:0 28px 28px;
-color:var(--muted);
-font-size:13px}
-.craft details{
-border-top:1px solid #241b1826;
-padding-top:14px}
-.craft summary{
-cursor:pointer;
-color:var(--ink)}
-.craft p{
-max-width:670px;
-line-height:1.6}
-button{
-font:inherit;
-cursor:pointer}
-button:focus-visible,input:focus-visible,a:focus-visible{
-outline:3px solid #1D4ED8;
-outline-offset:3px}
-@media(max-width:720px){
-header{
-padding:0 18px;
-height:62px}
-header nav{
-gap:13px}
-main{
-padding:25px 16px 55px}
-.intro{
-display:block}
-.intro h1{
-line-height:1.05}
-.studio{
-grid-template-columns:1fr}
-.wheelSide{
-min-height:340px}
-.wheel{
-width:min(76vw,340px)}
-.tools{
-padding:24px}
-.below{
-grid-template-columns:1fr}
-.row{
-grid-template-columns:64px 1fr auto}
-.craft{
-padding:0 16px 24px}
-}
-@media(prefers-reduced-motion:reduce){
-*,*:before,*:after{
-animation-duration:.01ms!important;
-transition-duration:.01ms!important}
-}
-
+:root{--bg:#FBF4F0;--surface:#F0E2DA;--ink:#241B18;--muted:#6B5852;--accent:#1D4ED8;--clay:#B8755C;--cobalt:#1746B3;--line:#D4C1B7}
+*{box-sizing:border-box}
+html,body{overflow-x:clip;max-width:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'Work Sans',system-ui,sans-serif}
+button,input,select{font:inherit}
+button,a{cursor:pointer}
+a{color:inherit;text-decoration:none}
+img,canvas,svg{display:block;max-width:100%}
+.grid>*,.hero>*,.split>*,.rail>*,.bookingGrid>*{min-width:0}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #0C3596;outline-offset:3px}
+.header{position:sticky;top:0;z-index:50;height:74px;padding:0 clamp(18px,4vw,64px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #241B1818;background:#FBF4F0E8;backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:10px;font:700 21px 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.04em}
+.brandMark{width:38px;height:38px;border:2px solid var(--ink);border-radius:50%;position:relative}
+.brandMark:before{content:"";position:absolute;left:7px;right:7px;bottom:8px;height:12px;border:2px solid var(--accent);border-top:0;border-radius:0 0 50% 50%}
+.nav{display:flex;align-items:center;gap:24px}
+.nav a{font-size:14px;color:var(--muted)}
+.bookButton{height:42px;border:0;border-radius:3px;background:var(--accent);color:white;padding:0 16px;font-weight:700}
+.hero{min-height:720px;display:grid;grid-template-columns:minmax(0,.82fr) minmax(480px,1.18fr);border-bottom:1px solid var(--line)}
+.heroCopy{padding:clamp(48px,7vw,96px) clamp(22px,6vw,82px);display:flex;flex-direction:column;justify-content:center}
+.eyebrow{font-size:14px;font-weight:700;color:var(--accent);margin-bottom:18px}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:.98;letter-spacing:-.055em;margin:0}
+h1{font-size:clamp(49px,6.4vw,92px);max-width:720px}
+.heroCopy p{max-width:530px;color:var(--muted);font-size:clamp(17px,1.4vw,20px);margin:24px 0 30px}
+.heroActions{display:flex;gap:12px;flex-wrap:wrap}
+.primary,.secondary{min-height:52px;border-radius:3px;padding:0 20px;font-weight:700}
+.primary{border:1px solid var(--accent);background:var(--accent);color:white}
+.secondary{border:1px solid var(--ink);background:transparent;color:var(--ink);display:grid;place-items:center}
+.trustRow{display:flex;gap:28px;margin-top:38px;color:var(--muted);font-size:13px}
+.trustRow strong{display:block;color:var(--ink);font-size:16px;font-variant-numeric:tabular-nums}
+.wheelStage{position:relative;min-height:650px;overflow:hidden;background:radial-gradient(circle at 50% 70%,#EFD9CB 0,#DDBFAC 38%,#CDAA96 70%,#B58C78 100%);touch-action:none}
+.wheelStage:before{content:"";position:absolute;width:620px;height:620px;border-radius:50%;left:50%;top:54%;transform:translate(-50%,-50%);border:1px solid #241B1822;box-shadow:0 30px 70px #241B1820,inset 0 0 50px #FFF7}
+.wheelStage canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.wheelLabel{position:absolute;z-index:3;left:24px;top:22px;font-size:13px;color:#55423A}
+.wheelHint{position:absolute;z-index:3;left:50%;bottom:28px;transform:translateX(-50%);background:#FBF4F0E8;border:1px solid #241B1822;border-radius:28px;padding:9px 14px;font-size:13px;white-space:nowrap}
+.section{max-width:1320px;margin:auto;padding:clamp(70px,9vw,120px) clamp(22px,5vw,64px)}
+.sectionHead{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:42px}
+.sectionHead h2{font-size:clamp(38px,5vw,68px);max-width:760px}
+.sectionHead p{max-width:420px;color:var(--muted)}
+.classGrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.trackPanel{border:1px solid var(--line);background:white;padding:clamp(24px,4vw,48px)}
+.trackPanel h3,.schedulePanel h3,.bookingPanel h3{font-size:34px;margin-bottom:12px}
+.trackPanel>p{color:var(--muted)}
+.tracks{display:grid;gap:8px;margin-top:24px}
+.track{border:1px solid var(--line);background:var(--bg);padding:18px;text-align:left;display:grid;grid-template-columns:1fr auto;align-items:center;color:var(--ink);border-radius:3px}
+.track strong{font:700 20px 'Bricolage Grotesque',system-ui,sans-serif}
+.track small{display:block;color:var(--muted);margin-top:4px}
+.track b{font:700 22px 'Bricolage Grotesque',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.track[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 4px 0 var(--accent);background:white}
+.schedulePanel{border:1px solid var(--line);background:var(--surface);padding:clamp(24px,4vw,48px)}
+.seatCounter{display:flex;justify-content:space-between;align-items:end;border-bottom:1px solid var(--line);padding:18px 0}
+.seatCounter strong{font:700 44px 'Bricolage Grotesque',system-ui,sans-serif;color:var(--accent);font-variant-numeric:tabular-nums}
+.kilnSchedule{display:grid;gap:0;margin-top:20px}
+.kilnRow{display:grid;grid-template-columns:90px 1fr auto;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);font-size:14px}
+.kilnRow span{color:var(--muted)}
+.railSection{background:var(--ink);color:white;overflow:hidden}
+.railSection .sectionHead p{color:#D3C3BB}
+.railViewport{height:590px;overflow:hidden;position:relative}
+.exhibitRail{position:absolute;left:0;top:0;height:100%;display:flex;gap:18px;will-change:transform}
+.exhibit{width:430px;flex:none;border:1px solid #FFFFFF22;background:#3A302B;position:relative;padding:18px}
+.exhibitVisual{height:410px;position:relative;display:grid;place-items:center;background:linear-gradient(145deg,#D8C1B3,#806456)}
+.cutaway{width:250px;height:330px;position:relative;perspective:800px}
+.cutLayer{position:absolute;left:50%;top:50%;width:210px;height:280px;border-radius:50% 50% 38% 38%;transform-style:preserve-3d;transform:translate(-50%,-50%) translateZ(var(--z)) rotateX(62deg) rotateZ(-12deg);border:2px solid #241B1855;background:var(--c);box-shadow:0 22px 24px #241B1828}
+.cutLayer.top{--z:80px;--c:#D88C6D}.cutLayer.mid{--z:20px;--c:#A85F49}.cutLayer.core{--z:-40px;--c:#5D3A31}.cutLayer.base{--z:-100px;--c:#2D2825}
+.exhibit h3{font-size:28px;margin:16px 0 4px}
+.exhibit p{font-size:14px;color:#D6C8C1}
+.progressRail{height:7px;background:#FFFFFF20;margin-top:18px}
+.progressRail i{display:block;height:100%;width:25%;background:var(--accent);transform:translateX(var(--x,0))}
+.splitSection{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cutawayPanel{height:520px;position:relative;border:1px solid var(--line);background:var(--surface);touch-action:none;overflow:hidden}
+.cutawayPanel .cutLayer{left:46%;width:250px;height:340px}
+.scrubLabel{position:absolute;z-index:4;right:18px;top:16px;font-size:13px;background:#FBF4F0;padding:7px 10px;border:1px solid var(--line)}
+.scrubLine{position:absolute;left:24px;right:24px;bottom:24px;height:8px;background:white;border-radius:8px}
+.scrubLine i{display:block;width:var(--n,35%);height:100%;background:var(--accent);border-radius:8px}
+.quotePanel{height:520px;border:1px solid var(--line);background:white;padding:32px;display:flex;flex-direction:column}
+.quotePanel h3{font-size:34px;margin-bottom:18px}
+.quoteControl{display:grid;grid-template-columns:1fr 110px;gap:12px;margin-bottom:12px}
+.quoteControl label{font-size:14px;display:flex;flex-direction:column;gap:7px}
+.quoteControl select{height:46px;border:1px solid var(--line);background:var(--bg);padding:0 10px}
+.priceLines{border-top:1px solid var(--line);margin-top:16px}
+.priceLine{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.priceLine b{font-variant-numeric:tabular-nums}
+.quoteTotal{margin-top:auto;border-top:2px solid var(--ink);padding-top:15px;display:flex;justify-content:space-between;font:700 26px 'Bricolage Grotesque',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.quoteActions{display:flex;gap:8px;margin-top:16px}
+.quoteActions button{height:48px;flex:1;border:1px solid var(--accent);border-radius:3px;font-weight:700}
+.copyQuote{background:var(--accent);color:white}.printQuote{background:white;color:var(--accent)}
+.bookingGrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:20px}
+.bookingPanel{border:1px solid var(--line);background:white;padding:32px}
+.bookingPanel h3{font-size:34px;margin-bottom:18px}
+.calendarStrip{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.dateButton{height:72px;border:1px solid var(--line);background:var(--bg);border-radius:3px;color:var(--ink)}
+.dateButton strong{display:block;font:700 20px 'Bricolage Grotesque',system-ui,sans-serif}
+.dateButton[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:white}
+.timeSlots{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:16px}
+.timeSlot{height:44px;border:1px solid var(--line);background:white;border-radius:3px}
+.timeSlot[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.partyRow{display:grid;grid-template-columns:1fr 120px;align-items:center;margin-top:16px;font-size:14px}
+.partyRow input{height:44px;border:1px solid var(--line);padding:0 10px}
+.confirmation{border:1px solid var(--line);background:var(--surface);padding:32px;display:flex;flex-direction:column}
+.confirmation h3{font-size:34px;margin-bottom:18px}
+.confirmCard{background:white;border:1px solid var(--line);padding:20px;min-height:260px}
+.confirmCard strong{display:block;font:700 24px 'Bricolage Grotesque',system-ui,sans-serif;margin:6px 0}
+.confirmLine{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0;font-size:14px}
+.confirmButton{height:52px;margin-top:auto;border:0;background:var(--accent);color:white;border-radius:3px;font-weight:700}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.review{border-top:1px solid var(--ink);padding-top:18px}
+.review p{font-size:18px;min-height:110px}
+.review small{color:var(--muted)}
+.faq{max-width:900px}
+.faqItem{border-top:1px solid var(--line)}
+.faqItem:last-child{border-bottom:1px solid var(--line)}
+.faqItem summary{list-style:none;padding:21px 0;font:600 20px 'Bricolage Grotesque',system-ui,sans-serif;cursor:pointer}
+.faqItem summary::-webkit-details-marker{display:none}
+.faqItem summary:after{content:"+";float:right}
+.faqItem[open] summary:after{content:"-"}
+.faqItem p{color:var(--muted);padding:0 40px 20px 0}
+footer{background:var(--surface);padding:52px clamp(22px,5vw,64px);display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+footer h3{font-size:24px;margin-bottom:12px}
+footer p,footer a{font-size:14px;color:var(--muted)}
+.craftFooter{border-top:1px solid var(--line);padding:18px clamp(22px,5vw,64px);background:var(--surface);font-size:13px;color:var(--muted)}
+.craftFooter summary{cursor:pointer;color:var(--ink)}
+.toast{position:fixed;z-index:80;left:50%;bottom:24px;transform:translate(-50%,30px);background:var(--ink);color:white;border-radius:4px;padding:12px 16px;opacity:0;pointer-events:none;transition:opacity 240ms cubic-bezier(.22,1,.36,1),transform 240ms cubic-bezier(.22,1,.36,1)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){
+.header{height:auto;min-height:64px;flex-wrap:wrap;padding:10px 16px;gap:8px}
+.nav{gap:12px}.nav a{display:none}
+.hero{grid-template-columns:1fr;min-height:0}.heroCopy{padding:58px 20px}.wheelStage{min-height:540px}
+.section{padding:70px 16px}.sectionHead{display:block}.sectionHead p{margin-top:16px}
+.classGrid,.splitSection,.bookingGrid{grid-template-columns:1fr}.railViewport{height:520px}.exhibit{width:min(350px,82vw)}
+.exhibitVisual{height:350px}.cutawayPanel,.quotePanel,.confirmation{height:500px}
+.reviews{grid-template-columns:1fr}.review p{min-height:0}
+.calendarStrip{grid-template-columns:repeat(5,1fr)}
+footer{grid-template-columns:1fr}
+h1{font-size:48px}.sectionHead h2{font-size:42px}}
+@media(max-width:390px){h1{font-size:43px}.trustRow{gap:14px}.wheelStage{min-height:480px}.kilnRow{grid-template-columns:62px 1fr}.kilnRow span:last-child{display:none}.timeSlots{grid-template-columns:1fr 1fr}.calendarStrip{gap:3px}.dateButton{height:66px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header>
-<a class="wordmark" href="#top">wheel <span style="color:var(--accent)">&</span> slip</a>
-<nav>
-<a href="#classes">Classes</a>
-<a href="#firing">Firing days</a>
-<a href="../index.html">← Playground</a>
-</nav>
+<header class="header">
+<a class="brand" href="#top" aria-label="Wheel and Slip home"><span class="brandMark"></span>Wheel & Slip</a>
+<nav class="nav" aria-label="Primary"><a href="#classes">Classes</a><a href="#kiln">Kiln schedule</a><a href="../index.html">← Playground</a><button class="bookButton" id="headerBook">Reserve a wheel</button></nav>
 </header>
 <main id="top">
-<section class="intro">
-<div>
-<h1>Clay has a way of slowing time.</h1>
-<p>Center a lump, find its shape, and leave with something made by your own hands.</p>
+<section class="hero">
+<div class="heroCopy">
+<div class="eyebrow">Drop-in pottery for curious hands</div>
+<h1>Make a little room for clay.</h1>
+<p>Center, lift, and glaze at a neighborhood studio built for first-time hands and practiced routines.</p>
+<div class="heroActions"><button class="primary" id="heroBook">Find a class</button><a class="secondary" href="#classes">Explore tracks</a></div>
+<div class="trustRow"><div><strong>8 wheels</strong>In the studio</div><div><strong>Tue to Sun</strong>Open classes</div><div><strong>All tools</strong>Included</div></div>
+</div>
+<div class="wheelStage" id="wheelStage" aria-label="Interactive pottery wheel"><canvas id="clayCanvas"></canvas><span class="wheelLabel">Live clay study · 01</span><span class="wheelHint" id="wheelHint">Move to shape · press to pulse</span></div>
+</section>
+<section class="section" id="classes">
+<div class="sectionHead"><div><div class="eyebrow">Choose your pace</div><h2>A clear route to your first pot.</h2></div><p>Every track includes reclaimed clay, shared tools, a bisque firing, and a glaze firing.</p></div>
+<div class="classGrid">
+<div class="trackPanel"><h3>Class tracks</h3><p>Switch tracks to update the booking and transparent price.</p><div class="tracks">
+<button class="track" data-track="One-Night Try" data-price="58" aria-pressed="true"><span><strong>One-Night Try</strong><small>2 hours · Foundations</small></span><b>$58</b></button>
+<button class="track" data-track="6-Week Wheel" data-price="285" aria-pressed="false"><span><strong>6-Week Wheel</strong><small>Weekly · Centering through trimming</small></span><b>$285</b></button>
+<button class="track" data-track="Open Studio" data-price="96" aria-pressed="false"><span><strong>Open Studio</strong><small>Monthly · Independent making</small></span><b>$96</b></button>
+</div></div>
+<div class="schedulePanel" id="kiln"><h3>Next studio week</h3><div class="seatCounter"><span>Seats for selected intro</span><strong id="seatCount">6</strong></div><div class="kilnSchedule">
+<div class="kilnRow"><span>Tue 14</span><b>Bisque loading</b><span>Stoneware</span></div>
+<div class="kilnRow"><span>Thu 16</span><b>Glaze unloading</b><span>Pick-up 15:00</span></div>
+<div class="kilnRow"><span>Sat 18</span><b>Community firing</b><span>Open studio</span></div>
+</div></div>
 </div>
 </section>
-<section class="studio" aria-label="Interactive pottery wheel">
-<div class="wheelSide" id="wheelStage">
-<span class="wheelText">Clay study · 01</span>
-<div class="wheel" id="wheel">
-<canvas id="clay" aria-label="Spinning clay vessel. Drag to shape the pottery." role="img">
-</canvas>
-</div>
-<span class="motion" id="motion">Move across the clay to shape it</span>
-</div>
-<div class="tools">
-<h2>Find the form</h2>
-<p>Drag over the vessel to open the belly or pull in a slender neck. The clay turns with the wheel.</p>
-<label class="label" for="speed">Wheel speed <output id="speedText">42 rpm</output>
-</label>
-<input type="range" id="speed" min="12" max="90" value="42">
-<p class="hint">Your changes are drawn in the clay in real time. Reset the wheel to start another form.</p>
-<button id="reset" style="margin-top:9px;align-self:flex-start;border:0;background:var(--accent);color:white;padding:11px 16px;border-radius:3px">Reset the clay</button>
-<div class="trackTitle" id="classes">Choose a class track</div>
-<div class="tracks">
-<button class="track" aria-pressed="true">
-<span>One-night try</span>
-<small>2 hours · $58</small>
-</button>
-<button class="track" aria-pressed="false">
-<span>Six-week wheel</span>
-<small>Weekly · $285</small>
-</button>
-<button class="track" aria-pressed="false">
-<span>Open studio</span>
-<small>Monthly · $96</small>
-</button>
-</div>
-<div class="seat">
-<span>Seats for the next intro class</span>
-<strong id="seatCount">6 places</strong>
-</div>
+<section class="railSection">
+<div class="section">
+<div class="sectionHead"><div><div class="eyebrow">Made in the room</div><h2>From wet clay to glazed homeware.</h2></div><p>Vertical motion carries the studio gallery horizontally. Each frame stays ready to inspect.</p></div>
+<div class="railViewport" id="railViewport"><div class="exhibitRail" id="exhibitRail">
+<article class="exhibit"><div class="exhibitVisual"><div class="cutaway"><div class="cutLayer base"></div><div class="cutLayer core"></div><div class="cutLayer mid"></div><div class="cutLayer top"></div></div></div><h3>The center</h3><p>Wet-centering and low, steady pressure.</p></article>
+<article class="exhibit"><div class="exhibitVisual"><div class="cutaway"><div class="cutLayer base"></div><div class="cutLayer core"></div><div class="cutLayer mid"></div><div class="cutLayer top"></div></div></div><h3>The lift</h3><p>Open the base and raise a quiet wall.</p></article>
+<article class="exhibit"><div class="exhibitVisual"><div class="cutaway"><div class="cutLayer base"></div><div class="cutLayer core"></div><div class="cutLayer mid"></div><div class="cutLayer top"></div></div></div><h3>The glaze</h3><p>Mineral color becomes gloss in the kiln.</p></article>
+</div></div><div class="progressRail"><i id="railProgress"></i></div>
 </div>
 </section>
-<section class="below">
-<article>
-<h2>Firing room calendar</h2>
-<p>We fire in small, intentional batches. Glazed pieces cool slowly overnight before they are ready to come home.</p>
-<div class="schedule" id="firing">
-<div class="row">
-<span>Tue · 14</span>
-<b>Bisque kiln loading</b>
-<span>Stoneware</span>
+<section class="section">
+<div class="sectionHead"><div><div class="eyebrow">Build your piece</div><h2>Shape, glaze, and fire.</h2></div><p>Scrub through the clay cutaway and export a clear local quote for your make plan.</p></div>
+<div class="splitSection">
+<div class="cutawayPanel" id="cutawayPanel"><span class="scrubLabel">Exploded vessel</span><div class="cutLayer base"></div><div class="cutLayer core"></div><div class="cutLayer mid"></div><div class="cutLayer top"></div><div class="scrubLine"><i id="cutawayProgress"></i></div></div>
+<div class="quotePanel"><h3>Instant make quote</h3><div class="quoteControl"><label for="pieceType">Piece<select id="pieceType"><option value="bowl">Serving bowl</option><option value="vessel">Tall vessel</option><option value="mug">Cup set</option></select></label><label for="quantity">Quantity<input id="quantity" type="number" min="1" max="12" value="2"></label></div><div class="priceLines"><div class="priceLine"><span>Studio work</span><b id="studioPrice">$72</b></div><div class="priceLine"><span>Clay and firing</span><b id="firingPrice">$24</b></div><div class="priceLine"><span>Glaze finish</span><b id="glazePrice">$16</b></div></div><div class="quoteTotal"><span>Total</span><b id="quoteTotal">$112</b></div><div class="quoteActions"><button class="copyQuote" id="copyQuote">Copy quote</button><button class="printQuote" id="printQuote">Print quote</button></div></div>
 </div>
-<div class="row">
-<span>Thu · 16</span>
-<b>Glaze kiln unloading</b>
-<span>Pick-up opens</span>
+</section>
+<section class="section" id="booking">
+<div class="sectionHead"><div><div class="eyebrow">Reserve locally</div><h2>Put clay on the calendar.</h2></div><p>Choose a date and time for an instant confirmation. No account or tracking is required.</p></div>
+<div class="bookingGrid">
+<div class="bookingPanel"><h3>One-Night Try</h3><div class="calendarStrip" id="calendar"><button class="dateButton" data-date="Tue 14" aria-pressed="true"><strong>14</strong>Tue</button><button class="dateButton" data-date="Wed 15" aria-pressed="false"><strong>15</strong>Wed</button><button class="dateButton" data-date="Thu 16" aria-pressed="false"><strong>16</strong>Thu</button><button class="dateButton" data-date="Fri 17" aria-pressed="false"><strong>17</strong>Fri</button><button class="dateButton" data-date="Sat 18" aria-pressed="false"><strong>18</strong>Sat</button></div><div class="timeSlots" id="timeSlots"><button class="timeSlot" aria-pressed="true">10:00</button><button class="timeSlot" aria-pressed="false">13:30</button><button class="timeSlot" aria-pressed="false">18:00</button></div><div class="partyRow"><label for="party">Party size</label><input id="party" type="number" min="1" max="8" value="2"></div></div>
+<div class="confirmation"><h3>Local confirmation</h3><div class="confirmCard"><span>Wheel reservation</span><strong id="confirmTitle">One-Night Try</strong><div class="confirmLine"><span id="confirmDate">Tue 14 · 10:00</span><b id="confirmSeats">2 guests</b></div><div class="confirmLine"><span>Materials and firing</span><b>Included</b></div><div class="confirmLine"><span>Due today</span><b id="confirmTotal">$116</b></div></div><button class="confirmButton" id="confirmButton">Confirm reservation</button></div>
 </div>
-<div class="row">
-<span>Sat · 18</span>
-<b>Community kiln share</b>
-<span>Open studio</span>
-</div>
-</div>
-</article>
-<article>
-<h2>Make, then make again</h2>
-<p>Every class starts with a generous lump of reclaimed studio clay. Learn to center, lift a wall, trim a foot, and listen for the wobble before it becomes a wobble.</p>
-<p>Aprons, tools, and tea are here. Bring curiosity and clothes that can collect a little dust.</p>
-</article>
+</section>
+<section class="section">
+<div class="sectionHead"><div><div class="eyebrow">Community notes</div><h2>People come back with clay on their sleeves.</h2></div></div>
+<div class="reviews"><article class="review"><p>"I arrived worried about ruining everything. The instructor made the wobble feel useful."</p><small>Maya R., first-time potter</small></article><article class="review"><p>"The open studio has enough room to settle into a rhythm without feeling watched."</p><small>Jon A., monthly member</small></article><article class="review"><p>"My glaze bowl came out exactly surprising, and that is the best kind of surprise."</p><small>Priya S., six-week member</small></article></div>
+</section>
+<section class="section faq"><div class="sectionHead"><div><div class="eyebrow">Useful details</div><h2>Before your first turn.</h2></div></div>
+<details class="faqItem"><summary>Do I need pottery experience?</summary><p>No. One-Night Try starts with centering basics and is designed for complete beginners.</p></details>
+<details class="faqItem"><summary>What should I wear?</summary><p>Closed shoes and clothes that can collect clay dust are ideal. Aprons are provided.</p></details>
+<details class="faqItem"><summary>When are finished pieces ready?</summary><p>Bisque firing usually takes 5 to 7 days. Glaze firing adds another 5 to 7 days before pickup.</p></details>
+<details class="faqItem"><summary>Can I cancel or move a booking?</summary><p>Move or cancel up to 24 hours before class. Member seat credits follow monthly studio terms.</p></details>
 </section>
 </main>
-<aside class="craft">
-<details>
-<summary>Craft notes</summary>
-<p>The wheel is a compact shaping study, built from a profile that responds to pointer movement while a separate wheel turn gives the vessel its slow rotational rhythm. Class choices and the seat count update locally, with no booking service or tracking attached.</p>
-</details>
-</aside>
+<footer><div><h3>Wheel & Slip</h3><p>Drop-in clay study and community pottery in the city.</p></div><div><h3>Studio address</h3><p>88 Clay Street, Portland<br>Tue to Sun, 10:00 to 20:00</p><p>hello@wheelandslip.example</p></div><div><h3>Studio policies</h3><p>Bookings, kiln timing, clay reclaim, and pickup terms are shown clearly before confirmation.</p></div></footer>
+<aside class="craftFooter"><details><summary>Craft notes</summary><p>Wheel & Slip uses a live canvas vessel, pointer-reactive ripple field, spring-lerp CTAs, track switcher, kiln counter, horizontal exhibition rail, cutaway scrubber, local quote export, and a complete booking confirmation.</p></details></aside>
+<div class="toast" id="toast">Quote copied</div>
 <script>
-
-const wheel=document.querySelector('#wheel'),canvas=document.querySelector('#clay'),ctx=canvas.getContext('2d'),speed=document.querySelector('#speed');
-let form=[.36,.64],angle=0,drag=false;
-function resize(){
-let r=canvas.getBoundingClientRect(),d=devicePixelRatio||1;
-canvas.width=r.width*d;
-canvas.height=r.height*d;
-ctx.setTransform(d,0,0,d,0,0);
-draw()}
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const money=n=>'+'+(Math.round(n).toLocaleString('en-US'));
+const stage=$('#wheelStage'),canvas=$('#clayCanvas'),ctx=canvas.getContext('2d');
+let dpr=1,vessel={left:.38,right:.62,neck:.02},wheelAngle=0,mouse={x:.5,y:.5,vx:0,vy:0},particles=[],pulse=0;
+function resize(){const r=stage.getBoundingClientRect();dpr=window.devicePixelRatio||1;canvas.width=r.width*dpr;canvas.height=r.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
 function draw(){
-let w=canvas.clientWidth,h=canvas.clientHeight,cx=w/2,cy=h*.48,l=form[0],r=form[1],scale=w/500;
-ctx.clearRect(0,0,w,h);
-ctx.save();
-ctx.translate(cx,cy);
-ctx.rotate(angle);
-ctx.translate(-cx,-cy);
-ctx.fillStyle='#615147';
-ctx.beginPath();
-ctx.ellipse(cx,h*.83,w*.38,h*.062,0,0,Math.PI*2);
-ctx.fill();
-ctx.fillStyle='#3e352f';
-ctx.beginPath();
-ctx.ellipse(cx,h*.82,w*.15,h*.026,0,0,Math.PI*2);
-ctx.fill();
-let lx=cx-w*.5+w*l,rx=cx-w*.5+w*r,top=h*.36,bottom=h*.72;
-let g=ctx.createLinearGradient(lx,0,rx,0);
-g.addColorStop(0,'#9f5842');
-g.addColorStop(.46,'#ca8466');
-g.addColorStop(1,'#9c553f');
-ctx.fillStyle=g;
-ctx.strokeStyle='#824831';
-ctx.lineWidth=2*scale;
-ctx.beginPath();
-ctx.moveTo(lx,top);
-ctx.quadraticCurveTo(cx,top+11*scale,rx,top);
-ctx.bezierCurveTo(rx-8*scale,top+52*scale,rx-20*scale,bottom-35*scale,cx+(rx-lx)*.24,bottom);
-ctx.quadraticCurveTo(cx,bottom+14*scale,cx-(rx-lx)*.24,bottom);
-ctx.bezierCurveTo(lx+20*scale,bottom-35*scale,lx+8*scale,top+52*scale,lx,top);
-ctx.closePath();
-ctx.fill();
-ctx.stroke();
-ctx.beginPath();
-ctx.ellipse(cx,top,(rx-lx)/2,9*scale,0,0,Math.PI*2);
-ctx.fillStyle='#d89c7e';
-ctx.fill();
-ctx.stroke();
-for(let i=0;
-i<3;
-i++){
-let y=top+(i+1)*((bottom-top)/4);
-ctx.beginPath();
-ctx.ellipse(cx,y,(rx-lx)*(.36+i*.03),5*scale,0,0,Math.PI*2);
-ctx.strokeStyle='#f0b99a88';
-ctx.lineWidth=1.5*scale;
-ctx.stroke()}
-ctx.restore();
-document.querySelector('#speedText').textContent=speed.value+' rpm'}
-function spin(){
-angle=(angle+Number(speed.value)/1800)%360;
-draw();
-requestAnimationFrame(spin)}
-function sculpt(e){
-let box=canvas.getBoundingClientRect(),u=(e.clientX-box.left)/box.width,delta=(u-.5)*.44;
-form=[Math.max(.25,Math.min(.43,.36-delta)),Math.min(.75,Math.max(.57,.64+delta))];
-document.querySelector('#motion').textContent=delta>.04?'Opening the belly':delta<-.04?'Drawing in the shoulder':'Holding a quiet cylinder'}
-canvas.addEventListener('pointerdown',e=>{
-drag=true;
-canvas.setPointerCapture(e.pointerId);
-sculpt(e)}
-);
-canvas.addEventListener('pointermove',e=>{
-if(drag)sculpt(e)}
-);
-canvas.addEventListener('pointerup',()=>drag=false);
-window.addEventListener('resize',resize);
-speed.addEventListener('input',draw);
-document.querySelector('#reset').onclick=()=>{
-form=[.36,.64];
-document.querySelector('#motion').textContent='Move across the clay to shape it'}
-;
-document.querySelectorAll('.track').forEach(b=>b.onclick=()=>{
-document.querySelectorAll('.track').forEach(x=>x.setAttribute('aria-pressed','false'));
-b.setAttribute('aria-pressed','true');
-document.querySelector('#seatCount').textContent=b.textContent.includes('Six')?'3 places':b.textContent.includes('Open')?'12 places':'6 places'}
-);
-resize();
-spin();
+ const w=canvas.clientWidth,h=canvas.clientHeight,cx=w/2,cy=h*.55,scale=Math.min(w,h)/620;
+ ctx.clearRect(0,0,w,h);
+ const rad=Math.min(w*.36,250);
+ const grd=ctx.createRadialGradient(cx,cy+h*.23,10,cx,cy+h*.23,rad);grd.addColorStop(0,'#8D5A45');grd.addColorStop(.7,'#C79B82');grd.addColorStop(1,'#7A5544');
+ ctx.save();ctx.translate(cx,cy+h*.28);ctx.rotate(wheelAngle);ctx.fillStyle=grd;ctx.beginPath();ctx.ellipse(0,0,rad,rad*.14,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#F2D9C733';ctx.lineWidth=2;for(let i=0;i<5;i++){ctx.beginPath();ctx.ellipse(0,i*3,rad*(.88-i*.08),rad*.11,0,0,Math.PI*2);ctx.stroke()}ctx.restore();
+ const left=cx-rad*(.5-vessel.left+.38),right=cx+rad*(vessel.right-.38),top=cy-rad*.48,bottom=cy+rad*.2;
+ const clay=ctx.createLinearGradient(left,0,right,0);clay.addColorStop(0,'#9D5E49');clay.addColorStop(.42,'#D09272');clay.addColorStop(.62,'#BD775B');clay.addColorStop(1,'#8E5543');
+ ctx.beginPath();ctx.moveTo(left,top);ctx.bezierCurveTo(cx-rad*.32,top+20*scale,cx-rad*.34,bottom-30*scale,cx-rad*.28,bottom);ctx.quadraticCurveTo(cx,bottom+18*scale,cx+rad*.28,bottom);ctx.bezierCurveTo(cx+rad*.34,bottom-30*scale,cx+rad*.32,top+20*scale,right,top);ctx.quadraticCurveTo(cx,top-rad*.08,left,top);ctx.closePath();ctx.fillStyle=clay;ctx.fill();ctx.strokeStyle='#744735';ctx.lineWidth=2;ctx.stroke();
+ ctx.beginPath();ctx.ellipse(cx,top,(right-left)/2,12*scale,0,0,Math.PI*2);ctx.fillStyle='#DEA78A';ctx.fill();ctx.stroke();
+ for(let i=0;i<4;i++){const y=top+(bottom-top)*(i+1)/5;ctx.beginPath();ctx.ellipse(cx,y,(right-left)*(.35+i*.035),5*scale,0,0,Math.PI*2);ctx.strokeStyle='#F1C0A955';ctx.stroke()}
+ particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.015;p.life-=.018;ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1});particles=particles.filter(p=>p.life>0);
+ if(pulse>0){ctx.strokeStyle='rgba(29,78,216,'+(pulse*.5)+')';ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy+h*.28,rad*(.3+pulse*.7),0,Math.PI*2);ctx.stroke();pulse*=.94}
+ wheelAngle=(wheelAngle+.012*(42/42))%(Math.PI*2);requestAnimationFrame(draw)}
+function sculpt(e){const r=stage.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width,ny=(e.clientY-r.top)/r.height,vx=nx-mouse.x,vy=ny-mouse.y;mouse={x:nx,y:ny,vx,vy};const delta=(nx-.5)*.38;vessel.left=Math.max(.28,Math.min(.42,.38-delta));vessel.right=Math.min(.72,Math.max(.58,.62+delta));$('#wheelHint').textContent=Math.abs(vx)>.03?'Opening the wall':'Following the curve'}
+stage.addEventListener('pointermove',sculpt);stage.addEventListener('pointerdown',e=>{sculpt(e);const r=stage.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;pulse=1;for(let i=0;i<18;i++)particles.push({x,y,vx:(Math.random()-.5)*3,vy:(Math.random()-1)*2,r:1+Math.random()*3,life:.8,color:i%3?'#F5C4A4':'#1D4ED8'})});
+resize();addEventListener('resize',resize);requestAnimationFrame(draw);
+$$('.track').forEach(b=>b.addEventListener('click',()=>{$$('.track').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');$('#seatCount').textContent=b.dataset.track==='One-Night Try'?'6':b.dataset.track==='6-Week Wheel'?'3':'12';$('#confirmTitle').textContent=b.dataset.track;bookingPrice=+b.dataset.price;updateBooking()}));
+const exhibit=$('#exhibitRail'),railViewport=$('#railViewport');
+function scrollChoreography(){const p=(window.scrollY/(document.documentElement.scrollHeight-innerHeight||1));const max=Math.max(0,exhibit.scrollWidth-railViewport.clientWidth);exhibit.style.transform=`translateX(${-p*max*.75}px)`;$('#railProgress').style.setProperty('--x',(p*300)+'%');const rp=$('#cutawayPanel').getBoundingClientRect();if(rp.top<innerHeight&&rp.bottom>0){const k=Math.max(0,Math.min(1,(innerHeight-rp.top)/(innerHeight+rp.height)));$('#cutawayProgress').style.setProperty('--n',(12+k*88)+'%')}}
+addEventListener('scroll',scrollChoreography,{passive:true});scrollChoreography();
+const cut=$('#cutawayPanel');
+cut.addEventListener('pointermove',e=>{
+ if(e.buttons){
+  const r=cut.getBoundingClientRect();
+  const p=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));
+  $('#cutawayProgress').style.setProperty('--n',(12+p*88)+'%');
+  cut.querySelectorAll('.cutLayer').forEach((l,i)=>{
+   l.style.setProperty('--z',`${-100+i*55+p*110}px`);
+  });
+ }
+});
+cut.addEventListener('pointerdown',e=>cut.setPointerCapture(e.pointerId));
+function updateQuote(){const piece=$('#pieceType').value,qty=+$('#quantity').value||1,base=piece==='bowl'?36:piece==='vessel'?48:32,studio=base*qty,firing=Math.round(12*qty),glaze=Math.round(8*qty),total=studio+firing+glaze;$('#studioPrice').textContent='$'+studio;$('#firingPrice').textContent='$'+firing;$('#glazePrice').textContent='$'+glaze;$('#quoteTotal').textContent='$'+total}
+$('#pieceType').addEventListener('change',updateQuote);$('#quantity').addEventListener('input',updateQuote);updateQuote();
+function toast(text){$('#toast').textContent=text;$('#toast').classList.add('show');setTimeout(()=>$('#toast').classList.remove('show'),1800)}
+$('#copyQuote').addEventListener('click',()=>{const text=`Wheel & Slip quote\nPiece: ${$('#pieceType').value}\nQuantity: ${$('#quantity').value}\nTotal: ${$('#quoteTotal').textContent}`;navigator.clipboard&&navigator.clipboard.writeText(text);toast('Quote copied')});
+$('#printQuote').addEventListener('click',()=>print());
+let bookingPrice=58,selectedDate='Tue 14',selectedTime='10:00';
+$$('.dateButton').forEach(b=>b.addEventListener('click',()=>{$$('.dateButton').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');selectedDate=b.dataset.date;updateBooking()}));
+$$('.timeSlot').forEach(b=>b.addEventListener('click',()=>{$$('.timeSlot').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');selectedTime=b.textContent;updateBooking()}));
+function updateBooking(){const party=+$('#party').value||1;$('#confirmDate').textContent=`${selectedDate} · ${selectedTime}`;$('#confirmSeats').textContent=`${party} ${party===1?'guest':'guests'}`;$('#confirmTotal').textContent='$'+(bookingPrice*party)}
+$('#party').addEventListener('input',updateBooking);updateBooking();
+$('#confirmButton').addEventListener('click',()=>{const b=$('#confirmButton');b.textContent='Reservation confirmed';b.style.background='#237A50';toast('Your local reservation is ready')});
+function scrollToBooking(){document.querySelector('#booking').scrollIntoView({behavior:'smooth'})}
+$('#heroBook').addEventListener('click',scrollToBooking);$('#headerBook').addEventListener('click',scrollToBooking);
+const springButtons=$$('.primary,.bookButton,.confirmButton');
+springButtons.forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;b.style.transform=`translate(${x*5}px,${y*4}px) scale(1.02)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
 </script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
