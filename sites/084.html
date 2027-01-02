@@ -450,10 +450,11 @@ book.style.transform=`rotate(-3deg) rotateX(${-y*5}deg) rotateY(${x*7}deg)`;
 });
 stage.addEventListener("pointerleave",()=>book.style.transform="rotate(-3deg) rotateX(3deg)");
 const exploded=$("#exploded"),range=$("#explode"),layers=$$(".layer",exploded),loupe=$("#loupe");
+let positions=null;
 function springLayers(){
 const value=+range.value/100;
 const targets=[-value*70,value*22,-value*22,value*58,-value*8];
-let positions=targets.map((v,i)=>positions?positions[i]:v);
+positions=targets.map((v,i)=>positions?positions[i]:v);
 function frame(){
 let moving=false;
 positions=positions.map((p,i)=>{const d=targets[i]-p,m=p+d*.16;moving=moving||Math.abs(d)>.05;return m});

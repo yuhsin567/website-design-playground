@@ -216,12 +216,12 @@ nav a:hover {
 .editorial-photo {
   position:absolute;
   inset:8% 2%;
-  z-index:0;
+  z-index:1;
   width:96%;
   height:84%;
   object-fit:cover;
   display:block;
-  border-radius:48% 52% 46% 54%;
+  border-radius:20px;
   box-shadow:0 60px 100px rgba(0,0,0,.55);
   transition:transform .55s var(--ease);
 }
@@ -229,43 +229,19 @@ nav a:hover {
 .ember-orb {
   position:absolute;
   inset:8% 2%;
-  z-index:1;
-  border-radius:48% 52% 46% 54%;
+  z-index:2;
+  border-radius:20px;
   background:
-    linear-gradient(155deg,rgba(18,16,16,.08),transparent 28%);
-  border:1px solid rgba(246,239,232,.1);
+    linear-gradient(155deg,rgba(18,16,16,.12),transparent 36%);
+  border:1px solid rgba(246,239,232,.14);
   box-shadow:0 60px 100px rgba(0,0,0,.55),inset 0 0 70px rgba(224,79,46,.08);
   transform-style:preserve-3d;
   transition:transform .12s linear;
   overflow:hidden;
+  pointer-events:none;
 }
-.ember-orb:before {
-  content:"";
-  position:absolute;
-  width:72%;
-  height:72%;
-  left:14%;
-  bottom:-19%;
-  border-radius:50%;
-  background:radial-gradient(circle,#e04f2e 0 5%,#7e2618 18%,transparent 19%);
-  filter:blur(2px);
-  opacity:.85;
-  box-shadow:0 0 60px #e04f2e55;
-}
-.skewer-board {
-  position:absolute;
-  width:86%;
-  height:42%;
-  left:7%;
-  bottom:11%;
-  border-radius:50%;
-  background:
-    linear-gradient(90deg,transparent 49.5%,rgba(255,255,255,.08) 50%,transparent 50.5%),
-    linear-gradient(155deg,#67513d,#30251e 72%);
-  border:1px solid #80684f;
-  transform:translateZ(70px) rotateX(58deg) rotateZ(-7deg);
-  box-shadow:0 38px 50px #090706;
-}
+.ember-orb:before { display:none; }
+.skewer-board { display:none; }
 .skewer {
   position:absolute;
   left:12%;
