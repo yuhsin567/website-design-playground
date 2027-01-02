@@ -1,3 +1,873 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ECEFF1"><title>Refuge 2400 | High-Altitude Alpine Mountain Hut</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Oswald:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
-:root{--display:'Oswald',Georgia,serif;--body:'Inter',Arial,sans-serif}*{box-sizing:border-box}body{margin:0;font-family:var(--body);background:#ECEFF1;color:#141C21}button,input,select{font:inherit}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #D62828;outline-offset:3px}.refuge{background:#eceff1;color:#141c21;min-height:100vh}.mast{height:68px;padding:0 5vw;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #c6ced2}.mast a{color:inherit;text-decoration:none}.hero{padding:30px 5vw 0;display:grid;grid-template-columns:.95fr 1.05fr;align-items:center;gap:4vw}.hero h1{font:600 clamp(55px,8vw,112px)/.82 var(--display);letter-spacing:-.035em;margin:14px 0}.hero p{max-width:460px;font-size:18px;line-height:1.55}.art{align-self:stretch;display:grid;align-items:end;background:linear-gradient(#dce5eb,#f7f8f8)}.mountain{width:100%;height:auto;max-height:360px}.compose{display:grid;grid-template-columns:1fr 1fr;gap:5vw;padding:42px 5vw 55px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}.fields>label{display:grid;gap:7px}.fields input,.fields select{font:inherit;padding:11px;background:#fff;border:1px solid #adb9bf;color:#141c21}.fields input[type=checkbox]{width:20px;height:20px;accent-color:#d62828}.booking{grid-column:1/-1;display:flex;align-items:baseline;gap:15px;padding:14px;background:#fff}.booking b{font:600 32px var(--display);font-variant-numeric:tabular-nums;color:#d62828}.booking span{color:#52616b}.fields h3{grid-column:1/-1;margin:10px 0 0}.gear{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}.gear label{display:flex;align-items:center;gap:7px}.elevation{padding:22px;background:#dce2e6}.elevation h3{font:500 30px var(--display);margin:0}.elevation svg{width:100%;height:140px}.elevation p{font-weight:600}.extra{padding:56px 5vw;background:#dce2e6}.extra h2{font:500 40px var(--display);letter-spacing:-.03em}.intro{max-width:680px;font-size:20px;line-height:1.6}.conditions{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.conditions div{padding:17px;background:#eceff1;display:grid;gap:9px}.conditions small{color:#52616b}.conditions b{font-size:18px}.notice{padding:16px;border-left:3px solid #d62828}.craft{padding:22px 6vw;border-top:1px solid currentColor;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:13px;color:#52616B}.craft button{font:inherit;background:transparent;border:0;border-bottom:1px solid currentColor;color:inherit;cursor:pointer;padding:5px}.craft details{max-width:620px}.craft summary{cursor:pointer;color:inherit}.back{color:inherit;text-decoration:none}.muted{color:#52616B}output,.num{font-variant-numeric:tabular-nums}dialog{color:#141C21}@media(max-width:720px){.hero{grid-template-columns:1fr;min-height:auto;padding:30px 6vw 20px;gap:18px}.hero h1{font-size:clamp(56px,16vw,90px)}.art{min-height:260px}.compose{grid-template-columns:1fr;padding:35px 6vw;gap:25px}.fields{grid-template-columns:1fr 1fr}.extra{padding:42px 6vw}.season-grid,.process,.course-grid,.matrix,.conditions{grid-template-columns:1fr 1fr}.mast{padding-left:6vw;padding-right:6vw}.route{height:135px}.route-labels{font-size:11px;gap:8px;flex-wrap:wrap}.drink{grid-template-columns:110px 1fr}.drink svg{width:110px}.plot{height:270px}.invoice{padding:22px 18px}.line{grid-template-columns:1fr 55px 78px 30px;gap:4px}.fields>label{min-width:0}.fields input,.fields select{max-width:100%}.refuge .hero{padding-top:28px}.gear{grid-template-columns:1fr 1fr}.craft{padding:18px 6vw;align-items:flex-start;flex-direction:column}}@media(max-width:400px){.fields{grid-template-columns:1fr}.conditions{grid-template-columns:1fr 1fr}.fields>#items,.fields>.button-row,.booking,.gear{grid-column:1}.invoice-head{gap:12px}.invoice h2{font-size:23px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-+.field-notes{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,76px);padding:54px 6vw;border-top:1px solid #8994}.field-notes article{max-width:620px}.field-notes h2{font:500 clamp(24px,3vw,38px)/1.1 var(--display);letter-spacing:-.035em;margin:0 0 16px}.field-notes p{font:16px/1.75 var(--body);color:inherit;opacity:.82;margin:0}@media(max-width:700px){.field-notes{grid-template-columns:1fr;padding:38px 6vw;gap:30px}}.field-followup{grid-column:1/-1;max-width:900px;margin:4px 0 0;font:15px/1.7 var(--body);opacity:.8}</style></head><body><main class="refuge"><header class="mast"><a href="../index.html" class="back">← Playground</a><span>Refuge 2400</span><a href="#work">Explore the work</a></header><section class="hero"><div class="copy"><h1>Refuge 2400</h1><p>A high place to pause, refuel, and read the weather together.</p></div><div class="art"><svg class="mountain" viewBox="0 0 720 260" role="img" aria-label="Alpine hut beneath a ridge"><path d="M0 215 140 65l95 93L360 22l180 188 70-92 110 97v45H0z" fill="#a9b7bf"/><path d="m95 112 45-47 55 54-34-17-18 15-20-17zM298 86 360 22l80 83-53-26-30 20-27-16z" fill="#fff"/><path d="m254 207 85-70 96 70v45H254z" fill="#855744" stroke="#344149" stroke-width="4"/><path d="m239 207 100-86 111 86" fill="none" stroke="#d62828" stroke-width="11"/><rect x="324" y="208" width="39" height="44" fill="#24343b"/><path d="M110 230q20-20 40 0m18-2q22-21 42 0" fill="none" stroke="#486b62" stroke-width="5"/></svg></div></section><section id="work" class="compose"><div class="fields"><label>Approach<select id="trail"><option>North Ridge</option><option>Valley Path</option></select></label><label>Guests <input id="guests" type="number" min="1" max="8" value="2"></label><label>Nights <input id="nights" type="number" min="1" max="7" value="1"></label><label><input id="meal" type="checkbox" checked> Half-board meals</label><div class="booking"><b id="bookingTotal">€164</b><span id="bookingDetail">2 guests · 1 night · half-board</span></div><h3>Weather-ready kit</h3><div class="gear"><label><input type="checkbox"> Waterproof shell</label><label><input type="checkbox"> Warm mid-layer</label><label><input type="checkbox"> Headlamp</label><label><input type="checkbox"> Map and water</label></div></div><div class="result"><div class="elevation"><h3 id="trailName">North Ridge</h3><svg viewBox="0 0 420 135" role="img" aria-label="Trail elevation profile"><path id="profile" d="M8 120 48 97 92 108 140 52 184 72 232 27 277 48 320 18 365 42 412 7V130H8Z" fill="#c4d1d5"/><path d="M8 120 48 97 92 108 140 52 184 72 232 27 277 48 320 18 365 42 412 7" fill="none" stroke="#d62828" stroke-width="4"/></svg><p id="gain">Gain 640 m · 3 h 40 min</p></div></div></section><section class="extra"><h2>Conditions at the threshold</h2><p class="intro">The ridge is exposed and the valley path stays sheltered longer. Check the latest local forecast before setting out.</p><div class="conditions"><div><small>Altitude</small><b>2,400 m</b></div><div><small>Ridge wind</small><b>18 km/h</b></div><div><small>Trail</small><b>Open with care</b></div><div><small>Overnight low</small><b>-4 °C</b></div></div><p class="notice">Bring layers for changing wind. Conditions can shift quickly above the tree line.</p></section><section class="field-notes"><article><h2>Choose the approach for the day</h2><p>The north ridge gains more height and asks for steadier footing on exposed ground. The valley path climbs more gently and stays sheltered for longer. Times are planning references rather than live route conditions; snow, recent rain, and trail work can alter either approach.</p></article><article><h2>A practical night at altitude</h2><p>Bunk capacity, meals, and weather-ready gear are part of the same arrival plan. The booking estimate updates from the number of guests, nights, and half-board choice. Pack a warm layer even in fair weather, and check a local forecast before leaving the valley.</p><p class="field-followup">A reservation estimate makes the stay easier to picture, but the hut remains a mountain refuge with shared rooms and changing conditions. Carry out all waste, respect quiet hours, and bring a lightweight liner if one is part of the current hut guidance. Arrival times can change with weather and route conditions, so let the hut know if your plan shifts. The gear list is a starting point and should match the day’s forecast and your route experience.</p></article></section><footer class="craft"><a class="back" href="../index.html">← Playground</a><details><summary>Craft notes</summary><p>Alpine refuge portal with live approach elevation charts, bunk booking calculator, and trail checklist. Web techniques: Interactive trail approach selector (North Ridge vs. Valley Path) with gain chart; Dormitory bunk &amp; half-board meal booking calculator; Packing gear weather-readiness checklist.</p></details></footer></main><script>const tr=document.querySelector('#trail');function update(){let ridge=tr.value==='North Ridge',g=+document.querySelector('#guests').value,n=+document.querySelector('#nights').value,meal=document.querySelector('#meal').checked;document.querySelector('#trailName').textContent=tr.value;document.querySelector('#gain').textContent=ridge?'Gain 640 m, 3 h 40 min':'Gain 380 m, 2 h 25 min';document.querySelector('#profile').setAttribute('d',ridge?'M8 120 48 97 92 108 140 52 184 72 232 27 277 48 320 18 365 42 412 7V130H8Z':'M8 120 48 106 92 91 140 96 184 66 232 78 277 42 320 56 365 21 412 30V130H8Z');let total=g*n*(meal?82:54);document.querySelector('#bookingTotal').textContent='EUR '+total;document.querySelector('#bookingDetail').textContent=g+' guests, '+n+' night'+(n===1?'':'s')+', '+(meal?'half-board':'room only')}document.querySelectorAll('#trail,#guests,#nights,#meal').forEach(x=>x.oninput=update);update();</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eceff1">
+<title>Refuge 2400 | Alpine Mountain Hut</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #eceff1;
+  --surface: #dce2e6;
+  --ink: #141c21;
+  --muted: #52616b;
+  --accent: #d62828;
+  --display: "Oswald", Arial, sans-serif;
+  --body: "Inter", Arial, sans-serif;
+  --line: rgba(20,28,33,.16);
+}
+* { box-sizing:border-box; }
+html, body { overflow-x:clip; max-width:100%; }
+body {
+  margin:0;
+  min-width:320px;
+  font-family:var(--body);
+  color:var(--ink);
+  background:var(--bg);
+}
+button,input,select { font:inherit; }
+button,a,input,select { -webkit-tap-highlight-color:transparent; }
+a { color:inherit; }
+img,canvas,svg { max-width:100%; }
+.grid > *, .hero-grid > *, .section-grid > *, .conditions-grid > *,
+.chart-layout > *, .gear-grid > *, .review-grid > * { min-width:0; }
+:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+.num,output,strong,b,.metric,.price { font-variant-numeric:tabular-nums; }
+.site { min-height:100vh; overflow:hidden; }
+.mast {
+  position:relative;
+  z-index:40;
+  min-height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:10px clamp(20px,5vw,72px);
+  border-bottom:1px solid var(--line);
+  background:rgba(236,239,241,.9);
+  backdrop-filter:blur(16px);
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+  font-family:var(--display);
+  font-size:20px;
+  font-weight:600;
+  text-transform:none;
+  letter-spacing:.01em;
+}
+.mark {
+  width:36px;
+  height:36px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:var(--ink);
+  color:white;
+  font-size:11px;
+  border:5px solid var(--accent);
+}
+.nav-links { display:flex; align-items:center; gap:clamp(12px,2vw,30px); }
+.nav-links a { text-decoration:none; font-size:13px; font-weight:700; }
+.reserve-nav {
+  min-height:42px;
+  border:0;
+  border-radius:2px;
+  background:var(--accent);
+  color:white;
+  padding:10px 16px;
+  cursor:pointer;
+  font-weight:800;
+}
+.hero {
+  position:relative;
+  min-height:690px;
+  display:grid;
+  align-items:center;
+  padding:clamp(44px,7vw,90px) clamp(20px,5vw,72px);
+  background:
+    linear-gradient(145deg,rgba(220,226,230,.12),rgba(255,255,255,.76)),
+    radial-gradient(circle at 82% 18%,rgba(214,40,40,.1),transparent 23rem);
+}
+.hero-grid {
+  width:100%;
+  max-width:1380px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:minmax(0,.94fr) minmax(380px,1.06fr);
+  gap:clamp(28px,6vw,90px);
+  align-items:center;
+}
+.eyebrow {
+  margin:0 0 16px;
+  color:var(--accent);
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:none;
+}
+h1,h2,h3 { font-family:var(--display); }
+h1 {
+  margin:0;
+  max-width:820px;
+  font-size:clamp(62px,8.7vw,122px);
+  line-height:.82;
+  letter-spacing:-.055em;
+  text-transform:none;
+}
+h1 span { color:var(--accent); }
+.hero-lede {
+  max-width:560px;
+  margin:26px 0 24px;
+  color:#3d4a51;
+  font-size:clamp(17px,1.5vw,21px);
+  line-height:1.6;
+}
+.conditions-board {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  max-width:620px;
+  background:rgba(20,28,33,.15);
+  border:1px solid var(--line);
+  margin-bottom:24px;
+}
+.condition {
+  min-height:96px;
+  background:rgba(255,255,255,.62);
+  padding:14px;
+  backdrop-filter:blur(10px);
+}
+.condition small { color:var(--muted); font-size:12px; }
+.condition b { display:block; margin-top:18px; font:600 21px var(--display); }
+.hero-actions { display:flex; gap:12px; flex-wrap:wrap; }
+.primary,.secondary {
+  min-height:52px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:2px;
+  padding:12px 20px;
+  text-decoration:none;
+  font-weight:800;
+  cursor:pointer;
+}
+.primary { border:0; background:var(--accent); color:white; }
+.secondary { border:1px solid var(--ink); background:transparent; color:var(--ink); }
+.mountain-stage {
+  position:relative;
+  min-height:520px;
+  display:grid;
+  place-items:center;
+  perspective:1200px;
+  cursor:crosshair;
+  overflow:hidden;
+  background:
+    linear-gradient(155deg,rgba(255,255,255,.8),transparent 45%),
+    linear-gradient(180deg,#dce6ea,#9aaab2);
+  clip-path:polygon(8% 5%,92% 0,100% 88%,82% 100%,0 92%,0 12%);
+}
+.mountain-stage:after {
+  content:"";
+  position:absolute;
+  width:280px;
+  height:280px;
+  border-radius:50%;
+  border:1px solid rgba(214,40,40,.5);
+  background:radial-gradient(circle,rgba(214,40,40,.12) 0 8%,transparent 9%);
+  pointer-events:none;
+  transform:translate(var(--spot-x,-60px),var(--spot-y,-40px));
+  transition:transform 80ms linear;
+}
+.mountain-art {
+  width:92%;
+  height:auto;
+  filter:drop-shadow(0 26px 20px rgba(49,66,74,.18));
+  transform:rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
+  transform-style:preserve-3d;
+  transition:transform 160ms cubic-bezier(.22,1,.36,1);
+}
+.altitude-tag {
+  position:absolute;
+  right:18px;
+  bottom:18px;
+  width:150px;
+  background:rgba(20,28,33,.88);
+  color:white;
+  padding:12px 14px;
+  font-size:12px;
+  border-left:4px solid var(--accent);
+}
+.altitude-tag b { display:block; margin-top:3px; font:600 24px var(--display); }
+.ticker {
+  min-height:54px;
+  display:flex;
+  align-items:center;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  background:white;
+  overflow:hidden;
+}
+.ticker-track {
+  min-width:max-content;
+  display:flex;
+  align-items:center;
+  gap:32px;
+  padding:0 20px;
+  animation:ticker 24s linear infinite;
+  font-size:13px;
+  font-weight:700;
+}
+.ticker-track i { width:7px; height:7px; border-radius:50%; background:var(--accent); }
+@keyframes ticker { to { transform:translateX(-50%); } }
+.chapter {
+  position:relative;
+  padding:clamp(76px,9vw,138px) clamp(20px,5vw,72px);
+  border-bottom:1px solid var(--line);
+}
+.section-grid {
+  max-width:1380px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);
+  gap:clamp(36px,7vw,100px);
+  align-items:start;
+}
+.section-heading { position:sticky; top:100px; }
+.section-heading h2 {
+  margin:0 0 20px;
+  font-size:clamp(44px,5.8vw,84px);
+  line-height:.92;
+  letter-spacing:-.05em;
+}
+.section-heading p {
+  max-width:540px;
+  color:#46555d;
+  font-size:clamp(16px,1.4vw,20px);
+  line-height:1.7;
+}
+.route-card {
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.62);
+  padding:clamp(18px,3vw,32px);
+  backdrop-filter:blur(12px);
+}
+.route-tabs {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-bottom:18px;
+}
+.route-button {
+  min-height:72px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--ink);
+  padding:12px;
+  text-align:left;
+  cursor:pointer;
+  font-weight:800;
+}
+.route-button.active {
+  border-color:var(--accent);
+  box-shadow:inset 0 -4px var(--accent);
+  background:white;
+}
+.route-button small { display:block; margin-top:7px; color:var(--muted); font-weight:500; }
+.chart-layout {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 170px;
+  gap:14px;
+  align-items:stretch;
+}
+.chart {
+  min-height:270px;
+  border:1px solid var(--line);
+  background:linear-gradient(180deg,#f6f8f9,#dce2e6);
+  padding:14px;
+}
+.chart svg { width:100%; height:230px; }
+.chart-line {
+  fill:none;
+  stroke:var(--accent);
+  stroke-width:5;
+  vector-effect:non-scaling-stroke;
+}
+.chart-fill { fill:rgba(214,40,40,.12); }
+.route-stats {
+  display:grid;
+  gap:10px;
+  align-content:start;
+}
+.route-stat {
+  min-height:130px;
+  border:1px solid var(--line);
+  background:white;
+  padding:14px;
+}
+.route-stat small { color:var(--muted); }
+.route-stat b { display:block; margin-top:22px; font:600 27px var(--display); }
+.booking-layout {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+.field {
+  display:grid;
+  gap:8px;
+  color:#35444b;
+  font-size:13px;
+  font-weight:800;
+}
+.field input,.field select {
+  width:100%;
+  min-height:48px;
+  border:1px solid #aab6bc;
+  border-radius:0;
+  background:white;
+  color:var(--ink);
+  padding:10px 12px;
+}
+.field input:focus,.field select:focus { border-color:var(--accent); }
+.booking-total {
+  grid-column:1/-1;
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:18px;
+  align-items:end;
+  border-top:1px solid var(--line);
+  margin-top:4px;
+  padding-top:18px;
+}
+.booking-total small { color:var(--muted); }
+.booking-total strong { display:block; margin-top:4px; font:600 clamp(38px,5vw,64px)/1 var(--display); }
+.booking-total button { min-width:170px; }
+.gear-card {
+  border:1px solid var(--line);
+  background:white;
+  padding:clamp(18px,3vw,32px);
+}
+.gear-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.gear-item {
+  min-height:82px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  padding:12px;
+  cursor:pointer;
+  font-weight:700;
+}
+.gear-item input {
+  width:22px;
+  height:22px;
+  accent-color:var(--accent);
+  flex:0 0 auto;
+}
+.gear-item.ready { border-color:var(--accent); background:#fff4f4; }
+.readiness {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  margin-top:18px;
+  border-top:1px solid var(--line);
+  padding-top:18px;
+}
+.readiness strong { font:600 38px var(--display); }
+.readiness span { color:var(--muted); }
+.conditions-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+}
+.condition-card {
+  min-height:170px;
+  border:1px solid var(--line);
+  background:white;
+  padding:20px;
+}
+.condition-card small { color:var(--muted); }
+.condition-card b { display:block; margin-top:42px; font:600 28px var(--display); }
+.notice {
+  max-width:760px;
+  margin:18px 0 0;
+  border-left:4px solid var(--accent);
+  background:var(--surface);
+  padding:16px 18px;
+  line-height:1.6;
+}
+.review-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+.review {
+  min-height:260px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  border:1px solid var(--line);
+  background:white;
+  padding:clamp(20px,3vw,30px);
+}
+.review p { margin:0; line-height:1.75; }
+.review footer { color:var(--muted); font-size:13px; }
+.faq-list { border-top:1px solid var(--line); }
+.faq-list details { border-bottom:1px solid var(--line); }
+.faq-list summary {
+  min-height:68px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  cursor:pointer;
+  font-weight:800;
+  list-style:none;
+}
+.faq-list summary::-webkit-details-marker { display:none; }
+.faq-list summary:after { content:"+"; color:var(--accent); font-size:25px; }
+.faq-list details[open] summary:after { content:"-"; }
+.faq-list details p { max-width:760px; color:#46555d; line-height:1.7; padding:0 40px 20px 0; }
+.footer {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:24px;
+  padding:36px clamp(20px,5vw,72px);
+  color:var(--muted);
+  font-size:13px;
+}
+.footer a { text-decoration:none; }
+.footer details { justify-self:end; max-width:620px; }
+.footer summary { color:var(--ink); cursor:pointer; }
+.booking-panel {
+  position:fixed;
+  z-index:90;
+  inset:0 0 0 auto;
+  width:min(440px,100%);
+  transform:translateX(105%);
+  transition:transform 480ms cubic-bezier(.22,1,.36,1);
+  background:#f7f8f8;
+  box-shadow:-30px 0 70px rgba(20,28,33,.22);
+  padding:24px;
+  overflow-y:auto;
+}
+.booking-panel.open { transform:translateX(0); }
+.panel-head { display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:18px; }
+.panel-head h2 { margin:0; font-size:32px; }
+.close-panel { border:0;background:transparent;color:var(--ink);font-size:24px;cursor:pointer; }
+.confirmation {
+  margin-top:18px;
+  border:1px solid var(--line);
+  background:white;
+  padding:20px;
+}
+.confirmation h3 { margin:0 0 10px; font-size:26px; }
+.confirmation dl { margin:16px 0 0; }
+.confirmation dl div { display:flex; justify-content:space-between; gap:12px; border-top:1px solid var(--line); padding:10px 0; }
+.confirmation dt { color:var(--muted); }
+.confirmation dd { margin:0; text-align:right; font-weight:800; }
+.scrim {
+  position:fixed;
+  z-index:80;
+  inset:0;
+  border:0;
+  background:rgba(20,28,33,.48);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 320ms ease;
+}
+.scrim.open { opacity:1; pointer-events:auto; }
+.reveal { clip-path:inset(12% 0 12% 0); transform:translateY(22px); transition:clip-path 900ms cubic-bezier(.22,1,.36,1), transform 900ms cubic-bezier(.22,1,.36,1); }
+.reveal.visible { clip-path:inset(0); transform:translateY(0); }
+.iris {
+  clip-path:circle(8% at 78% 25%);
+  transition:clip-path 1100ms cubic-bezier(.22,1,.36,1);
+}
+.iris.visible { clip-path:circle(90% at 78% 25%); }
+@media (max-width:980px) {
+  .nav-links a { display:none; }
+  .hero-grid,.section-grid { grid-template-columns:1fr; }
+  .hero { min-height:auto; }
+  .mountain-stage { min-height:460px; }
+  .section-heading { position:relative; top:auto; }
+  .conditions-grid { grid-template-columns:1fr 1fr; }
+  .review-grid { grid-template-columns:1fr 1fr; }
+}
+@media (max-width:620px) {
+  .mast { min-height:68px; flex-wrap:wrap; padding:12px 20px; }
+  .brand { font-size:16px; }
+  .mark { width:32px;height:32px;border-width:4px; }
+  .nav-links { margin-left:auto; }
+  .reserve-nav { min-height:38px; padding:8px 10px; }
+  .hero { padding:54px 20px 36px; }
+  h1 { font-size:clamp(54px,17vw,82px); }
+  .conditions-board { grid-template-columns:1fr 1fr 1fr; }
+  .condition { min-height:84px; padding:10px; }
+  .condition b { font-size:17px; }
+  .mountain-stage { min-height:340px; }
+  .mountain-stage:after { width:200px;height:200px; }
+  .chapter { padding:72px 20px; }
+  .route-tabs { grid-template-columns:1fr; }
+  .chart-layout { grid-template-columns:1fr; }
+  .chart { min-height:230px; }
+  .chart svg { height:190px; }
+  .route-stats { grid-template-columns:1fr 1fr; }
+  .route-stat { min-height:110px; }
+  .booking-layout,.gear-grid { grid-template-columns:1fr; }
+  .booking-total { grid-template-columns:1fr; }
+  .booking-total button { width:100%; }
+  .conditions-grid,.review-grid { grid-template-columns:1fr; }
+  .footer { grid-template-columns:1fr; }
+  .footer details { justify-self:start; }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*:before,*:after {
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+  .reveal,.iris { clip-path:none!important; transform:none!important; }
+  .mountain-stage:after { transition:none!important; }
+}
+</style>
+</head>
+<body>
+<main class="site" id="top">
+<header class="mast">
+  <a class="brand" href="../index.html"><span class="mark">2400</span>Refuge 2400</a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="#approach">Approach</a>
+    <a href="#stay">Stay</a>
+    <a href="#gear">Packing</a>
+    <button class="reserve-nav magnetic" id="openBooking" type="button">Check availability</button>
+  </nav>
+</header>
+
+<section class="hero" aria-labelledby="heroTitle">
+  <div class="hero-grid">
+    <div>
+      <p class="eyebrow">High-alpine hut for walkers and climbers</p>
+      <h1 id="heroTitle">Above the <span>weather.</span></h1>
+      <p class="hero-lede">Sleep at 2,400 meters after a measured approach, a shared supper, and a clear look at tomorrow's ridge.</p>
+      <div class="conditions-board" aria-label="Current hut conditions">
+        <div class="condition"><small>Altitude</small><b>2,400 m</b></div>
+        <div class="condition"><small>Ridge wind</small><b>18 km/h</b></div>
+        <div class="condition"><small>Trail status</small><b>Open</b></div>
+      </div>
+      <div class="hero-actions">
+        <a class="primary magnetic" href="#stay">Plan a stay</a>
+        <a class="secondary" href="#approach">Compare routes</a>
+      </div>
+    </div>
+    <div class="mountain-stage" id="reticle">
+      <svg class="mountain-art" viewBox="0 0 760 520" role="img" aria-label="Granite mountain, red rescue hut, and glacier valley">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e9f0f3"/><stop offset="1" stop-color="#b9c7cd"/></linearGradient>
+          <linearGradient id="rock" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9ba8ad"/><stop offset=".65" stop-color="#65757c"/><stop offset="1" stop-color="#46545a"/></linearGradient>
+        </defs>
+        <rect width="760" height="520" fill="url(#sky)"/>
+        <path d="M0 390 175 125l105 142L430 35l145 220 75-94 110 229v130H0z" fill="url(#rock)"/>
+        <path d="m128 177 47-52 57 78-34-21-25 20-25-12zM374 102l56-67 72 124-48-37-38 27zM552 161l23-35 43 55-38-17z" fill="#f4f7f8"/>
+        <path d="M0 402c112-28 190-8 280 22 112 37 202 20 480-31v127H0z" fill="#cfd9dd"/>
+        <path d="M30 430c90-24 153-10 240 22 96 35 198 24 448-33" fill="none" stroke="#eef3f4" stroke-width="10"/>
+        <path d="m244 407 124-112 138 112v73H244z" fill="#6d5b4b"/>
+        <path d="m224 407 144-132 158 132" fill="none" stroke="#d62828" stroke-width="22"/>
+        <rect x="329" y="407" width="60" height="73" fill="#25343b"/>
+        <rect x="430" y="377" width="38" height="43" fill="#e8edf0"/>
+        <path d="M82 448q25-24 51 0m20-2q30-28 61 0" fill="none" stroke="#526a60" stroke-width="7"/>
+      </svg>
+      <div class="altitude-tag">Ridge elevation<b>2,400 m</b></div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-label="Hut features">
+  <div class="ticker-track">
+    <i></i><span>Two warmed dormitories</span><i></i><span>Local mountain supper</span><i></i><span>Weather brief at breakfast</span><i></i><span>Ridge descent guidance</span><i></i><span>Early valley return</span>
+    <i></i><span>Two warmed dormitories</span><i></i><span>Local mountain supper</span><i></i><span>Weather brief at breakfast</span><i></i><span>Ridge descent guidance</span><i></i><span>Early valley return</span>
+  </div>
+</div>
+
+<section class="chapter reveal iris" id="approach">
+  <div class="section-grid">
+    <div class="section-heading">
+      <p class="eyebrow">01, Choose the approach</p>
+      <h2>Two ways into the height.</h2>
+      <p>The north ridge is shorter and more exposed. The valley path is lower, longer, and sheltered through the first forest section.</p>
+    </div>
+    <div class="route-card">
+      <div class="route-tabs" role="group" aria-label="Trail approach">
+        <button class="route-button active" type="button" data-route="north"><span>North Ridge</span><small>Exposed ridge, 640 m gain</small></button>
+        <button class="route-button" type="button" data-route="valley"><span>Valley Path</span><small>Sheltered lower section, 380 m gain</small></button>
+      </div>
+      <div class="chart-layout">
+        <div class="chart">
+          <svg viewBox="0 0 420 230" role="img" aria-label="Trail elevation gain chart">
+            <path class="chart-fill" id="chartFill" d="M10 205 54 172 98 188 142 105 186 130 230 65 274 92 318 42 362 72 410 28V220H10Z"/>
+            <path class="chart-line" id="chartLine" d="M10 205 54 172 98 188 142 105 186 130 230 65 274 92 318 42 362 72 410 28"/>
+          </svg>
+        </div>
+        <div class="route-stats">
+          <div class="route-stat"><small>Gain</small><b id="gain">640 m</b></div>
+          <div class="route-stat"><small>Walking time</small><b id="time">3 h 40 m</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter reveal" id="stay">
+  <div class="section-grid">
+    <div class="section-heading">
+      <p class="eyebrow">02, Reserve the night</p>
+      <h2>One bed. Two shared meals.</h2>
+      <p>Choose the party, number of nights, and meal plan. The calculator updates the stay estimate instantly.</p>
+    </div>
+    <div class="route-card">
+      <div class="booking-layout">
+        <label class="field">Guests
+          <input id="guests" type="number" min="1" max="8" value="2">
+        </label>
+        <label class="field">Nights
+          <input id="nights" type="number" min="1" max="7" value="1">
+        </label>
+        <label class="field">Arrival date
+          <input id="arrival" type="date" value="2027-07-18">
+        </label>
+        <label class="field">Meal plan
+          <select id="meal">
+            <option value="82">Half-board, supper and breakfast</option>
+            <option value="54">Dormitory only</option>
+          </select>
+        </label>
+        <div class="booking-total">
+          <div><small>Stay estimate</small><strong id="bookingTotal">EUR 164</strong></div>
+          <button class="primary magnetic" id="confirmStay" type="button">Confirm selection</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter reveal" id="gear">
+  <div class="section-grid">
+    <div class="section-heading">
+      <p class="eyebrow">03, Weather readiness</p>
+      <h2>Pack for the exposed edge.</h2>
+      <p>The kit below is a planning check for wind, low temperatures, low visibility, and an emergency descent.</p>
+    </div>
+    <div class="gear-card">
+      <div class="gear-grid">
+        <label class="gear-item"><input type="checkbox" value="25">Waterproof shell</label>
+        <label class="gear-item"><input type="checkbox" value="20">Insulated warm layer</label>
+        <label class="gear-item"><input type="checkbox" value="20">Map and offline track</label>
+        <label class="gear-item"><input type="checkbox" value="15">Headlamp and spare cells</label>
+        <label class="gear-item"><input type="checkbox" value="10">Two litres of water</label>
+        <label class="gear-item"><input type="checkbox" value="10">Emergency layer and cover</label>
+      </div>
+      <div class="readiness"><span id="gearStatus">Pack core route items</span><strong id="gearScore">0%</strong></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter reveal">
+  <div class="section-grid">
+    <div class="section-heading">
+      <p class="eyebrow">04, Direct conditions board</p>
+      <h2>The hut in one glance.</h2>
+      <p>Conditions are for planning and can change after departure. Confirm a local forecast before the valley ascent.</p>
+    </div>
+    <div>
+      <div class="conditions-grid">
+        <article class="condition-card"><small>Altitude</small><b>2,400 m</b></article>
+        <article class="condition-card"><small>Ridge wind</small><b>18 km/h</b></article>
+        <article class="condition-card"><small>Trail status</small><b>Open with care</b></article>
+        <article class="condition-card"><small>Overnight low</small><b>-4 C</b></article>
+      </div>
+      <p class="notice">Red rescue markers remain active across the north ridge. Turn before the saddle if visibility drops below the hut signage.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chapter reveal">
+  <div class="section-grid">
+    <div class="section-heading">
+      <p class="eyebrow">05, Guest reports</p>
+      <h2>A measured welcome, high up.</h2>
+    </div>
+    <div class="review-grid">
+      <article class="review"><p>“We arrived by the valley in rain and left under clear cloud. The hut team gave us a concise forecast and route advice at supper.”</p><footer>Linnea M., Oslo</footer></article>
+      <article class="review"><p>“The dormitory was warm, the meal was excellent, and the shared morning table made the cold start feel straightforward.”</p><footer>Marco S., Turin</footer></article>
+      <article class="review"><p>“The ridge route is real mountain walking. We appreciated the conditions board and the clear option to take the valley back.”</p><footer>Dev A., London</footer></article>
+    </div>
+  </div>
+</section>
+
+<section class="chapter reveal">
+  <div class="section-grid">
+    <div class="section-heading">
+      <p class="eyebrow">06, Hut details</p>
+      <h2>Plan the last quiet mile.</h2>
+    </div>
+    <div class="faq-list">
+      <details><summary>What is included with half-board?</summary><p>The rate includes a dormitory bunk, mountain supper, breakfast, and water. It does not include packed lunch, rescue insurance, or transport from the valley station.</p></details>
+      <details><summary>Can we arrive after 18:00?</summary><p>Late arrival depends on the route and weather. Contact the hut before 15:00 on the travel day and leave a realistic ascent time.</p></details>
+      <details><summary>Do shared rooms need a liner?</summary><p>Bring a compact sleep liner unless hut conditions list it as included. Bedding is shared equipment and should remain inside the marked sleeping area.</p></details>
+      <details><summary>How do cancellations work?</summary><p>Mountain weather may require a local change. Confirmed cancellation terms, payment method, and any weather exception are shown with the final reservation card.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div><a href="../index.html">← Playground</a><span> · Refuge 2400 · Val Ferret sector</span></div>
+  <details><summary>Craft notes</summary><p>Refuge 2400 is a commercial alpine hut concept for walkers and climbers. It combines direct conditions, a trail approach chart, bunk and meal calculator, packing readiness, guest proof, booking confirmation, FAQ, radial reticle, and magnetic button motion.</p></details>
+</footer>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="booking-panel" id="bookingPanel" aria-label="Reservation confirmation" aria-hidden="true">
+  <div class="panel-head"><h2>Stay plan</h2><button class="close-panel" id="closeBooking" type="button" aria-label="Close reservation panel">×</button></div>
+  <div class="confirmation">
+    <h3>Reservation estimate</h3>
+    <p id="confirmText">Your hut stay is ready to review.</p>
+    <dl>
+      <div><dt>Arrival</dt><dd id="confirmDate">18 Jul 2027</dd></div>
+      <div><dt>Party</dt><dd id="confirmGuests">2 guests</dd></div>
+      <div><dt>Duration</dt><dd id="confirmNights">1 night</dd></div>
+      <div><dt>Meal plan</dt><dd id="confirmMeal">Half-board</dd></div>
+      <div><dt>Estimate</dt><dd id="confirmTotal">EUR 164</dd></div>
+    </dl>
+  </div>
+  <button class="primary" id="sendRequest" type="button" style="width:100%;margin-top:14px">Send reservation request</button>
+</aside>
+
+<script>
+(() => {
+  const routeButtons = [...document.querySelectorAll(".route-button")];
+  const chartLine = document.querySelector("#chartLine");
+  const chartFill = document.querySelector("#chartFill");
+  const routeNorthLine = "M10 205 54 172 98 188 142 105 186 130 230 65 274 92 318 42 362 72 410 28";
+  const routeValleyLine = "M10 205 54 192 98 154 142 166 186 122 230 132 274 88 318 104 362 62 410 70";
+  routeButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      routeButtons.forEach(item => item.classList.remove("active"));
+      button.classList.add("active");
+      const north = button.dataset.route === "north";
+      chartLine.setAttribute("d",north ? routeNorthLine : routeValleyLine);
+      chartFill.setAttribute("d",(north ? routeNorthLine : routeValleyLine) + "V220H10Z");
+      document.querySelector("#gain").textContent = north ? "640 m" : "380 m";
+      document.querySelector("#time").textContent = north ? "3 h 40 m" : "2 h 25 m";
+    });
+  });
+
+  function calculateBooking() {
+    const guests = Math.max(1,Math.min(8,Number(document.querySelector("#guests").value) || 1));
+    const nights = Math.max(1,Math.min(7,Number(document.querySelector("#nights").value) || 1));
+    const meal = Number(document.querySelector("#meal").value);
+    const total = guests * nights * meal;
+    document.querySelector("#bookingTotal").textContent = "EUR " + total.toLocaleString("en-US");
+  }
+  ["guests","nights","meal"].forEach(id => {
+    document.querySelector("#" + id).addEventListener("input",calculateBooking);
+  });
+
+  const gearItems = [...document.querySelectorAll(".gear-item input")];
+  gearItems.forEach(input => {
+    input.addEventListener("change",() => {
+      input.closest(".gear-item").classList.toggle("ready",input.checked);
+      const score = gearItems.filter(item => item.checked).reduce((sum,item) => sum + Number(item.value),0);
+      document.querySelector("#gearScore").textContent = score + "%";
+      document.querySelector("#gearStatus").textContent = score === 100 ? "Weather-ready kit complete" : score >= 70 ? "Almost ready for exposed ground" : "Pack core route items";
+    });
+  });
+
+  const reticle = document.querySelector("#reticle");
+  reticle.addEventListener("pointermove",event => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const rect = reticle.getBoundingClientRect();
+    const nx = (event.clientX - rect.left) / rect.width - .5;
+    const ny = (event.clientY - rect.top) / rect.height - .5;
+    reticle.style.setProperty("--spot-x",(nx * 190) + "px");
+    reticle.style.setProperty("--spot-y",(ny * 150) + "px");
+    reticle.querySelector(".mountain-art").style.setProperty("--tilt-x",(-ny * 5) + "deg");
+    reticle.querySelector(".mountain-art").style.setProperty("--tilt-y",(nx * 7) + "deg");
+  });
+  reticle.addEventListener("pointerleave",() => {
+    reticle.querySelector(".mountain-art").style.removeProperty("--tilt-x");
+    reticle.querySelector(".mountain-art").style.removeProperty("--tilt-y");
+  });
+
+  const magneticButtons = [...document.querySelectorAll(".magnetic")];
+  magneticButtons.forEach(button => {
+    button.addEventListener("pointermove",event => {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const rect = button.getBoundingClientRect();
+      const x = (event.clientX - rect.left - rect.width / 2) * .12;
+      const y = (event.clientY - rect.top - rect.height / 2) * .12;
+      button.style.transform = `translate(${x}px,${y}px)`;
+    });
+    button.addEventListener("pointerleave",() => {
+      button.style.transform = "";
+    });
+  });
+
+  const panel = document.querySelector("#bookingPanel");
+  const scrim = document.querySelector("#scrim");
+  function openPanel() {
+    const guests = document.querySelector("#guests").value;
+    const nights = document.querySelector("#nights").value;
+    const meal = document.querySelector("#meal");
+    const date = document.querySelector("#arrival").value;
+    const dateText = date ? new Date(date + "T12:00:00").toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}) : "Date needed";
+    document.querySelector("#confirmDate").textContent = dateText;
+    document.querySelector("#confirmGuests").textContent = guests + " guest" + (Number(guests) === 1 ? "" : "s");
+    document.querySelector("#confirmNights").textContent = nights + " night" + (Number(nights) === 1 ? "" : "s");
+    document.querySelector("#confirmMeal").textContent = meal.value === "82" ? "Half-board" : "Room only";
+    document.querySelector("#confirmTotal").textContent = document.querySelector("#bookingTotal").textContent;
+    panel.classList.add("open");
+    scrim.classList.add("open");
+    panel.setAttribute("aria-hidden","false");
+  }
+  function closePanel() {
+    panel.classList.remove("open");
+    scrim.classList.remove("open");
+    panel.setAttribute("aria-hidden","true");
+  }
+  document.querySelector("#openBooking").addEventListener("click",openPanel);
+  document.querySelector("#confirmStay").addEventListener("click",openPanel);
+  document.querySelector("#closeBooking").addEventListener("click",closePanel);
+  scrim.addEventListener("click",closePanel);
+  document.querySelector("#sendRequest").addEventListener("click",event => {
+    event.target.textContent = "Reservation request prepared";
+  });
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add("visible");
+    });
+  },{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(section => observer.observe(section));
+
+  const reveals = [...document.querySelectorAll(".chapter")];
+  window.addEventListener("scroll",() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let progress = window.scrollY / Math.max(1,document.body.scrollHeight - innerHeight);
+    const cold = Math.round(235 - progress * 18);
+    document.body.style.background = `linear-gradient(180deg,rgb(${cold},${cold + 3},${cold + 5}),#eceff1)`;
+  },{passive:true});
+
+  calculateBooking();
+})();
+</script>
+</body>
+</html>
