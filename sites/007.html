@@ -1,1 +1,1104 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kanso Matcha · The quiet green</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet"><style>:root{--bg:#f2f6f1;--surface:#e3ece1;--ink:#17241a;--muted:#4e6352;--accent:#2e7d32}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans',sans-serif}a{color:inherit;text-decoration:none}header{position:absolute;inset:0 0 auto;z-index:2;height:62px;padding:0 6vw;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #17241a24}.brand{font:500 22px 'Shippori Mincho'}.nav{display:flex;gap:22px;font-size:13px}.hero{height:100svh;min-height:620px;position:relative;overflow:hidden;display:grid;align-items:center;padding:70px 8vw}.ripple{position:absolute;width:110%;height:100%;inset:0;opacity:.53}.hero-copy{position:relative;z-index:1;max-width:570px}.hero h1{font:500 clamp(56px,9vw,126px)/1.04 'Shippori Mincho';letter-spacing:-.05em;margin:0}.hero p{max-width:380px;color:var(--muted);line-height:1.75;margin-top:24px}.hero-jp{font:400 17px 'Shippori Mincho';color:var(--accent);margin-top:38px;writing-mode:vertical-rl;position:absolute;right:13vw;top:25vh}.section{padding:85px 8vw;border-top:1px solid #17241a24}.section h2{font:500 clamp(42px,6vw,76px)/1.05 'Shippori Mincho';letter-spacing:-.04em;margin:0 0 20px}.section p{color:var(--muted);line-height:1.7;max-width:590px}.tasting{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}.radar{width:100%;max-width:520px;background:var(--surface)}.radar polygon{fill:#2e7d3236;stroke:var(--accent);stroke-width:3}.radar line{stroke:#78917a;stroke-width:1}.radar text{fill:var(--ink);font:13px 'Noto Sans'}.cultivars{display:flex;gap:9px;flex-wrap:wrap;margin-top:25px}.cultivars button{background:transparent;border:1px solid var(--muted);color:var(--ink);padding:10px 14px;cursor:pointer;font:13px 'Noto Sans'}.cultivars button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.recipe-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}.switch{display:flex;gap:10px}.switch button{background:var(--surface);border:1px solid #b5c3b5;padding:13px 20px;color:var(--ink);cursor:pointer;font:14px 'Noto Sans'}.switch button[aria-pressed=true]{background:var(--accent);color:white;border-color:var(--accent)}.steps{padding:0;list-style:none;counter-reset:brew}.steps li{counter-increment:brew;border-top:1px solid #bac8ba;padding:15px 0;line-height:1.6}.steps li:before{content:counter(brew,decimal-leading-zero);font-variant-numeric:tabular-nums;color:var(--accent);margin-right:17px}.bowl{width:230px;height:120px;border-radius:8% 8% 48% 48%;background:linear-gradient(130deg,#426347,#9cb88d 48%,#53674a);margin:30px auto;position:relative;box-shadow:0 18px 24px #192b1b25}.bowl:before{content:'';position:absolute;left:5%;right:5%;top:-12px;height:34px;border-radius:50%;background:#557b4e;border:5px solid #d7e4cf}.bowl:after{content:'抹茶';position:absolute;left:40%;top:42%;font:24px 'Shippori Mincho';color:#e0e8d8}footer{padding:28px 8vw;display:flex;justify-content:space-between;color:var(--muted);font-size:13px}details summary{cursor:pointer;color:var(--ink)}.craft{line-height:1.6;max-width:480px;margin-top:8px}button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}@media(max-width:700px){.nav a:first-child{display:none}.hero{min-height:100svh;padding:100px 7vw 45px}.hero h1{font-size:17vw}.hero-jp{right:8vw;top:23vh}.tasting,.recipe-grid{grid-template-columns:1fr}.section{padding:65px 7vw}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}</style></head><body><header><a class="brand" href="#">Kanso Matcha</a><nav class="nav"><a href="#cultivar">Our gardens</a><a href="#recipe">Prepare</a><a href="../index.html">← Playground</a></nav></header><main><section class="hero"><canvas class="ripple" aria-label="Interactive matcha ripple surface"></canvas><div class="hero-copy"><h1>Quiet green,<br>made vivid.</h1><p>Stone-milled in Kyoto, whisked one bowl at a time. Move across the water and watch the surface answer.</p><div class="hero-jp">一服の余白</div></div></section><section class="section tasting" id="cultivar"><div><h2>Each field has a voice.</h2><p>Our tasting map follows four dimensions from the first sip to the finish. Select a harvest to explore its character.</p><div class="cultivars"><button aria-pressed="true" data-values="78,86,31,62" data-label="Uji ceremonial">Uji ceremonial</button><button aria-pressed="false" data-values="63,64,49,78" data-label="Yame shade-grown">Yame shade-grown</button><button aria-pressed="false" data-values="52,44,67,55" data-label="Wazuka spring">Wazuka spring</button></div><p id="cultivar-note">Uji ceremonial · shaded for depth and a long, clean sweetness.</p></div><svg class="radar" viewBox="0 0 440 360" role="img" aria-label="Matcha flavor radar chart"><g transform="translate(220 180)"><polygon points="0,-145 138,-45 85,117 -85,117 -138,-45" fill="none" stroke="#9eb29e"/><polygon points="0,-96 92,-30 56,78 -56,78 -92,-30" fill="none" stroke="#9eb29e"/><polygon points="0,-48 46,-15 28,39 -28,39 -46,-15" fill="none" stroke="#9eb29e"/><path id="shape" d="M0,-113 L119,-39 49,67 -75,103 -51,-17 Z"/><line x1="0" y1="0" x2="0" y2="-145"/><line x1="0" y1="0" x2="138" y2="-45"/><line x1="0" y1="0" x2="85" y2="117"/><line x1="0" y1="0" x2="-85" y2="117"/><line x1="0" y1="0" x2="-138" y2="-45"/></g><text x="193" y="18">Umami</text><text x="359" y="135">Sweet</text><text x="308" y="330">Cream</text><text x="52" y="330">Astringent</text><text x="0" y="135">Finish</text></svg></section><section class="section" id="recipe"><h2>Whisk to your moment.</h2><p>Water temperature and rhythm change the texture. Choose the bowl you want today.</p><div class="recipe-grid"><div><div class="switch"><button aria-pressed="true" data-mode="hot">Warm bowl</button><button aria-pressed="false" data-mode="iced">Iced bowl</button></div><ol class="steps" id="steps"><li>Sift 2 g of matcha into a warm bowl.</li><li>Add 70 ml water at 80°C.</li><li>Whisk in a quick W until fine foam gathers.</li><li>Pause, breathe, and drink while bright.</li></ol></div><div class="bowl" aria-label="Handmade matcha bowl"></div></div></section></main><footer><details><summary>Craft notes</summary><div class="craft">A canvas surface responds to pointer movement with expanding whisk ripples. The cultivar switch updates the chart geometry and tasting copy; the hot and iced recipe stepper replaces the instructions.</div></details><a href="../index.html">← Return to playground</a></footer><script>const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');let W,H,ripples=[];function fit(){W=canvas.width=canvas.clientWidth*devicePixelRatio;H=canvas.height=canvas.clientHeight*devicePixelRatio}function frame(){ctx.clearRect(0,0,W,H);ctx.fillStyle='#b8d3ae';ctx.fillRect(0,0,W,H);for(let i=0;i<14;i++){let y=H*(.25+i*.045);ctx.beginPath();ctx.moveTo(0,y);for(let xx=0;xx<=W;xx+=8){let wave=Math.sin(xx*.007+i*.48+performance.now()*.0003)*8+Math.sin(xx*.002+i)*13;ctx.lineTo(xx,y+wave)}ctx.strokeStyle=`rgba(31,77,39,${.15+i*.016})`;ctx.lineWidth=2;ctx.stroke()}ripples=ripples.filter(r=>r.r<180*devicePixelRatio);ripples.forEach(r=>{r.r+=1.2*devicePixelRatio;ctx.beginPath();ctx.ellipse(r.x,r.y,r.r,r.r*.38,0,0,7);ctx.strokeStyle=`rgba(242,246,241,${1-r.r/(180*devicePixelRatio)})`;ctx.lineWidth=2;ctx.stroke()});requestAnimationFrame(frame)}canvas.onpointermove=e=>{if(Math.random()<.18)ripples.push({x:e.offsetX*devicePixelRatio,y:e.offsetY*devicePixelRatio,r:2})};addEventListener('resize',fit);fit();frame();document.querySelectorAll('.cultivars button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.cultivars button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');let v=b.dataset.values.split(',').map(Number),pts=[[0,-145*v[0]/100],[138*v[1]/100,-45*v[1]/100],[85*v[2]/100,117*v[2]/100],[-85*v[3]/100,117*v[3]/100],[-138*v[0]/100,-45*v[0]/100]];document.querySelector('#shape').setAttribute('d','M'+pts.map(p=>p.join(',')).join(' L')+' Z');document.querySelector('#cultivar-note').textContent=b.dataset.label+' · Tasting profile updated for this harvest.'});let recipes={hot:['Sift 2 g of matcha into a warm bowl.','Add 70 ml water at 80°C.','Whisk in a quick W until fine foam gathers.','Pause, breathe, and drink while bright.'],iced:['Sift 3 g of matcha into a jar.','Add 45 ml cool water and whisk smooth.','Fill a glass with ice and 160 ml oat milk.','Pour matcha slowly over the milk.']};document.querySelectorAll('.switch button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.switch button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');document.querySelector('#steps').innerHTML=recipes[b.dataset.mode].map(t=>'<li>'+t+'</li>').join('')});</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F2F6F1">
+<meta name="description" content="Kanso is a Kyoto matcha house for stone-milled tea, careful whisking and seasonal tasting.">
+<title>Kanso Matcha | A quieter kind of green</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&amp;family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:light;
+--bg:#F2F6F1;
+--surface:#E3ECE1;
+--surface-deep:#D5E2D3;
+--ink:#17241A;
+--muted:#4E6352;
+--accent:#2E7D32;
+--line:#17241a27;
+--ease:cubic-bezier(0.22,1,0.36,1);
+font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;
+overflow-x:clip}
+html,body{max-width:100%;
+overflow-x:clip}
+body{margin:0;
+background:var(--bg);
+color:var(--ink);
+font:16px/1.6 "Noto Sans",sans-serif}
+a{color:inherit;
+text-decoration:none}
+button,select,input{font:inherit;
+color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);
+outline-offset:4px}
+.site-header{position:absolute;
+z-index:5;
+top:0;
+left:0;
+right:0;
+min-height:68px;
+padding:12px 5vw;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:24px;
+border-bottom:1px solid #17241a2b}
+.brand{font:500 23px/1 "Shippori Mincho",serif;
+letter-spacing:-.03em;
+white-space:nowrap}
+.brand span{color:var(--accent)}
+.nav{display:flex;
+align-items:center;
+gap:clamp(14px,2.4vw,34px);
+color:#26372b;
+font-size:14px}
+.nav a{transition:color .25s var(--ease)}
+.nav a:hover{color:var(--accent)}
+.hero{min-height:690px;
+height:100svh;
+max-height:1050px;
+position:relative;
+overflow:hidden;
+display:grid;
+align-items:center;
+padding:100px 8vw 65px;
+background:#b7c9ae}
+.ripple{position:absolute;
+inset:0;
+width:100%;
+height:100%;
+opacity:.93;
+touch-action:pan-y}
+.hero:after{content:"";
+position:absolute;
+inset:0;
+pointer-events:none;
+background:linear-gradient(90deg,#e9f0e2e8 0%,#e9f0e2bc 33%,#e9f0e226 76%),linear-gradient(0deg,#17241a13,transparent 40%)}
+.hero-copy{position:relative;
+z-index:1;
+max-width:740px}
+.hero h1{margin:0;
+font:500 clamp(4.2rem,11vw,9rem)/.92 "Shippori Mincho",serif;
+letter-spacing:-.065em}
+.hero h1 span{display:block}
+.hero-copy p{max-width:390px;
+margin:24px 0 0;
+color:#25392a;
+font-size:17px}
+.hero-action{display:inline-flex;
+align-items:center;
+gap:12px;
+margin-top:22px;
+padding:12px 16px;
+background:var(--ink);
+color:var(--bg);
+transition:background-color .25s var(--ease),transform .25s var(--ease)}
+.hero-action:hover{background:var(--accent);
+transform:translateY(-2px)}
+.vertical-mark{position:absolute;
+z-index:1;
+right:8vw;
+top:24%;
+writing-mode:vertical-rl;
+font:500 24px "Shippori Mincho",serif;
+color:#173b24;
+letter-spacing:.1em}
+.hero-note{position:absolute;
+z-index:1;
+right:8vw;
+bottom:34px;
+color:#26372b;
+font-size:13px}
+.section{padding:88px 7vw;
+border-top:1px solid var(--line)}
+.section-head{display:grid;
+grid-template-columns:minmax(0,1fr) minmax(250px,.55fr);
+gap:34px;
+align-items:end;
+margin-bottom:35px}
+h2,h3,p{margin-top:0}
+.section h2{max-width:760px;
+margin-bottom:0;
+font:500 clamp(2.8rem,6vw,5.5rem)/.97 "Shippori Mincho",serif;
+letter-spacing:-.055em}
+.section-intro{max-width:440px;
+margin:0;
+color:var(--muted)}
+.tasting-layout{display:grid;
+grid-template-columns:minmax(0,.9fr) minmax(300px,1.1fr);
+gap:28px;
+align-items:center}
+.cultivar-list{display:grid;
+gap:8px}
+.cultivar-button{width:100%;
+padding:15px 16px;
+display:grid;
+grid-template-columns:1fr auto;
+gap:4px 16px;
+text-align:left;
+background:transparent;
+border:1px solid var(--line);
+cursor:pointer;
+transition:border-color .25s var(--ease),background-color .25s var(--ease)}
+.cultivar-button:hover{background:#ffffff80}
+.cultivar-button[aria-pressed=true]{background:var(--surface);
+border-color:var(--accent)}
+.cultivar-button strong{font:500 18px "Shippori Mincho",serif}
+.cultivar-button .place{color:var(--muted);
+font-size:13px}
+.cultivar-button .harvest{grid-column:1;
+color:var(--muted);
+font-size:13px}
+.cultivar-button .price{grid-column:2;
+grid-row:1 / span 2;
+align-self:center;
+font-variant-numeric:tabular-nums}
+.tasting-note{min-height:86px;
+margin:16px 0 0;
+padding:17px 18px;
+background:var(--surface);
+color:var(--muted)}
+.radar-panel{min-width:0;
+padding:20px;
+background:var(--surface);
+border:1px solid var(--line)}
+.radar-heading{display:flex;
+justify-content:space-between;
+gap:12px;
+align-items:baseline}
+.radar-heading h3{margin:0;
+font:500 20px "Shippori Mincho",serif}
+.radar-heading span{color:var(--muted);
+font-size:13px}
+.radar{display:block;
+width:100%;
+max-width:560px;
+margin:10px auto 0;
+overflow:visible}
+.radar-grid{fill:none;
+stroke:#4e635244;
+stroke-width:1}
+.radar-axis{stroke:#4e635266;
+stroke-width:1}
+.radar-shape{fill:#2e7d3230;
+stroke:var(--accent);
+stroke-width:3;
+stroke-linejoin:round;
+transition:d .5s var(--ease)}
+.radar-dot{fill:var(--bg);
+stroke:var(--accent);
+stroke-width:2}
+.radar-label{fill:var(--ink);
+font:13px "Noto Sans",sans-serif}
+.radar-value{fill:var(--muted);
+font:11px "Noto Sans",sans-serif}
+.radar-legend{display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+padding-top:12px;
+border-top:1px solid var(--line)}
+.radar-legend div{display:grid;
+gap:2px}
+.radar-legend span{color:var(--muted);
+font-size:12px}
+.radar-legend strong{font:500 16px "Shippori Mincho",serif;
+font-variant-numeric:tabular-nums}
+.origin{display:grid;
+grid-template-columns:minmax(0,1fr) minmax(260px,.8fr);
+gap:35px;
+align-items:center}
+.origin-visual{min-height:430px;
+position:relative;
+overflow:hidden;
+background:linear-gradient(150deg,#7f9a77,#e1e8d8 52%,#aabda2)}
+.ridge{position:absolute;
+inset:0;
+width:100%;
+height:100%}
+.ridge path{stroke:#315a3a;
+stroke-width:1.3;
+fill:none}
+.ridge .contour-soft{stroke:#ffffff9c;
+stroke-width:1}
+.ridge .field{fill:#2b613a;
+stroke:none;
+opacity:.14}
+.origin-caption{position:absolute;
+left:20px;
+bottom:18px;
+padding:7px 10px;
+background:#f2f6f1d9;
+color:var(--ink);
+font-size:13px}
+.origin-copy h2{margin-bottom:18px;
+font:500 clamp(2.7rem,5vw,4.8rem)/.98 "Shippori Mincho",serif;
+letter-spacing:-.05em}
+.origin-copy p{color:var(--muted)}
+.fact-list{margin:22px 0 0;
+padding:0;
+list-style:none;
+border-top:1px solid var(--line)}
+.fact-list li{display:grid;
+grid-template-columns:120px 1fr;
+gap:15px;
+padding:12px 0;
+border-bottom:1px solid var(--line)}
+.fact-list strong{font-weight:600}
+.fact-list span{color:var(--muted)}
+.flight-grid{display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:14px}
+.flight-card{min-width:0;
+padding:22px;
+background:var(--surface);
+border:1px solid var(--line)}
+.flight-card:nth-child(2){background:#dce8d9}
+.flight-card:nth-child(3){background:#d5e2d3}
+.flight-card h3{margin:0 0 7px;
+font:500 22px "Shippori Mincho",serif}
+.flight-card .flight-price{display:block;
+margin:12px 0;
+font-size:25px;
+font-variant-numeric:tabular-nums}
+.flight-card p{min-height:76px;
+margin-bottom:15px;
+color:var(--muted);
+font-size:14px}
+.flight-card button{width:100%;
+min-height:42px;
+padding:8px 12px;
+background:transparent;
+border:1px solid var(--ink);
+cursor:pointer;
+transition:background-color .25s var(--ease),color .25s var(--ease)}
+.flight-card button:hover{background:var(--ink);
+color:var(--bg)}
+.flight-details{margin-top:12px;
+padding-top:12px;
+border-top:1px solid var(--line);
+color:var(--muted);
+font-size:13px}
+.flight-details[hidden]{display:none}
+.recipe-layout{display:grid;
+grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
+gap:25px}
+.recipe-switch{display:flex;
+gap:0;
+border-bottom:1px solid var(--line)}
+.recipe-switch button{flex:1;
+min-height:50px;
+padding:12px;
+background:transparent;
+border:1px solid var(--line);
+border-bottom:0;
+cursor:pointer}
+.recipe-switch button+button{border-left:0}
+.recipe-switch button[aria-pressed=true]{background:var(--ink);
+color:var(--bg);
+border-color:var(--ink)}
+.recipe-card{padding:23px;
+background:var(--surface);
+border:1px solid var(--line)}
+.recipe-meta{display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:1px;
+background:var(--line)}
+.recipe-meta div{padding:12px;
+background:var(--surface)}
+.recipe-meta span,.recipe-meta strong{display:block}
+.recipe-meta span{color:var(--muted);
+font-size:12px}
+.recipe-meta strong{margin-top:3px;
+font-size:15px;
+font-variant-numeric:tabular-nums}
+.stepper{margin-top:23px}
+.stepper-top{display:flex;
+justify-content:space-between;
+align-items:baseline;
+gap:12px}
+.stepper-top h3{margin:0;
+font:500 23px "Shippori Mincho",serif}
+.step-count{color:var(--muted);
+font-size:13px;
+font-variant-numeric:tabular-nums}
+.step-copy{min-height:88px;
+margin:15px 0;
+padding:16px 0;
+border-block:1px solid var(--line);
+font:500 19px/1.5 "Shippori Mincho",serif}
+.step-controls{display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px}
+.step-controls button{min-height:42px;
+padding:8px 14px;
+background:transparent;
+border:1px solid var(--ink);
+cursor:pointer}
+.step-controls button:disabled{opacity:.42;
+cursor:default}
+.step-controls button:not(:disabled):hover{background:var(--ink);
+color:var(--bg)}
+.recipe-side{padding:25px;
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+background:linear-gradient(145deg,#304e35,#172b1b);
+color:#f2f6f1;
+min-height:380px}
+.recipe-side h3{max-width:340px;
+margin:0;
+font:500 clamp(2rem,4vw,3.2rem)/1 "Shippori Mincho",serif;
+letter-spacing:-.04em}
+.bowl-art{width:min(100%,330px);
+height:195px;
+margin:18px auto;
+position:relative}
+.bowl-art:before{content:"";
+position:absolute;
+left:11%;
+right:11%;
+top:25px;
+bottom:0;
+border-radius:8% 8% 46% 46%;
+background:linear-gradient(140deg,#5a7759,#b2c49d 48%,#536c4e);
+box-shadow:inset 0 -15px 22px #172b1b77,0 20px 20px #0004}
+.bowl-art:after{content:"";
+position:absolute;
+left:9%;
+right:9%;
+top:12px;
+height:44px;
+border-radius:50%;
+background:radial-gradient(ellipse at 50% 50%,#728f49,#9ab56d 65%,#d6e2cb 67%,#f2f6f1 75%);
+border:3px solid #c8d4bf}
+.bowl-whisk{position:absolute;
+z-index:2;
+top:-3px;
+left:52%;
+width:9px;
+height:116px;
+border-radius:50%;
+background:linear-gradient(90deg,#a58b59,#e0c99a,#8b744b);
+transform:rotate(23deg);
+transform-origin:top}
+.recipe-side p{max-width:420px;
+margin:0;
+color:#d4e1d1;
+font-size:14px}
+.journal{display:grid;
+grid-template-columns:1.1fr .9fr;
+gap:18px}
+.journal-main{min-height:390px;
+padding:28px;
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+background:radial-gradient(ellipse at 75% 20%,#9ab58d 0,transparent 38%),linear-gradient(140deg,#d9e5d3,#9cb398)}
+.journal-main h2{max-width:520px;
+font-size:clamp(2.6rem,5vw,4.7rem)}
+.journal-main p{max-width:400px;
+margin:20px 0 0;
+color:#243629}
+.journal-aside{padding:26px;
+background:var(--surface)}
+.journal-aside h3{font:500 25px "Shippori Mincho",serif}
+.journal-entry{display:grid;
+grid-template-columns:90px 1fr;
+gap:12px;
+padding:15px 0;
+border-top:1px solid var(--line)}
+.journal-entry time{color:var(--muted);
+font-size:13px;
+font-variant-numeric:tabular-nums}
+.journal-entry strong{font-weight:600}
+.journal-entry p{margin:4px 0 0;
+color:var(--muted);
+font-size:13px}
+.visit{display:grid;
+grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
+gap:32px}
+.visit h2{margin-bottom:17px}
+.visit-copy p{color:var(--muted)}
+.hours{width:100%;
+border-collapse:collapse}
+.hours th,.hours td{padding:11px 8px;
+border-top:1px solid var(--line);
+text-align:left}
+.hours th{color:var(--muted);
+font-weight:400}
+.hours td:last-child{text-align:right;
+font-variant-numeric:tabular-nums}
+.address-card{margin-top:19px;
+padding:17px;
+background:var(--surface)}
+.address-card strong{display:block;
+margin-bottom:5px}
+.address-card p{margin:0;
+color:var(--muted)}
+.closing{padding:63px 7vw;
+background:var(--ink);
+color:var(--bg);
+display:grid;
+grid-template-columns:1fr auto;
+gap:22px;
+align-items:end}
+.closing h2{max-width:770px;
+margin:0;
+font:500 clamp(2.8rem,6vw,5.4rem)/.93 "Shippori Mincho",serif;
+letter-spacing:-.055em}
+.closing a{padding:13px 17px;
+background:var(--accent);
+color:#fff}
+.footer{padding:24px 7vw 34px;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+color:var(--muted);
+font-size:14px}
+.footer-links{display:flex;
+justify-content:flex-end;
+gap:22px}
+.craft{grid-column:1/-1;
+max-width:680px}
+.craft summary{color:var(--ink);
+cursor:pointer}
+.craft p{margin:8px 0 0;
+line-height:1.6}
+@media(max-width:900px){.tasting-layout,.origin,.recipe-layout,.visit{grid-template-columns:1fr}
+.flight-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.recipe-side{min-height:320px}
+.journal{grid-template-columns:1fr 1fr}
+}
+@media(max-width:720px){.site-header{align-items:flex-start;
+flex-wrap:wrap;
+gap:10px;
+padding:12px 6vw}
+.nav{width:100%;
+flex-wrap:wrap;
+gap:8px 17px}
+.hero{min-height:680px;
+height:100svh;
+padding:110px 7vw 60px}
+.hero h1{font-size:clamp(4rem,16vw,7rem)}
+.vertical-mark{right:7vw;
+top:23%;
+font-size:18px}
+.hero-note{right:7vw;
+bottom:18px}
+.section{padding:58px 6vw}
+.section-head{grid-template-columns:1fr;
+gap:14px}
+.tasting-layout{gap:20px}
+.radar-panel{padding:12px}
+.origin-visual{min-height:330px}
+.flight-grid{grid-template-columns:1fr}
+.flight-card p{min-height:0}
+.recipe-card{padding:17px}
+.recipe-side{min-height:300px}
+.journal{grid-template-columns:1fr}
+.journal-main{min-height:340px}
+.closing{grid-template-columns:1fr;
+padding:52px 6vw}
+.footer{grid-template-columns:1fr;
+padding-inline:6vw}
+.footer-links{justify-content:flex-start;
+flex-wrap:wrap}
+}
+@media(max-width:390px){.recipe-meta{grid-template-columns:1fr}
+.fact-list li{grid-template-columns:1fr;
+gap:2px}
+.step-controls{align-items:stretch;
+flex-wrap:wrap}
+.step-controls button{flex:1}
+.radar-label{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;
+transition-duration:.01ms!important;
+animation-duration:.01ms!important}
+}
+
+</style>
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="#home">Kanso <span>Matcha</span>
+</a>
+<nav class="nav" aria-label="Main navigation">
+<a href="#cultivars">Cultivars</a>
+<a href="#prepare">Prepare</a>
+<a href="#visit">Visit the house</a>
+<a href="../index.html">← Playground</a>
+</nav>
+</header>
+<main id="home">
+<section class="hero" aria-labelledby="hero-title">
+<canvas class="ripple" aria-label="Interactive matcha surface. Move or touch to make whisking ripples.">
+</canvas>
+<div class="hero-copy">
+<h1 id="hero-title">
+<span>Quiet green,</span>
+<span>made vivid.</span>
+</h1>
+<p>Stone-milled in Kyoto, whisked one bowl at a time. Let the surface answer your hand.</p>
+<a class="hero-action" href="#cultivars">Meet the spring harvest <span aria-hidden="true">↘</span>
+</a>
+</div>
+<div class="vertical-mark" lang="ja">一服の余白</div>
+<div class="hero-note">A bowl begins with water, leaf and attention.</div>
+</section>
+<section class="section" id="cultivars">
+<div class="section-head">
+<h2>Each field has a voice.</h2>
+<p>Shade, soil and the day of picking shape the cup. Choose a lot to see how its balance moves from first taste to finish.</p>
+</div>
+<div class="tasting-layout">
+<div>
+<div class="cultivar-list" role="group" aria-label="Choose a cultivar">
+<button class="cultivar-button" type="button" aria-pressed="true" data-name="Uji ceremonial" data-place="Uji, Kyoto" data-harvest="First flush · May 2026" data-values="82,74,36" data-note="Soft marine umami arrives first, followed by pear sweetness and a rounded, lingering finish. A quiet choice for usucha.">
+<strong>Uji ceremonial</strong>
+<span class="price">¥2,400 / 20 g</span>
+<span class="place">Uji, Kyoto</span>
+<span class="harvest">First flush · May 2026</span>
+</button>
+<button class="cultivar-button" type="button" aria-pressed="false" data-name="Yame shade-grown" data-place="Yame, Fukuoka" data-harvest="First flush · April 2026" data-values="91,88,24" data-note="Deep shaded leaf gives a dense, sweet cup with low astringency. Its body holds up beautifully when whisked thick.">
+<strong>Yame shade-grown</strong>
+<span class="price">¥2,800 / 20 g</span>
+<span class="place">Yame, Fukuoka</span>
+<span class="harvest">First flush · April 2026</span>
+</button>
+<button class="cultivar-button" type="button" aria-pressed="false" data-name="Wazuka spring" data-place="Wazuka, Kyoto" data-harvest="First flush · May 2026" data-values="65,58,61" data-note="A clear green aroma and a little more grip make this an expressive everyday bowl. The finish is brisk and clean.">
+<strong>Wazuka spring</strong>
+<span class="price">¥1,900 / 20 g</span>
+<span class="place">Wazuka, Kyoto</span>
+<span class="harvest">First flush · May 2026</span>
+</button>
+<button class="cultivar-button" type="button" aria-pressed="false" data-name="Asahi stone-milled" data-place="Uji, Kyoto" data-harvest="Single cultivar · May 2026" data-values="94,79,19" data-note="Asahi gives a plush, composed texture with almost no sharp edge. We reserve this lot for a small bowl of koicha.">
+<strong>Asahi stone-milled</strong>
+<span class="price">¥3,600 / 20 g</span>
+<span class="place">Uji, Kyoto</span>
+<span class="harvest">Single cultivar · May 2026</span>
+</button>
+</div>
+<p class="tasting-note" id="tasting-note" aria-live="polite">Soft marine umami arrives first, followed by pear sweetness and a rounded, lingering finish. A quiet choice for usucha.</p>
+</div>
+<div class="radar-panel">
+<div class="radar-heading">
+<h3 id="radar-title">Uji ceremonial</h3>
+<span>House tasting scale · 0 to 100</span>
+</div>
+<svg class="radar" viewBox="0 0 520 410" role="img" aria-labelledby="radar-title radar-description">
+<desc id="radar-description">Flavor radar for umami, sweetness and astringency.</desc>
+<g transform="translate(260 205)">
+<polygon class="radar-grid" points="0,-150 130,75 -130,75"/>
+<polygon class="radar-grid" points="0,-100 86.6,50 -86.6,50"/>
+<polygon class="radar-grid" points="0,-50 43.3,25 -43.3,25"/>
+<line class="radar-axis" x1="0" y1="0" x2="0" y2="-150"/>
+<line class="radar-axis" x1="0" y1="0" x2="130" y2="75"/>
+<line class="radar-axis" x1="0" y1="0" x2="-130" y2="75"/>
+<polygon id="radar-shape" class="radar-shape" points="0,-123 96.2,55.5 -46.8,27"/>
+<circle id="dot-umami" class="radar-dot" cx="0" cy="-123" r="5"/>
+<circle id="dot-sweet" class="radar-dot" cx="96.2" cy="55.5" r="5"/>
+<circle id="dot-astringent" class="radar-dot" cx="-46.8" cy="27" r="5"/>
+</g>
+<text class="radar-label" x="227" y="28">Umami</text>
+<text class="radar-value" id="value-umami" x="242" y="48">82</text>
+<text class="radar-label" x="397" y="335">Sweetness</text>
+<text class="radar-value" id="value-sweet" x="407" y="354">74</text>
+<text class="radar-label" x="40" y="335">Astringency</text>
+<text class="radar-value" id="value-astringent" x="68" y="354">36</text>
+</svg>
+<div class="radar-legend">
+<div>
+<span>Umami</span>
+<strong id="legend-umami">82 / 100</strong>
+</div>
+<div>
+<span>Sweetness</span>
+<strong id="legend-sweet">74 / 100</strong>
+</div>
+<div>
+<span>Astringency</span>
+<strong id="legend-astringent">36 / 100</strong>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section origin">
+<div class="origin-visual" role="img" aria-label="Contour drawing of tea fields along the hills of Uji">
+<svg class="ridge" viewBox="0 0 800 540" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path class="field" d="M0 310Q130 190 260 275T510 240T800 280V540H0Z"/>
+<path d="M-40 400Q90 260 220 330T450 285T830 340"/>
+<path d="M-20 425Q105 285 235 355T465 310T810 360"/>
+<path d="M-10 450Q120 310 250 380T480 335T820 385"/>
+<path d="M20 475Q140 335 270 405T500 360T810 410"/>
+<path d="M110 550Q220 420 340 460T560 425T820 470"/>
+<path d="M190 560Q290 445 420 485T650 450T840 495"/>
+<path class="contour-soft" d="M-20 255Q110 120 250 210T530 175T830 230"/>
+<path class="contour-soft" d="M-10 280Q120 145 260 235T540 200T820 255"/>
+<path d="M360 110Q480 40 600 100T840 120"/>
+<path d="M335 135Q470 65 610 125T850 145"/>
+</svg>
+<span class="origin-caption">Hills above the Uji river · Kyoto</span>
+</div>
+<div class="origin-copy">
+<h2>Shaded before the first leaf opens.</h2>
+<p>For several weeks before harvest, tea gardens are covered to soften direct light. The plant responds by holding more vivid green pigments and building a gentler, deeper cup. Harvest timing and cultivar still matter; shade is part of a larger growing practice.</p>
+<p>Our partner gardens pick young tencha by hand in small, careful lots. Stems and veins are removed before the leaf is dried flat, then the tencha rests until milling. Granite mills turn slowly to protect aroma and keep the powder cool.</p>
+<ul class="fact-list">
+<li>
+<strong>Growing place</strong>
+<span>Uji and Wazuka, Kyoto prefecture</span>
+</li>
+<li>
+<strong>Leaf</strong>
+<span>Tencha, first flush selections</span>
+</li>
+<li>
+<strong>Stone mill</strong>
+<span>About 30 g per hour at a steady pace</span>
+</li>
+<li>
+<strong>Storage</strong>
+<span>Sealed tins, cool and away from light</span>
+</li>
+</ul>
+</div>
+</section>
+<section class="section">
+<div class="section-head">
+<h2>Three bowls, one good afternoon.</h2>
+<p>A tasting flight is a calm way to notice the differences between gardens. We serve each bowl at its own temperature and give you time between cups.</p>
+</div>
+<div class="flight-grid">
+<article class="flight-card">
+<h3>First light</h3>
+<p>Uji ceremonial, Wazuka spring and a small cup of seasonal sencha. A gentle introduction to shade and finish.</p>
+<strong class="flight-price">¥2,200</strong>
+<button type="button" aria-expanded="false">See the flight</button>
+<div class="flight-details" hidden>Three 30 ml bowls · about 25 minutes · served with a small rice sweet. Available Tuesday to Friday.</div>
+</article>
+<article class="flight-card">
+<h3>Shade and stone</h3>
+<p>Compare two shaded matcha lots side by side, then taste the same leaf as usucha and koicha.</p>
+<strong class="flight-price">¥3,400</strong>
+<button type="button" aria-expanded="false">See the flight</button>
+<div class="flight-details" hidden>Four bowls · about 35 minutes · includes a 2 g take-home sample. Best for two guests.</div>
+</article>
+<article class="flight-card">
+<h3>Kyoto season</h3>
+<p>A rotating selection led by the day's arrival, with a short conversation about garden and milling.</p>
+<strong class="flight-price">¥4,800</strong>
+<button type="button" aria-expanded="false">See the flight</button>
+<div class="flight-details" hidden>Three matcha bowls and one seasonal sweet · about 45 minutes · book for one to four guests.</div>
+</article>
+</div>
+</section>
+<section class="section" id="prepare">
+<div class="section-head">
+<h2>Whisk to your moment.</h2>
+<p>Water temperature and rhythm change the texture. Choose a warm bowl or an iced glass, then move through the method at your own pace.</p>
+</div>
+<div class="recipe-layout">
+<div>
+<div class="recipe-switch" role="group" aria-label="Whisking recipe">
+<button type="button" data-mode="hot" aria-pressed="true">Warm bowl</button>
+<button type="button" data-mode="iced" aria-pressed="false">Iced matcha</button>
+</div>
+<div class="recipe-card">
+<div class="recipe-meta">
+<div>
+<span>Matcha</span>
+<strong id="recipe-dose">2 g</strong>
+</div>
+<div>
+<span>Water</span>
+<strong id="recipe-water">70 ml</strong>
+</div>
+<div>
+<span>Temperature</span>
+<strong id="recipe-temp">80 °C</strong>
+</div>
+</div>
+<div class="stepper">
+<div class="stepper-top">
+<h3 id="recipe-heading">Warm bowl</h3>
+<span class="step-count" id="step-count">Step 1 of 4</span>
+</div>
+<p class="step-copy" id="step-copy" aria-live="polite">
+</p>
+<div class="step-controls">
+<button type="button" id="previous-step" disabled>Previous step</button>
+<button type="button" id="next-step">Next step</button>
+</div>
+</div>
+</div>
+</div>
+<aside class="recipe-side">
+<h3>First warm the bowl. Then let the tea meet the water.</h3>
+<div class="bowl-art" aria-hidden="true">
+<span class="bowl-whisk">
+</span>
+</div>
+<p>Use a bamboo chasen with flexible tines. Hold it lightly and move from the wrist, keeping the whisk clear of the bowl floor.</p>
+</aside>
+</div>
+</section>
+<section class="section">
+<div class="journal">
+<article class="journal-main">
+<div>
+<span class="eyebrow">From the tea room</span>
+<h2>A small note on the first harvest.</h2>
+</div>
+<p>The new leaf arrived bright and soft, with the clean fragrance of warm grass after rain. We opened the first tin with the growers and prepared a bowl before lunch.</p>
+</article>
+<aside class="journal-aside">
+<h3>Seasonal notes</h3>
+<article class="journal-entry">
+<time datetime="2026-05-16">16 May 2026</time>
+<div>
+<strong>Uji first flush arrives</strong>
+<p>Two small lots are now resting in the tea room.</p>
+</div>
+</article>
+<article class="journal-entry">
+<time datetime="2026-04-28">28 April 2026</time>
+<div>
+<strong>At the stone mill</strong>
+<p>A morning with the miller in Wazuka.</p>
+</div>
+</article>
+<article class="journal-entry">
+<time datetime="2026-04-11">11 April 2026</time>
+<div>
+<strong>Spring bowl practice</strong>
+<p>Our bar team shares a warm-up routine.</p>
+</div>
+</article>
+</aside>
+</div>
+</section>
+<section class="section visit" id="visit">
+<div class="visit-copy">
+<h2>A quiet corner in Kyoto.</h2>
+<p>Our tea room sits on a narrow lane near the Kamo river. Come for a single bowl, a guided flight or a tin to take home. Seating is small, so a reservation helps on weekends.</p>
+<div class="address-card">
+<strong>Kanso Matcha House</strong>
+<p>35 Nishikiyamachi, Shimogyo-ku<br>Kyoto 600-8012, Japan</p>
+</div>
+</div>
+<div>
+<table class="hours">
+<tbody>
+<tr>
+<th>Tuesday to Friday</th>
+<td>11:00 to 18:00</td>
+</tr>
+<tr>
+<th>Saturday and Sunday</th>
+<td>10:00 to 18:30</td>
+</tr>
+<tr>
+<th>Monday</th>
+<td>Closed</td>
+</tr>
+<tr>
+<th>Tea service</th>
+<td>Last order 17:30</td>
+</tr>
+</tbody>
+</table>
+<p class="text-note">The tea room has eight seats and a low counter. Please allow about 35 minutes for the guided tasting flight.</p>
+<a class="hero-action" href="mailto:hello@kansomatcha.jp?subject=Tea%20room%20reservation">Ask about a reservation</a>
+</div>
+</section>
+<section class="closing">
+<h2>Take a little room for one good bowl.</h2>
+<a href="#prepare">Learn the whisking rhythm</a>
+</section>
+</main>
+<footer class="footer">
+<div>Kanso Matcha House · Kyoto, Japan</div>
+<div class="footer-links">
+<a href="mailto:hello@kansomatcha.jp">Contact the tea room</a>
+<a href="../index.html">← Playground</a>
+</div>
+<details class="craft">
+<summary>Craft notes</summary>
+<p>The full-bleed canvas models overlapping whisk rings and a slow surface drift, with pointer or touch input and a reduced motion pause. The tasting radar updates its SVG geometry and labeled values for each cultivar. The warm and iced recipe stepper keeps measurements, temperature and instructions in sync.</p>
+</details>
+</footer>
+<script>
+
+const canvas=document.querySelector(".ripple"),ctx=canvas.getContext("2d",{alpha:false});
+
+let width=0,height=0,scale=1,animation=0,elapsed=0,lastTime=0,ripples=[];
+
+const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
+
+function resizeCanvas(){
+ const box=canvas.getBoundingClientRect();
+scale=Math.min(window.devicePixelRatio||1,2);
+
+ width=Math.max(1,Math.round(box.width*scale));
+height=Math.max(1,Math.round(box.height*scale));
+
+ canvas.width=width;
+canvas.height=height;
+
+}
+function addRipple(x,y,strength=1){
+ ripples.push({x:x*scale,y:y*scale,r:2*scale,power:strength,age:0});
+
+ if(ripples.length>24)ripples.shift();
+
+}
+function drawTea(now){
+ if(!lastTime)lastTime=now;
+const delta=Math.min(40,now-lastTime);
+lastTime=now;
+elapsed+=delta;
+
+ ctx.clearRect(0,0,width,height);
+
+ const wash=ctx.createLinearGradient(0,0,width,height);
+wash.addColorStop(0,"#a8bd9d");
+wash.addColorStop(.46,"#c9d9bd");
+wash.addColorStop(1,"#829b78");
+
+ ctx.fillStyle=wash;
+ctx.fillRect(0,0,width,height);
+
+ const unit=Math.max(1,Math.min(width,height)/680);
+
+ for(let row=0;
+row<28;
+row++){
+  const base=height*(.17+row*.034),depth=row/28;
+
+  ctx.beginPath();
+
+  for(let x=0;
+x<=width;
+x+=Math.max(4,7*scale)){
+   let sway=Math.sin(x/(58*scale)+row*.39+elapsed*.00022)*3.3*scale;
+
+   sway+=Math.sin(x/(155*scale)-row*.21+elapsed*.00012)*5.7*scale;
+
+   for(const ripple of ripples){
+    const dx=x-ripple.x,dy=base-ripple.y,distance=Math.sqrt(dx*dx+dy*dy);
+
+    const reach=ripple.r;
+
+    if(distance<reach&&distance>1){
+     const fade=(1-distance/reach)*Math.exp(-ripple.age/1900);
+
+     sway+=Math.sin((reach-distance)/(12*scale))*fade*10*scale*ripple.power;
+
+    }
+   }
+   if(x===0)ctx.moveTo(x,base+sway);
+else ctx.lineTo(x,base+sway);
+
+  }
+  ctx.strokeStyle="rgba(31,76,39,"+(.1+depth*.22)+")";
+ctx.lineWidth=(.65+depth*1.15)*unit;
+ctx.stroke();
+
+ }
+ ripples=ripples.filter(r=>r.age<2600);
+
+ ripples.forEach(r=>{
+  r.age+=delta;
+r.r+=delta*.105*scale;
+
+  const alpha=Math.max(0,.33-r.age/8200);
+
+  for(let ring=0;
+ring<3;
+ring++){
+   const radius=r.r-ring*18*scale;
+if(radius<=0)continue;
+
+   ctx.beginPath();
+ctx.ellipse(r.x,r.y,radius,radius*.37,0,0,Math.PI*2);
+
+   ctx.strokeStyle="rgba(247,250,239,"+(alpha*(1-ring*.2))+")";
+
+   ctx.lineWidth=(1.5-ring*.25)*scale;
+ctx.stroke();
+
+  }
+ });
+
+ if(!reduced.matches)animation=requestAnimationFrame(drawTea);
+
+}
+function startCanvas(){cancelAnimationFrame(animation);
+resizeCanvas();
+lastTime=0;
+animation=requestAnimationFrame(drawTea);
+}
+canvas.addEventListener("pointermove",event=>{
+ if(event.pointerType==="touch"||Math.random()<.35)addRipple(event.offsetX,event.offsetY,.75);
+
+});
+
+canvas.addEventListener("pointerdown",event=>addRipple(event.offsetX,event.offsetY,1.3));
+
+canvas.addEventListener("keydown",event=>{
+ if(event.key==="Enter"||event.key===" "){event.preventDefault();
+addRipple(canvas.clientWidth*.5,canvas.clientHeight*.52,1.5);
+}
+});
+
+canvas.tabIndex=0;
+canvas.setAttribute("role","img");
+
+window.addEventListener("resize",startCanvas);
+
+reduced.addEventListener("change",startCanvas);
+startCanvas();
+
+
+const cultivarButtons=[...document.querySelectorAll(".cultivar-button")];
+
+function coordinates(values){
+ const angles=[-Math.PI/2,Math.PI/6,5*Math.PI/6],radius=150;
+
+ return values.map((value,index)=>{
+  const distance=radius*value/100;
+
+  return [Math.cos(angles[index])*distance,Math.sin(angles[index])*distance];
+
+ });
+
+}
+function updateRadar(button){
+ const values=button.dataset.values.split(",").map(Number),points=coordinates(values);
+
+ document.querySelector("#radar-title").textContent=button.dataset.name;
+
+ document.querySelector("#tasting-note").textContent=button.dataset.note;
+
+ document.querySelector("#radar-shape").setAttribute("points",points.map(point=>point[0].toFixed(1)+","+point[1].toFixed(1)).join(" "));
+
+ const ids=["umami","sweet","astringent"];
+
+ const svgPoints=[
+  [260+points[0][0],205+points[0][1]],
+  [260+points[1][0],205+points[1][1]],
+  [260+points[2][0],205+points[2][1]]
+ ];
+
+ ids.forEach((id,index)=>{
+  document.querySelector("#dot-"+id).setAttribute("cx",svgPoints[index][0].toFixed(1));
+
+  document.querySelector("#dot-"+id).setAttribute("cy",svgPoints[index][1].toFixed(1));
+
+  document.querySelector("#value-"+id).textContent=values[index];
+
+  document.querySelector("#legend-"+id).textContent=values[index]+" / 100";
+
+ });
+
+}
+cultivarButtons.forEach(button=>button.addEventListener("click",()=>{
+ cultivarButtons.forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
+
+ updateRadar(button);
+
+}));
+
+
+document.querySelectorAll(".flight-card button").forEach(button=>button.addEventListener("click",()=>{
+ const panel=button.nextElementSibling,expanded=button.getAttribute("aria-expanded")==="true";
+
+ button.setAttribute("aria-expanded",String(!expanded));
+panel.hidden=expanded;
+
+ button.textContent=expanded?"See the flight":"Hide flight details";
+
+}));
+
+
+const recipes={
+ hot:{
+  title:"Warm bowl",dose:"2 g",water:"70 ml",temperature:"80 °C",
+  steps:[
+   "Warm the chawan with hot water, empty it, then dry the inside completely.",
+   "Sift 2 g of matcha through a fine mesh into the warm bowl to loosen any small clumps.",
+   "Add 70 ml water at about 80 °C. Let the first steam settle for a few seconds.",
+   "Whisk briskly from the wrist in a W motion. Keep the whisk clear of the bowl floor.",
+   "When a fine layer of foam gathers, slow down and draw the whisk upward through the center.",
+   "Drink while the aroma is bright. Add a little water and whisk again for a softer second cup."
+  ]
+ },
+ iced:{
+  title:"Iced matcha",dose:"3 g",water:"45 ml",temperature:"Cool water",
+  steps:[
+   "Chill a clear glass and fill it with firm, clean ice. A wide glass shows the layers well.",
+   "Sift 3 g of matcha into a small bowl or shaker. The extra leaf gives the cold drink presence.",
+   "Add 45 ml cool water. Whisk or shake until every speck is dispersed and the liquid is glossy.",
+   "Pour 150 ml cold water or milk over the ice, leaving a little space near the rim.",
+   "Pour the matcha slowly over the back of a spoon. The denser tea settles into a green layer.",
+   "Stir just before the first sip. Taste the tea first, then decide whether it needs more milk."
+  ]
+ }
+};
+
+let currentMode="hot",currentStep=0;
+
+function renderStep(){
+ const recipe=recipes[currentMode],total=recipe.steps.length;
+
+ document.querySelector("#recipe-heading").textContent=recipe.title;
+
+ document.querySelector("#recipe-dose").textContent=recipe.dose;
+
+ document.querySelector("#recipe-water").textContent=recipe.water;
+
+ document.querySelector("#recipe-temp").textContent=recipe.temperature;
+
+ document.querySelector("#step-copy").textContent=recipe.steps[currentStep];
+
+ document.querySelector("#step-count").textContent="Step "+(currentStep+1)+" of "+total;
+
+ document.querySelector("#previous-step").disabled=currentStep===0;
+
+ document.querySelector("#next-step").disabled=currentStep===total-1;
+
+ document.querySelector("#next-step").textContent=currentStep===total-1?"Recipe complete":"Next step";
+
+}
+document.querySelectorAll(".recipe-switch button").forEach(button=>button.addEventListener("click",()=>{
+ currentMode=button.dataset.mode;
+currentStep=0;
+
+ document.querySelectorAll(".recipe-switch button").forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
+
+ renderStep();
+
+}));
+
+document.querySelector("#previous-step").addEventListener("click",()=>{currentStep=Math.max(0,currentStep-1);
+renderStep();
+});
+
+document.querySelector("#next-step").addEventListener("click",()=>{currentStep=Math.min(recipes[currentMode].steps.length-1,currentStep+1);
+renderStep();
+});
+
+renderStep();
+
+
+</script>
+</body>
+</html>
