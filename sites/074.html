@@ -34,6 +34,9 @@
     .btn:hover{transform:translateY(-3px);background:var(--accent);border-color:var(--accent)}
     .btn-light{background:var(--bg);color:var(--ink)}
     .pasta-object{height:min(66vw,620px);max-height:620px;position:relative;perspective:1000px;display:grid;place-items:center;transform-style:preserve-3d}
+    .editorial-photo{position:absolute;inset:8% 4%;z-index:0;width:92%;height:84%;object-fit:cover;display:block;border-radius:4px 48% 4px 48%;box-shadow:0 35px 70px rgba(121,74,32,.24);transition:transform .55s cubic-bezier(.22,1,.36,1)}
+    .pasta-object:hover .editorial-photo{transform:scale(1.025) translateZ(18px)}
+    .board,.noodle,.flour-ring,.orbit-label{z-index:2}
     .board{position:absolute;width:78%;height:54%;bottom:8%;border-radius:50%;background:radial-gradient(ellipse at 50% 55%,#f2d98d 0 58%,#c4a15d 59% 62%,#9d783d 63% 64%,transparent 65%);transform:rotateX(61deg) rotateZ(-8deg);box-shadow:0 35px 60px rgba(121,74,32,.22)}
     .noodle{position:absolute;width:58%;height:34%;left:21%;top:37%;border-radius:48%;border:18px solid #e5bd66;transform:rotate(-20deg) translateZ(100px);box-shadow:0 12px 20px rgba(126,78,32,.2),inset 0 0 18px rgba(255,255,255,.5)}
     .noodle::before{content:"";position:absolute;width:92%;height:55%;left:4%;top:23%;border-radius:50%;border:12px solid #f2d58d}
@@ -195,6 +198,7 @@
         <div class="hero-actions"><a class="btn" href="#pairings">Find a pairing</a><a class="btn btn-light" href="#workshops">View workshop dates</a></div>
       </div>
       <div class="pasta-object" id="pastaObject" aria-label="Interactive pasta shape centerpiece">
+        <img class="editorial-photo" src="../assets/photos/074-hero.jpg" alt="Handmade tagliatelle and orecchiette dusted with semolina beside tomatoes and olive oil" loading="eager" decoding="async">
         <div class="flour-ring"></div><div class="board"></div><div class="noodle" id="noodle"></div>
         <span class="orbit-label one">01 · fresh sheet</span><span class="orbit-label two">00 flour</span>
       </div>

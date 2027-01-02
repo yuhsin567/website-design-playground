@@ -213,14 +213,26 @@ nav a:hover {
   perspective:1200px;
   transform-style:preserve-3d;
 }
+.editorial-photo {
+  position:absolute;
+  inset:8% 2%;
+  z-index:0;
+  width:96%;
+  height:84%;
+  object-fit:cover;
+  display:block;
+  border-radius:48% 52% 46% 54%;
+  box-shadow:0 60px 100px rgba(0,0,0,.55);
+  transition:transform .55s var(--ease);
+}
+.ember-stage:hover .editorial-photo { transform:scale(1.018) }
 .ember-orb {
   position:absolute;
   inset:8% 2%;
+  z-index:1;
   border-radius:48% 52% 46% 54%;
   background:
-    linear-gradient(155deg,rgba(246,239,232,.08),transparent 28%),
-    radial-gradient(circle at 50% 72%,rgba(224,79,46,.5),rgba(224,79,46,.08) 34%,transparent 62%),
-    #191514;
+    linear-gradient(155deg,rgba(18,16,16,.08),transparent 28%);
   border:1px solid rgba(246,239,232,.1);
   box-shadow:0 60px 100px rgba(0,0,0,.55),inset 0 0 70px rgba(224,79,46,.08);
   transform-style:preserve-3d;
@@ -1070,6 +1082,7 @@ footer {
       </div>
     </div>
     <div class="ember-stage" id="emberStage" aria-label="A dimensional binchotan skewer board">
+      <img class="editorial-photo" src="../assets/photos/093-hero.jpg" alt="Cinematic Tokyo night izakaya storefront glowing with paper lanterns and wooden menu slats" loading="eager" decoding="async">
       <div class="ember-orb" id="emberOrb">
         <div class="ember-label">BINCHOTAN / 800 C</div>
         <div class="skewer-board">
