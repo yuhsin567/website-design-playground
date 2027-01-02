@@ -1,5 +1,696 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Drift Mixer | A quiet sound studio</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><style>
-:root{--bg:#0D141C;--surface:#162230;--ink:#EBF3FA;--muted:#8FA5BA;--teal:#2DD4BF}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif}a{color:inherit}button,input{font:inherit}button{cursor:pointer}.nav{padding:17px 5vw;display:flex;justify-content:space-between;border-bottom:1px solid #293a49;font-size:14px}.console{max-width:1100px;margin:auto;padding:28px 5vw 45px}.intro{display:flex;justify-content:space-between;align-items:end;gap:20px}.intro h1{font:600 clamp(36px,6vw,67px)/.95 'Plus Jakarta Sans',Arial,sans-serif;letter-spacing:-.045em;margin:0}.intro p{max-width:430px;color:var(--muted);line-height:1.6}.master{display:flex;align-items:center;gap:14px;margin:22px 0}.master button{background:var(--teal);color:#08201e;border:0;padding:13px 18px;font-weight:700}.master .timer{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}.deck{background:linear-gradient(135deg,#1a2c3b,#111c27);border:1px solid #304657;padding:20px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.channel{min-height:300px;background:var(--surface);padding:17px 14px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;border:1px solid #314657}.channel h2{font-size:15px;margin:0;align-self:start}.channel p{font-size:12px;color:var(--muted);align-self:start;margin:4px 0}.meter{width:7px;height:126px;background:#263746;position:relative;border-radius:5px}.meter i{position:absolute;bottom:0;width:100%;background:linear-gradient(var(--teal),#477c98);height:50%;border-radius:5px}.channel input{writing-mode:vertical-lr;direction:rtl;appearance:slider-vertical;height:125px;width:28px;accent-color:var(--teal);touch-action:pan-x}.read{font-variant-numeric:tabular-nums;font-size:14px}.scenes{display:flex;gap:9px;flex-wrap:wrap;margin:17px 0}.scenes button{padding:10px 14px;border:1px solid #486071;background:transparent;color:var(--ink)}.scenes button:hover,.scenes button:focus-visible{border-color:var(--teal);color:var(--teal)}.waveBox{height:125px;background:#101a24;border:1px solid #304657}.waveBox canvas{width:100%;height:100%}.fade{background:var(--surface);padding:18px;display:flex;align-items:center;gap:16px}.fade input{accent-color:var(--teal);flex:1}.fade output{font-variant-numeric:tabular-nums;min-width:64px}.below{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:36px}.below h2{font:600 26px 'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em}.below p{color:var(--muted);line-height:1.7}.foot{border-top:1px solid #293a49;padding:18px 5vw;display:flex;justify-content:space-between;gap:20px;font-size:13px;color:var(--muted)}.foot summary{cursor:pointer;color:var(--ink)}.foot details{max-width:560px}@media(max-width:640px){.intro{display:block}.deck{grid-template-columns:1fr 1fr;padding:9px;gap:8px}.channel{min-height:245px;padding:12px 8px}.channel input{height:95px}.meter{height:95px}.master{flex-wrap:wrap}.master .timer{margin-left:0}.below{grid-template-columns:1fr;gap:10px}.foot{flex-direction:column}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-</style></head><body><header class="nav"><a href="../index.html">← Playground</a><span>Drift Mixer</span><a href="#channels">Open console</a></header><main class="console"><section class="intro"><h1>Make a little room.</h1><p>A soft field of rain, wind, and low tones for reading, thinking, or letting the day loosen its grip. Sound is made here in your browser.</p></section><div class="master"><button id="power" aria-pressed="false">Start listening</button><span id="state">The mixer is quiet</span><span class="timer" id="clock">00:00</span></div><section class="deck" id="channels" aria-label="Sound channels"><article class="channel"><div><h2>Rain</h2><p>Soft window rain</p></div><div class="meter"><i id="meter-rain"></i></div><input type="range" min="0" max="100" value="28" data-channel="rain" aria-label="Rain level"><span class="read" id="read-rain">28%</span></article><article class="channel"><div><h2>Wind</h2><p>Distant air</p></div><div class="meter"><i id="meter-wind"></i></div><input type="range" min="0" max="100" value="0" data-channel="wind" aria-label="Wind level"><span class="read" id="read-wind">0%</span></article><article class="channel"><div><h2>Brown noise</h2><p>Low soft hush</p></div><div class="meter"><i id="meter-brown"></i></div><input type="range" min="0" max="100" value="14" data-channel="brown" aria-label="Brown noise level"><span class="read" id="read-brown">14%</span></article><article class="channel"><div><h2>Soft drone</h2><p>Slow warm tone</p></div><div class="meter"><i id="meter-drone"></i></div><input type="range" min="0" max="100" value="9" data-channel="drone" aria-label="Drone level"><span class="read" id="read-drone">9%</span></article></section><div class="scenes" aria-label="Preset sound scenes"><button data-preset="library">Library</button><button data-preset="storm">Storm</button><button data-preset="train">Night train</button></div><div class="waveBox"><canvas id="wave" aria-label="Animated sound level visualization"></canvas></div><section class="fade"><label for="fadeTime">Fade out after</label><input id="fadeTime" type="range" min="0" max="60" step="5" value="0"><output id="fadeLabel">Off</output><button id="setFade">Set timer</button></section><section class="below"><article><h2>A small sound instrument</h2><p>Each channel is built from generated noise and simple oscillators. Rain has a bright, filtered texture. Wind moves in a broad, slow swell. Brown noise stays low and even, while the drone is a pair of gentle tones with a slight beating between them.</p><p>Move a fader to shape the mix. The little scope below follows the generated signal so you can see its motion as well as hear it.</p></article><article><h2>Your room, your volume</h2><p>Start at a low level and bring each element up only as far as it feels comfortable. A laptop speaker will sound different from headphones or a desk speaker, so the displayed channel values describe the mix rather than a measured loudness.</p><p>The timer fades the mix gradually. Use stop at any time to silence it immediately. Your settings stay in this page only.</p></article></section></main><footer class="foot"><a href="../index.html">← Playground</a><details><summary>Craft notes</summary><p>Four synthesized Web Audio channels feed a local master mixer. Vertical faders set independent gains, three presets recall useful balances, a canvas shows waveform energy, and a countdown schedules a gentle fade. Audio starts only after the listener presses the button.</p></details></footer><script>
-let ctx=null,master=null,nodes={},running=false,startAt=0,timer=null,fadeTimer=null,raf=0;const presets={library:[28,0,14,9],storm:[55,62,18,4],train:[12,8,38,22]};function makeNoise(color){let n=ctx.sampleRate*2,buf=ctx.createBuffer(1,n,ctx.sampleRate),d=buf.getChannelData(0),last=0;for(let i=0;i<n;i++){let w=Math.random()*2-1;last=color==='brown'?(last+.02*w)/1.02:last*.97+.03*w;d[i]=color==='brown'?last*3:w*.22}let src=ctx.createBufferSource();src.buffer=buf;src.loop=true;return src}function ensure(){if(ctx)return;ctx=new(window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=.72;master.connect(ctx.destination);['rain','wind','brown','drone'].forEach(key=>{let gain=ctx.createGain();gain.gain.value=0;gain.connect(master);nodes[key]={gain};if(key==='drone'){let a=ctx.createOscillator(),b=ctx.createOscillator();a.type='sine';b.type='sine';a.frequency.value=110;b.frequency.value=111.4;a.connect(gain);b.connect(gain);a.start();b.start();nodes[key].sources=[a,b]}else{let src=makeNoise(key),filter=ctx.createBiquadFilter();filter.type=key==='rain'?'highpass':'lowpass';filter.frequency.value=key==='rain'?900:420;src.connect(filter);filter.connect(gain);src.start();nodes[key].sources=[src]}})}function levels(){document.querySelectorAll('[data-channel]').forEach(x=>{let v=+x.value,k=x.dataset.channel;document.querySelector('#read-'+k).textContent=v+'%';document.querySelector('#meter-'+k).style.height=v+'%';if(nodes[k])nodes[k].gain.gain.setTargetAtTime(running?v/100*.48:0,ctx.currentTime,.08)})}document.querySelectorAll('[data-channel]').forEach(x=>x.addEventListener('input',levels));document.querySelector('#power').addEventListener('click',async()=>{ensure();await ctx.resume();running=!running;if(running)startAt=Date.now();document.querySelector('#power').textContent=running?'Stop listening':'Start listening';document.querySelector('#power').setAttribute('aria-pressed',running);document.querySelector('#state').textContent=running?'Sound is playing in this tab':'The mixer is quiet';levels();if(!running){clearInterval(timer);document.querySelector('#clock').textContent='00:00'}else{clearInterval(timer);timer=setInterval(()=>{let s=Math.floor((Date.now()-startAt)/1000);document.querySelector('#clock').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},250)}});document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>{presets[b.dataset.preset].forEach((v,i)=>document.querySelectorAll('[data-channel]')[i].value=v);levels()}));document.querySelector('#fadeTime').addEventListener('input',e=>document.querySelector('#fadeLabel').textContent=e.target.value==='0'?'Off':e.target.value+' min');document.querySelector('#setFade').addEventListener('click',()=>{clearTimeout(fadeTimer);let m=+document.querySelector('#fadeTime').value;if(!m||!running){document.querySelector('#state').textContent='Choose a duration while listening';return}fadeTimer=setTimeout(()=>{if(master){master.gain.setTargetAtTime(0,ctx.currentTime,4);setTimeout(()=>document.querySelector('#power').click(),10000)}},m*60000);document.querySelector('#state').textContent='Fade scheduled in '+m+' minutes'});const canvas=document.querySelector('#wave'),g=canvas.getContext('2d');function paint(){let r=canvas.getBoundingClientRect(),d=window.devicePixelRatio||1;if(canvas.width!==r.width*d){canvas.width=r.width*d;canvas.height=r.height*d}g.clearRect(0,0,canvas.width,canvas.height);g.strokeStyle='#2DD4BF';g.lineWidth=2*d;g.beginPath();let t=Date.now()/800;for(let x=0;x<canvas.width;x++){let amp=(running?18:3)*d;let y=canvas.height/2+Math.sin(x/canvas.width*18+t)*amp+Math.sin(x/canvas.width*41-t*.8)*amp*.35;if(x===0)g.moveTo(x,y);else g.lineTo(x,y)}g.stroke();raf=requestAnimationFrame(paint)}paint();window.addEventListener('beforeunload',()=>cancelAnimationFrame(raf));
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sora Reformer | Boutique Pilates in Portland</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=display" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f4f0;
+      --surface: #eae5dd;
+      --ink: #1c1b19;
+      --muted: #635f58;
+      --accent: #a65238;
+      --line: rgba(28,27,25,.16);
+      --ease: cubic-bezier(.22,1,.36,1);
+    }
+    * { box-sizing: border-box; }
+    html, body { overflow-x: clip; max-width: 100%; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Manrope, Arial, sans-serif;
+    }
+    a { color: inherit; }
+    button, input, select { font: inherit; }
+    button, summary, input, select { cursor: pointer; }
+    button { border: 0; }
+    img, svg, canvas { max-width: 100%; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3, .display { font-family: Fraunces, Georgia, serif; }
+    h1, h2, h3 { text-wrap: balance; }
+    p { line-height: 1.72; }
+    .price, .metric, output, time { font-variant-numeric: tabular-nums; }
+    .shell { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
+    .topbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 700; }
+    .brand-mark {
+      width: 38px; height: 38px; border: 1px solid var(--ink); border-radius: 50%;
+      display: grid; place-items: center; position: relative;
+    }
+    .brand-mark:before, .brand-mark:after {
+      content: ""; position: absolute; width: 18px; height: 1px; background: var(--ink);
+    }
+    .brand-mark:before { transform: rotate(45deg); }
+    .brand-mark:after { transform: rotate(-45deg); }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a { text-decoration: none; font-size: 14px; }
+    .solid-btn, .outline-btn {
+      min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
+      gap: 8px; padding: 11px 18px; font-weight: 700; transition: transform .35s var(--ease), background-color .35s var(--ease), color .35s var(--ease);
+    }
+    .solid-btn { background: var(--accent); color: #fff; }
+    .outline-btn { background: transparent; border: 1px solid var(--ink); color: var(--ink); }
+    .solid-btn:hover, .outline-btn:hover { transform: translateY(-2px); }
+    .hero {
+      min-height: 660px;
+      display: grid;
+      grid-template-columns: 46% 54%;
+      align-items: stretch;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-copy {
+      padding: clamp(60px,8vw,110px) 7vw 56px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .eyebrow { color: var(--accent); font-size: 13px; font-weight: 700; letter-spacing: .02em; margin-bottom: 18px; }
+    .hero h1 { font-size: clamp(52px,7vw,96px); line-height: .91; letter-spacing: -.055em; margin-bottom: 26px; }
+    .hero-copy > p { max-width: 520px; color: var(--muted); font-size: clamp(16px,1.4vw,19px); }
+    .hero-actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+    .hero-stage {
+      position: relative;
+      min-height: 620px;
+      overflow: hidden;
+      background:
+        linear-gradient(145deg, rgba(246,244,240,.1), rgba(166,82,56,.12)),
+        var(--surface);
+      perspective: 1200px;
+    }
+    .arch {
+      position: absolute;
+      left: 12%; right: 12%; top: 9%; bottom: 0;
+      border: 1px solid rgba(28,27,25,.28);
+      border-bottom: 0;
+      border-radius: 260px 260px 0 0;
+      transform-style: preserve-3d;
+    }
+    .arch:before {
+      content: ""; position: absolute; inset: 42px;
+      border: 1px solid rgba(28,27,25,.18); border-bottom: 0; border-radius: 220px 220px 0 0;
+    }
+    .reformer {
+      position: absolute;
+      left: 12%; right: 8%; bottom: 13%;
+      height: 210px;
+      transform-style: preserve-3d;
+      filter: drop-shadow(0 26px 18px rgba(28,27,25,.16));
+      transition: transform .12s linear;
+    }
+    .reformer-bed {
+      position: absolute; left: 8%; right: 8%; top: 62px; height: 92px;
+      background: linear-gradient(145deg, #d4c8ba, #eee9e1);
+      border: 1px solid #4b4842; border-radius: 46px 46px 12px 12px;
+      transform: translateZ(40px);
+    }
+    .reformer-bed:after {
+      content: ""; position: absolute; left: 10%; right: 10%; top: 13px; height: 12px;
+      border-top: 1px solid rgba(28,27,25,.22); border-bottom: 1px solid rgba(28,27,25,.12);
+    }
+    .rail { position: absolute; left: 3%; right: 3%; bottom: 36px; height: 18px; background: #262421; transform: translateZ(20px); }
+    .rail:before, .rail:after { content: ""; position: absolute; bottom: -24px; width: 12px; height: 24px; background: #262421; }
+    .rail:before { left: 8%; } .rail:after { right: 8%; }
+    .spring { position: absolute; right: 13%; bottom: 72px; width: 120px; height: 52px; border-left: 6px double var(--accent); border-radius: 50%; transform: rotate(-12deg) translateZ(55px); }
+    .hero-note {
+      position: absolute; right: 22px; bottom: 22px;
+      width: 168px; padding: 14px; background: rgba(246,244,240,.88);
+      border: 1px solid var(--line); backdrop-filter: blur(8px);
+    }
+    .hero-note strong { display: block; font: 600 24px Fraunces, serif; }
+    .hero-note span { font-size: 12px; color: var(--muted); }
+    .schedule { padding: 92px 0 100px; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 38px; }
+    .section-head h2 { font-size: clamp(42px,5vw,68px); line-height: 1; letter-spacing: -.04em; margin: 8px 0 0; }
+    .section-head p { max-width: 390px; color: var(--muted); }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter {
+      min-height: 40px; padding: 8px 13px; border: 1px solid var(--line);
+      background: transparent; color: var(--ink); transition: background-color .25s var(--ease), color .25s var(--ease);
+    }
+    .filter.active { background: var(--ink); color: var(--bg); }
+    .timetable { border-top: 1px solid var(--ink); }
+    .class-row {
+      display: grid; grid-template-columns: 100px 1.3fr 1fr 130px 140px;
+      align-items: center; min-height: 112px; border-bottom: 1px solid var(--line); gap: 20px;
+      transition: opacity .3s var(--ease), transform .3s var(--ease);
+    }
+    .class-row.hidden { display: none; }
+    .class-row time { font: 600 28px Fraunces, serif; }
+    .class-row h3 { font-size: 24px; margin: 0 0 4px; }
+    .class-row p { margin: 0; color: var(--muted); font-size: 13px; }
+    .spots { color: var(--accent); font-size: 13px; }
+    .before-after {
+      position: relative; height: 620px; overflow: hidden; background: #d8d0c5;
+    }
+    .before-pane, .after-pane {
+      position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr;
+    }
+    .before-pane { background: #9e9183; }
+    .after-pane { background: #ede6dc; clip-path: inset(0 50% 0 0); }
+    .studio-visual {
+      height: 100%; position: relative; grid-column: 1 / -1;
+      background:
+        linear-gradient(90deg, transparent 49.8%, rgba(28,27,25,.18) 50%, transparent 50.2%),
+        linear-gradient(rgba(28,27,25,.12) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 76px;
+    }
+    .studio-visual:before {
+      content: ""; position: absolute; left: 14%; right: 14%; top: 12%; height: 58%;
+      border: 1px solid rgba(28,27,25,.35); border-radius: 220px 220px 0 0;
+    }
+    .before-pane .studio-visual { filter: grayscale(1) sepia(.25) brightness(.72); }
+    .split-cursor {
+      position: absolute; z-index: 3; left: 50%; top: 0; bottom: 0; width: 2px;
+      background: #fff; box-shadow: 0 0 0 1px rgba(28,27,25,.12); cursor: ew-resize;
+      touch-action: none;
+    }
+    .split-cursor:after {
+      content: "Drag"; position: absolute; left: 50%; top: 50%; width: 58px; height: 58px;
+      margin: -29px; border-radius: 50%; background: var(--ink); color: #fff;
+      display: grid; place-items: center; font-size: 12px;
+    }
+    .before-label, .after-label {
+      position: absolute; z-index: 4; bottom: 24px; padding: 8px 12px;
+      background: rgba(246,244,240,.92); font-size: 12px;
+    }
+    .before-label { left: 24px; } .after-label { right: 24px; }
+    .memberships { padding: 104px 0; }
+    .calculator {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 28px;
+      background: var(--surface); padding: clamp(24px,4vw,48px);
+    }
+    .calculator-controls { min-width: 0; }
+    .calculator-controls label { display: grid; gap: 10px; margin-bottom: 28px; font-weight: 700; }
+    input[type="range"] { accent-color: var(--accent); width: 100%; }
+    .calc-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .calc-option {
+      min-height: 78px; padding: 14px; border: 1px solid var(--line); background: transparent;
+      text-align: left; color: var(--ink);
+    }
+    .calc-option.active { border-color: var(--accent); background: rgba(166,82,56,.08); }
+    .calc-option strong { display: block; font: 600 19px Fraunces, serif; }
+    .calc-option span { font-size: 12px; color: var(--muted); }
+    .savings-ring {
+      min-height: 360px; display: grid; place-items: center; position: relative;
+      border: 1px solid var(--line); background: rgba(246,244,240,.48);
+    }
+    .ring-wrap { position: relative; width: 230px; height: 230px; display: grid; place-items: center; }
+    .ring-wrap svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+    .ring-wrap circle { fill: none; stroke-width: 5; }
+    .ring-track { stroke: rgba(28,27,25,.12); }
+    .ring-progress { stroke: var(--accent); stroke-linecap: round; stroke-dasharray: 628; stroke-dashoffset: 628; }
+    .ring-copy { text-align: center; }
+    .ring-copy strong { display: block; font: 600 54px Fraunces, serif; }
+    .ring-copy span { color: var(--muted); font-size: 13px; }
+    .review-strip { border-block: 1px solid var(--line); }
+    .reviews { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .review { padding: 42px 34px; border-right: 1px solid var(--line); }
+    .review:last-child { border-right: 0; }
+    .review blockquote { margin: 0 0 24px; font: 500 24px/1.35 Fraunces, serif; }
+    .review p { margin: 0; color: var(--muted); font-size: 13px; }
+    .details-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 60px; padding: 100px 0; }
+    .faq-list { border-top: 1px solid var(--ink); }
+    .faq-list details { border-bottom: 1px solid var(--line); }
+    .faq-list summary { list-style: none; min-height: 78px; display: flex; align-items: center; justify-content: space-between; font-weight: 700; }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-list summary:after { content: "+"; font-size: 22px; }
+    .faq-list details[open] summary:after { content: "-"; }
+    .faq-list details p { color: var(--muted); max-width: 680px; }
+    .studio-info { background: var(--ink); color: var(--bg); padding: 38px; align-self: start; }
+    .studio-info h3 { font-size: 36px; }
+    .studio-info p { color: #d6d1c8; }
+    .studio-info a { color: var(--bg); }
+    .blueprint {
+      position: relative; height: 280px; margin: 26px 0;
+      border: 1px solid rgba(246,244,240,.22);
+    }
+    .blueprint svg { width: 100%; height: 100%; }
+    .blueprint path, .blueprint line { fill: none; stroke: #d9b19f; stroke-width: 2; stroke-dasharray: 700; stroke-dashoffset: 700; }
+    .footer {
+      border-top: 1px solid var(--line); min-height: 140px; display: flex;
+      align-items: center; justify-content: space-between; gap: 20px; font-size: 13px;
+    }
+    .footer details { max-width: 460px; }
+    .footer summary { color: var(--accent); }
+    .drawer-backdrop {
+      position: fixed; inset: 0; z-index: 20; background: rgba(28,27,25,.42);
+      opacity: 0; pointer-events: none; transition: opacity .35s var(--ease);
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed; z-index: 21; right: 0; top: 0; bottom: 0; width: min(440px, 100%);
+      background: var(--bg); padding: 24px; transform: translateX(100%);
+      transition: transform .45s var(--ease); overflow-y: auto;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 18px; }
+    .drawer-head h2 { margin: 0; font-size: 34px; }
+    .close { width: 42px; height: 42px; border: 1px solid var(--line); background: transparent; font-size: 20px; }
+    .booking-form { display: grid; gap: 16px; padding-top: 22px; }
+    .booking-form label { display: grid; gap: 7px; font-weight: 700; font-size: 13px; }
+    .booking-form input, .booking-form select {
+      width: 100%; min-height: 48px; border: 1px solid var(--line); background: #fff;
+      padding: 10px 12px; color: var(--ink);
+    }
+    .booking-summary { margin-top: 8px; padding: 18px; background: var(--surface); }
+    .booking-summary div { display: flex; justify-content: space-between; margin: 8px 0; }
+    .confirm-card {
+      display: none; margin-top: 18px; padding: 22px; background: var(--ink); color: var(--bg);
+    }
+    .confirm-card.show { display: block; animation: confirmIn .5s var(--ease); }
+    .confirm-card strong { display: block; font: 600 28px Fraunces, serif; margin-bottom: 8px; }
+    @keyframes confirmIn { from { transform: translateY(12px); opacity: 0; } to { transform: none; opacity: 1; } }
+    .reveal { opacity: 1; transform: translateY(0); }
+    .js-ready .reveal { animation: waveIn .75s var(--ease) both; animation-delay: var(--delay, 0ms); }
+    @keyframes waveIn { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    @media (max-width: 900px) {
+      .shell { width: min(100% - 32px, 1180px); }
+      .topbar { min-height: 70px; flex-wrap: wrap; padding: 12px 0; }
+      .nav-links a:not(.solid-btn) { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-copy { padding: 56px 0 44px; }
+      .hero h1 { font-size: clamp(48px,14vw,76px); }
+      .hero-stage { min-height: 520px; }
+      .class-row { grid-template-columns: 80px 1fr 110px; }
+      .class-row > p { display: none; }
+      .class-row .outline-btn { width: 110px; }
+      .calculator { grid-template-columns: 1fr; }
+      .reviews { grid-template-columns: 1fr; }
+      .review { border-right: 0; border-bottom: 1px solid var(--line); }
+      .details-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .shell { width: calc(100% - 28px); }
+      .brand span { font-size: 14px; }
+      .topbar .solid-btn { min-height: 40px; padding: 8px 11px; }
+      .hero-stage { min-height: 430px; }
+      .hero-note { width: 150px; }
+      .section-head { align-items: start; flex-direction: column; }
+      .schedule { padding: 72px 0; }
+      .class-row { grid-template-columns: 58px 1fr 92px; gap: 8px; min-height: 102px; }
+      .class-row time { font-size: 20px; }
+      .class-row h3 { font-size: 18px; }
+      .class-row .outline-btn { width: 92px; padding-inline: 6px; font-size: 12px; }
+      .spots { display: none; }
+      .before-after { height: 440px; }
+      .memberships { padding: 72px 0; }
+      .calc-options { grid-template-columns: 1fr; }
+      .details-grid { padding: 72px 0; gap: 28px; }
+      .studio-info { padding: 24px; }
+      .footer { align-items: start; flex-direction: column; padding: 28px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *:before, *:after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="shell topbar">
+    <a class="brand" href="../index.html" aria-label="Return to playground"><span class="brand-mark"></span><span>Sora Reformer</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#schedule">Classes</a>
+      <a href="#memberships">Memberships</a>
+      <button class="solid-btn js-open-booking">Book a trial</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero shell">
+      <div class="hero-copy">
+        <div class="eyebrow">Boutique reformer pilates, SE Portland</div>
+        <h1>Strength in <em>quiet form.</em></h1>
+        <p>Small reformer classes for people who want precise coaching, open light, and a practice that meets them where they are.</p>
+        <div class="hero-actions">
+          <button class="solid-btn js-open-booking">Reserve a trial - $38</button>
+          <a class="outline-btn" href="#schedule">View this week</a>
+        </div>
+      </div>
+      <div class="hero-stage" id="heroStage" aria-label="A sculptural reformer in a light-filled studio">
+        <div class="arch"></div>
+        <div class="reformer" id="reformer">
+          <div class="reformer-bed"></div>
+          <div class="rail"></div>
+          <div class="spring"></div>
+        </div>
+        <div class="hero-note"><strong class="metric">8</strong><span>people per reformer class</span></div>
+      </div>
+    </section>
+
+    <section class="schedule shell" id="schedule">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">This week at Sora</div>
+          <h2>Move with intention.</h2>
+        </div>
+        <div>
+          <p>Choose a pace, then find your reformer. Times shown in Portland local time.</p>
+          <div class="filters" aria-label="Filter classes">
+            <button class="filter active" data-filter="all">All classes</button>
+            <button class="filter" data-filter="gentle">Gentle</button>
+            <button class="filter" data-filter="focused">Focused</button>
+            <button class="filter" data-filter="power">Power</button>
+          </div>
+        </div>
+      </div>
+      <div class="timetable">
+        <article class="class-row" data-intensity="gentle" data-instructor="maya">
+          <time datetime="2027-01-04T07:30">7:30</time>
+          <div><h3>Foundations</h3><p>60 min · Maya Chen</p></div>
+          <p>Clear alignment and accessible control.</p>
+          <span class="spots">3 reformers left</span>
+          <button class="outline-btn js-open-booking" data-class="Foundations" data-time="7:30 AM">Reserve</button>
+        </article>
+        <article class="class-row" data-intensity="focused" data-instructor="nora">
+          <time datetime="2027-01-04T09:15">9:15</time>
+          <div><h3>Form + Flow</h3><p>50 min · Nora Ellis</p></div>
+          <p>Balance, posture, and steady transitions.</p>
+          <span class="spots">5 reformers left</span>
+          <button class="outline-btn js-open-booking" data-class="Form + Flow" data-time="9:15 AM">Reserve</button>
+        </article>
+        <article class="class-row" data-intensity="power" data-instructor="sam">
+          <time datetime="2027-01-04T12:10">12:10</time>
+          <div><h3>Power Circuit</h3><p>45 min · Sam Ortiz</p></div>
+          <p>Standing sequences and spring challenge.</p>
+          <span class="spots">2 reformers left</span>
+          <button class="outline-btn js-open-booking" data-class="Power Circuit" data-time="12:10 PM">Reserve</button>
+        </article>
+        <article class="class-row" data-intensity="gentle" data-instructor="maya">
+          <time datetime="2027-01-04T17:30">17:30</time>
+          <div><h3>Restore</h3><p>60 min · Maya Chen</p></div>
+          <p>Low-pressure mobility and longer holds.</p>
+          <span class="spots">Waitlist + 1</span>
+          <button class="outline-btn js-open-booking" data-class="Restore" data-time="5:30 PM">Reserve</button>
+        </article>
+        <article class="class-row" data-intensity="focused" data-instructor="nora">
+          <time datetime="2027-01-04T18:45">18:45</time>
+          <div><h3>Sculpt</h3><p>50 min · Nora Ellis</p></div>
+          <p>Targeted, controlled full-body work.</p>
+          <span class="spots">4 reformers left</span>
+          <button class="outline-btn js-open-booking" data-class="Sculpt" data-time="6:45 PM">Reserve</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="before-after" id="studio" aria-label="Studio before and after comparison">
+      <div class="before-pane"><div class="studio-visual"></div></div>
+      <div class="after-pane" id="afterPane"><div class="studio-visual"></div></div>
+      <div class="split-cursor" id="splitCursor" role="slider" aria-label="Before and after curtain" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0"></div>
+      <span class="before-label">Before</span>
+      <span class="after-label">After</span>
+    </section>
+
+    <section class="memberships shell" id="memberships">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Class packs and monthly practice</div>
+          <h2>Make room for consistency.</h2>
+        </div>
+        <p>More classes lower your per-session cost. Compare the pass that fits your week.</p>
+      </div>
+      <div class="calculator">
+        <div class="calculator-controls">
+          <label>Classes each month
+            <input id="classCount" type="range" min="1" max="16" value="8">
+          </label>
+          <div class="calc-options" role="radiogroup" aria-label="Membership type">
+            <button class="calc-option active" role="radio" aria-checked="true" data-plan="pack" data-price="42">
+              <strong>Class pack</strong><span>Flexibility, 4 month expiry</span>
+            </button>
+            <button class="calc-option" role="radio" aria-checked="false" data-plan="unlimited" data-price="22">
+              <strong>Unlimited</strong><span>$228 monthly, 2 booking windows</span>
+            </button>
+          </div>
+        </div>
+        <div class="savings-ring">
+          <div class="ring-wrap">
+            <svg viewBox="0 0 230 230" aria-hidden="true">
+              <circle class="ring-track" cx="115" cy="115" r="100"></circle>
+              <circle class="ring-progress" id="ringProgress" cx="115" cy="115" r="100"></circle>
+            </svg>
+            <div class="ring-copy">
+              <strong id="sessionPrice">$42</strong>
+              <span>per session</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="review-strip">
+      <div class="reviews shell">
+        <article class="review">
+          <blockquote>“The first studio where I stopped measuring progress by how much it hurt.”</blockquote>
+          <p>Leah M. · Member since 2024</p>
+        </article>
+        <article class="review">
+          <blockquote>“Precise, warm, and never performative. I leave steadier every time.”</blockquote>
+          <p>Andre W. · Power Circuit regular</p>
+        </article>
+        <article class="review">
+          <blockquote>“Eight bodies, one teacher, and still every adjustment feels personal.”</blockquote>
+          <p>Mei R. · Foundations student</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="details-grid shell">
+      <div>
+        <div class="eyebrow">Good to know</div>
+        <h2>Before you arrive.</h2>
+        <div class="faq-list">
+          <details>
+            <summary>Do I need Pilates experience?</summary>
+            <p>No. Foundations teaches the setup, springs, breath, and movement patterns. Tell your teacher what your body needs on arrival.</p>
+          </details>
+          <details>
+            <summary>What should I bring?</summary>
+            <p>Grip socks and water. We have loaner socks and will show you where to store bags before class.</p>
+          </details>
+          <details>
+            <summary>Can I pause or cancel?</summary>
+            <p>Monthly memberships may be paused once per quarter with five days notice. Sessions may be moved to another day before the 12-hour cancellation window.</p>
+          </details>
+          <details>
+            <summary>Is private training available?</summary>
+            <p>Private and duet sessions are available Tuesday through Saturday. Email the studio for a short goal-matching conversation.</p>
+          </details>
+        </div>
+      </div>
+      <aside class="studio-info">
+        <h3>Visit Sora</h3>
+        <p>1822 SE Division Street<br>Portland, Oregon 97202</p>
+        <p>Monday to Friday 7:00 to 20:00<br>Saturday 8:00 to 14:00</p>
+        <div class="blueprint" aria-label="Architectural floor plan of the Sora studio">
+          <svg viewBox="0 0 300 280" role="img">
+            <path d="M35 20h230v240H35zM35 100h230M120 100v160M120 180h145"></path>
+            <line x1="70" y1="45" x2="230" y2="45"></line>
+            <line x1="150" y1="125" x2="150" y2="155"></line>
+            <path d="M155 195h90v45h-90zM45 195h58v45H45z"></path>
+          </svg>
+        </div>
+        <a href="mailto:hello@sorareformer.com">hello@sorareformer.com</a>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="shell footer">
+    <a href="../index.html">← Playground</a>
+    <span>© 2027 Sora Reformer</span>
+    <details><summary>Craft notes</summary><p>This site is a local commercial prototype. It includes class filtering, a membership savings calculator, an animated architectural blueprint, a draggable studio veil, and a reservation drawer with instant confirmation.</p></details>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="bookingDrawer" aria-hidden="true" aria-label="Reserve a reformer trial">
+    <div class="drawer-head">
+      <h2>Trial reservation</h2>
+      <button class="close" id="closeDrawer" aria-label="Close reservation">×</button>
+    </div>
+    <form class="booking-form" id="bookingForm">
+      <label>Class
+        <select id="bookingClass">
+          <option>Foundations</option>
+          <option>Form + Flow</option>
+          <option>Power Circuit</option>
+          <option>Restore</option>
+          <option>Sculpt</option>
+        </select>
+      </label>
+      <label>Date
+        <input id="bookingDate" type="date" value="2027-01-04">
+      </label>
+      <label>Time slot
+        <select id="bookingTime">
+          <option>7:30 AM</option><option>9:15 AM</option><option>12:10 PM</option>
+          <option>5:30 PM</option><option>6:45 PM</option>
+        </select>
+      </label>
+      <label>Name
+        <input name="name" required autocomplete="name" placeholder="Your name">
+      </label>
+      <label>Email
+        <input type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+      </label>
+      <div class="booking-summary">
+        <div><span>Intro reformer trial</span><strong class="price">$38.00</strong></div>
+        <div><span>Mat and reformer rental</span><strong class="price">Included</strong></div>
+      </div>
+      <button class="solid-btn" type="submit">Confirm $38 trial spot</button>
+    </form>
+    <div class="confirm-card" id="confirmCard" role="status">
+      <strong>You're on the reformer.</strong>
+      <span id="confirmText"></span>
+    </div>
+  </aside>
+
+  <script>
+    document.documentElement.classList.add('js-ready');
+
+    const drawer = document.querySelector('#bookingDrawer');
+    const backdrop = document.querySelector('#drawerBackdrop');
+    function openDrawer(className, time) {
+      if (className) document.querySelector('#bookingClass').value = className;
+      if (time) document.querySelector('#bookingTime').value = time;
+      drawer.classList.add('open');
+      backdrop.classList.add('open');
+      drawer.setAttribute('aria-hidden', 'false');
+    }
+    function closeDrawer() {
+      drawer.classList.remove('open');
+      backdrop.classList.remove('open');
+      drawer.setAttribute('aria-hidden', 'true');
+    }
+    document.querySelectorAll('.js-open-booking').forEach(button => {
+      button.addEventListener('click', () => openDrawer(button.dataset.class, button.dataset.time));
+    });
+    document.querySelector('#closeDrawer').addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeDrawer(); });
+
+    document.querySelectorAll('.filter').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('.filter').forEach(item => item.classList.remove('active'));
+        button.classList.add('active');
+        const filter = button.dataset.filter;
+        document.querySelectorAll('.class-row').forEach(row => {
+          row.classList.toggle('hidden', filter !== 'all' && row.dataset.intensity !== filter);
+        });
+      });
+    });
+
+    const stage = document.querySelector('#heroStage');
+    const reformer = document.querySelector('#reformer');
+    stage.addEventListener('pointermove', event => {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const rect = stage.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - .5;
+      const y = (event.clientY - rect.top) / rect.height - .5;
+      reformer.style.transform = `rotateY(${x * 9}deg) rotateX(${y * -5}deg)`;
+    });
+    stage.addEventListener('pointerleave', () => { reformer.style.transform = 'none'; });
+
+    const splitCursor = document.querySelector('#splitCursor');
+    const afterPane = document.querySelector('#afterPane');
+    let dragging = false;
+    function setSplit(clientX) {
+      const rect = afterPane.parentElement.getBoundingClientRect();
+      const percent = Math.max(8, Math.min(92, (clientX - rect.left) / rect.width * 100));
+      splitCursor.style.left = percent + '%';
+      afterPane.style.clipPath = `inset(0 ${100 - percent}% 0 0)`;
+      splitCursor.setAttribute('aria-valuenow', Math.round(percent));
+    }
+    splitCursor.addEventListener('pointerdown', event => {
+      dragging = true;
+      splitCursor.setPointerCapture(event.pointerId);
+    });
+    splitCursor.addEventListener('pointermove', event => { if (dragging) setSplit(event.clientX); });
+    splitCursor.addEventListener('pointerup', () => { dragging = false; });
+    splitCursor.addEventListener('keydown', event => {
+      if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
+      event.preventScroll = true;
+      const current = Number(splitCursor.getAttribute('aria-valuenow'));
+      setSplit(afterPane.parentElement.getBoundingClientRect().left + afterPane.parentElement.getBoundingClientRect().width * (current + (event.key === 'ArrowRight' ? 3 : -3)) / 100);
+    });
+
+    const classCount = document.querySelector('#classCount');
+    const sessionPrice = document.querySelector('#sessionPrice');
+    const ring = document.querySelector('#ringProgress');
+    let planPrice = 42;
+    let planType = 'pack';
+    function updateCalculator() {
+      const count = Number(classCount.value);
+      let price = planType === 'pack' ? planPrice : 228 / count;
+      const minPrice = planType === 'pack' ? Math.max(28, planPrice - count) : 228 / count;
+      price = planType === 'pack' ? planPrice : minPrice;
+      sessionPrice.textContent = '$' + Math.round(price);
+      const progress = Math.min(1, count / 16);
+      ring.style.strokeDashoffset = 628 * (1 - progress);
+    }
+    classCount.addEventListener('input', updateCalculator);
+    document.querySelectorAll('.calc-option').forEach(option => {
+      option.addEventListener('click', () => {
+        document.querySelectorAll('.calc-option').forEach(item => {
+          item.classList.remove('active');
+          item.setAttribute('aria-checked', 'false');
+        });
+        option.classList.add('active');
+        option.setAttribute('aria-checked', 'true');
+        planType = option.dataset.plan;
+        planPrice = Number(option.dataset.price);
+        updateCalculator();
+      });
+    });
+    updateCalculator();
+
+    const blueprint = document.querySelector('.blueprint');
+    const blueprintLines = blueprint.querySelectorAll('path, line');
+    let blueprintDrawn = false;
+    function drawBlueprint() {
+      const rect = blueprint.getBoundingClientRect();
+      if (!blueprintDrawn && rect.top < innerHeight * .82) {
+        blueprintDrawn = true;
+        blueprintLines.forEach((line, index) => {
+          line.style.transition = 'stroke-dashoffset 1.2s cubic-bezier(.22,1,.36,1)';
+          line.style.transitionDelay = (index * 100) + 'ms';
+          line.style.strokeDashoffset = '0';
+        });
+      }
+    }
+    addEventListener('scroll', drawBlueprint, { passive: true });
+    drawBlueprint();
+
+    document.querySelector('#bookingForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const name = event.target.elements.name.value.trim();
+      const className = document.querySelector('#bookingClass').value;
+      const time = document.querySelector('#bookingTime').value;
+      const dateInput = document.querySelector('#bookingDate').value;
+      const date = new Date(dateInput + 'T12:00:00');
+      const dateText = date.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
+      document.querySelector('#confirmText').textContent = `${name}, ${className} is confirmed for ${dateText} at ${time}. A studio note is ready at the desk.`;
+      document.querySelector('#confirmCard').classList.add('show');
+    });
+
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const rows = document.querySelectorAll('.class-row');
+      rows.forEach((row, index) => row.style.setProperty('--delay', (index * 70) + 'ms'));
+    }
+  </script>
+</body>
+</html>
