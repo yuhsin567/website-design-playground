@@ -1,5 +1,480 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Velvet Crumb | After-hours pastry</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"><style>
-:root{--bg:#19111e;--surface:#281c30;--ink:#fdf6ec;--muted:#c5b4ce;--gold:#f2b84b;--serif:'Bodoni Moda',Georgia,serif;--sans:'DM Sans',sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans)}header{height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;border-bottom:1px solid #f2b84b33}.logo{font:500 20px var(--serif)}.nav{display:flex;gap:24px}.nav a{color:inherit;text-decoration:none}.nav a:last-child{color:var(--muted)}main{max-width:1250px;margin:auto;padding:0 5vw 55px}.hero{min-height:490px;display:grid;grid-template-columns:.95fr 1.05fr;align-items:center;gap:20px;position:relative;overflow:hidden}.hero:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(168deg,transparent 0 24px,#f2b84b08 25px 27px);mask-image:linear-gradient(90deg,transparent,#000)}.heroText{position:relative;z-index:1}.hero h1{font:400 clamp(53px,8vw,100px)/.82 var(--serif);letter-spacing:-.055em;margin:0}.hero p{max-width:370px;color:var(--muted);margin:22px 0}.hero a{color:var(--gold)}.laminate{position:relative;height:390px;display:grid;place-items:center;perspective:700px}.croissant{width:min(100%,510px);height:330px;position:relative;transform:rotate(-9deg)}.layer{position:absolute;left:10%;width:78%;height:54px;border-radius:50% 50% 42% 42%;background:linear-gradient(180deg,#ffe09b,#d88a39 68%,#975221);border:1px solid #7c431f;box-shadow:0 9px 12px #07050955;transform:rotate(var(--r)) translateY(var(--y))}.layer:nth-child(1){--r:-16deg;--y:22px}.layer:nth-child(2){--r:-12deg;--y:42px}.layer:nth-child(3){--r:-8deg;--y:62px}.layer:nth-child(4){--r:-4deg;--y:82px}.layer:nth-child(5){--r:0deg;--y:102px}.layer:nth-child(6){--r:4deg;--y:122px}.layer:nth-child(7){--r:8deg;--y:142px}.layer:nth-child(8){--r:12deg;--y:162px}.laminate button{position:absolute;bottom:5px;right:8px;background:var(--gold);color:#24140a;border:0;padding:11px 16px}.section{border-top:1px solid #f2b84b33;padding:58px 0}.head{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px}.head h2{font:400 clamp(30px,4vw,46px)/.95 var(--serif);letter-spacing:-.04em;margin:0}.head p{color:var(--muted);max-width:370px;margin:0}.boxbuilder{display:grid;grid-template-columns:1fr 1fr;gap:30px}.box{background:var(--surface);padding:24px;min-height:340px}.boxTop{display:flex;justify-content:space-between;border-bottom:1px solid #f2b84b44;padding-bottom:12px}.box select{background:#19111e;color:var(--ink);border:1px solid #f2b84b55;padding:8px}.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}.slot{aspect-ratio:1;border:1px dashed #f2b84b77;display:grid;place-items:center;color:var(--muted);font-size:12px}.slot.filled{background:#b87435;border-style:solid;color:#21130b;font-size:25px}.pastries{display:flex;gap:9px;flex-wrap:wrap}.pastries button{background:#37253e;border:1px solid #f2b84b66;color:var(--ink);padding:10px 12px}.pastries button:disabled{opacity:.45}.boxActions{display:flex;justify-content:space-between;align-items:center;margin-top:19px}.boxActions button{background:var(--gold);border:0;padding:10px 14px}.allergens{background:#3a222e;padding:22px}.allergens h3{font:500 23px var(--serif);margin:0 0 8px}.allergens p{color:var(--muted);margin:5px 0}.counter{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:19px;color:var(--muted)}.counter strong{color:var(--gold);font-variant-numeric:tabular-nums}.drop{display:grid;grid-template-columns:1fr auto;align-items:center;gap:30px;padding:32px;background:#33223b}.drop h2{font:400 34px var(--serif);margin:0}.drop p{color:var(--muted);max-width:500px;margin:7px 0 0}.timer{font:500 clamp(29px,5vw,55px)/1 var(--serif);font-variant-numeric:tabular-nums;color:var(--gold);white-space:nowrap}.footer{border-top:1px solid #f2b84b33;margin-top:60px;padding:18px 0;display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.footer a{color:inherit}.craft summary{cursor:pointer}.craft p{max-width:620px}.craft{max-width:700px}@media(max-width:740px){header{padding:0 18px}.nav{gap:12px}.nav a:nth-child(2){display:none}main{padding:0 18px 40px}.hero{grid-template-columns:1fr;gap:0;padding:52px 0 8px;min-height:unset}.hero h1{font-size:65px}.hero p{margin:15px 0}.laminate{height:330px}.croissant{transform:scale(.85) rotate(-9deg)}.head{display:block}.head p{margin-top:11px}.boxbuilder{grid-template-columns:1fr}.box{padding:18px}.drop{grid-template-columns:1fr;gap:15px;padding:23px}.timer{font-size:38px}.footer{flex-wrap:wrap;gap:14px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-</style></head><body><header><a class="logo" href="#home">Velvet Crumb</a><nav class="nav"><a href="#box">Pastry box</a><a href="#drop">Tonight’s drop</a><a href="../index.html">← Playground</a></nav></header><main id="home"><section class="hero"><div class="heroText"><h1>Night makes<br>room for<br>butter.</h1><p>Slow folds, warm ovens, and one last tray after the city settles. The pastry window opens at 8 pm.</p><a href="#box">Build a box for the walk home ↓</a></div><div class="laminate"><div class="croissant" id="croissant"><i class="layer"></i><i class="layer"></i><i class="layer"></i><i class="layer"></i><i class="layer"></i><i class="layer"></i><i class="layer"></i><i class="layer"></i></div><button id="zoom">Inspect the layers</button></div></section><section class="section" id="box"><div class="head"><h2>Pack a little midnight.</h2><p>Choose a box, then fill it with laminated favorites. We’ll flag common allergens before you decide.</p></div><div class="boxbuilder"><div class="box"><div class="boxTop"><label for="boxSize">Your pastry box</label><select id="boxSize"><option value="4">Four pieces · $18</option><option value="6">Six pieces · $25</option><option value="12">Twelve pieces · $46</option></select></div><div class="slots" id="slots"></div><div class="pastries"><button data-name="Classic croissant" data-icon="🥐" data-allergen="Wheat, dairy">Classic croissant</button><button data-name="Pistachio knot" data-icon="✿" data-allergen="Wheat, dairy, tree nuts">Pistachio knot</button><button data-name="Dark chocolate curl" data-icon="◒" data-allergen="Wheat, dairy, soy">Dark chocolate curl</button><button data-name="Pear danish" data-icon="✧" data-allergen="Wheat, dairy, egg">Pear danish</button><button data-name="Miso morning bun" data-icon="❋" data-allergen="Wheat, dairy, soy">Miso morning bun</button></div><div class="boxActions"><span id="boxCount">0 of 4 selected</span><button id="clear">Clear box</button></div></div><div class="allergens"><h3>Before you take a bite</h3><p>Our bench handles wheat, dairy, eggs, soy, and tree nuts. Every pastry is baked in the same kitchen.</p><div id="allergenList">Choose pastries to see their ingredient alerts.</div><div class="counter"><span>Selected box</span><strong id="price">$18 · empty</strong><span>Pieces remaining</span><strong id="remaining">4</strong></div></div></div></section><section class="section" id="drop"><div class="drop"><div><h2>The next tray comes out at midnight.</h2><p>We bake in small waves so the last croissant gets the same attention as the first. Tonight’s menu is butter croissant, pear, and dark chocolate.</p></div><div class="timer" id="timer">00:00:00</div></div></section><footer class="footer"><a href="../index.html">← Playground</a><span>Window open 8 pm to 1 am · 6 Nightjar Court</span><details class="craft"><summary>Craft notes</summary><p>The layered croissant illustration responds to an inspection control. Box capacity changes between four, six, and twelve, with item specific allergen notes. The countdown points to the next local midnight bake drop.</p></details></footer></main><script>
-let count=4,items=[];const slots=document.querySelector('#slots');function draw(){slots.innerHTML='';for(let i=0;i<count;i++){let x=document.createElement('div');x.className='slot'+(items[i]?' filled':'');x.textContent=items[i]?.icon||'Open';x.setAttribute('aria-label',items[i]?.name||'Empty box slot');slots.append(x)}document.querySelector('#boxCount').textContent=`${items.length} of ${count} selected`;document.querySelector('#remaining').textContent=count-items.length;let price={4:18,6:25,12:46}[count];document.querySelector('#price').textContent=`$${price} · ${items.length===count?'ready':'in progress'}`;document.querySelectorAll('.pastries button').forEach(b=>b.disabled=items.length>=count);let alerts=[...new Set(items.flatMap(x=>x.allergen.split(', ')))];document.querySelector('#allergenList').textContent=alerts.length?'Selected pastries contain: '+alerts.join(', ')+'.':'Choose pastries to see their ingredient alerts.'}document.querySelectorAll('.pastries button').forEach(b=>b.onclick=()=>{if(items.length<count)items.push({name:b.dataset.name,icon:b.dataset.icon,allergen:b.dataset.allergen});draw()});document.querySelector('#boxSize').onchange=e=>{count=+e.target.value;items=items.slice(0,count);draw()};document.querySelector('#clear').onclick=()=>{items=[];draw()};draw();let zoomed=false;document.querySelector('#zoom').onclick=()=>{zoomed=!zoomed;document.querySelector('#croissant').style.transform=zoomed?'scale(1.18) rotate(-4deg)':'rotate(-9deg)';document.querySelector('#zoom').textContent=zoomed?'Return to the whole pastry':'Inspect the layers'};function countdown(){let n=new Date(),t=new Date(n);t.setHours(24,0,0,0);let s=Math.floor((t-n)/1000);document.querySelector('#timer').textContent=[Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(x=>String(x).padStart(2,'0')).join(':')}countdown();setInterval(countdown,1000);
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#19111e">
+<title>Velvet Crumb | Patisserie after dark</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #19111E;
+  --surface: #281C30;
+  --ink: #FDF6EC;
+  --muted: #C5B4CE;
+  --gold: #F2B84B;
+  --copper: #A95D32;
+  --serif: 'Bodoni Moda', Georgia, serif;
+  --sans: 'DM Sans', Arial, sans-serif;
+  --hairline: rgba(242,184,75,.26);
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; max-width: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--sans); }
+button, select { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+.tabular, output, time, .timer, .price { font-variant-numeric: tabular-nums; }
+.wrap { width: min(1320px, calc(100% - 9vw)); margin-inline: auto; }
+.masthead { min-height: 68px; position: absolute; z-index: 5; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 4.5vw; border-bottom: 1px solid rgba(253,246,236,.2); }
+.brand { font: 500 21px/1 var(--serif); letter-spacing: -.035em; text-decoration: none; }
+.nav { display: flex; align-items: center; gap: clamp(15px,2.6vw,38px); font-size: 13px; }
+.nav a { text-decoration: none; color: var(--muted); transition: color .3s cubic-bezier(.22,1,.36,1); }
+.nav a:hover, .nav a:focus-visible { color: var(--gold); }
+.nav .return { color: var(--ink); }
+.hero { position: relative; min-height: min(820px, 100svh); overflow: hidden; isolation: isolate; display: flex; align-items: flex-end; }
+.hero::before { content: ''; position: absolute; z-index: -2; inset: 0; background: radial-gradient(ellipse at 68% 52%, #75412d66, transparent 38%), linear-gradient(110deg,#19111e 10%,#19111eac 48%,#24152a66), repeating-linear-gradient(171deg,transparent 0 33px,#f2b84b0b 34px 35px); }
+.hero::after { content: ''; position: absolute; z-index: -1; inset: 68px 0 0; opacity: .34; background-image: linear-gradient(90deg,transparent calc(50% - .5px),var(--hairline) 50%,transparent calc(50% + .5px)),linear-gradient(0deg,transparent calc(50% - .5px),var(--hairline) 50%,transparent calc(50% + .5px)); background-size: 96px 96px; mask-image: linear-gradient(90deg,transparent,black); }
+.hero-copy { padding: 0 0 clamp(72px,12vh,132px); width: min(670px, 62%); position: relative; z-index: 2; }
+.hero h1 { max-width: 680px; margin: 0; font: 400 clamp(64px,10.5vw,142px)/.78 var(--serif); letter-spacing: -.055em; }
+.hero-copy p { max-width: 385px; margin: 26px 0 22px; color: var(--muted); font-size: clamp(15px,1.3vw,18px); }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; background: var(--gold); color: #24150c; text-decoration: none; border: 1px solid var(--gold); font-weight: 600; transition: transform .35s cubic-bezier(.22,1,.36,1), background-color .35s cubic-bezier(.22,1,.36,1); }
+.button:hover { transform: translateY(-3px); background: #ffd078; }
+.hero-index { position: absolute; left: 4.5vw; bottom: 25px; color: var(--muted); font-size: 12px; }
+.hero-stage { position: absolute; inset: 68px 0 0; pointer-events: none; }
+.stage-glow { position: absolute; width: min(62vw,760px); aspect-ratio: 1; right: 4%; top: 2%; border-radius: 50%; background: radial-gradient(circle,#f3b84b19,transparent 65%); }
+.lamination { position: absolute; width: min(57vw,730px); height: min(58vw,610px); right: 1%; top: 11%; perspective: 1100px; pointer-events: auto; cursor: grab; touch-action: pan-y; }
+.lamination:active { cursor: grabbing; }
+.lamination-core { position: absolute; inset: 7% 4%; transform-style: preserve-3d; transform: rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) rotateZ(-8deg); transition: transform .2s cubic-bezier(.22,1,.36,1); }
+.lamination-core::before { content: ''; position: absolute; width: 77%; height: 58%; left: 11%; top: 20%; border-radius: 53% 48% 47% 45%; background: radial-gradient(ellipse at 48% 28%,#ffe5a4 0 9%,#d98840 38%,#7f3e24 67%,#391c21 75%,transparent 76%); filter: drop-shadow(0 32px 25px #050308b3); transform: translateZ(-48px) rotate(-6deg); }
+.lamination-core::after { content: ''; position: absolute; inset: 12% 9%; border-radius: 50%; background: radial-gradient(ellipse,#e6a14b44,transparent 66%); transform: translateZ(30px); }
+.foil { position: absolute; left: 12%; top: calc(20% + var(--i) * 2.05%); width: 73%; height: 8.5%; border-radius: 49% 52% 43% 48%; transform: rotate(calc(-17deg + var(--i) * 1.25deg)) translateZ(calc(var(--i) * 2.3px)); background: linear-gradient(175deg,#fff0bf 0%,#ffd783 14%,#df9849 47%,#b66334 72%,#6d3728 100%); border-top: 1px solid #ffe7b4a8; box-shadow: 0 5px 7px #09050ba0, inset 0 2px 4px #fff7d255; transition: transform .55s cubic-bezier(.22,1,.36,1), filter .55s cubic-bezier(.22,1,.36,1); }
+.foil:nth-of-type(3n) { width: 69%; left: 14%; }
+.foil:nth-of-type(4n) { border-radius: 46% 55% 40% 53%; }
+.lamination.is-exploded .foil { transform: rotate(calc(-23deg + var(--i) * 1.7deg)) translateZ(calc(var(--i) * 10px - 126px)) translateY(calc((var(--i) - 13) * 5px)); filter: brightness(calc(.75 + var(--i) * .018)); }
+.stage-caption { position: absolute; right: 4.5vw; bottom: 24px; display: flex; gap: 15px; align-items: center; color: var(--muted); font-size: 12px; }
+.stage-caption span { width: 35px; height: 1px; background: var(--gold); }
+.section { padding: clamp(72px,10vw,132px) 0; border-top: 1px solid var(--hairline); position: relative; }
+.section.reveal { clip-path: inset(0 0 0 0); }
+.section-head { display: grid; grid-template-columns: minmax(0,1fr) minmax(250px,.55fr); align-items: end; gap: 35px; margin-bottom: 38px; }
+.section-head h2 { margin: 0; font: 400 clamp(42px,6.5vw,84px)/.9 var(--serif); letter-spacing: -.05em; }
+.section-head p { margin: 0; max-width: 390px; color: var(--muted); }
+.eyeline { height: 1px; background: linear-gradient(90deg,var(--gold),transparent); margin: 22px 0 0; }
+.explorer { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(260px,.65fr); border: 1px solid var(--hairline); background: linear-gradient(135deg,#2a1d31,#211727); min-width: 0; }
+.explorer-view { min-height: 440px; display: grid; place-items: center; position: relative; overflow: hidden; border-right: 1px solid var(--hairline); background: radial-gradient(ellipse at center,#462c38,#201625 68%); }
+.explorer-view .lamination { position: relative; width: min(90%,570px); height: 355px; right: auto; top: auto; }
+.explorer-view .lamination-core { inset: 1% 3%; }
+.explorer-note { position: absolute; left: 22px; bottom: 18px; color: var(--muted); font-size: 12px; }
+.explorer-controls { padding: clamp(22px,3vw,42px); display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
+.metric { padding-bottom: 18px; border-bottom: 1px solid var(--hairline); }
+.metric-label { display: block; color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+.metric strong { font: 400 34px/1.1 var(--serif); color: var(--gold); letter-spacing: -.03em; }
+.range-label { display: flex; justify-content: space-between; gap: 14px; color: var(--muted); font-size: 13px; margin: 8px 0; }
+input[type="range"] { width: 100%; accent-color: var(--gold); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.button-quiet { min-height: 44px; padding: 0 15px; background: transparent; color: var(--ink); border: 1px solid var(--hairline); transition: border-color .25s cubic-bezier(.22,1,.36,1), color .25s cubic-bezier(.22,1,.36,1); }
+.button-quiet:hover { border-color: var(--gold); color: var(--gold); }
+.spec-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--hairline); margin-top: 30px; border: 1px solid var(--hairline); }
+.spec { padding: 20px; background: var(--bg); min-width: 0; }
+.spec b { display: block; color: var(--gold); font: 400 26px/1.2 var(--serif); }
+.spec span { color: var(--muted); font-size: 12px; }
+.box-layout { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(260px,.9fr); gap: 18px; align-items: stretch; }
+.box-panel, .receipt { border: 1px solid var(--hairline); background: var(--surface); padding: clamp(20px,3vw,34px); min-width: 0; }
+.panel-top { display: flex; align-items: end; justify-content: space-between; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--hairline); }
+.panel-top h3 { margin: 0; font: 400 31px/1 var(--serif); }
+.panel-top label { color: var(--muted); font-size: 12px; }
+select { display: block; margin-top: 4px; color: var(--ink); background: #19111e; border: 1px solid #6f526c; padding: 8px 28px 8px 10px; }
+.slots { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; margin: 22px 0; }
+.slot { aspect-ratio: 1; min-width: 0; position: relative; display: grid; place-items: center; border: 1px dashed #947557; color: #9e8ca4; background: #201625; transition: background-color .4s cubic-bezier(.22,1,.36,1), transform .4s cubic-bezier(.22,1,.36,1); }
+.slot.filled { border-style: solid; color: #2a160e; background: linear-gradient(150deg,#f9d38b,#c77838); transform: scale(.97); }
+.slot b { font: 400 clamp(20px,3.5vw,36px)/1 var(--serif); }
+.slot button { position: absolute; right: 3px; top: 2px; border: 0; color: #24150c; background: #fff4; width: 24px; height: 24px; }
+.pastry-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+.pastry { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; padding: 8px 10px; text-align: left; color: var(--ink); background: #33263a; border: 1px solid transparent; transition: border-color .25s cubic-bezier(.22,1,.36,1), transform .25s cubic-bezier(.22,1,.36,1); }
+.pastry:hover:not(:disabled) { border-color: var(--gold); transform: translateY(-2px); }
+.pastry:disabled { opacity: .45; cursor: not-allowed; }
+.pastry small { color: var(--muted); font-size: 11px; }
+.receipt h3 { margin: 0 0 7px; font: 400 30px/1 var(--serif); }
+.receipt-intro { margin: 0 0 19px; color: var(--muted); font-size: 13px; }
+.receipt-rows { border-block: 1px solid var(--hairline); padding: 10px 0; min-height: 133px; }
+.receipt-row { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; font-size: 13px; }
+.receipt-row span:last-child { color: var(--gold); }
+.receipt-total { display: flex; justify-content: space-between; padding: 13px 0 5px; font-weight: 600; }
+.allergen { margin: 16px 0; padding: 13px; background: #3a2833; border-left: 2px solid var(--gold); color: var(--muted); font-size: 12px; }
+.allergen strong { color: var(--ink); }
+.toast { position: fixed; z-index: 10; right: 20px; bottom: 20px; max-width: min(370px,calc(100vw - 40px)); padding: 14px 18px; background: var(--gold); color: #24150c; box-shadow: 0 12px 35px #0008; transform: translateY(18px); opacity: 0; pointer-events: none; transition: opacity .3s cubic-bezier(.22,1,.36,1), transform .3s cubic-bezier(.22,1,.36,1); }
+.toast.show { opacity: 1; transform: translateY(0); }
+.drop-stage { display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: center; padding: clamp(24px,5vw,58px); border: 1px solid var(--hairline); background: radial-gradient(ellipse at 88% 45%,#74412c66,transparent 38%),#281c30; }
+.drop-stage h2 { margin: 0; font: 400 clamp(36px,5.5vw,67px)/.9 var(--serif); letter-spacing: -.04em; }
+.drop-stage p { max-width: 510px; color: var(--muted); }
+.timer { color: var(--gold); font: 400 clamp(38px,6vw,76px)/1 var(--serif); white-space: nowrap; }
+.timer-label { display: block; text-align: right; color: var(--muted); font-size: 11px; margin-top: 8px; }
+.schedule { display: grid; grid-template-columns: repeat(3,1fr); border: 1px solid var(--hairline); margin-top: 18px; }
+.schedule article { padding: 20px; min-width: 0; border-right: 1px solid var(--hairline); }
+.schedule article:last-child { border: 0; }
+.schedule time { color: var(--gold); font-size: 13px; }
+.schedule h3 { margin: 8px 0 4px; font: 400 23px/1.1 var(--serif); }
+.schedule p { margin: 0; color: var(--muted); font-size: 12px; }
+.craft-row { display: grid; grid-template-columns: .65fr 1fr; gap: 44px; align-items: start; }
+.craft-row h2 { margin: 0; font: 400 clamp(40px,6vw,74px)/.9 var(--serif); letter-spacing: -.045em; }
+.craft-row p { margin-top: 0; color: var(--muted); max-width: 660px; }
+.method-list { list-style: none; padding: 0; margin: 25px 0 0; border-top: 1px solid var(--hairline); }
+.method-list li { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--hairline); }
+.method-list b { color: var(--gold); font-weight: 500; }
+.footer { display: flex; justify-content: space-between; align-items: start; gap: 24px; padding: 25px 4.5vw 32px; border-top: 1px solid var(--hairline); color: var(--muted); font-size: 12px; }
+.footer a { color: var(--ink); text-decoration: none; }
+.craft-notes { max-width: 560px; }
+.craft-notes summary { color: var(--ink); cursor: pointer; }
+.craft-notes p { margin: 8px 0 0; }
+.curtain { clip-path: inset(0 0 0 0); }
+@supports (animation-timeline: view()) {
+  .curtain { animation: curtain-open linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; }
+  @keyframes curtain-open { from { clip-path: inset(0 0 84% 0); } to { clip-path: inset(0); } }
+}
+@media (max-width: 720px) {
+  .masthead { min-height: 62px; padding: 0 18px; align-items: center; gap: 12px; }
+  .brand { font-size: 18px; }
+  .nav { flex-wrap: wrap; justify-content: flex-end; gap: 8px 13px; font-size: 12px; }
+  .nav a:nth-child(2) { display: none; }
+  .wrap { width: calc(100% - 36px); }
+  .hero { min-height: 770px; min-height: max(710px,100svh); align-items: end; }
+  .hero-copy { width: 100%; padding-bottom: 85px; }
+  .hero h1 { font-size: clamp(60px,17vw,105px); }
+  .hero-copy p { max-width: 320px; }
+  .hero-stage { inset: 62px 0 175px; }
+  .lamination { width: 100vw; height: min(75vw,390px); right: -8vw; top: 0; }
+  .hero-index { left: 18px; bottom: 19px; }
+  .stage-caption { right: 18px; bottom: 19px; }
+  .section-head { grid-template-columns: 1fr; gap: 15px; }
+  .section-head h2 { max-width: 570px; }
+  .explorer, .box-layout { grid-template-columns: 1fr; }
+  .explorer-view { min-height: 340px; border-right: 0; border-bottom: 1px solid var(--hairline); }
+  .explorer-view .lamination { width: 100%; height: 280px; }
+  .spec-grid { grid-template-columns: 1fr; }
+  .spec { padding: 14px 18px; }
+  .drop-stage { grid-template-columns: 1fr; }
+  .timer-label { text-align: left; }
+  .schedule { grid-template-columns: 1fr; }
+  .schedule article { border-right: 0; border-bottom: 1px solid var(--hairline); }
+  .craft-row { grid-template-columns: 1fr; gap: 18px; }
+  .footer { padding-inline: 18px; flex-wrap: wrap; }
+}
+@media (max-width: 390px) {
+  .nav { gap: 7px; }
+  .pastry-list { grid-template-columns: 1fr; }
+  .slots { gap: 6px; }
+  .panel-top { align-items: start; flex-direction: column; }
+  .method-list li { grid-template-columns: 95px 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .lamination-core { transform: none !important; }
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <a class="brand" href="#home">Velvet Crumb</a>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="#lamination">Lamination</a>
+    <a href="#box">Build a box</a>
+    <a href="#drop">Tonight's bake</a>
+    <a class="return" href="../index.html">← Playground</a>
+  </nav>
+</header>
+<main id="home">
+  <section class="hero curtain" aria-labelledby="hero-title">
+    <div class="hero-stage" aria-hidden="true">
+      <div class="stage-glow"></div>
+      <div class="lamination orbit" data-lamination>
+        <div class="lamination-core">
+          <i class="foil" style="--i:0"></i><i class="foil" style="--i:1"></i><i class="foil" style="--i:2"></i><i class="foil" style="--i:3"></i><i class="foil" style="--i:4"></i><i class="foil" style="--i:5"></i><i class="foil" style="--i:6"></i><i class="foil" style="--i:7"></i><i class="foil" style="--i:8"></i><i class="foil" style="--i:9"></i><i class="foil" style="--i:10"></i><i class="foil" style="--i:11"></i><i class="foil" style="--i:12"></i><i class="foil" style="--i:13"></i><i class="foil" style="--i:14"></i><i class="foil" style="--i:15"></i><i class="foil" style="--i:16"></i><i class="foil" style="--i:17"></i><i class="foil" style="--i:18"></i><i class="foil" style="--i:19"></i><i class="foil" style="--i:20"></i><i class="foil" style="--i:21"></i><i class="foil" style="--i:22"></i><i class="foil" style="--i:23"></i><i class="foil" style="--i:24"></i><i class="foil" style="--i:25"></i><i class="foil" style="--i:26"></i>
+        </div>
+      </div>
+    </div>
+    <div class="hero-copy wrap">
+      <h1 id="hero-title">Night makes<br>room for<br>butter.</h1>
+      <p>Slow folds, warm ovens, and one last tray after the city settles.</p>
+      <a class="button" href="#box">Build a box for the walk home</a>
+    </div>
+    <span class="hero-index">Patisserie window · 8 pm to 1 am</span>
+    <div class="stage-caption"><span></span>Twenty-seven folds, one quiet hour</div>
+  </section>
+
+  <section class="section wrap reveal curtain" id="lamination">
+    <div class="section-head">
+      <div><h2>A little air<br>between the layers.</h2><div class="eyeline"></div></div>
+      <p>Our croissant dough rests cold between turns. Explore the cross-section, open the layers, and see how butter temperature changes the bake.</p>
+    </div>
+    <div class="explorer">
+      <div class="explorer-view">
+        <div class="lamination" data-lamination aria-label="Interactive croissant lamination model">
+          <div class="lamination-core">
+            <i class="foil" style="--i:0"></i><i class="foil" style="--i:1"></i><i class="foil" style="--i:2"></i><i class="foil" style="--i:3"></i><i class="foil" style="--i:4"></i><i class="foil" style="--i:5"></i><i class="foil" style="--i:6"></i><i class="foil" style="--i:7"></i><i class="foil" style="--i:8"></i><i class="foil" style="--i:9"></i><i class="foil" style="--i:10"></i><i class="foil" style="--i:11"></i><i class="foil" style="--i:12"></i><i class="foil" style="--i:13"></i><i class="foil" style="--i:14"></i><i class="foil" style="--i:15"></i><i class="foil" style="--i:16"></i><i class="foil" style="--i:17"></i><i class="foil" style="--i:18"></i><i class="foil" style="--i:19"></i><i class="foil" style="--i:20"></i><i class="foil" style="--i:21"></i><i class="foil" style="--i:22"></i><i class="foil" style="--i:23"></i><i class="foil" style="--i:24"></i><i class="foil" style="--i:25"></i><i class="foil" style="--i:26"></i>
+          </div>
+        </div>
+        <span class="explorer-note">Drag to tilt · select a layer count to separate</span>
+      </div>
+      <div class="explorer-controls">
+        <div>
+          <div class="metric"><span class="metric-label">Lamination count</span><strong id="layer-count">27 layers</strong></div>
+          <label class="range-label" for="layer-range"><span>Opened layers</span><output id="layer-output">27</output></label>
+          <input id="layer-range" type="range" min="3" max="27" step="1" value="27" aria-label="Visible lamination layers">
+        </div>
+        <div>
+          <div class="metric"><span class="metric-label">Dough temperature</span><strong id="temp-value">4 °C</strong></div>
+          <label class="range-label" for="temp-range"><span>Butter at lock-in</span><output id="temp-output">4 °C</output></label>
+          <input id="temp-range" type="range" min="2" max="12" step="1" value="4" aria-label="Butter temperature">
+        </div>
+        <div class="actions"><button class="button-quiet" id="explode">Separate the folds</button><button class="button-quiet" id="reset-model">Reset model</button></div>
+      </div>
+    </div>
+    <div class="spec-grid" aria-label="Croissant method specifications">
+      <div class="spec"><b>27</b><span>alternating dough and butter layers</span></div>
+      <div class="spec"><b>4 °C</b><span>target butter temperature at lock-in</span></div>
+      <div class="spec"><b>18 min</b><span>oven time at 198 °C, fan low</span></div>
+    </div>
+  </section>
+
+  <section class="section wrap reveal curtain" id="box">
+    <div class="section-head">
+      <div><h2>Make room<br>for the good ones.</h2><div class="eyeline"></div></div>
+      <p>Build a box while the last tray cools. Choose four, six, or twelve pieces. Every selection updates the price and allergen notes.</p>
+    </div>
+    <div class="box-layout">
+      <div class="box-panel">
+        <div class="panel-top">
+          <h3>Your pastry box</h3>
+          <label>Box size<select id="box-size" aria-label="Choose box size"><option value="4">Box of 4</option><option value="6">Box of 6</option><option value="12">Box of 12</option></select></label>
+        </div>
+        <div class="slots" id="slots" aria-label="Box compartments"></div>
+        <div class="pastry-list" id="pastry-list" aria-label="Available pastries"></div>
+      </div>
+      <aside class="receipt" aria-live="polite">
+        <h3>At a glance</h3>
+        <p class="receipt-intro">A small-batch assortment, packed to travel.</p>
+        <div class="receipt-rows" id="receipt-rows"></div>
+        <div class="receipt-total"><span>Estimated total</span><span class="price" id="total">$0.00</span></div>
+        <div class="allergen" id="allergen"><strong>Allergen note</strong><br>Select a pastry to see ingredient alerts.</div>
+        <button class="button" id="pack-box" type="button">Pack this selection</button>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section wrap reveal curtain" id="drop">
+    <div class="drop-stage">
+      <div><h2>The midnight<br>bake drop.</h2><p>Tonight's second oven pull is a little later. The counter is restocked at midnight with warm kouign-amann and a small number of chocolate rye twists.</p><a class="button" href="#box">Choose your box</a></div>
+      <div><div class="timer" id="countdown" aria-live="off">00:00:00</div><span class="timer-label" id="countdown-label">Until the next tray</span></div>
+    </div>
+    <div class="schedule">
+      <article><time>8:00 pm</time><h3>Window opens</h3><p>First croissant bake, espresso, and the day's final fruit galette.</p></article>
+      <article><time>10:15 pm</time><h3>Second oven</h3><p>Almond knots and savory gruyere twists leave the deck.</p></article>
+      <article><time>12:00 am</time><h3>Midnight tray</h3><p>Kouign-amann, chocolate rye, and whatever the dough asks for.</p></article>
+    </div>
+    <div class="spec-grid" aria-label="Tonight's bake conditions">
+      <div class="spec"><b>72%</b><span>preferred room humidity during bench turns</span></div>
+      <div class="spec"><b>26 °C</b><span>proofing cabinet set point before the late pull</span></div>
+      <div class="spec"><b>6 min</b><span>minimum rack rest before the pastry is boxed</span></div>
+    </div>
+    <p class="receipt-intro">The countdown follows the next local midnight, so the timer rolls forward automatically after the tray arrives.</p>
+    <p class="receipt-intro">Check the bake schedule before making the late walk to the window.</p>
+    <p class="receipt-intro">The counter closes at one, or when the last pastry finds its person.</p>
+    <p class="receipt-intro">All times are local to the counter. Small trays may leave the oven a few minutes apart as each proof reaches its own finish.</p>
+  </section>
+
+  <section class="section wrap reveal curtain">
+    <div class="craft-row">
+      <h2>Folded by hand.<br>Left to breathe.</h2>
+      <div><p>At Velvet Crumb, the work starts while the street is still bright. We mix a low-sugar détrempe, laminate it in a cool room, and give each shaped piece a slow proof before the evening bake.</p><p>Our counter is deliberately small: a few laminated pastries, one seasonal tart, and a savory option for the walk home. The menu changes with the fruit and with the temperature in the kitchen.</p>
+        <p>We make the dough with a short, cool mix so it stays extensible through the turns. The butter block is pliable rather than shiny, and each rest lets the gluten relax before the next pass. The edges are squared by hand so the layers finish cleanly at the ends.</p>
+        <p>For the night service, pastries are baked in small trays instead of held warm for hours. If a tray sells through, the counter card is updated and the next batch follows its own proof. That slower rhythm keeps the crumb crisp and the center tender.</p>
+        <p>We pack only once the steam has cleared. A short vented ride home protects the crisp shell, and the inner paper keeps warm butter from settling against the box walls.</p>
+        <ul class="method-list"><li><b>Flour</b><span>Strong white wheat, 11.8% protein, milled in the Pacific Northwest.</span></li><li><b>Butter</b><span>European-style cultured butter, 84% fat, held between 3 and 6 °C.</span></li><li><b>Proof</b><span>26 °C and 78% humidity until the layers tremble at a light touch.</span></li><li><b>Finish</b><span>Single-brush egg wash, baked dark amber, cooled on open racks.</span></li></ul>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <a href="../index.html">← Playground</a>
+  <span>Velvet Crumb · Patisserie after dark</span>
+  <details class="craft-notes"><summary>Craft notes</summary><p>The pastry cross-section uses layered CSS planes with pointer-reactive perspective and a 27-step separation control. Box totals, ingredient alerts, and the midnight countdown are calculated locally in the browser.</p></details>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const layers = document.querySelectorAll('.lamination');
+let activeDrag = null;
+layers.forEach((stage) => {
+  const core = stage.querySelector('.lamination-core');
+  stage.addEventListener('pointerdown', (event) => {
+    activeDrag = { stage, x: event.clientX, y: event.clientY, rx: 0, ry: 0 };
+    stage.setPointerCapture(event.pointerId);
+  });
+  stage.addEventListener('pointermove', (event) => {
+    if (!activeDrag || activeDrag.stage !== stage || event.buttons === 0) return;
+    activeDrag.rx = Math.max(-13, Math.min(13, activeDrag.rx + (event.clientY - activeDrag.y) * -.12));
+    activeDrag.ry = Math.max(-16, Math.min(16, activeDrag.ry + (event.clientX - activeDrag.x) * .12));
+    activeDrag.x = event.clientX;
+    activeDrag.y = event.clientY;
+    core.style.setProperty('--tilt-x', `${activeDrag.rx}deg`);
+    core.style.setProperty('--tilt-y', `${activeDrag.ry}deg`);
+  });
+  stage.addEventListener('pointerup', () => { activeDrag = null; });
+});
+const layerRange = document.querySelector('#layer-range');
+const layerOutput = document.querySelector('#layer-output');
+const layerCount = document.querySelector('#layer-count');
+function setLayerCount() {
+  const count = Number(layerRange.value);
+  layerOutput.value = count;
+  layerOutput.textContent = count;
+  layerCount.textContent = `${count} layers`;
+  document.querySelectorAll('.lamination').forEach((stage) => {
+    stage.classList.toggle('is-exploded', count < 27);
+    stage.querySelectorAll('.foil').forEach((foil, index) => {
+      foil.hidden = index >= count;
+    });
+  });
+}
+layerRange.addEventListener('input', setLayerCount);
+const tempRange = document.querySelector('#temp-range');
+tempRange.addEventListener('input', () => {
+  const temp = Number(tempRange.value);
+  document.querySelector('#temp-output').textContent = `${temp} °C`;
+  document.querySelector('#temp-value').textContent = `${temp} °C`;
+  const message = temp < 4 ? 'Cool and firm: clean, defined butter sheets.' : temp < 8 ? 'In range: butter bends with the dough without smearing.' : 'Warm butter may squeeze out and blur the honeycomb.';
+  document.querySelector('#temp-value').title = message;
+});
+document.querySelector('#explode').addEventListener('click', () => {
+  const range = document.querySelector('#layer-range');
+  range.value = range.value === '27' ? '17' : '27';
+  setLayerCount();
+});
+document.querySelector('#reset-model').addEventListener('click', () => {
+  document.querySelector('#layer-range').value = '27';
+  document.querySelector('#temp-range').value = '4';
+  setLayerCount();
+  document.querySelector('#temp-range').dispatchEvent(new Event('input'));
+  document.querySelectorAll('.lamination-core').forEach((core) => {
+    core.style.setProperty('--tilt-x', '0deg');
+    core.style.setProperty('--tilt-y', '0deg');
+  });
+});
+const menu = [
+  { name: 'Classic butter croissant', price: 4.5, allergens: ['wheat', 'milk', 'egg'] },
+  { name: 'Pain au chocolat', price: 5.25, allergens: ['wheat', 'milk', 'egg', 'soy'] },
+  { name: 'Pistachio morning bun', price: 6, allergens: ['wheat', 'milk', 'egg', 'tree nuts'] },
+  { name: 'Miso caramel kouign-amann', price: 5.75, allergens: ['wheat', 'milk', 'soy'] },
+  { name: 'Gruyere and thyme twist', price: 5.5, allergens: ['wheat', 'milk', 'egg'] },
+  { name: 'Pear frangipane tart', price: 6.5, allergens: ['wheat', 'milk', 'egg', 'tree nuts'] }
+];
+let selected = [];
+let toastTimer;
+const toast = document.querySelector('#toast');
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+}
+function money(value) { return `$${value.toFixed(2)}`; }
+function renderBox() {
+  const capacity = Number(document.querySelector('#box-size').value);
+  const slots = document.querySelector('#slots');
+  slots.innerHTML = '';
+  slots.style.gridTemplateColumns = capacity === 4 ? 'repeat(2,minmax(0,1fr))' : 'repeat(4,minmax(0,1fr))';
+  for (let i = 0; i < capacity; i += 1) {
+    const slot = document.createElement('div');
+    slot.className = `slot${selected[i] ? ' filled' : ''}`;
+    if (selected[i]) {
+      const label = document.createElement('b');
+      label.textContent = selected[i].name.split(' ').map((part) => part[0]).join('').slice(0, 2);
+      label.title = selected[i].name;
+      slot.append(label);
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.setAttribute('aria-label', `Remove ${selected[i].name}`);
+      remove.textContent = '×';
+      remove.addEventListener('click', () => { selected.splice(i, 1); renderBox(); });
+      slot.append(remove);
+    } else {
+      slot.textContent = '·';
+    }
+    slots.append(slot);
+  }
+  const list = document.querySelector('#pastry-list');
+  list.innerHTML = '';
+  menu.forEach((item) => {
+    const count = selected.filter((choice) => choice.name === item.name).length;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'pastry';
+    button.disabled = selected.length >= capacity;
+    button.innerHTML = `<span>${item.name}<br><small>${item.allergens.join(', ')}</small></span><b>${money(item.price)}</b>`;
+    button.addEventListener('click', () => {
+      if (selected.length >= capacity) return;
+      selected.push(item);
+      showToast(`${item.name} nestled into the box`);
+      renderBox();
+    });
+    button.setAttribute('aria-label', `Add ${item.name}, ${money(item.price)}. Allergens: ${item.allergens.join(', ')}`);
+    if (count) button.title = `${count} selected`;
+    list.append(button);
+  });
+  const grouped = new Map();
+  selected.forEach((item) => grouped.set(item.name, (grouped.get(item.name) || 0) + 1));
+  const rows = document.querySelector('#receipt-rows');
+  rows.innerHTML = selected.length ? [...grouped.entries()].map(([name, count]) => `<div class="receipt-row"><span>${count} × ${name}</span><span>${money(menu.find((item) => item.name === name).price * count)}</span></div>`).join('') : '<span class="metric-label">Your box is waiting for its first pastry.</span>';
+  document.querySelector('#total').textContent = money(selected.reduce((sum, item) => sum + item.price, 0));
+  const allergens = [...new Set(selected.flatMap((item) => item.allergens))];
+  document.querySelector('#allergen').innerHTML = selected.length ? `<strong>Allergen alert</strong><br>Contains ${allergens.join(', ')}. Prepared in a kitchen that handles sesame and peanuts.` : '<strong>Allergen note</strong><br>Select a pastry to see ingredient alerts.';
+}
+document.querySelector('#box-size').addEventListener('change', (event) => {
+  selected = selected.slice(0, Number(event.target.value));
+  renderBox();
+  showToast(`Box size changed to ${event.target.value}`);
+});
+document.querySelector('#pack-box').addEventListener('click', () => {
+  if (!selected.length) return showToast('Choose a pastry before packing your box');
+  showToast(`Your ${selected.length}-piece box is ready to imagine`);
+});
+renderBox();
+function updateCountdown() {
+  const now = new Date();
+  const target = new Date(now);
+  target.setHours(24, 0, 0, 0);
+  const seconds = Math.max(0, Math.floor((target - now) / 1000));
+  const hours = String(Math.floor(seconds / 3600)).padStart(2, '0');
+  const minutes = String(Math.floor((seconds % 3600) / 60)).padStart(2, '0');
+  const remainder = String(seconds % 60).padStart(2, '0');
+  document.querySelector('#countdown').textContent = `${hours}:${minutes}:${remainder}`;
+  document.querySelector('#countdown-label').textContent = seconds < 1 ? 'The midnight tray is out' : 'Until the next tray';
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+let scrollFrame = 0;
+const revealSections = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) entry.target.classList.add('is-visible');
+    });
+  }, { threshold: 0.08 });
+  revealSections.forEach((section) => observer.observe(section));
+}
+function trackScroll() {
+  if (scrollFrame) return;
+  scrollFrame = requestAnimationFrame(() => {
+    scrollFrame = 0;
+    const span = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    const progress = Math.max(0, Math.min(1, scrollY / span));
+    document.documentElement.style.setProperty('--scroll-progress', progress.toFixed(3));
+    document.body.style.backgroundColor = progress > .68 ? '#1d1422' : '#19111E';
+  });
+}
+addEventListener('scroll', trackScroll, { passive: true });
+</script>
+</body>
+</html>
