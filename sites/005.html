@@ -1,1 +1,1373 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Volta Cargo · Carry the city</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet"><style>:root{--bg:#111315;--surface:#1b1f23;--ink:#f5f7f8;--muted:#9aa3ad;--accent:#c8ff00;--grid:#343a3f}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',sans-serif}a{color:inherit;text-decoration:none}header{height:62px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--grid)}.logo{font:700 19px 'Space Grotesk';letter-spacing:-.06em}.nav{display:flex;gap:25px;font-size:13px}.hero{padding:8vh 6vw 4vh;min-height:calc(100svh - 62px);background:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:38px 38px;position:relative;overflow:hidden}.hero-top{display:flex;justify-content:space-between;align-items:start}.hero h1{font:600 clamp(54px,8vw,112px)/.86 'Space Grotesk';letter-spacing:-.07em;margin:0;max-width:600px}.range-dial{border:1px solid var(--accent);padding:15px 18px;color:var(--accent);font-size:12px}.range-dial strong{display:block;font:600 34px 'Space Grotesk';font-variant-numeric:tabular-nums}.bike-stage{height:48vh;min-height:270px;display:grid;place-items:center}.bike{width:min(900px,100%);height:auto;overflow:visible}.bike .frame{stroke:var(--accent);stroke-width:12;fill:none;stroke-linejoin:round}.bike .tire{stroke:#d4d9dc;stroke-width:6;fill:none}.bike .detail{stroke:var(--muted);stroke-width:4;fill:none}.bike .component{fill:#d4d9dc;stroke:var(--bg);stroke-width:2;cursor:pointer}.bike .component.selected{fill:var(--accent)}.accs{display:flex;gap:10px;flex-wrap:wrap}.accs button{color:var(--ink);background:var(--surface);border:1px solid var(--grid);padding:10px 13px;cursor:pointer;font:13px 'IBM Plex Sans'}.accs button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}.layout{display:grid;grid-template-columns:1fr 340px;gap:6vw;margin-top:25px}.panel{background:#111c;padding:20px;border:1px solid var(--grid)}.panel label{display:flex;justify-content:space-between;margin:18px 0 6px;font-size:13px}.panel input{width:100%;accent-color:var(--accent)}output{font-variant-numeric:tabular-nums;color:var(--accent)}.section{padding:85px 8vw;border-top:1px solid var(--grid)}.section h2{font:500 clamp(42px,6vw,72px)/.95 'Space Grotesk';letter-spacing:-.05em;margin:0 0 25px}.section p{color:var(--muted);line-height:1.7;max-width:600px}.torque{width:100%;height:220px;background:var(--surface);border:1px solid var(--grid)}.torque path{stroke:var(--accent);stroke-width:3;fill:none;stroke-dasharray:700;stroke-dashoffset:700;transition:stroke-dashoffset .7s cubic-bezier(.22,1,.36,1)}footer{padding:30px 8vw;display:flex;justify-content:space-between;color:var(--muted);font-size:13px}details summary{cursor:pointer;color:var(--ink)}.craft{max-width:480px;line-height:1.65;margin-top:10px}button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}@media(max-width:750px){.nav a:nth-child(1){display:none}.hero{padding:7vh 6vw}.hero-top{display:block}.range-dial{display:inline-block;margin-top:22px}.bike-stage{height:35vh}.bike{width:125%;max-width:none;margin-left:-12%}.layout{grid-template-columns:1fr}.section{padding:65px 7vw}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}</style></head><body><header><a class="logo" href="#">VOLTA / CARGO</a><nav class="nav"><a href="#build">Configure</a><a href="#torque">Engineering</a><a href="../index.html">← Playground</a></nav></header><main><section class="hero" id="build"><div class="hero-top"><h1>Make room<br>for more.</h1><div class="range-dial">ESTIMATED CITY RANGE<strong id="range">74 km</strong></div></div><div class="bike-stage"><svg class="bike" viewBox="0 0 900 340" role="img" aria-label="Interactive electric cargo bicycle frame configurator"><circle class="tire" cx="210" cy="250" r="78"/><circle class="tire" cx="700" cy="250" r="78"/><path class="frame" d="M210 250 340 120 460 250 280 250 420 120 620 130 700 250M420 120 370 110M620 130 660 84 725 84M340 120 305 90"/><path class="detail" d="M340 120h80m40 130-30-102m-160 102 55-130m80 130h195m-175-116 30-36m230 2 25-15"/><rect class="component selected" data-part="Front rack" x="250" y="82" width="100" height="12" rx="3"/><rect class="component" data-part="Child seat" x="480" y="91" width="90" height="16" rx="3"/><circle cx="460" cy="250" r="17" fill="var(--accent)"/><path class="detail" d="M460 250l-40-130m-120 130 120 0m0 0 40-48"/></svg></div><div class="layout"><div><p style="max-width:520px;color:var(--muted)">The frame adapts to the work of your day. Select an attachment, then tune weight and terrain to understand the range you can count on.</p><div class="accs"><button aria-pressed="true" data-acc="Front rack">Front rack</button><button aria-pressed="false" data-acc="Child seat">Child seat</button><button aria-pressed="false" data-acc="Longtail deck">Longtail deck</button><button aria-pressed="false" data-acc="Weather canopy">Weather canopy</button></div><p id="part-note">Front rack selected · 18 kg capacity</p></div><div class="panel"><strong>Route load estimate</strong><label for="load">Cargo <output id="load-v">24 kg</output></label><input id="load" type="range" min="0" max="90" value="24"><label for="grade">Average climb <output id="grade-v">3%</output></label><input id="grade" type="range" min="0" max="12" value="3"><p>Calculated from a 500 Wh battery and mixed city stops.</p></div></div></section><section class="section" id="torque"><h2>Torque for the steep blocks.</h2><p>Assist is tuned to feel immediate when the bike is loaded. Scroll into the graph to animate a representative motor curve. The controller reads wheel speed, cadence and torque in real time, then adds power in a smooth proportion to your effort.</p><svg class="torque" viewBox="0 0 800 220" aria-label="Motor torque curve"><path id="curve" d="M20 190 C65 40 160 38 250 60 S410 105 500 123 680 169 780 183"/><path d="M20 15V195H780" stroke="var(--grid)" fill="none"/><text x="28" y="25" fill="var(--muted)">80 Nm</text><text x="700" y="213" fill="var(--muted)">Speed</text></svg></section></main><footer><details><summary>Craft notes</summary><div class="craft">A schematic SVG is the configurator surface. Attachment controls update the selected component and capacity note. Cargo and climb controls recalculate an estimated range; the torque line draws when it enters view.</div></details><a href="../index.html">← Return to playground</a></footer><script>const accessories={'Front rack':'18 kg capacity','Child seat':'One passenger plus 12 kg cargo','Longtail deck':'Two panniers and 55 kg cargo','Weather canopy':'Covered passenger setup'};document.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-acc]').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');document.querySelectorAll('.component').forEach(x=>x.classList.toggle('selected',x.dataset.part===b.dataset.acc));document.querySelector('#part-note').textContent=b.dataset.acc+' selected · '+accessories[b.dataset.acc]});function update(){let l=+document.querySelector('#load').value,g=+document.querySelector('#grade').value,r=Math.max(26,Math.round(83-l*.34-g*1.45));document.querySelector('#load-v').textContent=l+' kg';document.querySelector('#grade-v').textContent=g+'%';document.querySelector('#range').textContent=r+' km'}document.querySelectorAll('.panel input').forEach(x=>x.oninput=update);let io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelector('#curve').style.strokeDashoffset=0}),{threshold:.3});io.observe(document.querySelector('#torque'));</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111315">
+  <meta name="description" content="Volta makes electric cargo bikes for the loaded, hilly, stop and start work of city life. Configure your build and model a route.">
+  <title>Volta Cargo | Carry the city</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+
+    :root{
+--bg:#111315;
+--surface:#1B1F23;
+--raised:#252a2e;
+--ink:#F5F7F8;
+--muted:#9AA3AD;
+--accent:#C8FF00;
+--line:#ffffff24;
+--grid:#ffffff12;
+--ease:cubic-bezier(0.22,1,0.36,1);
+font-variant-numeric:tabular-nums}
+
+    *{
+box-sizing:border-box}
+html{
+scroll-behavior:smooth;
+overflow-x:clip;
+max-width:100%}
+body{
+margin:0;
+max-width:100%;
+overflow-x:clip;
+background:var(--bg);
+color:var(--ink);
+font:14px/1.55 'IBM Plex Sans',system-ui,sans-serif;
+letter-spacing:-.01em}
+
+    a{
+color:inherit;
+text-decoration:none}
+button,input,select{
+font:inherit}
+button{
+color:inherit;
+cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{
+outline:2px solid var(--accent);
+outline-offset:4px}
+
+    .header{
+position:absolute;
+z-index:20;
+inset:0 0 auto;
+height:70px;
+padding:0 5vw;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:24px;
+border-bottom:0}
+
+    .brand{
+font:600 20px/1 'Space Grotesk',system-ui,sans-serif;
+letter-spacing:-.055em;
+white-space:nowrap}
+.brand span{
+color:var(--accent)}
+.nav{
+display:flex;
+align-items:center;
+gap:clamp(14px,2.4vw,34px);
+font-size:13px;
+color:#e1e5e7}
+.nav a{
+transition:color .2s var(--ease)}
+.nav a:hover{
+color:var(--accent)}
+
+    .hero{
+min-height:850px;
+height:100svh;
+max-height:1120px;
+position:relative;
+isolation:isolate;
+overflow:hidden;
+padding:118px 5vw 45px;
+background-color:#15191c;
+background-image:linear-gradient(#ffffff0c 1px,transparent 1px),linear-gradient(90deg,#ffffff0c 1px,transparent 1px),radial-gradient(ellipse at 53% 52%,#293036 0,#1a1f23 40%,#111315 80%);
+background-size:48px 48px,48px 48px,auto;
+background-position:center}
+
+    .hero:after{
+content:"";
+position:absolute;
+z-index:-1;
+inset:0;
+background:linear-gradient(90deg,#111315db 0%,#11131590 31%,transparent 65%),linear-gradient(0deg,#111315 0%,transparent 22%)}
+
+    .hero-top{
+display:flex;
+align-items:start;
+justify-content:space-between;
+gap:30px;
+position:relative;
+z-index:2}
+.hero h1{
+max-width:760px;
+margin:0;
+font:600 clamp(64px,10.2vw,148px)/.81 'Space Grotesk',system-ui,sans-serif;
+letter-spacing:-.085em}
+.hero h1 span{
+display:block;
+color:var(--accent)}
+
+    .range-card{
+width:210px;
+flex:0 0 auto;
+padding:16px 17px;
+border:1px solid #c8ff0080;
+background:#111315bd;
+backdrop-filter:blur(9px)}
+.range-card span{
+display:block;
+color:var(--muted);
+font-size:12px}
+.range-card strong{
+display:block;
+margin-top:3px;
+color:var(--accent);
+font:600 40px/1.15 'Space Grotesk',sans-serif;
+font-variant-numeric:tabular-nums;
+letter-spacing:-.06em}
+.range-card small{
+display:block;
+margin-top:5px;
+color:var(--muted);
+font-size:11px}
+
+    .bike-stage{
+position:absolute;
+left:4vw;
+right:4vw;
+top:24%;
+height:55%;
+display:grid;
+place-items:center;
+z-index:1}
+.bike-svg{
+width:min(100%,1160px);
+height:100%;
+overflow:visible}
+.wheel{
+fill:#111315;
+stroke:#d3d9dc;
+stroke-width:7}
+.wheel-inner{
+fill:none;
+stroke:#677178;
+stroke-width:2}
+.spoke{
+stroke:#657077;
+stroke-width:1.2}
+.tire-tread{
+fill:none;
+stroke:#929da4;
+stroke-width:1;
+stroke-dasharray:2 8}
+.frame-main{
+fill:none;
+stroke:var(--accent);
+stroke-width:12;
+stroke-linejoin:round;
+stroke-linecap:round;
+filter:drop-shadow(0 0 12px #c8ff0040)}
+.frame-secondary{
+fill:none;
+stroke:#d8dee0;
+stroke-width:5;
+stroke-linejoin:round;
+stroke-linecap:round}
+.frame-shadow{
+fill:none;
+stroke:#5d696f;
+stroke-width:17;
+stroke-linejoin:round;
+stroke-linecap:round}
+.component-shape{
+fill:#8f999f;
+stroke:#111315;
+stroke-width:3;
+transition:fill .25s var(--ease)}
+.component-shape.selected{
+fill:var(--accent)}
+.bike-label{
+fill:#bec6ca;
+font:12px 'IBM Plex Sans',sans-serif;
+letter-spacing:.02em}
+.leader{
+stroke:#c8ff007e;
+stroke-width:1;
+stroke-dasharray:4 5}
+.hub{
+fill:var(--accent);
+stroke:#111315;
+stroke-width:5}
+
+    .hero-foot{
+position:absolute;
+z-index:3;
+left:5vw;
+right:5vw;
+bottom:5vh;
+display:flex;
+align-items:end;
+justify-content:space-between;
+gap:30px}
+.hero-foot p{
+max-width:310px;
+margin:0;
+color:#bdc4c8;
+font-size:14px;
+line-height:1.65}
+.hero-actions{
+display:flex;
+align-items:center;
+gap:22px}
+.button-primary{
+min-height:48px;
+padding:0 19px;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:13px;
+background:var(--accent);
+border:1px solid var(--accent);
+color:#111315;
+font-weight:600;
+transition:background .2s var(--ease),transform .2s var(--ease)}
+.button-primary:hover{
+background:#dcff66;
+transform:translateY(-2px)}
+.text-link{
+display:inline-flex;
+align-items:center;
+gap:10px;
+border-bottom:1px solid #f5f7f8;
+padding:0 0 7px;
+font-size:13px;
+transition:gap .24s var(--ease),color .24s var(--ease)}
+.text-link:hover{
+gap:16px;
+color:var(--accent)}
+
+    .section{
+padding:clamp(76px,9vw,132px) 7vw;
+border-top:1px solid var(--line)}
+.section-inner{
+width:min(1280px,100%);
+margin-inline:auto}
+.section-head{
+display:grid;
+grid-template-columns:minmax(0,1fr) minmax(240px,.5fr);
+align-items:end;
+gap:40px;
+margin-bottom:50px}
+h2,h3,p{
+margin-top:0}
+h2{
+max-width:850px;
+margin-bottom:0;
+font:500 clamp(48px,7vw,92px)/.9 'Space Grotesk',sans-serif;
+letter-spacing:-.075em}
+h2 span{
+color:var(--accent)}
+.intro{
+max-width:430px;
+margin:0;
+color:var(--muted);
+font-size:15px;
+line-height:1.7}
+
+    .build-section{
+background:var(--bg)}
+.build-grid{
+display:grid;
+grid-template-columns:minmax(0,1.45fr) minmax(300px,.55fr);
+gap:22px;
+align-items:stretch}
+.schematic-panel{
+min-width:0;
+position:relative;
+padding:22px 20px;
+background:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px),linear-gradient(145deg,#202529,#141719);
+background-size:24px 24px,24px 24px,auto;
+border:1px solid var(--line);
+overflow:hidden}
+.schematic-top{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+color:var(--muted);
+font-size:12px}
+.schematic-top strong{
+color:var(--ink);
+font-weight:500}
+.config-bike{
+display:block;
+width:100%;
+height:auto;
+min-height:250px;
+margin:4px 0;
+overflow:visible}
+.wheel-config{
+fill:#151719;
+stroke:#c4cbd0;
+stroke-width:6}
+.wheel-rim{
+fill:none;
+stroke:#657078;
+stroke-width:2}
+.config-frame{
+fill:none;
+stroke:var(--accent);
+stroke-width:10;
+stroke-linecap:round;
+stroke-linejoin:round}
+.config-detail{
+fill:none;
+stroke:#abb4b9;
+stroke-width:4;
+stroke-linecap:round;
+stroke-linejoin:round}
+.config-accessory{
+fill:#879299;
+stroke:#111315;
+stroke-width:2;
+transition:fill .25s var(--ease),opacity .25s var(--ease)}
+.config-accessory.active{
+fill:var(--accent)}
+.config-guide{
+fill:#9aa3ad;
+font:11px 'IBM Plex Sans',sans-serif}
+.config-dim{
+stroke:#c8ff006b;
+stroke-width:1;
+stroke-dasharray:3 4}
+.config-callout{
+fill:var(--accent);
+font:11px 'IBM Plex Sans',sans-serif}
+
+    .accessory-picker{
+display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:8px}
+.accessory-button{
+min-height:58px;
+padding:9px 8px;
+text-align:left;
+background:#111315;
+border:1px solid #ffffff26;
+font-size:12px;
+line-height:1.35;
+transition:border-color .2s var(--ease),background .2s var(--ease),color .2s var(--ease)}
+.accessory-button[aria-pressed="true"]{
+border-color:var(--accent);
+background:#c8ff0010;
+color:var(--accent)}
+.accessory-button span{
+display:block;
+margin-top:3px;
+color:var(--muted);
+font-size:11px}
+
+    .config-side{
+display:flex;
+flex-direction:column;
+gap:12px}
+.model-panel,.range-panel{
+padding:19px;
+background:var(--surface);
+border:1px solid var(--line)}
+.panel-heading{
+display:flex;
+justify-content:space-between;
+align-items:baseline;
+gap:12px;
+margin-bottom:16px}
+.panel-heading h3{
+margin:0;
+font:500 20px 'Space Grotesk',sans-serif;
+letter-spacing:-.04em}
+.panel-heading span{
+font-size:11px;
+color:var(--muted)}
+.frame-options{
+display:grid;
+gap:7px}
+.frame-option{
+width:100%;
+min-height:47px;
+padding:8px 10px;
+display:grid;
+grid-template-columns:1fr auto;
+align-items:center;
+text-align:left;
+background:#111315;
+border:1px solid #ffffff20;
+font-size:12px}
+.frame-option[aria-pressed="true"]{
+border-color:var(--accent)}
+.frame-option strong{
+font-size:12px;
+font-weight:500}
+.frame-option span{
+color:var(--muted);
+font-size:11px}
+.swatch{
+width:18px;
+height:18px;
+border-radius:50%;
+border:1px solid #fff5;
+background:var(--swatch)}
+
+    .field{
+display:grid;
+gap:7px;
+margin-top:16px}
+.field label{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+color:#dce1e4;
+font-size:12px}
+.field output{
+color:var(--accent);
+font:500 14px 'Space Grotesk',sans-serif;
+font-variant-numeric:tabular-nums}
+.field input[type=range]{
+width:100%;
+accent-color:var(--accent)}
+.range-hints{
+display:flex;
+justify-content:space-between;
+color:#828c92;
+font-size:10px}
+.range-summary{
+display:grid;
+grid-template-columns:1fr auto;
+align-items:center;
+gap:8px;
+margin-top:18px;
+padding-top:15px;
+border-top:1px solid var(--line)}
+.range-summary span{
+color:var(--muted);
+font-size:12px}
+.range-summary strong{
+color:var(--accent);
+font:600 27px 'Space Grotesk',sans-serif;
+font-variant-numeric:tabular-nums}
+.range-summary small{
+grid-column:1/-1;
+color:var(--muted);
+font-size:11px;
+line-height:1.5}
+.estimate-note{
+margin:12px 0 0;
+color:#78838a;
+font-size:10px;
+line-height:1.55}
+
+    .range-section{
+background:#181c1f}
+.sim-layout{
+display:grid;
+grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+gap:6vw;
+align-items:start}
+.sim-copy h2{
+margin-bottom:22px}
+.sim-copy>p{
+max-width:440px;
+color:var(--muted);
+line-height:1.7}
+.sim-controls{
+margin-top:28px;
+padding:19px;
+background:var(--surface);
+border:1px solid var(--line)}
+.sim-controls .field{
+margin-top:15px}
+.sim-controls .field:first-child{
+margin-top:0}
+.sim-result{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin-top:18px}
+.sim-metric{
+padding:14px;
+background:#111315}
+.sim-metric span{
+display:block;
+color:var(--muted);
+font-size:11px}
+.sim-metric strong{
+display:block;
+margin-top:4px;
+color:var(--accent);
+font:500 23px 'Space Grotesk',sans-serif;
+font-variant-numeric:tabular-nums}
+.route-card{
+padding:21px;
+background:#111315;
+border:1px solid var(--line)}
+.route-heading{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:20px;
+margin-bottom:19px}
+.route-heading h3{
+margin:0;
+font:500 20px 'Space Grotesk',sans-serif}
+.route-heading span{
+font-size:11px;
+color:var(--muted)}
+.route-profile{
+height:225px;
+position:relative;
+background:linear-gradient(180deg,#1b2024,#141719);
+overflow:hidden}
+.route-profile svg{
+width:100%;
+height:100%;
+display:block}
+.chart-grid{
+stroke:#ffffff16;
+stroke-width:1}
+.chart-grade{
+fill:none;
+stroke:var(--accent);
+stroke-width:3;
+stroke-linecap:round;
+stroke-linejoin:round}
+.chart-fill{
+fill:url(#gradeFill);
+opacity:.28}
+.chart-axis{
+stroke:#aab2b755;
+stroke-width:1}
+.chart-label{
+fill:#9aa3ad;
+font:10px 'IBM Plex Sans',sans-serif}
+.route-needle{
+stroke:#f5f7f8;
+stroke-width:1;
+stroke-dasharray:3 4;
+opacity:0;
+transition:x1 .2s linear,x2 .2s linear,opacity .2s var(--ease)}
+.route-key{
+display:flex;
+justify-content:space-between;
+gap:14px;
+margin-top:12px;
+color:var(--muted);
+font-size:11px}
+.route-key strong{
+color:var(--ink);
+font-weight:500}
+.sim-equation{
+margin-top:16px;
+padding-top:14px;
+border-top:1px solid var(--line);
+color:var(--muted);
+font-size:11px;
+line-height:1.65}
+.sim-equation strong{
+color:var(--ink);
+font-weight:500}
+
+    .torque-section{
+background:var(--bg)}
+.torque-layout{
+display:grid;
+grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);
+gap:6vw;
+align-items:center}
+.torque-copy h2{
+margin-bottom:20px}
+.torque-copy p{
+max-width:430px;
+color:var(--muted);
+line-height:1.75}
+.torque-chart{
+padding:18px 18px 14px;
+background:var(--surface);
+border:1px solid var(--line)}
+.torque-svg{
+width:100%;
+height:auto;
+display:block;
+overflow:visible}
+.torque-grid{
+stroke:#ffffff13;
+stroke-width:1}
+.torque-axis{
+stroke:#c4cbd044;
+stroke-width:1}
+.torque-area{
+fill:url(#torqueFill);
+opacity:.35}
+.torque-line{
+fill:none;
+stroke:var(--accent);
+stroke-width:4;
+stroke-linecap:round;
+stroke-linejoin:round;
+stroke-dasharray:1050;
+stroke-dashoffset:1050;
+transition:stroke-dashoffset 1.1s var(--ease)}
+.torque-chart.is-visible .torque-line{
+stroke-dashoffset:0}
+.torque-chart.is-visible .torque-area{
+animation:fade-area .8s var(--ease) both}
+@keyframes fade-area{
+from{
+opacity:0}
+to{
+opacity:.35}
+}
+.torque-tick{
+fill:#9aa3ad;
+font:11px 'IBM Plex Sans',sans-serif}
+.torque-label{
+fill:#f5f7f8;
+font:11px 'IBM Plex Sans',sans-serif}
+.curve-caption{
+display:flex;
+justify-content:space-between;
+gap:20px;
+margin-top:10px;
+color:var(--muted);
+font-size:11px}
+.curve-caption strong{
+color:var(--accent);
+font-weight:500}
+
+    .engineering{
+background:#181c1f}
+.engineering-grid{
+display:grid;
+grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);
+gap:6vw}
+.engineering-grid h2{
+font-size:clamp(44px,5.7vw,76px)}
+.engineering-copy p{
+max-width:440px;
+margin-top:21px;
+color:var(--muted);
+line-height:1.75}
+.spec-table{
+width:100%;
+border-collapse:collapse}
+.spec-table th,.spec-table td{
+padding:14px 0;
+border-bottom:1px solid var(--line);
+text-align:left;
+vertical-align:top}
+.spec-table th{
+width:41%;
+color:var(--muted);
+font-size:12px;
+font-weight:400}
+.spec-table td{
+font-variant-numeric:tabular-nums}
+.spec-table td strong{
+font-weight:500}
+.footnote{
+margin:16px 0 0;
+color:#7e888e;
+font-size:11px;
+line-height:1.65}
+
+    .service{
+background:var(--bg)}
+.service-grid{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:14px}
+.service-card{
+min-height:270px;
+padding:23px;
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+background:var(--surface);
+border:1px solid var(--line)}
+.service-card span{
+color:var(--accent);
+font:500 13px 'Space Grotesk',sans-serif}
+.service-card h3{
+max-width:300px;
+margin:0;
+font:500 clamp(28px,3vw,40px)/1 'Space Grotesk',sans-serif;
+letter-spacing:-.06em}
+.service-card p{
+max-width:340px;
+margin:14px 0 0;
+color:var(--muted);
+line-height:1.7;
+font-size:13px}
+.service-card a{
+align-self:flex-start;
+margin-top:24px;
+border-bottom:1px solid var(--ink);
+padding-bottom:6px;
+font-size:12px}
+.service-card a:hover{
+color:var(--accent);
+border-color:var(--accent)}
+
+    .footer{
+padding:29px 7vw 38px;
+border-top:1px solid var(--line);
+display:grid;
+grid-template-columns:1fr auto;
+gap:25px;
+color:var(--muted);
+font-size:12px}
+.footer-brand{
+color:var(--ink);
+font:600 20px 'Space Grotesk',sans-serif;
+letter-spacing:-.05em}
+.footer-main{
+display:grid;
+gap:14px}
+.footer-side{
+display:flex;
+gap:28px;
+align-items:flex-start}
+.footer details{
+max-width:500px}
+.footer summary{
+color:var(--ink);
+cursor:pointer}
+.craft{
+margin-top:9px;
+line-height:1.7}
+
+    @media(max-width:950px){
+.hero{
+min-height:780px}
+.hero h1{
+font-size:12vw}
+.bike-stage{
+left:2vw;
+right:2vw;
+top:29%;
+height:49%}
+.build-grid{
+grid-template-columns:1fr}
+.config-side{
+display:grid;
+grid-template-columns:1fr 1fr}
+.sim-layout,.torque-layout,.engineering-grid{
+grid-template-columns:1fr}
+.sim-copy{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px 38px}
+.sim-copy h2{
+grid-column:1}
+.sim-copy>p{
+grid-column:2;
+align-self:end}
+.sim-controls{
+grid-column:1/-1;
+margin-top:0}
+.torque-copy{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px}
+.torque-copy h2{
+margin:0}
+.torque-copy p{
+align-self:end;
+margin:0}
+}
+
+    @media(max-width:720px){
+.header{
+height:auto;
+min-height:62px;
+padding:10px 5vw;
+align-items:flex-start;
+gap:10px}
+.brand{
+font-size:18px}
+.nav{
+justify-content:flex-end;
+flex-wrap:wrap;
+row-gap:7px;
+column-gap:13px;
+font-size:12px}
+.nav a:nth-child(2){
+display:none}
+.hero{
+height:100svh;
+min-height:780px;
+max-height:none;
+padding:120px 5vw 32px;
+background-size:35px 35px,35px 35px,auto}
+.hero-top{
+display:block}
+.hero h1{
+font-size:17vw;
+line-height:.84}
+.range-card{
+width:166px;
+margin-top:22px;
+padding:11px 12px}
+.range-card strong{
+font-size:32px}
+.bike-stage{
+top:35%;
+left:-9vw;
+right:-9vw;
+height:42%}
+.bike-svg{
+width:125%;
+max-width:none}
+.hero-foot{
+left:5vw;
+right:5vw;
+bottom:4vh;
+display:grid;
+gap:17px}
+.hero-foot p{
+max-width:300px;
+font-size:12px}
+.hero-actions{
+justify-content:space-between;
+gap:12px}
+.button-primary{
+min-height:44px;
+padding-inline:13px;
+font-size:12px}
+.section{
+padding:70px 5vw}
+.section-head{
+grid-template-columns:1fr;
+gap:18px;
+margin-bottom:32px}
+h2{
+font-size:clamp(46px,12vw,68px)}
+.intro{
+font-size:14px}
+.schematic-panel{
+padding:15px 10px}
+.schematic-top{
+font-size:10px}
+.config-bike{
+min-height:180px}
+.accessory-picker{
+grid-template-columns:1fr 1fr}
+.accessory-button{
+min-height:52px}
+.config-side{
+grid-template-columns:1fr}
+.sim-copy{
+display:block}
+.sim-copy h2{
+margin-bottom:18px}
+.sim-copy>p{
+margin-bottom:20px}
+.route-card{
+padding:14px}
+.route-profile{
+height:190px}
+.sim-result{
+gap:7px}
+.sim-metric{
+padding:11px}
+.sim-metric strong{
+font-size:20px}
+.torque-copy{
+display:block}
+.torque-copy h2{
+margin-bottom:18px}
+.torque-chart{
+padding:10px}
+.torque-tick{
+font-size:9px}
+.service-grid{
+grid-template-columns:1fr}
+.service-card{
+min-height:230px;
+padding:20px}
+.footer{
+grid-template-columns:1fr;
+padding-inline:5vw}
+.footer-side{
+justify-content:space-between;
+flex-wrap:wrap;
+gap:16px}
+}
+
+    @media(max-width:390px){
+.nav{
+column-gap:8px}
+.nav a:nth-child(3){
+display:none}
+.hero h1{
+font-size:16.5vw}
+.hero{
+min-height:750px}
+.bike-stage{
+top:38%;
+height:38%}
+}
+
+    @media(prefers-reduced-motion:reduce){
+html{
+scroll-behavior:auto}
+*,*:before,*:after{
+animation-duration:.01ms!important;
+animation-iteration-count:1!important;
+transition-duration:.01ms!important}
+}
+
+</style>
+</head>
+<body>
+  <header class="header">
+<a class="brand" href="#top">VOLTA<span>/</span>CARGO</a>
+<nav class="nav" aria-label="Main navigation">
+<a href="#configure">Configure</a>
+<a href="#range-model">Range model</a>
+<a href="#engineering">Engineering</a>
+<a href="#service">Ownership</a>
+<a href="../index.html">← Playground</a>
+</nav>
+</header>
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-top">
+<h1 id="hero-heading">Carry the<span>whole city.</span>
+</h1>
+<div class="range-card">
+<span>Estimated mixed route</span>
+<strong id="hero-range">68 km</strong>
+<small>500 Wh · 24 kg cargo · 3% average climb</small>
+</div>
+</div>
+      <div class="bike-stage">
+        <svg class="bike-svg" viewBox="0 0 1200 500" role="img" aria-label="Blueprint drawing of a longtail electric cargo bike">
+          <defs>
+<linearGradient id="tube" x1="0" x2="1">
+<stop stop-color="#80a800"/>
+<stop offset=".46" stop-color="#d8ff45"/>
+<stop offset="1" stop-color="#91b900"/>
+</linearGradient>
+<filter id="glow">
+<feGaussianBlur stdDeviation="5" result="blur"/>
+<feMerge>
+<feMergeNode in="blur"/>
+<feMergeNode in="SourceGraphic"/>
+</feMerge>
+</filter>
+</defs>
+          <g opacity=".33">
+<circle class="wheel-inner" cx="218" cy="350" r="150"/>
+<circle class="wheel-inner" cx="966" cy="350" r="150"/>
+<path class="spoke" d="M218 200v300m-150-150h300M112 244l212 212m0-212L112 456M966 200v300m-150-150h300M860 244l212 212m0-212L860 456"/>
+</g>
+          <circle class="wheel" cx="218" cy="350" r="143"/>
+<circle class="tire-tread" cx="218" cy="350" r="135"/>
+<circle class="wheel" cx="966" cy="350" r="143"/>
+<circle class="tire-tread" cx="966" cy="350" r="135"/>
+<circle class="wheel-inner" cx="218" cy="350" r="126"/>
+<circle class="wheel-inner" cx="966" cy="350" r="126"/>
+          <path class="frame-shadow" d="M218 350 394 184 540 350 304 350 455 183 771 194 966 350M455 183 415 167M771 194 831 144 927 144M394 184 350 148"/>
+          <path class="frame-main" d="M218 350 394 184 540 350 304 350 455 183 771 194 966 350M455 183 415 167M771 194 831 144 927 144M394 184 350 148"/>
+          <path class="frame-secondary" d="M540 350 475 205M304 350 455 183M540 350 771 194M455 183h93M831 144l38-41h88M350 148l-31-28"/>
+          <circle class="hub" cx="540" cy="350" r="29"/>
+<circle class="wheel-inner" cx="540" cy="350" r="8"/>
+<path class="frame-secondary" d="M540 350l-65-145m65 145 71-59m-71 59-100 6"/>
+          <path class="component-shape selected" d="M333 126h177v13H333zM341 137v20h7v-20m150 0v20h7v-20"/>
+<path class="component-shape" d="M634 152h142v15H634zM644 168v23h8v-23m114 0v23h8v-23"/>
+<path class="component-shape" d="M695 162h8v70h-8zM704 162h75v12h-75z"/>
+          <path class="component-shape" d="M827 122h116v11H827zM835 134v16h7v-16m93 0v16h7v-16"/>
+<path class="component-shape" d="M843 81h67v5h-67zM850 86v42h5V86" opacity=".45"/>
+          <path class="frame-secondary" d="M415 167l-34-11m-30-8h-38m518 54 32-40m-66-18 15-10"/>
+<circle cx="455" cy="183" r="14" fill="#15191c" stroke="#d8dee0" stroke-width="4"/>
+<path d="M393 182h63" stroke="url(#tube)" stroke-width="12"/>
+          <path class="leader" d="M408 119 361 66H259m416 78 52-73h150"/>
+<text class="bike-label" x="181" y="61">Modular front platform</text>
+<text class="bike-label" x="832" y="60">Longtail passenger deck</text>
+<text class="bike-label" x="543" y="427">Mid-drive · 80 Nm</text>
+        </svg>
+      </div>
+      <div class="hero-foot">
+<p>Built for the loaded, hilly, stop and start reality of moving through a city.</p>
+<div class="hero-actions">
+<a class="button-primary" href="#configure">Build your Volta <span aria-hidden="true">↗</span>
+</a>
+<a class="text-link" href="#range-model">Model a real route</a>
+</div>
+</div>
+    </section>
+    <section class="section build-section" id="configure">
+      <div class="section-inner">
+        <div class="section-head">
+<h2>Make a bike for <span>your work.</span>
+</h2>
+<p class="intro">Start with the frame length, choose how you carry and tune the assist around your route. The drawing and build estimate update with each choice.</p>
+</div>
+        <div class="build-grid">
+          <div class="schematic-panel">
+<div class="schematic-top">
+<span>
+<strong>Build schematic</strong> · geometry and load points</span>
+<span id="frame-code">VT-L / 2026</span>
+</div>
+            <svg class="config-bike" viewBox="0 0 900 390" role="img" aria-label="Interactive Volta bicycle frame and accessory schematic">
+              <circle class="wheel-config" cx="142" cy="274" r="95"/>
+<circle class="wheel-rim" cx="142" cy="274" r="82"/>
+<circle class="wheel-config" cx="727" cy="274" r="95"/>
+<circle class="wheel-rim" cx="727" cy="274" r="82"/>
+<circle class="wheel-rim" cx="431" cy="274" r="16"/>
+              <path class="config-frame" id="config-frame-path" d="M142 274 263 137 388 274 204 274 305 135 567 145 727 274M305 135l-25-21m262 31 48-39h79M263 137l-28-26"/>
+              <path class="config-detail" d="M388 274 330 154m58 120 179-129m-363 129 101-139m-101 139h246m-203-139h100m-53 0h262"/>
+<circle cx="388" cy="274" r="22" fill="#c8ff00"/>
+<circle cx="388" cy="274" r="7" fill="#111315"/>
+              <path class="config-accessory active" data-svg-part="front" d="M222 104h132v10H222zM231 114v18h6v-18m107 0v18h6v-18"/>
+<path class="config-accessory" data-svg-part="child" d="M446 111h95v12h-95zM453 123v22h7v-22m71 0v22h7v-22"/>
+<path class="config-accessory" data-svg-part="deck" d="M450 105h173v13H450zM462 118v17h7v-17m142 0v17h7v-17"/>
+<path class="config-accessory" data-svg-part="canopy" d="M442 73h137v7H442zM453 80v39h7V80m109 0v39h7V80" opacity=".65"/>
+              <path class="config-dim" d="M142 355h585m-585-6v12m585-12v12"/>
+<text class="config-callout" id="geometry-note" x="355" y="376">Longtail · 1,980 mm wheelbase</text>
+<text class="config-guide" x="74" y="63">700C front</text>
+<text class="config-guide" x="668" y="63">20 in rear · low cargo deck</text>
+            </svg>
+            <div class="accessory-picker" role="group" aria-label="Choose an accessory">
+<button class="accessory-button" data-accessory="front" aria-pressed="true">Front platform<span>18 kg rated</span>
+</button>
+<button class="accessory-button" data-accessory="child" aria-pressed="false">Passenger seat<span>1 child · rails</span>
+</button>
+<button class="accessory-button" data-accessory="deck" aria-pressed="false">Cargo deck<span>55 kg rated</span>
+</button>
+<button class="accessory-button" data-accessory="canopy" aria-pressed="false">Rain canopy<span>Passenger cover</span>
+</button>
+</div>
+          </div>
+          <div class="config-side">
+            <div class="model-panel">
+<div class="panel-heading">
+<h3>Choose frame</h3>
+<span>Frame and fit</span>
+</div>
+<div class="frame-options">
+<button class="frame-option" data-frame="compact" aria-pressed="false">
+<span>
+<strong>Compact</strong>
+<br>Short wheelbase · tight turns</span>
+<span class="swatch" style="--swatch:#d8d6cb">
+</span>
+</button>
+<button class="frame-option" data-frame="longtail" aria-pressed="true">
+<span>
+<strong>Longtail</strong>
+<br>Passenger deck · 55 kg rear</span>
+<span class="swatch" style="--swatch:#c8ff00">
+</span>
+</button>
+<button class="frame-option" data-frame="utility" aria-pressed="false">
+<span>
+<strong>Utility</strong>
+<br>Extended front · 45 kg box</span>
+<span class="swatch" style="--swatch:#91a3ad">
+</span>
+</button>
+</div>
+              <div class="field">
+<label for="paint">Frame finish <output id="paint-name">Signal lime</output>
+</label>
+<select id="paint">
+<option value="#c8ff00">Signal lime</option>
+<option value="#d7d4c9">Foundry white</option>
+<option value="#bf5433">Kiln orange</option>
+<option value="#63747d">Graphite blue</option>
+</select>
+</div>
+            </div>
+            <div class="range-panel">
+<div class="panel-heading">
+<h3>Route load estimate</h3>
+<span>500 Wh battery</span>
+</div>
+<div class="field">
+<label for="cargo">Cargo weight <output id="cargo-output">24 kg</output>
+</label>
+<input id="cargo" type="range" min="0" max="90" value="24">
+<div class="range-hints">
+<span>No cargo</span>
+<span>90 kg</span>
+</div>
+</div>
+<div class="field">
+<label for="grade">Average climb <output id="grade-output">3%</output>
+</label>
+<input id="grade" type="range" min="0" max="12" value="3">
+<div class="range-hints">
+<span>Flat</span>
+<span>12%</span>
+</div>
+</div>
+<div class="range-summary">
+<span>Estimated mixed range</span>
+<strong id="build-range">68 km</strong>
+<small id="accessory-note">Front platform selected · rated to 18 kg</small>
+</div>
+<p class="estimate-note">Modelled at 20 °C with stop and start urban riding, mid assist and correctly inflated tires.</p>
+</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section range-section" id="range-model">
+      <div class="section-inner sim-layout">
+        <div class="sim-copy">
+<h2>Range is a <span>route.</span>
+</h2>
+<p>A single range number misses the work of a bike. Model a hill profile and load, then read the estimated battery use over a repeatable 18 km delivery loop.</p>
+          <div class="sim-controls">
+<div class="field">
+<label for="route-load">Rider plus cargo <output id="route-load-output">104 kg</output>
+</label>
+<input id="route-load" type="range" min="65" max="180" value="104">
+<div class="range-hints">
+<span>65 kg</span>
+<span>180 kg</span>
+</div>
+</div>
+<div class="field">
+<label for="assist">Assist level <output id="assist-output">Tour · 2</output>
+</label>
+<input id="assist" type="range" min="1" max="4" value="2">
+<div class="range-hints">
+<span>Eco</span>
+<span>Boost</span>
+</div>
+</div>
+<div class="sim-result">
+<div class="sim-metric">
+<span>Loop battery use</span>
+<strong id="loop-use">23%</strong>
+</div>
+<div class="sim-metric">
+<span>Practical distance</span>
+<strong id="loop-range">78 km</strong>
+</div>
+</div>
+</div>
+        </div>
+        <div class="route-card">
+<div class="route-heading">
+<h3>Canal and ridge loop</h3>
+<span>18.0 km · 124 m ascent</span>
+</div>
+<div class="route-profile">
+<svg viewBox="0 0 720 225" role="img" aria-label="Elevation profile for an 18 kilometre city delivery loop">
+<defs>
+<linearGradient id="gradeFill" x1="0" x2="0" y1="0" y2="1">
+<stop stop-color="#c8ff00"/>
+<stop offset="1" stop-color="#c8ff00" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<path class="chart-grid" d="M36 35h660M36 75h660M36 115h660M36 155h660M36 195h660"/>
+<path class="chart-axis" d="M36 18v177h660"/>
+<path class="chart-fill" d="M36 170 82 162 118 165 151 140 185 150 218 119 255 133 290 91 325 106 362 80 398 114 432 96 466 136 500 126 535 151 571 140 606 165 642 154 696 172v23H36z"/>
+<path class="chart-grade" d="M36 170 82 162 118 165 151 140 185 150 218 119 255 133 290 91 325 106 362 80 398 114 432 96 466 136 500 126 535 151 571 140 606 165 642 154 696 172"/>
+<line id="route-needle" class="route-needle" x1="36" y1="20" x2="36" y2="195"/>
+<text class="chart-label" x="38" y="215">0 km</text>
+<text class="chart-label" x="330" y="215">9 km</text>
+<text class="chart-label" x="660" y="215">18 km</text>
+<text class="chart-label" x="43" y="30">Elevation</text>
+</svg>
+</div>
+<div class="route-key">
+<span>Elevation profile <strong>124 m up / 124 m down</strong>
+</span>
+<span>Stops <strong>22</strong>
+</span>
+</div>
+<div class="sim-equation">
+<strong>How the estimate works</strong>
+<br>Rolling and aerodynamic load are combined with gravitational work for each climb, then divided by a 500 Wh pack with a 10% reserve. Real results vary with temperature, tire pressure, wind and riding style.</div>
+</div>
+      </div>
+    </section>
+    <section class="section torque-section" id="torque">
+      <div class="section-inner torque-layout">
+<div class="torque-copy">
+<h2>Push where the <span>hill begins.</span>
+</h2>
+<p>Torque arrives early, before cadence builds. The curve below shows a representative 80 Nm mid-drive response: strong launch support that eases as wheel speed rises.</p>
+</div>
+        <div class="torque-chart" id="torque-chart">
+<svg class="torque-svg" viewBox="0 0 800 320" role="img" aria-label="Scroll animated motor torque curve, peak torque 80 Newton metres">
+<defs>
+<linearGradient id="torqueFill" x1="0" x2="0" y1="0" y2="1">
+<stop stop-color="#c8ff00"/>
+<stop offset="1" stop-color="#c8ff00" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<path class="torque-grid" d="M64 45h700M64 95h700M64 145h700M64 195h700M64 245h700"/>
+<path class="torque-axis" d="M64 28v227h700"/>
+<text class="torque-tick" x="21" y="249">0</text>
+<text class="torque-tick" x="12" y="199">20</text>
+<text class="torque-tick" x="12" y="149">40</text>
+<text class="torque-tick" x="12" y="99">60</text>
+<text class="torque-tick" x="12" y="49">80</text>
+<text class="torque-label" x="64" y="20">Crank torque · Nm</text>
+<text class="torque-tick" x="61" y="276">0</text>
+<text class="torque-tick" x="220" y="276">40</text>
+<text class="torque-tick" x="388" y="276">80</text>
+<text class="torque-tick" x="556" y="276">120</text>
+<text class="torque-tick" x="721" y="276">160 rpm</text>
+<path class="torque-area" d="M64 55C117 56 146 63 182 74S255 105 296 128 376 170 430 190 527 219 589 231 696 240 764 243V255H64z"/>
+<path class="torque-line" d="M64 55C117 56 146 63 182 74S255 105 296 128 376 170 430 190 527 219 589 231 696 240 764 243"/>
+</svg>
+<div class="curve-caption">
+<span>Motor assist at the crank</span>
+<strong>80 Nm peak</strong>
+</div>
+</div>
+      </div>
+    </section>
+    <section class="section engineering" id="engineering">
+      <div class="section-inner engineering-grid">
+<div>
+<h2>Designed for the <span>daily load.</span>
+</h2>
+<div class="engineering-copy">
+<p>Every tube, bearing and contact point is chosen for predictable handling while loaded. A low rear wheel and long center stand make loading feel planted at the curb.</p>
+<p>Geometry is measured with 20 kg at the rear deck and a 10 kg front load. The steering damper reduces kickback across tram lines without making slow maneuvers heavy.</p>
+</div>
+</div>
+        <div>
+<table class="spec-table">
+<tbody>
+<tr>
+<th>Drive unit</th>
+<td>
+<strong>Volta M80 mid-drive</strong> · 250 W nominal</td>
+</tr>
+<tr>
+<th>Peak torque</th>
+<td>80 Nm at crank · cadence and torque sensing</td>
+</tr>
+<tr>
+<th>Battery</th>
+<td>500 Wh removable · keyed lock · 4.5 h charge</td>
+</tr>
+<tr>
+<th>Assist cut-off</th>
+<td>25 km/h · 4 selectable support profiles</td>
+</tr>
+<tr>
+<th>Frame material</th>
+<td>6061-T6 aluminum · double-butted main tubes</td>
+</tr>
+<tr>
+<th>Brakes</th>
+<td>4-piston hydraulic · 203 mm front / 180 mm rear</td>
+</tr>
+<tr>
+<th>Wheel format</th>
+<td>700C front · 20 in rear · 2.4 in puncture belt tires</td>
+</tr>
+<tr>
+<th>Permitted total mass</th>
+<td>200 kg bike, rider and cargo combined</td>
+</tr>
+<tr>
+<th>Rear deck rating</th>
+<td>55 kg · passenger rails available</td>
+</tr>
+<tr>
+<th>Weather envelope</th>
+<td>IPX5 electrical system · sealed connectors</td>
+</tr>
+</tbody>
+</table>
+<p class="footnote">Range estimates assume healthy cells and a fully charged pack. Battery capacity naturally reduces with age and temperature; use the route model as a planning tool, not a guarantee.</p>
+</div>
+      </div>
+    </section>
+    <section class="section service" id="service">
+      <div class="section-inner">
+<div class="section-head">
+<h2>Keep moving, <span>year after year.</span>
+</h2>
+<p class="intro">A cargo bike earns its place through predictable service. We build in access for repair and support the people who ride every day.</p>
+</div>
+<div class="service-grid">
+<article class="service-card">
+<span>First 90 days</span>
+<div>
+<h3>Fit check and first service.</h3>
+<p>We recheck spoke tension, brake bedding, fasteners and riding position after the bike settles into your route.</p>
+</div>
+<a href="mailto:service@voltacargo.example">Book a fit check ↗</a>
+</article>
+<article class="service-card">
+<span>Every 1,000 km</span>
+<div>
+<h3>Wear parts stay available.</h3>
+<p>Brake pads, tires, drivetrain parts and electrical modules use serviceable standards with clear replacement intervals.</p>
+</div>
+<a href="mailto:service@voltacargo.example">See service options ↗</a>
+</article>
+<article class="service-card">
+<span>Built locally</span>
+<div>
+<h3>Talk to a working rider.</h3>
+<p>Bring a typical load to a demo and take the same hill twice. Our team can help compare assist and frame choices.</p>
+</div>
+<a href="mailto:hello@voltacargo.example">Arrange a test ride ↗</a>
+</article>
+</div>
+</div>
+    </section>
+  </main>
+  <footer class="footer">
+<div class="footer-main">
+<a class="footer-brand" href="#top">VOLTA / CARGO</a>
+<a href="../index.html">← Playground</a>
+<span>Electric utility for the streets we share</span>
+</div>
+<div class="footer-side">
+<details>
+<summary>Craft notes</summary>
+<div class="craft">The bike, route profile and torque chart are procedural SVG. Frame and accessory controls update the schematic, range controls use an explicit load and climb model, and the torque curve draws as it enters the viewport.</div>
+</details>
+<a href="#top">Back to the start ↑</a>
+</div>
+</footer>
+  <script>
+    const accessoryData={front:{note:'Front platform selected · rated to 18 kg',front:true},child:{note:'Passenger seat selected · child rails and footrests',child:true},deck:{note:'Cargo deck selected · rated to 55 kg',deck:true},canopy:{note:'Rain canopy selected · covered passenger setup',canopy:true}};
+    let activeAccessory='front';let activeFrame='longtail';
+    const accessoryButtons=[...document.querySelectorAll('.accessory-button')];
+    accessoryButtons.forEach(button=>button.addEventListener('click',()=>{activeAccessory=button.dataset.accessory;accessoryButtons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));document.querySelectorAll('[data-svg-part]').forEach(shape=>shape.classList.toggle('active',shape.dataset.svgPart===activeAccessory));document.querySelector('#accessory-note').textContent=accessoryData[activeAccessory].note;}));
+    const frameInfo={compact:{code:'VT-C / 2026',geometry:'Compact · 1,720 mm wheelbase',base:74},longtail:{code:'VT-L / 2026',geometry:'Longtail · 1,980 mm wheelbase',base:76},utility:{code:'VT-U / 2026',geometry:'Utility · 2,120 mm wheelbase',base:72}};
+    const frameButtons=[...document.querySelectorAll('.frame-option')];
+    frameButtons.forEach(button=>button.addEventListener('click',()=>{activeFrame=button.dataset.frame;frameButtons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));document.querySelector('#frame-code').textContent=frameInfo[activeFrame].code;document.querySelector('#geometry-note').textContent=frameInfo[activeFrame].geometry;updateBuildRange();}));
+    document.querySelector('#paint').addEventListener('input',event=>{const color=event.target.value;document.querySelectorAll('.config-frame').forEach(path=>path.style.stroke=color);document.querySelector('#paint-name').textContent=event.target.options[event.target.selectedIndex].text;});
+    function updateBuildRange(){const load=Number(document.querySelector('#cargo').value);const grade=Number(document.querySelector('#grade').value);const range=Math.max(25,Math.round(frameInfo[activeFrame].base-load*.29-grade*1.45));document.querySelector('#cargo-output').textContent=`${load} kg`;document.querySelector('#grade-output').textContent=`${grade}%`;document.querySelector('#build-range').textContent=`${range} km`;document.querySelector('#hero-range').textContent=`${range} km`;}
+    document.querySelector('#cargo').addEventListener('input',updateBuildRange);document.querySelector('#grade').addEventListener('input',updateBuildRange);
+    const assistLabels={1:'Eco · 1',2:'Tour · 2',3:'Sport · 3',4:'Boost · 4'};
+    function updateRoute(){const load=Number(document.querySelector('#route-load').value);const assist=Number(document.querySelector('#assist').value);const use=Math.round(13+(load-65)*.095+assist*4.2);const distance=Math.max(24,Math.round(500/(500*use/100+42)*18));document.querySelector('#route-load-output').textContent=`${load} kg`;document.querySelector('#assist-output').textContent=assistLabels[assist];document.querySelector('#loop-use').textContent=`${use}%`;document.querySelector('#loop-range').textContent=`${distance} km`;const needleX=36+660*(use/100);const needle=document.querySelector('#route-needle');needle.setAttribute('x1',needleX);needle.setAttribute('x2',needleX);needle.style.opacity='1';}
+    document.querySelector('#route-load').addEventListener('input',updateRoute);document.querySelector('#assist').addEventListener('input',updateRoute);
+    const torqueChart=document.querySelector('#torque-chart');if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){torqueChart.classList.add('is-visible');observer.disconnect();}}),{threshold:.35});observer.observe(torqueChart);}else{torqueChart.classList.add('is-visible');}
+  </script>
+</body>
+</html>
