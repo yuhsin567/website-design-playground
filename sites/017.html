@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Solstice Repertory | Tonight at the picture house</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #1c0b10;
+        --surface: #2d131a;
+        --ink: #fbf5ec;
+        --muted: #cfaeb6;
+        --accent: #f5c542;
+        color: var(--ink);
+        background: var(--bg);
+        font:
+          14px "Work Sans",
+          sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: radial-gradient(ellipse at 50% 0, #51202b, var(--bg) 57%);
+      }
+      a {
+        color: inherit;
+      }
+      .head {
+        height: 68px;
+        padding: 0 4vw;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid #77414b;
+      }
+      .brand {
+        font: 22px "Abril Fatface";
+      }
+      .head nav {
+        display: flex;
+        gap: 25px;
+        font-size: 13px;
+      }
+      .head a {
+        text-decoration: none;
+      }
+      .head nav a:last-child {
+        color: var(--muted);
+      }
+      .marquee {
+        padding: 38px 4vw 30px;
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 30px;
+        align-items: end;
+      }
+      .marquee h1 {
+        font: clamp(44px, 7vw, 92px) / 0.88 "Abril Fatface";
+        letter-spacing: -0.025em;
+        margin: 0;
+        color: var(--accent);
+        text-shadow: 0 3px 0 #8a5d24;
+      }
+      .marquee p {
+        max-width: 340px;
+        color: var(--muted);
+        line-height: 1.6;
+        margin: 0 0 5px;
+      }
+      .showgrid {
+        margin: 0 4vw 50px;
+        border: 1px solid #875a44;
+        background: #231116;
+      }
+      .gridhead {
+        display: grid;
+        grid-template-columns: 1.4fr 0.8fr 0.8fr 0.6fr;
+        padding: 13px 17px;
+        border-bottom: 1px solid #875a44;
+        color: #e8c579;
+        font-size: 12px;
+      }
+      .show {
+        display: grid;
+        grid-template-columns: 1.4fr 0.8fr 0.8fr 0.6fr;
+        align-items: center;
+        gap: 10px;
+        padding: 17px;
+        border-bottom: 1px solid #60333b;
+      }
+      .show:last-child {
+        border: 0;
+      }
+      .show strong {
+        font: 20px "Abril Fatface";
+        font-weight: 400;
+      }
+      .show span {
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+      .show button {
+        background: transparent;
+        border: 1px solid var(--accent);
+        color: var(--accent);
+        padding: 9px 10px;
+        cursor: pointer;
+      }
+      .program {
+        padding: 65px 4vw;
+        background: #eee5d8;
+        color: #25171a;
+      }
+      .program h2,
+      .seating h2 {
+        font: clamp(37px, 5vw, 62px) "Abril Fatface";
+        margin: 0 0 22px;
+      }
+      .filters {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 20px;
+      }
+      .filters button {
+        padding: 9px 14px;
+        border: 1px solid #755b53;
+        background: transparent;
+        color: #372622;
+        cursor: pointer;
+      }
+      .filters button[aria-pressed="true"] {
+        background: #342124;
+        color: #fff;
+      }
+      .films {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .film {
+        min-height: 215px;
+        padding: 20px;
+        background: #d7c8b4;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .film[hidden] {
+        display: none;
+      }
+      .film::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 0 auto;
+        width: 8px;
+        background: repeating-linear-gradient(0deg, #47332d 0 12px, transparent 13px 22px);
+      }
+      .film h3 {
+        font: 27px "Abril Fatface";
+        margin: 0;
+        max-width: 80%;
+      }
+      .film p {
+        color: #56473e;
+        line-height: 1.5;
+        max-width: 80%;
+      }
+      .film b {
+        color: #792a32;
+        font-size: 12px;
+      }
+      .seating {
+        padding: 70px 5vw;
+        display: grid;
+        grid-template-columns: 0.75fr 1.25fr;
+        gap: 6vw;
+      }
+      .seating p {
+        color: var(--muted);
+        line-height: 1.6;
+      }
+      .screen {
+        width: 80%;
+        height: 13px;
+        margin: 0 auto 28px;
+        background: linear-gradient(90deg, transparent, #f4d383, transparent);
+        box-shadow: 0 8px 22px #f5c54250;
+        text-align: center;
+        color: var(--muted);
+        font-size: 10px;
+      }
+      .chairs {
+        display: grid;
+        grid-template-columns: repeat(8, 1fr);
+        gap: 9px;
+        max-width: 520px;
+      }
+      .chair {
+        aspect-ratio: 1.2;
+        border-radius: 8px 8px 3px 3px;
+        border: 1px solid #8c5963;
+        background: #3c1d27;
+        color: #f7d9da;
+        cursor: pointer;
+      }
+      .chair[aria-pressed="true"] {
+        background: var(--accent);
+        color: #25171a;
+      }
+      .chair:disabled {
+        opacity: 0.3;
+      }
+      .ticket {
+        margin-top: 20px;
+        padding: 18px;
+        background: #f6eddb;
+        color: #2d1d1c;
+        max-width: 520px;
+        font-family: monospace;
+        min-height: 132px;
+      }
+      .ticket strong {
+        display: block;
+        font-size: 18px;
+        margin-bottom: 8px;
+      }
+      .ticket button {
+        margin-top: 12px;
+        padding: 9px 12px;
+        border: 0;
+        background: #7e2935;
+        color: white;
+        cursor: pointer;
+      }
+      .craft {
+        margin: 0 5vw 25px;
+        border-top: 1px solid #663942;
+        padding-top: 14px;
+        color: var(--muted);
+      }
+      .craft summary {
+        cursor: pointer;
+      }
+      .craft p {
+        line-height: 1.6;
+        max-width: 640px;
+      }
+      footer {
+        border-top: 1px solid #663942;
+        padding: 22px 5vw;
+        display: flex;
+        justify-content: space-between;
+        color: var(--muted);
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+      @media (max-width: 680px) {
+        .head nav {
+          gap: 10px;
+        }
+        .head nav a:nth-child(2) {
+          display: none;
+        }
+        .marquee {
+          grid-template-columns: 1fr;
+        }
+        .showgrid {
+          overflow: auto;
+        }
+        .gridhead,
+        .show {
+          min-width: 590px;
+        }
+        .films {
+          grid-template-columns: 1fr;
+        }
+        .seating {
+          grid-template-columns: 1fr;
+        }
+        .chairs {
+          gap: 6px;
+        }
+        .chair {
+          font-size: 11px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *:before,
+        *:after {
+          animation: none !important;
+          scroll-behavior: auto !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="head">
+      <a class="brand" href="#top">Solstice Repertory</a>
+      <nav><a href="#tonight">Tonight</a><a href="#program">Film program</a><a href="../index.html">← Playground</a></nav>
+    </header>
+    <main id="top">
+      <section class="marquee">
+        <h1>Tonight at the<br />picture house.</h1>
+        <p>One screen, a careful print, and a room that gives the image time to land.</p>
+      </section>
+      <section id="tonight" class="showgrid">
+        <div class="gridhead"><span>Film</span><span>Format</span><span>Showtime</span><span>Seats</span></div>
+        <article class="show"><strong>In the Mood for Love</strong><span>35mm · 98 min</span><span>18:15</span><button data-show="In the Mood for Love · 18:15">Choose seats</button></article>
+        <article class="show"><strong>Paris, Texas</strong><span>70mm · 145 min</span><span>20:30</span><button data-show="Paris, Texas · 20:30">Choose seats</button></article>
+        <article class="show"><strong>Perfect Days</strong><span>DCP · 124 min</span><span>21:00</span><button data-show="Perfect Days · 21:00">Choose seats</button></article>
+      </section>
+      <section class="program" id="program">
+        <h2>Three ways to see it.</h2>
+        <div class="filters">
+          <button data-format="all" aria-pressed="true">All formats</button><button data-format="35mm" aria-pressed="false">35mm</button><button data-format="70mm" aria-pressed="false">70mm</button
+          ><button data-format="DCP" aria-pressed="false">DCP</button>
+        </div>
+        <div class="films">
+          <article class="film" data-film="35mm">
+            <h3>In the Mood for Love</h3>
+            <p>Two neighbors, two hallways, one luminous print.</p>
+            <b>35mm · Wong Kar-wai</b>
+          </article>
+          <article class="film" data-film="70mm">
+            <h3>Paris, Texas</h3>
+            <p>Wide skies and long roads in a rare large-format print.</p>
+            <b>70mm · Wim Wenders</b>
+          </article>
+          <article class="film" data-film="DCP">
+            <h3>Perfect Days</h3>
+            <p>A Tokyo routine becomes a quiet kind of cinema.</p>
+            <b>DCP · Wim Wenders</b>
+          </article>
+        </div>
+      </section>
+      <section class="seating" id="seating">
+        <div>
+          <h2>Find your<br />frame.</h2>
+          <p>Select seats in the balcony. A ticket stub appears with your chosen film and places.</p>
+          <p id="seatStatus" aria-live="polite">Choose a showtime above to begin.</p>
+        </div>
+        <div>
+          <div class="screen">SCREEN</div>
+          <div class="chairs" id="chairs"></div>
+          <div class="ticket" id="ticket"><strong>Solstice Repertory</strong>Choose a screening and seats.<br />Doors open 15 minutes before the show.</div>
+        </div>
+      </section>
+      <details class="craft">
+        <summary>Craft notes</summary>
+        <p>The live marquee lists actual screening choices. Filter the film program by print format, then select a show and seats to compose a ticket stub for printing.</p>
+      </details>
+    </main>
+    <footer><span>Solstice Repertory · House 1</span><a href="../index.html">← Playground</a></footer>
+    <script>
+      let chosen = "";
+      document.querySelectorAll("[data-show]").forEach((b) =>
+        b.addEventListener("click", () => {
+          chosen = b.dataset.show;
+          document.querySelector("#seatStatus").textContent = `Selected screening: ${chosen}`;
+        }),
+      );
+      document.querySelectorAll("[data-format]").forEach((b) =>
+        b.addEventListener("click", () => {
+          document.querySelectorAll("[data-format]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+          document.querySelectorAll(".film").forEach((f) => (f.hidden = b.dataset.format !== "all" && f.dataset.film !== b.dataset.format));
+        }),
+      );
+      let chairs = document.querySelector("#chairs");
+      for (let i = 1; i <= 32; i++) {
+        let b = document.createElement("button");
+        b.className = "chair";
+        b.textContent = String(i).padStart(2, "0");
+        b.setAttribute("aria-label", `Seat ${i}`);
+        if ([5, 14, 23, 32].includes(i)) b.disabled = true;
+        b.addEventListener("click", () => {
+          b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true");
+          stub();
+        });
+        chairs.append(b);
+      }
+      function stub() {
+        let seats = [...chairs.querySelectorAll("[aria-pressed=true]")].map((x) => x.textContent),
+          title = chosen || "Choose a screening";
+        document.querySelector("#ticket").innerHTML = `<strong>Solstice Repertory</strong>${title}<br>Seats: ${seats.join(", ") || "not selected"}<br><button id="print">Print ticket stub</button>`;
+        document.querySelector("#print").addEventListener("click", () => window.print());
+      }
+    </script>
+  </body>
+</html>

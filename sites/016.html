@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Maison Vallee | Atelier horloger</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #0b0c10;
+        --surface: #161820;
+        --ink: #f5f2eb;
+        --muted: #a39e93;
+        --accent: #d4af63;
+        color: var(--ink);
+        background: var(--bg);
+        font:
+          14px Inter,
+          sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: radial-gradient(ellipse at 50% 35%, #25221b 0, transparent 55%), var(--bg);
+      }
+      a {
+        color: inherit;
+      }
+      .header {
+        position: absolute;
+        z-index: 2;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 72px;
+        padding: 0 4vw;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #d4af6338;
+      }
+      .header a {
+        text-decoration: none;
+      }
+      .brand {
+        font: 19px Cinzel;
+        letter-spacing: 0.08em;
+      }
+      .header nav {
+        display: flex;
+        gap: 24px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .hero {
+        min-height: 760px;
+        height: 100svh;
+        max-height: 1000px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .hero h1 {
+        position: absolute;
+        top: 15%;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font: clamp(34px, 6vw, 80px) Cinzel;
+        letter-spacing: 0.06em;
+        margin: 0;
+        color: #e9dfca;
+      }
+      .hero p {
+        position: absolute;
+        bottom: 10%;
+        left: 0;
+        right: 0;
+        text-align: center;
+        color: var(--muted);
+        letter-spacing: 0.08em;
+      }
+      .watch {
+        width: min(47vw, 520px);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        position: relative;
+        background: radial-gradient(circle, #272923 0 54%, #d0b779 55% 58%, #3a3323 59% 64%, #b39a5c 65% 67%, #15171a 68%);
+        box-shadow:
+          0 0 0 8px #26241f,
+          0 0 0 10px #8f7642,
+          0 30px 100px #000;
+        transform-style: preserve-3d;
+      }
+      .watch:before {
+        content: "";
+        position: absolute;
+        inset: 11%;
+        border: 1px solid #c8af6e;
+        border-radius: 50%;
+        box-shadow: inset 0 0 20px #000;
+      }
+      .dialface {
+        position: absolute;
+        inset: 15%;
+        border-radius: 50%;
+        background: radial-gradient(circle at 40% 33%, #32352d, #141614 75%);
+        overflow: hidden;
+      }
+      .dialface:after {
+        content: "MAISON\A VALLEE";
+        white-space: pre;
+        position: absolute;
+        top: 23%;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font: 11px Cinzel;
+        line-height: 1.5;
+        letter-spacing: 0.12em;
+        color: #e8d7a1;
+      }
+      .tick {
+        position: absolute;
+        left: 50%;
+        top: 8%;
+        width: 2px;
+        height: 10px;
+        background: #d7bd7c;
+        transform-origin: 50% 210px;
+      }
+      .tick.major {
+        height: 17px;
+        width: 3px;
+      }
+      .hand {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform-origin: 50% 100%;
+        border-radius: 5px;
+      }
+      .hour {
+        height: 24%;
+        width: 4px;
+        background: #e5d4a6;
+        transform: translate(-50%, -100%) rotate(26deg);
+      }
+      .minute {
+        height: 34%;
+        width: 3px;
+        background: #ebdfbe;
+        transform: translate(-50%, -100%) rotate(145deg);
+      }
+      .second {
+        height: 38%;
+        width: 1px;
+        background: #e4a060;
+        transform: translate(-50%, -100%);
+      }
+      .hub {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #d7bd7c;
+        transform: translate(-50%, -50%);
+      }
+      .gear {
+        position: absolute;
+        width: 58px;
+        height: 58px;
+        border: 2px dotted #d5bc79;
+        border-radius: 50%;
+        left: 18%;
+        bottom: 22%;
+        animation: spin 12s linear infinite;
+      }
+      .gear:before {
+        content: "";
+        position: absolute;
+        inset: 13px;
+        border: 1px solid #d5bc79;
+        border-radius: 50%;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .works {
+        padding: 72px 6vw 86px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5vw;
+        align-items: center;
+        background: #121318;
+      }
+      .works h2,
+      .custom h2 {
+        font: clamp(35px, 5vw, 64px) / 0.98 Cinzel;
+        letter-spacing: -0.035em;
+      }
+      .works p {
+        max-width: 440px;
+        line-height: 1.75;
+        color: var(--muted);
+      }
+      .specs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1px;
+        background: #46433a;
+        margin-top: 25px;
+      }
+      .spec {
+        padding: 16px;
+        background: #17191d;
+      }
+      .spec span {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+        margin-bottom: 8px;
+      }
+      .spec b {
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+      }
+      .custom {
+        padding: 75px 6vw;
+      }
+      .custom > p {
+        color: var(--muted);
+        max-width: 520px;
+        line-height: 1.65;
+      }
+      .config {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        margin-top: 35px;
+        align-items: center;
+      }
+      .mini {
+        width: min(330px, 70vw);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        margin: auto;
+        background: radial-gradient(circle, #29302c 0 52%, #c9ad69 53% 58%, #31302c 59% 64%, #b69c5c 65% 68%, #16181b 69%);
+        box-shadow: 0 20px 55px #0009;
+      }
+      .options {
+        display: grid;
+        gap: 22px;
+      }
+      .options fieldset {
+        border: 0;
+        border-top: 1px solid #46433a;
+        padding: 15px 0 0;
+        margin: 0;
+      }
+      .options legend {
+        padding: 0 9px 0 0;
+        color: var(--muted);
+      }
+      .swatches {
+        display: flex;
+        gap: 10px;
+        margin-top: 10px;
+      }
+      .swatch {
+        width: 43px;
+        height: 43px;
+        border-radius: 50%;
+        border: 2px solid transparent;
+        cursor: pointer;
+      }
+      .swatch[aria-pressed="true"] {
+        outline: 2px solid var(--ink);
+        outline-offset: 3px;
+      }
+      .strap {
+        padding: 10px 14px;
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid #59564c;
+        cursor: pointer;
+        margin: 5px;
+      }
+      .strap[aria-pressed="true"] {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .xray {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .xray input {
+        accent-color: var(--accent);
+      }
+      .xray label {
+        color: var(--muted);
+      }
+      .summary {
+        color: var(--accent);
+        font: 18px Cinzel;
+      }
+      .craft {
+        margin: 0 6vw 24px;
+        border-top: 1px solid #3e3c35;
+        padding-top: 14px;
+        color: var(--muted);
+      }
+      .craft summary {
+        cursor: pointer;
+      }
+      .craft p {
+        max-width: 640px;
+        line-height: 1.65;
+      }
+      footer {
+        display: flex;
+        justify-content: space-between;
+        padding: 22px 6vw;
+        border-top: 1px solid #39372f;
+        color: var(--muted);
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 4px;
+      }
+      @media (max-width: 680px) {
+        .header nav {
+          gap: 10px;
+        }
+        .header nav a:nth-child(2) {
+          display: none;
+        }
+        .watch {
+          width: 78vw;
+        }
+        .hero {
+          min-height: 700px;
+        }
+        .works,
+        .config {
+          grid-template-columns: 1fr;
+        }
+        .works {
+          gap: 15px;
+        }
+        .mini {
+          width: 230px;
+        }
+        .hero h1 {
+          top: 17%;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *:before,
+        *:after {
+          animation: none !important;
+          scroll-behavior: auto !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <a class="brand" href="#top">Maison Vallee</a>
+      <nav><a href="#movement">Movement</a><a href="#configure">Configure</a><a href="../index.html">← Playground</a></nav>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <h1>Time, in good hands.</h1>
+        <div class="watch" id="watch" aria-label="Live mechanical watch dial">
+          <div class="dialface">
+            <span class="hand hour" id="hour"></span><span class="hand minute" id="minute"></span><span class="hand second" id="second"></span><span class="hub"></span><span class="gear"></span>
+          </div>
+        </div>
+        <p>Calibre MV-08 · Hand finished in Geneva</p>
+      </section>
+      <section class="works" id="movement">
+        <div>
+          <h2>Quiet precision<br />inside.</h2>
+          <p>The MV-08 is regulated by hand, then tested through six positions. Sapphire front and back let the light find the work.</p>
+          <div class="specs">
+            <div class="spec"><span>Power reserve</span><b>72 hours</b></div>
+            <div class="spec"><span>Frequency</span><b>28,800 vph</b></div>
+            <div class="spec"><span>Case</span><b>39 mm · grade 5 titanium</b></div>
+            <div class="spec"><span>Water resistance</span><b>100 metres</b></div>
+          </div>
+        </div>
+        <div>
+          <svg viewBox="0 0 450 390" role="img" aria-label="Engraved movement bridge diagram" style="width: 100%; max-height: 390px">
+            <defs>
+              <linearGradient id="metal" x2=".9" y2="1">
+                <stop stop-color="#b8a46b" />
+                <stop offset=".45" stop-color="#554e37" />
+                <stop offset="1" stop-color="#d5c58e" />
+              </linearGradient>
+            </defs>
+            <circle cx="225" cy="195" r="174" fill="#171a1d" stroke="url(#metal)" stroke-width="9" />
+            <circle cx="225" cy="195" r="150" fill="none" stroke="#93845b" />
+            <path d="M100 125Q225 39 350 125l-38 61H138zM127 245h196l26 42q-125 76-250 0z" fill="#34352f" stroke="#d0bb7b" stroke-width="2" />
+            <circle cx="225" cy="192" r="76" fill="#1a1d1d" stroke="#c6af68" stroke-width="3" />
+            <circle cx="225" cy="192" r="42" fill="none" stroke="#d9c98e" stroke-width="3" />
+            <circle cx="225" cy="192" r="12" fill="#c7ad67" />
+            <g fill="none" stroke="#c8b876" stroke-width="2">
+              <circle cx="158" cy="114" r="28" />
+              <circle cx="300" cy="260" r="34" />
+              <circle cx="144" cy="268" r="17" />
+              <path d="M158 86v56m-28-28h56m114 144h60m-30-30v60M130 268h28m-14-14v28" />
+            </g>
+            <g fill="#d5c790">
+              <circle cx="107" cy="105" r="4" />
+              <circle cx="340" cy="112" r="4" />
+              <circle cx="110" cy="292" r="4" />
+              <circle cx="338" cy="293" r="4" />
+            </g>
+            <text x="225" y="365" text-anchor="middle" fill="#c9ba88" font-family="Cinzel" font-size="11" letter-spacing="3">BRIDGE / CALIBRE MV-08</text>
+          </svg>
+        </div>
+      </section>
+      <section class="custom" id="configure">
+        <h2>Make it yours.</h2>
+        <p>Select a dial, bezel and strap. Toggle the sapphire caseback to reveal the movement beneath the face.</p>
+        <div class="config">
+          <div class="mini" id="preview" aria-label="Watch configuration preview"></div>
+          <div class="options">
+            <fieldset>
+              <legend>Dial color</legend>
+              <div class="swatches">
+                <button class="swatch" style="background: #252a25" data-dial="#252a25" aria-label="Forest dial" aria-pressed="true"></button
+                ><button class="swatch" style="background: #173450" data-dial="#173450" aria-label="Navy dial" aria-pressed="false"></button
+                ><button class="swatch" style="background: #ede8dc" data-dial="#ede8dc" aria-label="Porcelain dial" aria-pressed="false"></button>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Strap</legend>
+              <button class="strap" data-strap="Alligator leather" aria-pressed="true">Alligator leather</button
+              ><button class="strap" data-strap="Brushed steel" aria-pressed="false">Brushed steel</button>
+            </fieldset>
+            <div class="xray"><input id="xray" type="checkbox" /><label for="xray">Show the movement through sapphire</label></div>
+            <div class="summary" id="selection">Forest dial · Alligator leather</div>
+          </div>
+        </div>
+      </section>
+      <details class="craft">
+        <summary>Craft notes</summary>
+        <p>The hero is an SVG-inspired live clock face. The watch builder changes dial and strap finishes; the sapphire switch reveals a rotating gear train below the dial surface.</p>
+      </details>
+    </main>
+    <footer><span>Maison Vallee · Geneva</span><a href="../index.html">← Playground</a></footer>
+    <script>
+      const hour = document.querySelector("#hour"),
+        minute = document.querySelector("#minute"),
+        second = document.querySelector("#second");
+      function clock() {
+        let d = new Date(),
+          s = d.getSeconds() + d.getMilliseconds() / 1000,
+          m = d.getMinutes() + s / 60,
+          h = (d.getHours() % 12) + m / 60;
+        second.style.transform = `translate(-50%,-100%) rotate(${s * 6}deg)`;
+        minute.style.transform = `translate(-50%,-100%) rotate(${m * 6}deg)`;
+        hour.style.transform = `translate(-50%,-100%) rotate(${h * 30}deg)`;
+        requestAnimationFrame(clock);
+      }
+      clock();
+      let dial = "#252a25",
+        strap = "Alligator leather";
+      function update() {
+        document.querySelector("#selection").textContent = `${dial === "#252a25" ? "Forest" : dial === "#173450" ? "Navy" : "Porcelain"} dial · ${strap}`;
+      }
+      document.querySelectorAll("[data-dial]").forEach((b) =>
+        b.addEventListener("click", () => {
+          dial = b.dataset.dial;
+          document.querySelectorAll("[data-dial]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+          document.querySelector("#preview").style.background = `radial-gradient(circle,${dial} 0 52%,#c9ad69 53% 58%,#31302c 59% 64%,#b69c5c 65% 68%,#16181b 69%)`;
+          update();
+        }),
+      );
+      document.querySelectorAll("[data-strap]").forEach((b) =>
+        b.addEventListener("click", () => {
+          strap = b.dataset.strap;
+          document.querySelectorAll("[data-strap]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+          update();
+        }),
+      );
+      document.querySelector("#xray").addEventListener("change", (e) => {
+        let p = document.querySelector("#preview");
+        p.style.background = e.target.checked
+          ? "radial-gradient(circle,#252a25aa 0 42%,transparent 43%),radial-gradient(circle,#c9ad69 44% 49%,#31302c 50% 55%,#b69c5c 56% 60%,#16181b 61%)"
+          : `radial-gradient(circle,${dial} 0 52%,#c9ad69 53% 58%,#31302c 59% 64%,#b69c5c 65% 68%,#16181b 69%)`;
+        p.style.boxShadow = e.target.checked ? "inset 0 0 70px #d4af6370,0 20px 55px #0009" : "0 20px 55px #0009";
+      });
+    </script>
+  </body>
+</html>

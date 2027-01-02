@@ -1,0 +1,533 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Swell & Shoal | Coast conditions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #081c24;
+        --surface: #0f2d3a;
+        --ink: #ebf8fa;
+        --muted: #8bb7c4;
+        --accent: #2ceaa3;
+        color: var(--ink);
+        background: var(--bg);
+        font:
+          14px "Plus Jakarta Sans",
+          sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: radial-gradient(ellipse at 63% 0, #153b47 0, transparent 55%), var(--bg);
+      }
+      a {
+        color: inherit;
+      }
+      button,
+      input {
+        font: inherit;
+      }
+      .bar {
+        height: 64px;
+        padding: 0 3.5vw;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #285160;
+      }
+      .logo {
+        font: 18px "Space Grotesk";
+        letter-spacing: -0.03em;
+      }
+      .bar nav {
+        display: flex;
+        gap: 25px;
+      }
+      .bar a {
+        text-decoration: none;
+      }
+      .bar nav a {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .bar nav a:last-child {
+        color: var(--accent);
+      }
+      .dash {
+        padding: 28px 3.5vw 60px;
+      }
+      .dashhead {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        margin-bottom: 18px;
+      }
+      .dash h1 {
+        font: clamp(32px, 5vw, 56px) / 1 "Space Grotesk";
+        letter-spacing: -0.05em;
+        margin: 0;
+      }
+      .dashhead p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.55;
+        max-width: 300px;
+      }
+      .telemetry {
+        display: grid;
+        grid-template-columns: 1fr 285px;
+        gap: 12px;
+      }
+      .tidebox {
+        background: #0b2631;
+        border: 1px solid #285160;
+        padding: 14px;
+        min-width: 0;
+      }
+      .charthead {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .charthead strong {
+        font: 15px "Space Grotesk";
+        color: var(--ink);
+      }
+      .tidebox svg {
+        width: 100%;
+        height: auto;
+        display: block;
+        margin: 18px 0;
+      }
+      .wave-fill {
+        fill: #2ceaa326;
+        stroke: none;
+      }
+      .wave-line {
+        fill: none;
+        stroke: var(--accent);
+        stroke-width: 3;
+      }
+      .gridline {
+        stroke: #397080;
+        stroke-width: 1;
+        stroke-dasharray: 3 6;
+      }
+      .marker {
+        stroke: #fff;
+        stroke-width: 1.5;
+        stroke-dasharray: 4 4;
+      }
+      .scrub {
+        width: 100%;
+        accent-color: var(--accent);
+      }
+      .scrubread {
+        display: flex;
+        justify-content: space-between;
+        font-variant-numeric: tabular-nums;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .conditions {
+        background: var(--surface);
+        padding: 20px;
+      }
+      .conditions h2 {
+        font: 16px "Space Grotesk";
+        margin: 0 0 15px;
+      }
+      .bigwave {
+        font: clamp(39px, 6vw, 66px) / 1 "Space Grotesk";
+        letter-spacing: -0.05em;
+        font-variant-numeric: tabular-nums;
+        color: var(--accent);
+      }
+      .metric {
+        padding: 13px 0;
+        border-top: 1px solid #315765;
+        display: flex;
+        justify-content: space-between;
+        color: var(--muted);
+      }
+      .metric strong {
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+        font-weight: 500;
+      }
+      .wind {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .compass {
+        width: 88px;
+        height: 88px;
+        border: 1px solid #4b7480;
+        border-radius: 50%;
+        position: relative;
+        display: grid;
+        place-items: center;
+        color: var(--muted);
+        font-size: 10px;
+      }
+      .needle {
+        position: absolute;
+        top: 12px;
+        left: 42px;
+        width: 3px;
+        height: 32px;
+        background: var(--accent);
+        transform-origin: 50% 32px;
+        transform: rotate(35deg);
+        clip-path: polygon(50% 0, 100% 100%, 50% 79%, 0 100%);
+      }
+      .breaks {
+        margin-top: 62px;
+      }
+      .breaks-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+      }
+      .breaks h2 {
+        font: clamp(29px, 4vw, 45px) "Space Grotesk";
+        letter-spacing: -0.04em;
+      }
+      .filters {
+        display: flex;
+        gap: 7px;
+      }
+      .filters button {
+        padding: 9px 12px;
+        background: transparent;
+        border: 1px solid #447180;
+        color: var(--muted);
+        cursor: pointer;
+      }
+      .filters button[aria-pressed="true"] {
+        background: var(--accent);
+        color: #08221c;
+        border-color: var(--accent);
+      }
+      .spots {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 11px;
+      }
+      .spot {
+        background: var(--surface);
+        padding: 19px;
+        min-height: 190px;
+        border-bottom: 2px solid transparent;
+      }
+      .spot[hidden] {
+        display: none;
+      }
+      .spot:hover {
+        border-color: var(--accent);
+      }
+      .spot h3 {
+        font: 22px "Space Grotesk";
+        margin: 0 0 8px;
+      }
+      .spot p {
+        color: var(--muted);
+        line-height: 1.5;
+        font-size: 13px;
+      }
+      .score {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 18px;
+      }
+      .score b {
+        color: var(--accent);
+        font: 18px "Space Grotesk";
+        font-variant-numeric: tabular-nums;
+      }
+      .score button {
+        padding: 8px 10px;
+        background: #123e3c;
+        color: #c9fff0;
+        border: 1px solid #2ceaa377;
+        cursor: pointer;
+      }
+      .quiver {
+        margin-top: 48px;
+        border-top: 1px solid #285160;
+        padding-top: 32px;
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 40px;
+      }
+      .quiver h2 {
+        font: 31px "Space Grotesk";
+        margin: 0 0 8px;
+      }
+      .quiver p {
+        color: var(--muted);
+        line-height: 1.6;
+      }
+      .recommend {
+        background: var(--surface);
+        padding: 23px;
+      }
+      .recommend output {
+        color: var(--accent);
+        font: 22px "Space Grotesk";
+      }
+      .board {
+        height: 75px;
+        margin-top: 18px;
+        position: relative;
+        background: linear-gradient(90deg, transparent 0 5%, #dae7e9 5% 95%, transparent 95%);
+        clip-path: polygon(0 50%, 9% 28%, 82% 25%, 100% 50%, 82% 75%, 9% 72%);
+      }
+      .board:after {
+        content: "";
+        position: absolute;
+        left: 45%;
+        top: 4px;
+        height: 67px;
+        width: 3px;
+        background: #0b2631;
+        transform: rotate(14deg);
+      }
+      .craft {
+        margin: 30px 3.5vw 24px;
+        border-top: 1px solid #285160;
+        padding-top: 14px;
+        color: var(--muted);
+      }
+      .craft summary {
+        cursor: pointer;
+      }
+      .craft p {
+        max-width: 650px;
+        line-height: 1.6;
+      }
+      footer {
+        padding: 22px 3.5vw;
+        border-top: 1px solid #285160;
+        color: var(--muted);
+        display: flex;
+        justify-content: space-between;
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+      @media (max-width: 740px) {
+        .bar nav {
+          gap: 10px;
+        }
+        .bar nav a:nth-child(2) {
+          display: none;
+        }
+        .dashhead {
+          display: block;
+        }
+        .dashhead p {
+          margin-top: 12px;
+        }
+        .telemetry {
+          grid-template-columns: 1fr;
+        }
+        .conditions {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 12px;
+        }
+        .conditions h2 {
+          grid-column: 1/-1;
+        }
+        .metric {
+          padding: 8px 0;
+        }
+        .breaks-head {
+          display: block;
+        }
+        .filters {
+          overflow: auto;
+        }
+        .spots {
+          grid-template-columns: 1fr;
+        }
+        .quiver {
+          grid-template-columns: 1fr;
+          gap: 15px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *:before,
+        *:after {
+          animation: none !important;
+          scroll-behavior: auto !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="bar">
+      <a class="logo" href="#top">Swell &amp; Shoal</a>
+      <nav><a href="#chart">Tide chart</a><a href="#breaks">Surf breaks</a><a href="../index.html">??Playground</a></nav>
+    </header>
+    <main id="top" class="dash">
+      <div class="dashhead">
+        <h1>Coast conditions</h1>
+        <p>North shore observatory 繚 Today, 02 January</p>
+      </div>
+      <section class="telemetry" id="chart">
+        <div class="tidebox">
+          <div class="charthead"><strong>Twenty-four hour tide</strong><span>Harbor datum 繚 metres</span></div>
+          <svg id="tideChart" viewBox="0 0 900 320" role="img" aria-label="Tide height across the day">
+            <g class="gridline">
+              <path d="M30 40H880M30 100H880M30 160H880M30 220H880M30 280H880" />
+              <path d="M30 30V286M172 30V286M314 30V286M456 30V286M598 30V286M740 30V286M880 30V286" />
+            </g>
+            <path class="wave-fill" id="fill" d="M30 160 Q110 20 190 130T350 190T510 60T670 160T830 100L880 160V286H30Z" />
+            <path class="wave-line" id="curve" d="M30 160 Q110 20 190 130T350 190T510 60T670 160T830 100L880 140" />
+            <line class="marker" id="marker" x1="370" y1="35" x2="370" y2="285" />
+            <circle id="dot" cx="370" cy="162" r="7" fill="#fff" />
+            <text id="chartLabel" x="370" y="24" text-anchor="middle" fill="#ebf8fa" font-size="13">10:00</text></svg
+          ><canvas id="surfCanvas" width="900" height="100" style="display: block; width: 100%; height: 76px; margin: 0 0 10px" aria-label="Animated wave height and wind direction"></canvas
+          ><input class="scrub" id="hour" type="range" min="0" max="23" value="10" aria-label="Scrub tide hour" />
+          <div class="scrubread"><span>00:00</span><span id="scrubout">10:00 繚 1.4 m</span><span>23:00</span></div>
+        </div>
+        <aside class="conditions">
+          <h2>Now at Shoal Point</h2>
+          <div class="bigwave" id="waveheight">1.2 m</div>
+          <div class="metric"><span>Period</span><strong>9.4 s</strong></div>
+          <div class="metric"><span>Water</span><strong>16簞 C</strong></div>
+          <div class="wind">
+            <div class="compass">N<span class="needle" id="needle"></span></div>
+            <div>
+              <div class="metric"><span>Wind</span><strong>ENE 繚 12 km/h</strong></div>
+              <div class="metric"><span>Gust</span><strong>18 km/h</strong></div>
+            </div>
+          </div>
+        </aside>
+      </section>
+      <section class="breaks" id="breaks">
+        <div class="breaks-head">
+          <div>
+            <h2>Find a clean shoulder.</h2>
+            <p style="color: var(--muted)">Filter today's breaks by wave size and choose a board for the conditions.</p>
+          </div>
+          <div class="filters">
+            <button data-size="all" aria-pressed="true">All breaks</button><button data-size="small" aria-pressed="false">Under 1 m</button
+            ><button data-size="mid" aria-pressed="false">1 to 2 m</button><button data-size="large" aria-pressed="false">Over 2 m</button>
+          </div>
+        </div>
+        <div class="spots">
+          <article class="spot" data-band="mid" data-height="1.2">
+            <h3>Shoal Point</h3>
+            <p>Long left over sand. Best on a rising mid tide with a light offshore breeze.</p>
+            <div class="score"><b>1.2 m 繚 clean</b><button data-board="mid">Board advice</button></div>
+          </article>
+          <article class="spot" data-band="small" data-height=".8">
+            <h3>Glass Cove</h3>
+            <p>Protected pocket for a mellow session. A little more push arrives after noon.</p>
+            <div class="score"><b>0.8 m 繚 glassy</b><button data-board="small">Board advice</button></div>
+          </article>
+          <article class="spot" data-band="large" data-height="2.3">
+            <h3>North Shelf</h3>
+            <p>Fast reef takeoff with room to run. Experienced surfers only at this size.</p>
+            <div class="score"><b>2.3 m 繚 brisk</b><button data-board="large">Board advice</button></div>
+          </article>
+        </div>
+      </section>
+      <section class="quiver">
+        <div>
+          <h2>Choose your board.</h2>
+          <p>Match the quiver to the selected break. Volume and outline respond to the surf size.</p>
+        </div>
+        <div class="recommend">
+          <span style="color: var(--muted)">Recommended shape</span><br /><output id="boardrec">Mid-length, 7 foot 2</output>
+          <p id="boardcopy">A little glide for the easy shoulder at Shoal Point.</p>
+        </div>
+      </section>
+      <details class="craft">
+        <summary>Craft notes</summary>
+        <p>Scrub the 24-hour tide curve to inspect the water level. Filter surf breaks by size, open a board recommendation, and watch the animated wind heading respond on the compass.</p>
+      </details>
+    </main>
+    <footer><span>Swell &amp; Shoal 繚 North shore</span><a href="../index.html">??Playground</a></footer>
+    <script>
+      const surf = document.querySelector("#surfCanvas"),
+        sctx = surf.getContext("2d");
+      let phase = 0;
+      function swell() {
+        let w = surf.width,
+          h = surf.height;
+        sctx.clearRect(0, 0, w, h);
+        sctx.strokeStyle = "#2ceaa3";
+        sctx.lineWidth = 2;
+        sctx.beginPath();
+        for (let x = 0; x < w; x += 5) {
+          let y = h * 0.52 + Math.sin(x * 0.022 + phase) * 13 + Math.sin(x * 0.044 - phase * 0.6) * 5;
+          x ? sctx.lineTo(x, y) : sctx.moveTo(x, y);
+        }
+        sctx.stroke();
+        sctx.fillStyle = "#8bb7c4";
+        sctx.font = "14px sans-serif";
+        sctx.fillText("SWELL", 12, 18);
+        sctx.fillText("ENE wind", w - 100, 18);
+        phase += 0.035;
+        requestAnimationFrame(swell);
+      }
+      swell();
+      const hour = document.querySelector("#hour");
+      function tide() {
+        let t = Number(hour.value),
+          x = 30 + (t / 23) * 850,
+          level = 1.2 + 0.75 * Math.sin(((t - 3) * Math.PI) / 6) + 0.18 * Math.sin((t * Math.PI) / 3),
+          y = 160 - (level - 1.2) * 85;
+        document.querySelector("#marker").setAttribute("x1", x);
+        document.querySelector("#marker").setAttribute("x2", x);
+        document.querySelector("#dot").setAttribute("cx", x);
+        document.querySelector("#dot").setAttribute("cy", y);
+        document.querySelector("#chartLabel").setAttribute("x", x);
+        document.querySelector("#chartLabel").textContent = `${String(t).padStart(2, "0")}:00`;
+        document.querySelector("#scrubout").textContent = `${String(t).padStart(2, "0")}:00 繚 ${level.toFixed(1)} m`;
+        document.querySelector("#waveheight").textContent = `${(1 + Math.sin(t * 0.4) * 0.5).toFixed(1)} m`;
+        document.querySelector("#needle").style.transform = `rotate(${35 + Math.sin(t / 4) * 28}deg)`;
+      }
+      hour.addEventListener("input", tide);
+      tide();
+      const boardData = {
+        small: ["Longboard, 9 foot", "Extra glide makes the gentle Glass Cove wave count."],
+        mid: ["Mid-length, 7 foot 2", "A little glide for the easy shoulder at Shoal Point."],
+        large: ["Step-up, 6 foot 6", "Extra hold and control for the fast North Shelf reef."],
+      };
+      document.querySelectorAll("[data-size]").forEach((b) =>
+        b.addEventListener("click", () => {
+          document.querySelectorAll("[data-size]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+          document.querySelectorAll(".spot").forEach((s) => (s.hidden = b.dataset.size !== "all" && s.dataset.band !== b.dataset.size));
+        }),
+      );
+      document.querySelectorAll("[data-board]").forEach((b) =>
+        b.addEventListener("click", () => {
+          let [name, copy] = boardData[b.dataset.board];
+          document.querySelector("#boardrec").textContent = name;
+          document.querySelector("#boardcopy").textContent = copy;
+          let scale = b.dataset.board === "small" ? 1.1 : b.dataset.board === "large" ? 0.8 : 1;
+          document.querySelector("#board").style.transform = "scaleX(" + scale + ")";
+        }),
+      );
+    </script>
+  </body>
+</html>

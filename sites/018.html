@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Glasshouse Herbarium | Plants in their element</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #ffffff;
+        --surface: #f1f6f3;
+        --ink: #10261c;
+        --muted: #4d6a5c;
+        --accent: #0a7e4b;
+        color: var(--ink);
+        background: var(--bg);
+        font:
+          14px "DM Sans",
+          sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #fff;
+      }
+      a {
+        color: inherit;
+      }
+      .head {
+        height: 67px;
+        padding: 0 5vw;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid #cbd9d0;
+      }
+      .head a {
+        text-decoration: none;
+      }
+      .brand {
+        font: 24px "Cormorant Garamond";
+        font-weight: 600;
+      }
+      .head nav {
+        display: flex;
+        gap: 26px;
+        font-size: 13px;
+      }
+      .head nav a:last-child {
+        color: var(--muted);
+      }
+      .plate {
+        padding: 34px 5vw 63px;
+      }
+      .plate-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        margin-bottom: 30px;
+      }
+      .plate h1 {
+        font: clamp(38px, 6vw, 74px) / 0.92 "Cormorant Garamond";
+        letter-spacing: -0.035em;
+        margin: 0;
+      }
+      .plate-top p {
+        max-width: 290px;
+        color: var(--muted);
+        line-height: 1.55;
+        margin: 0;
+      }
+      .specimens {
+        display: grid;
+        grid-template-columns: 1fr 1.15fr 0.85fr;
+        grid-template-rows: 225px 190px;
+        gap: 12px;
+      }
+      .specimen {
+        background: var(--surface);
+        position: relative;
+        overflow: hidden;
+        padding: 15px;
+      }
+      .specimen:nth-child(1) {
+        grid-row: span 2;
+      }
+      .specimen:nth-child(2) {
+        grid-column: span 1;
+      }
+      .specimen:nth-child(4) {
+        grid-column: 2 / span 2;
+      }
+      .specimen figcaption {
+        position: absolute;
+        z-index: 1;
+        left: 14px;
+        bottom: 12px;
+        background: #fffffff0;
+        padding: 6px 8px;
+        font: 15px "Cormorant Garamond";
+        font-weight: 600;
+      }
+      .leaf {
+        position: absolute;
+        width: 42%;
+        height: 74%;
+        left: 29%;
+        top: 10%;
+        border-radius: 100% 0 100% 0;
+        background: linear-gradient(135deg, #1d744d, #b5d5ae);
+        transform: rotate(-36deg);
+        box-shadow: inset 12px 0 15px #ffffff39;
+      }
+      .leaf:before {
+        content: "";
+        position: absolute;
+        left: 49%;
+        top: 5%;
+        height: 92%;
+        width: 2px;
+        background: #dff2d2;
+        transform: rotate(31deg);
+      }
+      .leaf:after {
+        content: "";
+        position: absolute;
+        left: 49%;
+        top: 18%;
+        width: 36%;
+        height: 1px;
+        background: #dff2d2;
+        box-shadow:
+          0 25px #dff2d2,
+          0 50px #dff2d2,
+          0 75px #dff2d2;
+        transform: rotate(-22deg);
+      }
+      .specimen:nth-child(2) .leaf {
+        background: linear-gradient(130deg, #21613a, #88bb78);
+        transform: rotate(28deg);
+        width: 54%;
+        left: 24%;
+        height: 85%;
+      }
+      .specimen:nth-child(3) .leaf {
+        background: linear-gradient(145deg, #426e32, #c9e0a5);
+        transform: rotate(-70deg);
+        width: 65%;
+        left: 18%;
+        height: 50%;
+      }
+      .specimen:nth-child(4) .leaf {
+        background: linear-gradient(145deg, #236849, #9ec397);
+        width: 22%;
+        left: 40%;
+        top: 4%;
+        height: 93%;
+        transform: rotate(5deg);
+      }
+      .stem {
+        position: absolute;
+        left: 49%;
+        top: 47%;
+        height: 53%;
+        width: 2px;
+        background: #417759;
+        transform: rotate(-8deg);
+      }
+      .lightline {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        padding: 68px 7vw;
+        background: #eaf1ec;
+      }
+      .lightline h2,
+      .care h2 {
+        font: clamp(35px, 5vw, 58px) / 0.98 "Cormorant Garamond";
+        margin: 0 0 14px;
+      }
+      .lightline p {
+        color: var(--muted);
+        line-height: 1.65;
+        max-width: 430px;
+      }
+      .control {
+        margin-top: 20px;
+      }
+      .control label {
+        display: flex;
+        justify-content: space-between;
+      }
+      .control input {
+        width: 100%;
+        accent-color: var(--accent);
+        margin-top: 12px;
+      }
+      .control output {
+        font-variant-numeric: tabular-nums;
+      }
+      .match {
+        background: white;
+        padding: 24px;
+      }
+      .match h3 {
+        font: 24px "Cormorant Garamond";
+        margin: 0 0 17px;
+      }
+      .match-result {
+        display: grid;
+        grid-template-columns: 66px 1fr;
+        gap: 13px;
+        padding: 13px 0;
+        border-top: 1px solid #dce7df;
+      }
+      .match-result[hidden] {
+        display: none;
+      }
+      .mini-leaf {
+        width: 56px;
+        height: 44px;
+        background: linear-gradient(130deg, #0a7e4b, #abd39d);
+        border-radius: 100% 0 100% 0;
+        transform: rotate(-20deg);
+        margin-top: 8px;
+      }
+      .match-result strong {
+        font-weight: 600;
+      }
+      .match-result p {
+        font-size: 12px;
+        margin: 5px 0;
+        color: var(--muted);
+        line-height: 1.45;
+      }
+      .care {
+        padding: 75px 7vw;
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 7vw;
+      }
+      .care > div > p {
+        color: var(--muted);
+        line-height: 1.65;
+        max-width: 360px;
+      }
+      .care-tools {
+        background: var(--surface);
+        padding: 25px;
+      }
+      .care-tools label {
+        display: block;
+        margin-bottom: 9px;
+      }
+      .care-tools select {
+        padding: 11px;
+        width: 100%;
+        background: white;
+        color: var(--ink);
+        border: 1px solid #b9c9be;
+      }
+      .calendar {
+        margin-top: 20px;
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 6px;
+      }
+      .day {
+        padding: 10px 4px;
+        text-align: center;
+        background: #fff;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .day.water {
+        background: #d5eadb;
+        color: #164c34;
+      }
+      .day.feed {
+        background: #b4dbc0;
+        color: #143b28;
+      }
+      .calendar-key {
+        margin-top: 14px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .calendar-key span {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        background: #d5eadb;
+        margin: 0 5px 0 14px;
+      }
+      .calendar-key span:last-child {
+        background: #b4dbc0;
+      }
+      .craft {
+        margin: 0 7vw 24px;
+        border-top: 1px solid #cbd9d0;
+        padding-top: 14px;
+        color: var(--muted);
+      }
+      .craft summary {
+        cursor: pointer;
+      }
+      .craft p {
+        max-width: 650px;
+        line-height: 1.65;
+      }
+      footer {
+        padding: 22px 7vw;
+        border-top: 1px solid #cbd9d0;
+        color: var(--muted);
+        display: flex;
+        justify-content: space-between;
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+      @media (max-width: 700px) {
+        .head nav {
+          gap: 12px;
+        }
+        .head nav a:nth-child(2) {
+          display: none;
+        }
+        .plate-top {
+          display: block;
+        }
+        .plate-top p {
+          margin-top: 14px;
+        }
+        .specimens {
+          grid-template-columns: 1fr 1fr;
+          grid-template-rows: 260px 180px 180px;
+        }
+        .specimen:nth-child(1) {
+          grid-row: span 2;
+        }
+        .specimen:nth-child(4) {
+          grid-column: 1 / span 2;
+        }
+        .lightline,
+        .care {
+          grid-template-columns: 1fr;
+        }
+        .lightline {
+          gap: 20px;
+        }
+        .care {
+          gap: 20px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *:before,
+        *:after {
+          animation: none !important;
+          scroll-behavior: auto !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="head">
+      <a class="brand" href="#top">Glasshouse Herbarium</a>
+      <nav><a href="#collection">Specimens</a><a href="#care">Care calendar</a><a href="../index.html">← Playground</a></nav>
+    </header>
+    <main id="top">
+      <section class="plate" id="collection">
+        <div class="plate-top">
+          <h1>Plants in<br />their element.</h1>
+          <p>Rare leaves, grown slowly in a glasshouse where every room gets its own weather.</p>
+        </div>
+        <div class="specimens">
+          <figure class="specimen">
+            <span class="leaf"></span><span class="stem"></span>
+            <figcaption>Monstera obliqua</figcaption>
+          </figure>
+          <figure class="specimen">
+            <span class="leaf"></span><span class="stem"></span>
+            <figcaption>Anthurium veitchii</figcaption>
+          </figure>
+          <figure class="specimen">
+            <span class="leaf"></span><span class="stem"></span>
+            <figcaption>Alocasia azlanii</figcaption>
+          </figure>
+          <figure class="specimen">
+            <span class="leaf"></span><span class="stem"></span>
+            <figcaption>Philodendron spiritus-sancti</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="lightline">
+        <div>
+          <h2>Find the right<br />microclimate.</h2>
+          <p>Tell us the light and humidity in your room. We will show specimens that can settle in comfortably.</p>
+          <div class="control">
+            <label for="sun">Window light <output id="sunout">Bright indirect</output></label
+            ><input id="sun" type="range" min="1" max="10" value="6" />
+          </div>
+          <div class="control">
+            <label for="humidity">Humidity <output id="humout">55%</output></label
+            ><input id="humidity" type="range" min="25" max="85" value="55" />
+          </div>
+        </div>
+        <div class="match">
+          <h3>Good companions for your room</h3>
+          <article class="match-result" data-light="high" data-hum="high">
+            <span class="mini-leaf"></span>
+            <div>
+              <strong>Monstera obliqua</strong>
+              <p>Bright filtered light · 60% humidity or higher</p>
+            </div>
+          </article>
+          <article class="match-result" data-light="mid" data-hum="mid">
+            <span class="mini-leaf"></span>
+            <div>
+              <strong>Anthurium veitchii</strong>
+              <p>Soft window light · steady moisture in the air</p>
+            </div>
+          </article>
+          <article class="match-result" data-light="low" data-hum="low">
+            <span class="mini-leaf"></span>
+            <div>
+              <strong>Alocasia azlanii</strong>
+              <p>Gentle shade · adapts well to dry rooms</p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="care" id="care">
+        <div>
+          <h2>Care that<br />keeps time.</h2>
+          <p>Choose a plant to generate a simple four-week rhythm of watering and feeding reminders.</p>
+        </div>
+        <div class="care-tools">
+          <label for="plant">Your plant</label
+          ><select id="plant">
+            <option value="obliqua">Monstera obliqua</option>
+            <option value="anthurium">Anthurium veitchii</option>
+            <option value="alocasia">Alocasia azlanii</option>
+          </select>
+          <div class="calendar" id="calendar"></div>
+          <div class="calendar-key"><span></span>Water <span></span>Feed</div>
+        </div>
+      </section>
+      <details class="craft">
+        <summary>Craft notes</summary>
+        <p>The botanical plates are drawn in CSS with branching veins. Adjust window light and humidity to see matching plants, then choose a specimen to make a care calendar.</p>
+      </details>
+    </main>
+    <footer><span>Glasshouse Herbarium · Conservatory collection</span><a href="../index.html">← Playground</a></footer>
+    <script>
+      const sun = document.querySelector("#sun"),
+        humidity = document.querySelector("#humidity");
+      function match() {
+        let l = Number(sun.value),
+          h = Number(humidity.value);
+        document.querySelector("#sunout").value = l < 4 ? "Low shade" : l < 8 ? "Bright indirect" : "Direct sun";
+        document.querySelector("#humout").value = `${h}%`;
+        document.querySelectorAll(".match-result").forEach((row) => {
+          let ok = row.dataset.light === "high" ? l >= 6 && h >= 58 : row.dataset.light === "mid" ? l >= 4 && h >= 42 : l <= 6 && h >= 25;
+          row.hidden = !ok;
+        });
+      }
+      sun.addEventListener("input", match);
+      humidity.addEventListener("input", match);
+      match();
+      function calendar() {
+        let kind = document.querySelector("#plant").value,
+          el = document.querySelector("#calendar");
+        el.innerHTML = "";
+        let water = kind === "obliqua" ? 3 : kind === "anthurium" ? 4 : 5,
+          feed = kind === "alocasia" ? 14 : 21;
+        for (let d = 1; d <= 28; d++) {
+          let cell = document.createElement("div");
+          cell.className = "day";
+          cell.textContent = d;
+          if (d % water === 0) cell.classList.add("water");
+          if (d % feed === 0) cell.classList.add("feed");
+          cell.title = `Day ${d}${d % water === 0 ? " · water" : ""}${d % feed === 0 ? " · feed" : ""}`;
+          el.append(cell);
+        }
+      }
+      document.querySelector("#plant").addEventListener("change", calendar);
+      calendar();
+    </script>
+  </body>
+</html>
