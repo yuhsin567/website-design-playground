@@ -1,455 +1,1266 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#FFFFFF" />
-    <title>Sora Lin · Principal designer</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <style>
-      :root {
-        --bg: #ffffff;
-        --surface: #f5f7fa;
-        --ink: #0e1117;
-        --muted: #57606f;
-        --accent: #0047ff;
-        --line: #dce1e8;
-        --display: "Plus Jakarta Sans", sans-serif;
-        --body: Inter, sans-serif;
-      }
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--ink);
-        font: 14px/1.55 var(--body);
-      }
-      button {
-        font: inherit;
-        color: inherit;
-        cursor: pointer;
-      }
-      .top {
-        height: 62px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 0 6vw;
-        border-bottom: 1px solid var(--line);
-      }
-      .top a {
-        color: var(--muted);
-        text-decoration: none;
-      }
-      .top button {
-        border: 1px solid var(--line);
-        background: white;
-        padding: 8px 12px;
-      }
-      .sheet {
-        max-width: 1050px;
-        margin: 0 auto;
-        padding: 51px 6vw 72px;
-      }
-      .identity {
-        display: grid;
-        grid-template-columns: 1fr auto;
-        align-items: end;
-        gap: 20px;
-        border-bottom: 2px solid var(--ink);
-        padding-bottom: 23px;
-      }
-      .identity h1 {
-        font: 600 clamp(38px, 5vw, 58px) / 1 var(--display);
-        letter-spacing: -0.055em;
-        margin: 0;
-      }
-      .identity p {
-        color: var(--muted);
-        font-size: 17px;
-        margin: 11px 0 0;
-      }
-      .contact {
-        display: grid;
-        gap: 7px;
-        text-align: right;
-        color: var(--muted);
-        font-size: 13px;
-      }
-      .contact a {
-        color: var(--accent);
-        text-decoration: none;
-      }
-      .focusbar {
-        display: flex;
-        align-items: center;
-        gap: 9px;
-        padding: 16px 0;
-        border-bottom: 1px solid var(--line);
-      }
-      .focusbar strong {
-        margin-right: auto;
-        font-size: 13px;
-      }
-      .focusbar button {
-        background: white;
-        border: 1px solid var(--line);
-        padding: 8px 11px;
-        font-size: 13px;
-      }
-      .focusbar button[aria-pressed="true"] {
-        color: white;
-        background: var(--accent);
-        border-color: var(--accent);
-      }
-      .section {
-        display: grid;
-        grid-template-columns: 175px 1fr;
-        gap: 24px;
-        padding: 25px 0;
-        border-bottom: 1px solid var(--line);
-      }
-      .section h2 {
-        font: 600 18px var(--display);
-        letter-spacing: -0.025em;
-        margin: 0;
-      }
-      .experience {
-        display: grid;
-        grid-template-columns: 1fr auto;
-        gap: 4px 20px;
-        padding: 0 0 19px;
-        margin-bottom: 18px;
-        border-bottom: 1px solid #e8ebef;
-        transition: opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-      .experience:last-child {
-        margin-bottom: 0;
-        border: 0;
-        padding-bottom: 0;
-      }
-      .experience.faded {
-        opacity: 0.23;
-      }
-      .experience h3 {
-        font: 600 16px var(--display);
-        margin: 0;
-      }
-      .experience time {
-        font-size: 13px;
-        color: var(--muted);
-        font-variant-numeric: tabular-nums;
-      }
-      .experience .role {
-        color: var(--muted);
-        font-size: 13px;
-      }
-      .experience p {
-        grid-column: 1/-1;
-        margin: 7px 0 0;
-        max-width: 680px;
-      }
-      .case-toggle {
-        grid-column: 1/-1;
-        justify-self: start;
-        border: 0;
-        background: transparent;
-        padding: 5px 0;
-        color: var(--accent);
-        text-decoration: underline;
-        font-size: 13px;
-      }
-      .case-note {
-        grid-column: 1/-1;
-        background: var(--surface);
-        padding: 13px 15px;
-        margin-top: 4px;
-        color: #343b46;
-      }
-      .case-note[hidden] {
-        display: none;
-      }
-      .skills {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 9px 22px;
-        color: #39404a;
-      }
-      .skills span {
-        border-bottom: 1px solid #bdc7d6;
-        padding-bottom: 3px;
-      }
-      .education {
-        display: flex;
-        justify-content: space-between;
-        gap: 20px;
-      }
-      .edu-item h3 {
-        font: 600 15px var(--display);
-        margin: 0;
-      }
-      .edu-item p {
-        margin: 4px 0;
-        color: var(--muted);
-      }
-      .print-note {
-        font-size: 12px;
-        color: var(--muted);
-        margin: 18px 0 0;
-      }
-      .toast {
-        position: fixed;
-        right: 20px;
-        bottom: 20px;
-        background: var(--ink);
-        color: white;
-        padding: 11px 15px;
-        opacity: 0;
-        transform: translateY(8px);
-        transition:
-          opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-          transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-      .toast.on {
-        opacity: 1;
-        transform: translateY(0);
-      }
-      .craft {
-        max-width: 930px;
-        margin: 0 auto 38px;
-        padding: 0 6vw;
-        color: var(--muted);
-      }
-      .craft summary {
-        cursor: pointer;
-      }
-      .craft p {
-        color: var(--ink);
-      }
-      .foot {
-        padding: 19px 6vw;
-        border-top: 1px solid var(--line);
-        display: flex;
-        justify-content: space-between;
-        color: var(--muted);
-        font-size: 13px;
-      }
-      @media (max-width: 650px) {
-        .top {
-          padding: 0 17px;
-        }
-        .sheet {
-          padding: 32px 19px 50px;
-        }
-        .identity {
-          grid-template-columns: 1fr;
-          align-items: start;
-        }
-        .identity h1 {
-          font-size: 43px;
-        }
-        .contact {
-          text-align: left;
-          grid-template-columns: 1fr 1fr;
-        }
-        .focusbar {
-          flex-wrap: wrap;
-        }
-        .focusbar strong {
-          flex-basis: 100%;
-        }
-        .section {
-          grid-template-columns: 1fr;
-          gap: 12px;
-          padding: 19px 0;
-        }
-        .experience {
-          grid-template-columns: 1fr;
-        }
-        .experience time {
-          grid-row: 2;
-        }
-        .experience .role {
-          grid-row: 3;
-        }
-        .education {
-          display: block;
-        }
-        .edu-item + .edu-item {
-          margin-top: 16px;
-        }
-        .foot {
-          padding: 18px;
-          display: block;
-        }
-        .foot span {
-          display: block;
-          margin: 5px 0;
-        }
-      }
-      @media print {
-        .top,
-        .focusbar,
-        .case-toggle,
-        .craft,
-        .foot,
-        .print-note {
-          display: none !important;
-        }
-        body {
-          font-size: 11pt;
-        }
-        .sheet {
-          padding: 0;
-          max-width: none;
-        }
-        .experience.faded {
-          opacity: 1;
-        }
-        .case-note[hidden] {
-          display: block;
-        }
-        .section {
-          break-inside: avoid;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <header class="top"><a href="../index.html">← Playground</a><span>Portfolio / 2026</span><button id="copyEmail">Copy email</button></header>
-    <main class="sheet">
-      <section class="identity">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="An interactive editorial CV for Sora Lin, principal designer. Explore selected work, methods and experience by role focus.">
+  <title>Sora Lin | Principal designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+
+    :root {
+--paper:#fff;
+--wash:#f5f7fa;
+--ink:#0e1117;
+--muted:#57606f;
+--blue:#0047ff;
+--line:#d9dee7;
+--soft-blue:#eaf0ff;
+--serif:Georgia,serif;
+--display:'Plus Jakarta Sans',Arial,sans-serif;
+--body:Inter,Arial,sans-serif;
+--gutter:clamp(20px,5.2vw,84px);
+--ease:cubic-bezier(.22,1,.36,1)}
+
+    * {
+box-sizing:border-box}
+html,body {
+margin:0;
+max-width:100%;
+overflow-x:clip;
+background:var(--paper);
+color:var(--ink);
+font-family:var(--body);
+font-size:15px;
+line-height:1.6}
+body {
+font-variant-numeric:tabular-nums lining-nums}
+a {
+color:inherit;
+text-decoration:none}
+button {
+font:inherit;
+color:inherit}
+button:focus-visible,a:focus-visible,summary:focus-visible {
+outline:2px solid var(--blue);
+outline-offset:4px}
+::selection {
+background:var(--blue);
+color:#fff}
+.wrap {
+width:min(1320px,100%);
+margin:auto;
+padding-inline:var(--gutter)}
+.hairline {
+height:1px;
+background:var(--line)}
+
+    .topbar {
+min-height:76px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+border-bottom:1px solid var(--line)}
+.brand {
+font:700 15px/1 var(--display);
+letter-spacing:-.04em}
+.brand span {
+color:var(--blue)}
+.topnav {
+display:flex;
+align-items:center;
+gap:clamp(16px,3vw,42px);
+font-size:13px;
+color:var(--muted)}
+.topnav a:hover {
+color:var(--blue)}
+.return {
+display:inline-flex;
+align-items:center;
+gap:8px;
+color:var(--muted);
+font-size:13px}
+.return:hover {
+color:var(--blue)}
+
+    .sheet-head {
+padding:clamp(46px,8vw,104px) 0 40px;
+display:grid;
+grid-template-columns:minmax(0,1.55fr) minmax(230px,.65fr);
+gap:54px;
+align-items:end}
+.name {
+font:600 clamp(54px,9vw,128px)/.93 var(--display);
+letter-spacing:-.075em;
+margin:0;
+max-width:880px}
+.roleline {
+margin:26px 0 0;
+font-size:clamp(18px,2vw,23px);
+letter-spacing:-.025em;
+color:#303746}
+.intro-note {
+max-width:350px;
+margin:0 0 4px auto;
+color:var(--muted);
+font-size:14px}
+.intro-note strong {
+display:block;
+font:600 17px/1.35 var(--display);
+letter-spacing:-.03em;
+color:var(--ink);
+margin-bottom:12px}
+.action-row {
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin-top:23px}
+.button {
+display:inline-flex;
+justify-content:center;
+align-items:center;
+gap:10px;
+min-height:46px;
+padding:0 17px;
+border:1px solid var(--ink);
+background:var(--ink);
+color:#fff;
+cursor:pointer;
+transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease)}
+.button:hover {
+background:var(--blue);
+border-color:var(--blue);
+transform:translateY(-2px)}
+.button.secondary {
+background:transparent;
+color:var(--ink)}
+.button.secondary:hover {
+color:var(--blue);
+border-color:var(--blue);
+background:var(--paper)}
+.button .arrow {
+font-size:17px;
+line-height:1}
+
+    .meta-grid {
+display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+border-block:1px solid var(--line);
+margin-bottom:clamp(58px,8vw,108px)}
+.meta-item {
+padding:18px 20px 17px 0;
+min-width:0}
+.meta-item+.meta-item {
+border-left:1px solid var(--line);
+padding-left:20px}
+.meta-label {
+display:block;
+font-size:11px;
+color:var(--muted);
+margin-bottom:6px}
+.meta-value {
+font-size:14px;
+font-weight:600;
+letter-spacing:-.015em}
+
+    .section {
+padding:clamp(64px,9vw,124px) 0;
+border-top:1px solid var(--line);
+position:relative}
+.section-head {
+display:grid;
+grid-template-columns:minmax(180px,.65fr) minmax(0,1.35fr);
+gap:40px;
+align-items:start;
+margin-bottom:48px}
+.section-index {
+font:600 13px var(--body);
+color:var(--blue);
+font-variant-numeric:tabular-nums}
+.section-title {
+font:600 clamp(34px,5.1vw,68px)/1.03 var(--display);
+letter-spacing:-.06em;
+margin:0}
+.section-lede {
+max-width:540px;
+color:var(--muted);
+margin:16px 0 0;
+font-size:16px}
+.focusbar {
+display:flex;
+align-items:center;
+gap:8px;
+flex-wrap:wrap;
+margin:0 0 20px}
+.focus-label {
+margin-right:10px;
+font-size:12px;
+color:var(--muted)}
+.filter {
+min-height:38px;
+padding:0 14px;
+background:white;
+border:1px solid var(--line);
+border-radius:2px;
+cursor:pointer;
+font-size:13px;
+transition:color .25s var(--ease),background .25s var(--ease),border-color .25s var(--ease)}
+.filter:hover,.filter[aria-pressed="true"] {
+background:var(--blue);
+border-color:var(--blue);
+color:#fff}
+.filter-status {
+margin-left:auto;
+color:var(--muted);
+font-size:12px}
+
+    .experience {
+border-top:1px solid var(--line)}
+.job {
+display:grid;
+grid-template-columns:minmax(145px,.34fr) minmax(0,1.66fr);
+gap:clamp(20px,5vw,76px);
+padding:28px 0 30px;
+border-bottom:1px solid var(--line);
+transition:background .35s var(--ease),padding .35s var(--ease),opacity .35s var(--ease)}
+.job.is-match {
+background:linear-gradient(90deg,var(--soft-blue),transparent 76%);
+padding-left:14px}
+.job.is-dim {
+opacity:.34}
+.job-time {
+font-size:13px;
+color:var(--muted)}
+.job-org {
+font:600 13px var(--display);
+color:var(--blue);
+margin-top:7px;
+letter-spacing:-.01em}
+.job-main {
+min-width:0}
+.job-title {
+display:flex;
+justify-content:space-between;
+align-items:start;
+gap:20px}
+.job-title h3 {
+margin:0;
+font:600 clamp(20px,2.2vw,27px)/1.18 var(--display);
+letter-spacing:-.04em}
+.job-location {
+font-size:12px;
+color:var(--muted);
+white-space:nowrap;
+padding-top:4px}
+.job-summary {
+max-width:730px;
+color:#434b58;
+margin:13px 0 18px}
+.tagline {
+display:flex;
+flex-wrap:wrap;
+gap:7px}
+.tag {
+font-size:11px;
+color:#3b4658;
+border-left:2px solid var(--blue);
+padding:2px 9px;
+background:var(--wash)}
+.case-toggle {
+display:inline-flex;
+align-items:center;
+gap:9px;
+margin-top:19px;
+padding:0;
+border:0;
+background:none;
+color:var(--blue);
+cursor:pointer;
+font-size:13px;
+font-weight:600}
+.case-toggle .plus {
+display:grid;
+place-items:center;
+width:22px;
+height:22px;
+border:1px solid #a9bcff;
+border-radius:50%;
+font-size:17px;
+transition:transform .3s var(--ease),background .3s var(--ease),color .3s var(--ease)}
+.case-toggle[aria-expanded="true"] .plus {
+transform:rotate(45deg);
+background:var(--blue);
+color:#fff}
+.case-note {
+display:grid;
+grid-template-rows:0fr;
+transition:grid-template-rows .45s var(--ease)}
+.case-note.open {
+grid-template-rows:1fr}
+.case-inner {
+overflow:hidden}
+.case-copy {
+margin:17px 0 4px;
+padding:20px 22px;
+background:var(--wash);
+border-left:2px solid var(--blue);
+max-width:790px}
+.case-copy p {
+margin:0 0 13px;
+color:#3d4653}
+.case-copy p:last-child {
+margin-bottom:0}
+.case-copy strong {
+color:var(--ink)}
+
+    .impact-strip {
+display:grid;
+grid-template-columns:repeat(3,1fr);
+margin:30px 0 0;
+border-block:1px solid var(--line)}
+.impact {
+padding:22px 20px 23px 0}
+.impact+.impact {
+border-left:1px solid var(--line);
+padding-left:22px}
+.impact-number {
+font:600 clamp(30px,4vw,51px)/1 var(--display);
+letter-spacing:-.06em;
+color:var(--blue)}
+.impact-text {
+max-width:200px;
+color:var(--muted);
+font-size:12px;
+margin-top:9px}
+
+    .principles-grid {
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+border-top:1px solid var(--line);
+border-left:1px solid var(--line)}
+.principle {
+min-height:255px;
+padding:24px;
+border-right:1px solid var(--line);
+border-bottom:1px solid var(--line);
+position:relative;
+overflow:hidden}
+.principle:after {
+content:"";
+position:absolute;
+width:160px;
+height:160px;
+right:-92px;
+bottom:-102px;
+border:1px solid var(--blue);
+border-radius:50%;
+transition:transform .7s var(--ease)}
+.principle:hover:after {
+transform:scale(1.9)}
+.principle-no {
+font-size:12px;
+color:var(--blue)}
+.principle h3 {
+font:600 22px/1.15 var(--display);
+letter-spacing:-.04em;
+margin:42px 0 12px}
+.principle p {
+max-width:270px;
+margin:0;
+color:var(--muted);
+font-size:13px}
+
+    .selected-grid {
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:1px;
+background:var(--line);
+border:1px solid var(--line)}
+.project {
+background:var(--paper);
+padding:clamp(22px,3.5vw,42px);
+min-height:300px;
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+position:relative;
+overflow:hidden}
+.project:before {
+content:"";
+position:absolute;
+right:-48px;
+top:-60px;
+width:190px;
+height:190px;
+border:1px solid #d6deee;
+border-radius:50%;
+box-shadow:0 0 0 20px #fff,0 0 0 21px #d6deee,0 0 0 42px #fff,0 0 0 43px #d6deee;
+transition:transform .65s var(--ease)}
+.project:hover:before {
+transform:translate(-18px,18px) scale(1.08)}
+.project>* {
+position:relative}
+.project-meta {
+display:flex;
+justify-content:space-between;
+gap:15px;
+font-size:12px;
+color:var(--muted)}
+.project h3 {
+font:600 clamp(26px,3.4vw,43px)/1.02 var(--display);
+letter-spacing:-.055em;
+max-width:430px;
+margin:45px 0 12px}
+.project p {
+max-width:430px;
+color:var(--muted);
+font-size:13px;
+margin:0}
+.project-result {
+padding-top:25px;
+margin-top:25px;
+border-top:1px solid var(--line);
+display:flex;
+justify-content:space-between;
+gap:16px;
+font-size:12px}
+.project-result strong {
+font-size:13px;
+color:var(--blue)}
+
+    .skills-layout {
+display:grid;
+grid-template-columns:.75fr 1.25fr;
+gap:clamp(30px,8vw,110px)}
+.skill-copy {
+font:500 clamp(22px,3vw,38px)/1.2 var(--display);
+letter-spacing:-.045em;
+margin:0;
+max-width:380px}
+.skill-copy em {
+font-style:normal;
+color:var(--blue)}
+.skill-table {
+border-top:1px solid var(--line)}
+.skill-row {
+display:grid;
+grid-template-columns:minmax(130px,.7fr) 1.3fr;
+gap:20px;
+padding:17px 0;
+border-bottom:1px solid var(--line)}
+.skill-row strong {
+font-size:13px}
+.skill-row span {
+color:var(--muted);
+font-size:13px}
+
+    .education-grid {
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:1px;
+background:var(--line);
+border:1px solid var(--line)}
+.education {
+padding:25px;
+background:white;
+min-height:170px}
+.education h3 {
+font:600 18px var(--display);
+letter-spacing:-.03em;
+margin:0 0 8px}
+.education p {
+margin:0;
+color:var(--muted);
+font-size:13px}
+.education .year {
+display:block;
+color:var(--blue);
+font-size:12px;
+margin-bottom:28px}
+
+    .builder {
+display:grid;
+grid-template-columns:1fr .95fr;
+gap:clamp(25px,5vw,70px);
+align-items:center;
+background:var(--wash);
+padding:clamp(24px,5vw,60px)}
+.builder-copy h3 {
+font:600 clamp(28px,4vw,48px)/1.02 var(--display);
+letter-spacing:-.06em;
+margin:0 0 15px}
+.builder-copy p {
+max-width:430px;
+color:var(--muted);
+margin:0}
+.builder-stage {
+min-height:285px;
+display:grid;
+place-items:center;
+perspective:900px;
+touch-action:none;
+cursor:grab}
+.builder-stage:active {
+cursor:grabbing}
+.folio {
+width:min(100%,390px);
+min-height:230px;
+padding:24px;
+background:#fff;
+border:1px solid #dbe2ed;
+box-shadow:18px 22px 55px #22304420;
+transform-style:preserve-3d;
+transform:rotateX(var(--rx,4deg)) rotateY(var(--ry,-9deg));
+transition:transform .15s linear,box-shadow .4s var(--ease);
+position:relative}
+.folio:before {
+content:"";
+position:absolute;
+inset:7px;
+border:1px solid #edf0f5;
+pointer-events:none}
+.folio-rule {
+height:1px;
+background:var(--line);
+margin:14px 0}
+.folio-name {
+font:600 23px/.95 var(--display);
+letter-spacing:-.06em}
+.folio-sub {
+font-size:10px;
+color:var(--muted);
+margin-top:6px}
+.folio-bars {
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:7px;
+margin-top:16px}
+.folio-bars i {
+display:block;
+height:7px;
+background:#e5e9f0}
+.folio-bars i:nth-child(2),.folio-bars i:nth-child(5) {
+background:#b9caff}
+.folio-stamp {
+position:absolute;
+right:20px;
+bottom:19px;
+color:var(--blue);
+font:600 10px var(--body);
+letter-spacing:.02em}
+.builder-controls {
+display:flex;
+align-items:center;
+gap:12px;
+flex-wrap:wrap;
+margin-top:24px}
+.builder-controls input {
+accent-color:var(--blue);
+width:min(180px,45vw)}
+.builder-controls output {
+font-size:13px;
+color:var(--blue);
+font-weight:600}
+.toast {
+position:fixed;
+z-index:20;
+right:22px;
+bottom:22px;
+padding:14px 18px;
+background:var(--ink);
+color:white;
+box-shadow:0 12px 35px #0002;
+transform:translateY(20px);
+opacity:0;
+pointer-events:none;
+transition:opacity .25s var(--ease),transform .25s var(--ease);
+font-size:13px}
+.toast.show {
+opacity:1;
+transform:translateY(0)}
+
+    .footer {
+padding:45px 0 60px}
+.footer-top {
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:20px}
+.footer-name {
+font:600 22px var(--display);
+letter-spacing:-.05em}
+.footer-note {
+color:var(--muted);
+font-size:12px;
+margin-top:8px}
+.craft {
+margin-top:34px;
+border-top:1px solid var(--line);
+padding-top:16px;
+color:var(--muted);
+font-size:12px}
+.craft summary {
+cursor:pointer;
+color:var(--ink);
+font-size:13px}
+.craft p {
+max-width:740px}
+.reveal {
+clip-path:inset(0 0 0 0);
+transition:clip-path .9s var(--ease)}
+.reveal:not(.seen) {
+clip-path:inset(0 0 0 100%)}
+@supports(animation-timeline:view()) {
+.reveal {
+animation:iris linear both;
+animation-timeline:view();
+animation-range:entry 0% entry 38%}
+}
+@keyframes iris {
+from {
+clip-path:inset(0 0 0 100%)}
+to {
+clip-path:inset(0 0 0 0)}
+}
+
+    @media print {
+html,body {
+background:#fff;
+color:#000;
+overflow:visible;
+font-size:10pt}
+.topbar,.action-row,.focusbar,.case-toggle,.builder,.toast,.footer .return,.craft {
+display:none!important}
+.wrap {
+width:100%;
+padding:0}
+.sheet-head {
+padding:15mm 0 8mm;
+grid-template-columns:1fr .7fr}
+.name {
+font-size:42pt}
+.section {
+padding:8mm 0;
+break-inside:avoid}
+.section-head {
+margin-bottom:6mm}
+.section-title {
+font-size:24pt}
+.job {
+padding:4mm 0;
+break-inside:avoid}
+.job.is-dim {
+opacity:1}
+.case-note {
+display:block!important;
+grid-template-rows:1fr}
+.case-inner {
+overflow:visible}
+.case-copy {
+padding:3mm;
+margin-top:2mm}
+.selected-grid,.education-grid {
+break-inside:avoid}
+.impact-number {
+font-size:24pt}
+a {
+text-decoration:none}
+}
+
+    @media(max-width:800px) {
+.sheet-head {
+grid-template-columns:1fr;
+gap:30px}
+.intro-note {
+margin:0;
+max-width:570px}
+.meta-grid {
+grid-template-columns:1fr 1fr}
+.meta-item:nth-child(3) {
+border-left:0;
+padding-left:0;
+border-top:1px solid var(--line)}
+.meta-item:nth-child(4) {
+border-top:1px solid var(--line)}
+.section-head {
+grid-template-columns:1fr;
+gap:13px}
+.principles-grid {
+grid-template-columns:1fr 1fr}
+.builder {
+grid-template-columns:1fr}
+.builder-stage {
+min-height:250px}
+.skills-layout {
+grid-template-columns:1fr;
+gap:32px}
+}
+
+    @media(max-width:560px) {
+.topbar {
+padding-block:15px;
+align-items:flex-start}
+.topnav {
+justify-content:flex-end;
+gap:10px 16px;
+flex-wrap:wrap;
+font-size:12px}
+.topnav .return {
+width:100%;
+justify-content:flex-end}
+.name {
+font-size:clamp(52px,17vw,82px)}
+.meta-grid {
+margin-bottom:55px}
+.meta-item {
+padding:14px 10px 14px 0}
+.meta-item+.meta-item {
+padding-left:12px}
+.job {
+grid-template-columns:1fr;
+gap:9px;
+padding:23px 0}
+.job-title {
+display:block}
+.job-location {
+display:block;
+margin-top:5px}
+.impact-strip {
+grid-template-columns:1fr}
+.impact {
+padding:18px 0}
+.impact+.impact {
+border-left:0;
+border-top:1px solid var(--line);
+padding-left:0}
+.principles-grid,.selected-grid,.education-grid {
+grid-template-columns:1fr}
+.principle {
+min-height:210px}
+.principle h3 {
+margin-top:30px}
+.project {
+min-height:270px}
+.skill-row {
+grid-template-columns:1fr;
+gap:4px}
+.footer-top {
+align-items:flex-start;
+flex-direction:column}
+.filter-status {
+width:100%;
+margin:4px 0 0}
+.builder {
+padding:24px 18px}
+.folio {
+min-height:210px}
+}
+
+    @media(prefers-reduced-motion:reduce) {
+*,*:before,*:after {
+scroll-behavior:auto!important;
+animation-duration:.01ms!important;
+animation-iteration-count:1!important;
+transition-duration:.01ms!important}
+.reveal,.reveal:not(.seen) {
+clip-path:none}
+}
+
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Sora Lin, top">Sora Lin<span>.</span>
+</a>
+      <nav class="topnav" aria-label="Page navigation">
+<a href="#experience">Experience</a>
+<a href="#work">Selected work</a>
+<a href="#practice">Practice</a>
+<a class="return" href="../index.html">← Playground</a>
+</nav>
+    </header>
+    <main id="top">
+      <section class="sheet-head" aria-labelledby="name">
         <div>
-          <h1>Sora Lin</h1>
-          <p>Principal designer · Products that make complex work feel clear</p>
+<h1 class="name" id="name">Sora Lin</h1>
+<p class="roleline">Principal designer shaping clear systems for complex products.</p>
+<div class="action-row">
+<button class="button" id="printButton" type="button">Print this CV <span class="arrow" aria-hidden="true">↗</span>
+</button>
+<button class="button secondary" id="copyButton" type="button">Copy email <span class="arrow" aria-hidden="true">↗</span>
+</button>
+</div>
+</div>
+        <aside class="intro-note">
+<strong>Design that makes the next move obvious.</strong>I work across product strategy, interaction systems and team practice. Based in Taipei, partnering with teams across APAC and North America.</aside>
+      </section>
+      <div class="meta-grid" aria-label="Profile details">
+<div class="meta-item">
+<span class="meta-label">Current</span>
+<span class="meta-value">Principal designer, Fieldwork</span>
+</div>
+<div class="meta-item">
+<span class="meta-label">Location</span>
+<span class="meta-value">Taipei, Taiwan</span>
+</div>
+<div class="meta-item">
+<span class="meta-label">Experience</span>
+<span class="meta-value">12 years in product design</span>
+</div>
+<div class="meta-item">
+<span class="meta-label">Contact</span>
+<span class="meta-value">sora.lin@fieldwork.design</span>
+</div>
+</div>
+      <section class="section reveal" id="experience">
+        <div class="section-head">
+<div class="section-index">Experience</div>
+<div>
+<h2 class="section-title">Good work is a team sport.</h2>
+<p class="section-lede">Selected roles across design systems, product direction and team leadership. Choose a focus to see where each chapter made its strongest contribution.</p>
+</div>
+</div>
+        <div class="focusbar" role="group" aria-label="Filter experience by role focus">
+<span class="focus-label">Focus</span>
+<button class="filter" type="button" data-focus="all" aria-pressed="true">All work</button>
+<button class="filter" type="button" data-focus="systems" aria-pressed="false">Systems</button>
+<button class="filter" type="button" data-focus="product" aria-pressed="false">Product</button>
+<button class="filter" type="button" data-focus="leadership" aria-pressed="false">Leadership</button>
+<span class="filter-status" id="filterStatus" aria-live="polite">Showing all four roles</span>
+</div>
+        <div class="experience">
+          <article class="job" data-tags="systems product leadership">
+<div>
+<div class="job-time">2021 to present</div>
+<div class="job-org">Fieldwork · Taipei / Remote</div>
+</div>
+<div class="job-main">
+<div class="job-title">
+<h3>Principal designer</h3>
+<span class="job-location">Product studio · 38 people</span>
+</div>
+<p class="job-summary">Set design direction for a portfolio of B2B and consumer products. Build the conditions for teams to make coherent decisions as products, platforms and organizations grow.</p>
+<div class="tagline">
+<span class="tag">Design systems</span>
+<span class="tag">Product strategy</span>
+<span class="tag">Team development</span>
+</div>
+<button class="case-toggle" aria-expanded="false" aria-controls="case-fieldwork" type="button">
+<span class="plus" aria-hidden="true">+</span>Read the impact note</button>
+<div class="case-note" id="case-fieldwork">
+<div class="case-inner">
+<div class="case-copy">
+<p>
+<strong>Northstar commerce platform.</strong> Partnered with product and engineering leads to align four product surfaces around shared purchase and account patterns. Started with a service blueprint, audited 112 interface states, then shipped a versioned component system with migration guidance.</p>
+<p>
+<strong>What changed:</strong> release teams moved from parallel, conflicting UI kits to one maintained source. New checkout experiments could reach production in a two week cycle while the accessibility review stayed in the definition of done.</p>
+</div>
+</div>
+</div>
+</div>
+</article>
+          <article class="job" data-tags="product leadership">
+<div>
+<div class="job-time">2018 to 2021</div>
+<div class="job-org">Morrow Health · Taipei</div>
+</div>
+<div class="job-main">
+<div class="job-title">
+<h3>Design lead, care experience</h3>
+<span class="job-location">Digital health · 120 people</span>
+</div>
+<p class="job-summary">Led a cross-functional design team across patient onboarding, clinician coordination and follow-up care. Turned research insights into an operating roadmap shared by product, clinical and service teams.</p>
+<div class="tagline">
+<span class="tag">Care pathways</span>
+<span class="tag">Research practice</span>
+<span class="tag">Hiring and coaching</span>
+</div>
+<button class="case-toggle" aria-expanded="false" aria-controls="case-morrow" type="button">
+<span class="plus" aria-hidden="true">+</span>Read the impact note</button>
+<div class="case-note" id="case-morrow">
+<div class="case-inner">
+<div class="case-copy">
+<p>
+<strong>Continuity after a first visit.</strong> Interviewed 18 patients and 11 care coordinators, mapped handoffs, and prototyped a shared visit summary. The work connected appointment preparation, clinician notes and plain-language next steps in one patient-owned record.</p>
+<p>
+<strong>What changed:</strong> missed follow-ups fell by 23% over two quarters in the pilot clinics. The team also introduced a monthly care review where operational measures and patient feedback were considered together.</p>
+</div>
+</div>
+</div>
+</div>
+</article>
+          <article class="job" data-tags="systems product">
+<div>
+<div class="job-time">2015 to 2018</div>
+<div class="job-org">Atlas Maps · Singapore</div>
+</div>
+<div class="job-main">
+<div class="job-title">
+<h3>Senior product designer</h3>
+<span class="job-location">Mobility software · 65 people</span>
+</div>
+<p class="job-summary">Designed navigation and fleet tools for people making time-sensitive decisions in unfamiliar places. Owned interaction patterns from early field research through instrumentation and iteration.</p>
+<div class="tagline">
+<span class="tag">Interaction design</span>
+<span class="tag">Field research</span>
+<span class="tag">Service operations</span>
+</div>
+<button class="case-toggle" aria-expanded="false" aria-controls="case-atlas" type="button">
+<span class="plus" aria-hidden="true">+</span>Read the impact note</button>
+<div class="case-note" id="case-atlas">
+<div class="case-inner">
+<div class="case-copy">
+<p>
+<strong>Route confidence for delivery teams.</strong> Shadowed dispatchers and drivers across three cities. Redesigned exception handling around the question drivers actually ask: what is the safest next action? Added offline route context and a clear recovery path when GPS confidence dropped.</p>
+<p>
+<strong>What changed:</strong> support calls per route dropped 31% and dispatchers could spot blocked stops before a driver lost time. The pattern library later became the basis of Atlas's driver application.</p>
+</div>
+</div>
+</div>
+</div>
+</article>
+          <article class="job" data-tags="product">
+<div>
+<div class="job-time">2012 to 2015</div>
+<div class="job-org">Form & Function · Taipei</div>
+</div>
+<div class="job-main">
+<div class="job-title">
+<h3>Interaction designer</h3>
+<span class="job-location">Independent studio · 9 people</span>
+</div>
+<p class="job-summary">Built a broad foundation in visual systems and interaction design, working directly with founders to clarify product propositions and ship useful first releases.</p>
+<div class="tagline">
+<span class="tag">Prototyping</span>
+<span class="tag">Visual design</span>
+<span class="tag">Early stage product</span>
+</div>
+<button class="case-toggle" aria-expanded="false" aria-controls="case-form" type="button">
+<span class="plus" aria-hidden="true">+</span>Read the impact note</button>
+<div class="case-note" id="case-form">
+<div class="case-inner">
+<div class="case-copy">
+<p>
+<strong>A more legible account opening.</strong> Reworked a regional credit union's first digital application around progressive disclosure and clear evidence requirements. Tested paper and coded prototypes with branch staff before engineering began.</p>
+<p>
+<strong>What changed:</strong> the new flow shortened median completion from 19 to 11 minutes and gave service staff a shared language for explaining application status.</p>
+</div>
+</div>
+</div>
+</div>
+</article>
         </div>
-        <div class="contact">
-          <span>Brooklyn, NY</span><span>Available for select work</span><a href="mailto:hello@soralin.design" id="email">hello@soralin.design</a
-          ><a href="#experience">Experience below</a>
+        <div class="impact-strip">
+<div class="impact">
+<div class="impact-number">4</div>
+<div class="impact-text">product teams brought into one shared system</div>
+</div>
+<div class="impact">
+<div class="impact-number">23%</div>
+<div class="impact-text">fewer missed follow-ups in a care pilot</div>
+</div>
+<div class="impact">
+<div class="impact-number">31%</div>
+<div class="impact-text">fewer support calls per delivery route</div>
+</div>
+</div>
+      </section>
+      <section class="section reveal" id="work">
+<div class="section-head">
+<div class="section-index">Selected work</div>
+<div>
+<h2 class="section-title">A few difficult things, made clearer.</h2>
+<p class="section-lede">The work below shows how I move between a particular user moment, the underlying system and the team that has to keep it working.</p>
+</div>
+</div>
+        <div class="selected-grid">
+          <article class="project">
+<div>
+<div class="project-meta">
+<span>Fieldwork / 2023</span>
+<span>Platform architecture</span>
+</div>
+<h3>One language for a growing marketplace.</h3>
+<p>A component and content model that gave independent product teams room to move without fragmenting the buyer journey.</p>
+</div>
+<div class="project-result">
+<span>Role: design direction, system model</span>
+<strong>112 states audited</strong>
+</div>
+</article>
+          <article class="project">
+<div>
+<div class="project-meta">
+<span>Morrow Health / 2020</span>
+<span>Care continuity</span>
+</div>
+<h3>Bring the next step into view.</h3>
+<p>A patient-owned visit record translated clinical handoffs into a calm sequence of actions with clear ownership.</p>
+</div>
+<div class="project-result">
+<span>Role: research, product design</span>
+<strong>23% fewer missed visits</strong>
+</div>
+</article>
+          <article class="project">
+<div>
+<div class="project-meta">
+<span>Atlas Maps / 2017</span>
+<span>Mobility operations</span>
+</div>
+<h3>Design for the moment the route breaks.</h3>
+<p>Recovery patterns for low-signal streets and blocked stops, informed by ride-alongs and dispatcher observation.</p>
+</div>
+<div class="project-result">
+<span>Role: field research, interaction</span>
+<strong>31% fewer support calls</strong>
+</div>
+</article>
+          <article class="project">
+<div>
+<div class="project-meta">
+<span>Form & Function / 2014</span>
+<span>Financial access</span>
+</div>
+<h3>Make a serious form feel answerable.</h3>
+<p>A guided application that explains what is needed, why it matters and what happens after submission.</p>
+</div>
+<div class="project-result">
+<span>Role: interaction, visual design</span>
+<strong>8 minutes saved</strong>
+</div>
+</article>
         </div>
       </section>
-      <div class="focusbar" aria-label="Role focus filter">
-        <strong>Bring a focus</strong><button data-focus="All" aria-pressed="true">All work</button><button data-focus="Systems" aria-pressed="false">Systems</button
-        ><button data-focus="Product" aria-pressed="false">Product</button><button data-focus="Leadership" aria-pressed="false">Leadership</button>
-      </div>
-      <section class="section" id="experience">
-        <h2>Experience</h2>
-        <div>
-          <article class="experience" data-tags="Systems Leadership">
-            <h3>Fieldwork · Design director</h3>
-            <time>2022 to now</time>
-            <div class="role">New York · 14 person product studio</div>
-            <p>
-              Built a design practice across product strategy, interaction craft, and durable systems. Led teams through uncertain problems with close research and clear
-              prototypes.
-            </p>
-            <button class="case-toggle" aria-expanded="false">Read impact notes</button>
-            <div class="case-note" hidden>
-              Established a shared pattern library used by four product teams, shortened new feature exploration from several weeks to a few focused workshops, and paired designers
-              with engineers through implementation.
-            </div>
-          </article>
-          <article class="experience" data-tags="Product Systems">
-            <h3>Northstar Health · Staff product designer</h3>
-            <time>2018 to 2022</time>
-            <div class="role">Remote · Care coordination tools</div>
-            <p>Made operational software more legible for teams coordinating visits, records, and follow-up across a fragmented care journey.</p>
-            <button class="case-toggle" aria-expanded="false">Read impact notes</button>
-            <div class="case-note" hidden>
-              Redesigned intake and referral flows with clinicians, created service blueprints for edge cases, and shipped a responsive component set that brought the care and
-              admin surfaces together.
-            </div>
-          </article>
-          <article class="experience" data-tags="Product Leadership">
-            <h3>Commonplace · Product designer</h3>
-            <time>2015 to 2018</time>
-            <div class="role">Brooklyn · Civic information tools</div>
-            <p>Designed public-facing services with community groups and city teams, translating policy and process into useful everyday interfaces.</p>
-            <button class="case-toggle" aria-expanded="false">Read impact notes</button>
-            <div class="case-note" hidden>
-              Facilitated neighborhood sessions, prototyped language with residents, and created a content model that let local teams publish updates without a custom engineering
-              request.
-            </div>
-          </article>
-        </div>
+      <section class="section reveal" id="practice">
+<div class="section-head">
+<div class="section-index">Practice</div>
+<div>
+<h2 class="section-title">The craft behind the outcome.</h2>
+<p class="section-lede">A principal designer makes the work legible, gives collaborators useful constraints and leaves behind a practice that can continue without them.</p>
+</div>
+</div>
+        <div class="principles-grid">
+<article class="principle">
+<span class="principle-no">01 / Framing</span>
+<h3>Find the real question.</h3>
+<p>Map the service, incentives and moments of uncertainty before proposing interface changes. Use evidence to separate symptoms from causes.</p>
+</article>
+<article class="principle">
+<span class="principle-no">02 / Systems</span>
+<h3>Make coherence useful.</h3>
+<p>Connect tokens, components, content rules and governance to the decisions product teams make every day.</p>
+</article>
+<article class="principle">
+<span class="principle-no">03 / Direction</span>
+<h3>Give the team a north.</h3>
+<p>Translate strategy into a clear product point of view, then keep priorities visible as constraints and evidence shift.</p>
+</article>
+<article class="principle">
+<span class="principle-no">04 / Delivery</span>
+<h3>Prototype the risk.</h3>
+<p>Bring engineering and operations into exploration early. Test the expensive assumptions before polished UI makes them feel settled.</p>
+</article>
+<article class="principle">
+<span class="principle-no">05 / Leadership</span>
+<h3>Grow more authors.</h3>
+<p>Coach through critique, clear ownership and good questions. Make space for emerging leaders to shape the standards.</p>
+</article>
+<article class="principle">
+<span class="principle-no">06 / Learning</span>
+<h3>Keep the loop open.</h3>
+<p>Agree on signals before launch, read the qualitative and quantitative evidence together, and record what the team learned.</p>
+</article>
+</div>
       </section>
-      <section class="section">
-        <h2>Selected practice</h2>
-        <div class="skills">
-          <span>Product direction</span><span>Interaction design</span><span>Design systems</span><span>Research synthesis</span><span>Workshop facilitation</span
-          ><span>Prototyping</span><span>Service design</span><span>Team coaching</span>
-        </div>
+      <section class="section reveal">
+<div class="section-head">
+<div class="section-index">Capabilities</div>
+<div>
+<h2 class="section-title">Wide range, clear center.</h2>
+<p class="section-lede">I am most effective where a product needs a stronger point of view and a system to carry it into everyday decisions.</p>
+</div>
+</div>
+        <div class="skills-layout">
+<p class="skill-copy">My work moves from <em>why this matters</em> to how it behaves, looks and gets made.</p>
+<div class="skill-table">
+<div class="skill-row">
+<strong>Product direction</strong>
+<span>Opportunity framing, product narratives, roadmaps, service blueprints</span>
+</div>
+<div class="skill-row">
+<strong>Design systems</strong>
+<span>Tokens, component architecture, content patterns, adoption and governance</span>
+</div>
+<div class="skill-row">
+<strong>Interaction craft</strong>
+<span>Information architecture, prototyping, responsive behavior, accessibility</span>
+</div>
+<div class="skill-row">
+<strong>Research practice</strong>
+<span>Interview plans, field observation, synthesis, concept validation</span>
+</div>
+<div class="skill-row">
+<strong>Team leadership</strong>
+<span>Critique, mentoring, hiring, cross-functional alignment and facilitation</span>
+</div>
+<div class="skill-row">
+<strong>Measurement</strong>
+<span>Experience principles, instrumentation plans, qualitative and product signals</span>
+</div>
+</div>
+</div>
       </section>
-      <section class="section">
-        <h2>Education</h2>
-        <div class="education">
-          <div class="edu-item">
-            <h3>California College of the Arts</h3>
-            <p>MA, Interaction Design · 2015</p>
-          </div>
-          <div class="edu-item">
-            <h3>University of Washington</h3>
-            <p>BA, Comparative Literature · 2012</p>
-          </div>
-        </div>
+      <section class="section reveal">
+<div class="section-head">
+<div class="section-index">Education</div>
+<div>
+<h2 class="section-title">Foundations and ongoing study.</h2>
+<p class="section-lede">A mix of formal visual training and deliberate learning with the teams and communities around me.</p>
+</div>
+</div>
+        <div class="education-grid">
+<article class="education">
+<span class="year">2008 to 2012</span>
+<h3>BFA, Visual Communication Design</h3>
+<p>National Taiwan University of Science and Technology · Taipei</p>
+</article>
+<article class="education">
+<span class="year">2022</span>
+<h3>Leading product design teams</h3>
+<p>Design Leadership Forum · cohort workshop and peer practice</p>
+</article>
+<article class="education">
+<span class="year">2020</span>
+<h3>Inclusive research methods</h3>
+<p>Service Design Network · remote intensive, 24 learning hours</p>
+</article>
+<article class="education">
+<span class="year">2019 to present</span>
+<h3>Studio critique and mentoring</h3>
+<p>Monthly community practice with designers working across Taiwan</p>
+</article>
+</div>
       </section>
-      <section class="section">
-        <h2>Outside the screen</h2>
-        <div>
-          <p style="margin: 0">I teach a small critique group, keep a notebook of public signs, and take the long route home whenever the weather is kind.</p>
-        </div>
+      <section class="section reveal" id="approach">
+<div class="section-head">
+<div class="section-index">Studio exercise</div>
+<div>
+<h2 class="section-title">Feel the structure.</h2>
+<p class="section-lede">A small tactile model of the page as a design system: content, hierarchy and the rules that hold them together.</p>
+</div>
+</div>
+        <div class="builder">
+<div class="builder-copy">
+<h3>Hierarchy is a material.</h3>
+<p>Drag the sheet or use the range control to change its angle. The live readout responds to the gesture, just like a paper prototype on a desk.</p>
+<div class="builder-controls">
+<label for="tiltControl">Angle</label>
+<input type="range" id="tiltControl" min="-18" max="18" value="-7">
+<output id="tiltValue" for="tiltControl">7° left</output>
+</div>
+<div class="action-row">
+<button class="button secondary" id="resetModel" type="button">Reset sheet</button>
+</div>
+</div>
+<div class="builder-stage" id="builderStage" aria-label="Drag to tilt the resume sheet">
+<div class="folio" id="folio">
+<div class="folio-name">Sora Lin</div>
+<div class="folio-sub">Principal designer · Taipei</div>
+<div class="folio-rule">
+</div>
+<div class="folio-sub">Selected experience</div>
+<div class="folio-bars">
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+</div>
+<div class="folio-stamp">A working document</div>
+</div>
+</div>
+</div>
       </section>
-      <p class="print-note">Print view hides filters and expands each impact note.</p>
+      <section class="section reveal">
+<div class="section-head">
+<div class="section-index">Next conversation</div>
+<div>
+<h2 class="section-title">Have a complex thing to make clear?</h2>
+<p class="section-lede">I am open to principal design roles and selective advisory work with teams building thoughtful, consequential products.</p>
+<div class="action-row">
+<a class="button" href="mailto:sora.lin@fieldwork.design">Write to Sora <span class="arrow" aria-hidden="true">↗</span>
+</a>
+<button class="button secondary" id="copyButtonBottom" type="button">Copy email</button>
+</div>
+</div>
+</div>
+</section>
     </main>
-    <details class="craft">
-      <summary>Craft notes</summary>
-      <p>
-        Role focus filters emphasize relevant experience, impact notes expand in place, and the print layout removes controls while exposing the complete resume. Email copy uses
-        the clipboard when available.
-      </p>
-    </details>
-    <footer class="foot"><span>Sora Lin · Principal designer</span><span>hello@soralin.design</span></footer>
-    <div class="toast" id="toast" role="status"></div>
-    <script>
-      document.querySelectorAll("[data-focus]").forEach(
-        (b) =>
-          (b.onclick = () => {
-            const focus = b.dataset.focus;
-            document.querySelectorAll("[data-focus]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-            document.querySelectorAll(".experience").forEach((card) => card.classList.toggle("faded", focus !== "All" && !card.dataset.tags.split(" ").includes(focus)));
-          }),
-      );
-      document.querySelectorAll(".case-toggle").forEach(
-        (b) =>
-          (b.onclick = () => {
-            const note = b.nextElementSibling,
-              open = note.hidden;
-            note.hidden = !open;
-            b.setAttribute("aria-expanded", String(open));
-            b.textContent = open ? "Close impact notes" : "Read impact notes";
-          }),
-      );
-      let toastTimer;
-      function toast(msg) {
-        const t = document.querySelector("#toast");
-        t.textContent = msg;
-        t.classList.add("on");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => t.classList.remove("on"), 2000);
-      }
-      document.querySelector("#copyEmail").onclick = async () => {
-        const email = document.querySelector("#email").textContent;
-        try {
-          await navigator.clipboard.writeText(email);
-          toast("Email copied");
-        } catch {
-          toast(email);
-        }
-      };
-    </script>
-  </body>
+    <footer class="footer">
+<div class="footer-top">
+<div>
+<div class="footer-name">Sora Lin</div>
+<div class="footer-note">Principal designer · Taipei, Taiwan</div>
+</div>
+<a class="return" href="../index.html">← Playground</a>
+</div>
+<details class="craft">
+<summary>Craft notes</summary>
+<p>This CV is designed as a working editorial sheet. Role filters help scan for systems, product or leadership experience; impact notes stay inline; print mode removes controls and restores a compact paper rhythm. The paper model is a lightweight CSS perspective study.</p>
+</details>
+</footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite">
+</div>
+  <script>
+    (()=>{
+      const filters=[...document.querySelectorAll('.filter')];
+      const jobs=[...document.querySelectorAll('.job')];
+      const status=document.getElementById('filterStatus');
+      const labels={all:'all four roles',systems:'systems work',product:'product work',leadership:'leadership work'};
+      filters.forEach(button=>button.addEventListener('click',()=>{
+        const focus=button.dataset.focus;
+        filters.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+        let count=0;
+        jobs.forEach(job=>{const match=focus==='all'||job.dataset.tags.split(' ').includes(focus);job.classList.toggle('is-match',focus!=='all'&&match);job.classList.toggle('is-dim',focus!=='all'&&!match);if(match)count++});
+        status.textContent=focus==='all'?'Showing all four roles':`Highlighting ${count} ${labels[focus]}`;
+      }));
+      document.querySelectorAll('.case-toggle').forEach(button=>button.addEventListener('click',()=>{
+        const open=button.getAttribute('aria-expanded')!=='true';
+        button.setAttribute('aria-expanded',String(open));
+        document.getElementById(button.getAttribute('aria-controls')).classList.toggle('open',open);
+        button.lastChild.textContent=open?' Close the impact note':' Read the impact note';
+      }));
+      const toast=document.getElementById('toast');let toastTimer;
+      const notify=message=>{toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2400)};
+      const email='sora.lin@fieldwork.design';
+      async function copyEmail(){try{await navigator.clipboard.writeText(email);notify('Email copied to clipboard')}catch(error){const field=document.createElement('textarea');field.value=email;field.style.position='fixed';field.style.opacity='0';document.body.append(field);field.select();document.execCommand('copy');field.remove();notify('Email copied to clipboard')}}
+      document.getElementById('copyButton').addEventListener('click',copyEmail);
+      document.getElementById('copyButtonBottom').addEventListener('click',copyEmail);
+      document.getElementById('printButton').addEventListener('click',()=>window.print());
+      const stage=document.getElementById('builderStage'),folio=document.getElementById('folio'),range=document.getElementById('tiltControl'),output=document.getElementById('tiltValue');let dragging=false,startX=0,startY=0,baseX=-7,baseY=4;
+      function updateTilt(x,y){baseX=Math.max(-18,Math.min(18,x));baseY=Math.max(-18,Math.min(18,y));folio.style.setProperty('--ry',`${baseX}deg`);folio.style.setProperty('--rx',`${baseY}deg`);range.value=baseX;output.value=`${Math.abs(baseX)}° ${baseX<0?'left':'right'}`;output.textContent=output.value}
+      stage.addEventListener('pointerdown',event=>{dragging=true;startX=event.clientX;startY=event.clientY;stage.setPointerCapture(event.pointerId)});
+      stage.addEventListener('pointermove',event=>{if(!dragging)return;updateTilt(baseX+(event.clientX-startX)*.14,baseY-(event.clientY-startY)*.12);startX=event.clientX;startY=event.clientY});
+      stage.addEventListener('pointerup',()=>dragging=false);stage.addEventListener('pointercancel',()=>dragging=false);
+      range.addEventListener('input',()=>updateTilt(Number(range.value),baseY));
+      document.getElementById('resetModel').addEventListener('click',()=>{updateTilt(-7,4);notify('Sheet reset to its starting angle')});
+      const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('seen');observer.unobserve(entry.target)}}),{threshold:.08});document.querySelectorAll('.reveal').forEach(section=>observer.observe(section));
+      let scrollPending=false;window.addEventListener('scroll',()=>{if(scrollPending)return;scrollPending=true;requestAnimationFrame(()=>{document.documentElement.style.setProperty('--scroll-progress',`${window.scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)*100}%`);scrollPending=false})},{passive:true});
+    })();
+  </script>
+</body>
 </html>
