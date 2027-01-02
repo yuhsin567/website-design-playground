@@ -1,5 +1,589 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kunsthalle 27 | Exhibition guide</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
-:root{--bg:#FFFFFF;--surface:#F3F3F1;--ink:#111111;--muted:#525252;--accent:#0047AB;--red:#E7352B;--yellow:#F2C500}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.nav{height:68px;border-bottom:1px solid #ddd;display:flex;align-items:center;justify-content:space-between;padding:0 5vw}.logo{font:600 20px Outfit;letter-spacing:-.04em}.nav a:last-child{font-size:13px;color:var(--muted)}.hero{padding:48px 6vw 58px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}.hero h1{font:600 clamp(54px,9vw,115px)/.82 Outfit;letter-spacing:-.075em;margin:0}.hero p{max-width:390px;color:#444;margin:23px 0}.hero button{padding:12px 16px;border:0;background:var(--ink);color:white}.geometry{height:400px;position:relative;background:#eee;overflow:hidden}.geo-red{position:absolute;width:58%;height:58%;background:var(--red);border-radius:50%;top:6%;left:10%}.geo-blue{position:absolute;width:43%;height:43%;background:var(--accent);right:5%;bottom:9%}.geo-yellow{position:absolute;width:25%;height:25%;background:var(--yellow);top:42%;left:47%;transform:rotate(45deg)}.geo-line{position:absolute;width:2px;height:120%;background:#111;left:35%;top:-10%;transform:rotate(36deg)}.section{padding:60px 6vw}.section h2{font:600 clamp(34px,5vw,56px)/1 Outfit;letter-spacing:-.06em;margin:0}.head{display:flex;justify-content:space-between;align-items:end;margin-bottom:20px}.head p{color:var(--muted);max-width:390px;margin:0}.museum{display:grid;grid-template-columns:1fr 1fr;gap:15px}.map{padding:22px;background:#f3f3f1}.floor{width:100%;height:330px}.room{fill:#fff;stroke:#111;stroke-width:3;cursor:pointer}.room:hover,.room.active{fill:#f2c500}.map text{font:500 14px Outfit;pointer-events:none}.roominfo{background:#0047ab;color:white;min-height:330px;padding:27px;display:flex;flex-direction:column;justify-content:space-between}.roominfo h3{font:600 38px Outfit;letter-spacing:-.04em;margin:0}.roominfo p{max-width:340px;color:#dce7ff}.roominfo strong{font:500 15px Outfit}.timeline{display:grid;grid-template-columns:145px 1fr;gap:32px;margin-top:22px;padding:22px;background:#f3f3f1}.year{font:600 50px Outfit;letter-spacing:-.06em;color:var(--red);font-variant-numeric:tabular-nums}.range{width:100%;accent-color:var(--red)}.artwork{background:white;padding:19px;margin-top:14px;display:flex;align-items:center;gap:19px}.artthumb{height:90px;width:110px;position:relative;overflow:hidden;background:#f7f7f5}.artthumb:before{content:"";position:absolute;background:var(--red);width:72px;height:72px;border-radius:50%;left:18px;top:8px}.artthumb:after{content:"";position:absolute;background:var(--accent);width:35px;height:80px;right:8px;bottom:-15px;transform:rotate(35deg)}.artwork h3{font:600 19px Outfit;margin:0}.artwork p{font-size:12px;color:var(--muted);margin:4px 0}.ticket{background:#f2c500;padding:25px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px}.ticket h3{font:600 26px Outfit;margin:0}.ticket p{margin:4px 0;color:#383321}.ticket-controls{display:flex;gap:9px;align-items:center}.ticket select{padding:11px;background:white;border:1px solid #c5a800}.ticket label{font-size:12px}.ticket button{border:0;background:#111;color:#fff;padding:12px 15px}.price{font-size:25px;font-weight:600;font-variant-numeric:tabular-nums}.footer{padding:23px 6vw;border-top:1px solid #ddd;display:flex;justify-content:space-between;color:var(--muted);font-size:12px}summary{cursor:pointer;color:var(--ink)}@media(max-width:720px){.hero{grid-template-columns:1fr;padding:42px 6vw;gap:23px}.hero h1{font-size:clamp(58px,16vw,94px)}.geometry{height:260px}.head{display:block}.head p{margin-top:10px}.museum{grid-template-columns:1fr}.floor{height:260px}.roominfo{min-height:220px}.timeline{grid-template-columns:1fr;gap:8px}.ticket{grid-template-columns:1fr}.ticket-controls{flex-wrap:wrap}.footer{flex-wrap:wrap;gap:14px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
-</style></head><body><header class="nav"><a class="logo" href="#top">Kunsthalle 27</a><a href="../index.html">← Playground</a></header><main><section class="hero" id="top"><div><h1>Art makes<br>new rules.</h1><p>Works that make a room feel different. Discover the artists, ideas, and colors shaping our current exhibition.</p><button onclick="document.querySelector('#rooms').scrollIntoView({behavior:'smooth'})">Explore the galleries</button></div><div class="geometry" aria-label="Composition of primary Bauhaus forms"><span class="geo-red"></span><span class="geo-blue"></span><span class="geo-yellow"></span><span class="geo-line"></span></div></section><section class="section" id="rooms"><div class="head"><h2>Find your way through</h2><p>Tap a room on the plan to see what is on view and where to continue.</p></div><div class="museum"><div class="map"><svg class="floor" viewBox="0 0 500 350" role="img" aria-label="Interactive first floor gallery plan"><path class="room active" data-room="A" d="M25 25h180v135H25z"/><path class="room" data-room="B" d="M220 25h250v135H220z"/><path class="room" data-room="C" d="M25 180h140v140H25z"/><path class="room" data-room="D" d="M180 180h290v140H180z"/><path d="M205 90h15M165 250h15" stroke="#111" stroke-width="8"/><text x="95" y="100">A · Form</text><text x="320" y="100">B · Material</text><text x="70" y="255">C · Color</text><text x="285" y="255">D · Today</text></svg></div><article class="roominfo"><span id="roomlabel">Gallery A · Ground floor</span><div><h3 id="roomtitle">The shape of an idea</h3><p id="roomtext">Early studies and finished works meet in a room about balance, line, and the generous space between forms.</p></div><strong id="roomcount">12 works · 18 min</strong></article></div><div class="timeline"><div><div class="year" id="year">1927</div><label for="years">Exhibition timeline</label></div><div><input class="range" id="years" type="range" min="0" max="3" value="1"><div class="artwork"><div class="artthumb"></div><div><h3 id="artist">Anni Albers · Study in rhythm</h3><p id="artdesc">A woven study of repetition, pause, and changing light.</p></div></div></div></div></section><section class="section"><div class="head"><h2>Plan your visit</h2><p>Choose a timed entry and see the full price before you arrive. Members enter at no charge.</p></div><div class="ticket"><div><h3>General admission</h3><p id="ticketinfo">Today · 14:30 · 1 visitor</p></div><div class="ticket-controls"><label>Entry<select id="entry"><option>10:30</option><option>12:00</option><option selected>14:30</option><option>16:00</option></select></label><label>Visitors<select id="people"><option value="1">1 visitor</option><option value="2">2 visitors</option><option value="3">3 visitors</option><option value="4">4 visitors</option></select></label><label><input id="member" type="checkbox"> Member</label><span class="price" id="price">$18</span><button id="ticketbtn">Choose tickets</button></div></div></section><section class="section" style="padding-top:0"><div class="museum"><div><h2>Look slowly.</h2><p style="color:var(--muted);max-width:420px">The galleries are designed as a sequence of encounters, with space to pause and revisit what caught your eye.</p></div><div><h3 style="font:600 21px Outfit">Visitor information</h3><p style="color:var(--muted)">Open Tuesday through Sunday, 10:00 to 18:00. Step-free access throughout. A quiet hour begins at 10:00 each Wednesday.</p></div></div></section></main><footer class="footer"><span>Kunsthalle 27 · Art for the curious</span><details><summary>Craft notes</summary><p>A geometric museum guide with selectable gallery map, exhibition timeline and artwork focus, and admission calculator with member pricing.</p></details><span>Admission · $18 / $12 reduced</span></footer><script>
-let rooms={A:['Gallery A · Ground floor','The shape of an idea','Early studies and finished works meet in a room about balance, line, and the generous space between forms.','12 works · 18 min'],B:['Gallery B · Ground floor','Material in motion','Wood, metal, paper, and fiber invite the eye to compare how a material changes an idea.','9 works · 14 min'],C:['Gallery C · Ground floor','A study in color','Primary forms and unexpected combinations open a conversation about color as structure.','15 works · 22 min'],D:['Gallery D · Ground floor','The work of today','Recent commissions bring new voices into the conversation with the museum collection.','7 works · 16 min']};document.querySelectorAll('.room').forEach(r=>r.onclick=()=>{document.querySelectorAll('.room').forEach(x=>x.classList.toggle('active',x===r));let d=rooms[r.dataset.room];document.querySelector('#roomlabel').textContent=d[0];document.querySelector('#roomtitle').textContent=d[1];document.querySelector('#roomtext').textContent=d[2];document.querySelector('#roomcount').textContent=d[3]});let eras=[[1919,'Wassily Kandinsky · Composition study','Geometry and color find a shared rhythm.'],[1927,'Anni Albers · Study in rhythm','A woven study of repetition, pause, and changing light.'],[1934,'László Moholy-Nagy · Light play','A small experiment in the movement of reflected light.'],[1952,'Lina Bo Bardi · Living forms','Furniture and architecture shaped around the life of a room.']];document.querySelector('#years').oninput=e=>{let d=eras[+e.target.value];document.querySelector('#year').textContent=d[0];document.querySelector('#artist').textContent=d[1];document.querySelector('#artdesc').textContent=d[2]};function ticket(){let n=+document.querySelector('#people').value,member=document.querySelector('#member').checked,price=member?0:n*18;document.querySelector('#price').textContent='$'+price;document.querySelector('#ticketinfo').textContent='Today · '+document.querySelector('#entry').value+' · '+n+' visitor'+(n>1?'s':'')+(member?' · Member':'')}document.querySelector('#people').onchange=ticket;document.querySelector('#entry').onchange=ticket;document.querySelector('#member').onchange=ticket;document.querySelector('#ticketbtn').onclick=e=>e.currentTarget.textContent='Selection ready';
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Kunsthalle 27 | Art in motion</title>
+<meta name="description" content="A living guide to modern art, exhibitions, and the rooms of Kunsthalle 27.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper:#fff;
+  --surface:#f3f3f1;
+  --ink:#111;
+  --muted:#525252;
+  --blue:#0047ab;
+  --red:#e63228;
+  --yellow:#f3c928;
+  --line:#d8d8d5;
+  --ambient:rgba(0,71,171,.04);
+  --display:"Outfit",Arial,sans-serif;
+  --body:"Inter",Arial,sans-serif;
+}
+* { box-sizing:border-box; }
+html,body { margin:0; min-height:100%; max-width:100%; overflow-x:clip; }
+html { scroll-behavior:smooth; }
+body { background:var(--paper); color:var(--ink); font-family:var(--body); line-height:1.55; }
+button,input { font:inherit; }
+button,a { -webkit-tap-highlight-color:transparent; }
+a { color:inherit; text-decoration:none; }
+button { color:inherit; }
+.wrap { width:min(1320px,calc(100% - 64px)); margin-inline:auto; }
+.num,.price,.readout,output { font-variant-numeric:tabular-nums; }
+.topbar { min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:28px; border-bottom:1px solid var(--line); position:relative; z-index:5; background:#fff; }
+.brand { display:flex; align-items:center; gap:13px; font:700 17px/1 var(--display); letter-spacing:-.03em; white-space:nowrap; }
+.brandmark { width:29px; height:29px; display:grid; grid-template:1fr 1fr/1fr 1fr; gap:2px; transform:rotate(-9deg); }
+.brandmark i:nth-child(1) { background:var(--red); } .brandmark i:nth-child(2) { background:var(--blue); }
+.brandmark i:nth-child(3) { background:var(--yellow); } .brandmark i:nth-child(4) { background:#111; }
+.nav { display:flex; align-items:center; gap:26px; color:#343434; font-size:13px; }
+.nav a { transition:color .25s cubic-bezier(.22,1,.36,1); }
+.nav a:hover,.nav a:focus-visible { color:var(--blue); }
+.nav .nav-cta { color:#fff; background:var(--ink); padding:12px 17px; }
+.nav .return { border-bottom:1px solid #999; padding-bottom:3px; }
+.mobile-nav { display:none; }
+.hero { min-height:min(790px,calc(100svh - 76px)); padding:52px 0 44px; display:grid; grid-template-columns:1fr minmax(420px,.95fr); align-items:center; gap:32px; position:relative; isolation:isolate; overflow:hidden; }
+.hero:before { content:""; position:absolute; inset:-25% -15%; z-index:-2; background:radial-gradient(ellipse at 72% 50%,var(--ambient),transparent 52%); transition:background .45s ease; }
+.hero-copy { max-width:660px; padding:35px 0; position:relative; z-index:1; }
+.eyeline { font-size:14px; color:var(--muted); margin:0 0 28px; display:flex; align-items:center; gap:12px; }
+.eyeline:before { content:""; width:32px; height:3px; background:var(--blue); }
+h1,h2,h3,p { margin-top:0; }
+h1 { font:700 clamp(68px,9.4vw,132px)/.88 var(--display); letter-spacing:-.055em; max-width:740px; margin-bottom:28px; }
+h1 span { display:block; }
+.hero-copy>p { font-size:18px; color:#414141; max-width:440px; margin-bottom:30px; }
+.button { border:1px solid var(--ink); background:var(--ink); color:#fff; padding:14px 19px; display:inline-flex; align-items:center; gap:26px; cursor:pointer; font-size:14px; font-weight:600; transition:background .25s cubic-bezier(.22,1,.36,1),color .25s cubic-bezier(.22,1,.36,1),transform .25s cubic-bezier(.22,1,.36,1); }
+.button:hover { background:var(--blue); border-color:var(--blue); transform:translateY(-2px); }
+.button .arrow { font-size:19px; line-height:1; }
+.stage { min-height:520px; height:min(70vh,700px); position:relative; perspective:1200px; transform-style:preserve-3d; }
+.stage-frame { position:absolute; inset:6% 4% 5% 0; background:#f1f1ef; overflow:hidden; border:1px solid #e8e8e5; box-shadow:25px 30px 70px #11111113; transform:rotateY(-5deg) rotateX(1deg); transition:transform .3s cubic-bezier(.22,1,.36,1); }
+.stage-frame:after { content:""; position:absolute; inset:0; background:linear-gradient(124deg,transparent 30%,#fff8 52%,transparent 69%); pointer-events:none; transform:translateX(-110%); animation:sheen 9s ease-in-out infinite; }
+@keyframes sheen { 0%,68% { transform:translateX(-110%); } 88%,100% { transform:translateX(110%); } }
+.block { position:absolute; transition:transform .35s cubic-bezier(.22,1,.36,1); box-shadow:15px 18px 35px #0000001a; }
+.block-red { width:36%; height:42%; left:7%; top:8%; background:var(--red); }
+.block-blue { width:46%; height:49%; right:5%; top:18%; background:var(--blue); }
+.block-yellow { width:34%; height:29%; left:29%; bottom:6%; background:var(--yellow); }
+.block-black { width:19%; height:21%; left:8%; bottom:13%; background:var(--ink); }
+.circle { width:25%; aspect-ratio:1; position:absolute; right:17%; bottom:8%; border-radius:50%; border:22px solid var(--paper); background:var(--red); box-shadow:14px 15px 30px #0002; }
+.stage-label { position:absolute; left:5%; bottom:4%; z-index:2; color:#fff; font-size:13px; mix-blend-mode:difference; }
+.stage-note { position:absolute; right:0; top:5%; writing-mode:vertical-rl; color:var(--muted); font-size:13px; letter-spacing:.08em; }
+.hero-index { position:absolute; bottom:0; left:0; font-size:13px; color:var(--muted); }
+.hero-index span { color:var(--ink); }
+.section { padding:110px 0; position:relative; }
+.section-head { display:flex; align-items:end; justify-content:space-between; gap:30px; margin-bottom:46px; }
+.section-head h2 { font:600 clamp(42px,6vw,78px)/.96 var(--display); letter-spacing:-.045em; margin:0; max-width:700px; }
+.section-head p { max-width:370px; color:var(--muted); margin:0; font-size:15px; }
+.section-kicker { color:var(--blue); font-size:13px; margin-bottom:15px; }
+.exhibitions { background:var(--surface); }
+.timeline-layout { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr); gap:48px; align-items:center; }
+.timeline-art { min-height:475px; position:relative; background:#fff; display:grid; place-items:center; overflow:hidden; }
+.art-canvas { width:min(88%,560px); aspect-ratio:1.2; background:#eee; position:relative; overflow:hidden; box-shadow:12px 17px 45px #00000018; }
+.art-canvas .art-red { position:absolute; width:43%; height:53%; top:10%; left:9%; background:#d92f24; }
+.art-canvas .art-blue { position:absolute; width:35%; height:62%; bottom:0; right:7%; background:#164db5; }
+.art-canvas .art-yellow { position:absolute; width:37%; height:28%; bottom:11%; left:20%; background:#f0c32d; }
+.art-canvas .art-black { position:absolute; width:19%; aspect-ratio:1; border-radius:50%; background:#171717; left:58%; top:15%; }
+.art-caption { position:absolute; left:22px; bottom:16px; color:var(--muted); font-size:12px; }
+.art-counter { position:absolute; top:18px; right:20px; font-size:12px; color:var(--muted); }
+.timeline-control { margin-top:26px; display:grid; grid-template-columns:1fr auto; gap:8px 18px; align-items:center; }
+.timeline-control input { width:100%; accent-color:var(--blue); cursor:ew-resize; }
+.timeline-dates { grid-column:1/-1; display:flex; justify-content:space-between; color:var(--muted); font-size:12px; }
+.timeline-readout { font-size:14px; color:var(--muted); }
+.exhibit-info { padding:16px 0; }
+.exhibit-info .period { font-size:13px; color:var(--blue); margin-bottom:14px; }
+.exhibit-info h3 { font:600 clamp(36px,4.3vw,58px)/.98 var(--display); letter-spacing:-.045em; margin-bottom:18px; }
+.exhibit-info p { color:var(--muted); max-width:490px; font-size:15px; }
+.artist-line { display:flex; gap:13px; align-items:center; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:17px 0; margin:24px 0; font-size:13px; }
+.artist-line strong { font-weight:600; }
+.artist-dot { width:29px; height:29px; background:var(--yellow); border-radius:50%; }
+.text-link { display:inline-flex; align-items:center; gap:12px; color:var(--blue); font-size:14px; font-weight:600; border-bottom:1px solid currentColor; padding-bottom:5px; }
+.rooms { background:#fff; }
+.floor-layout { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(270px,.65fr); gap:42px; }
+.floorplan { background:#f4f4f1; padding:22px; min-height:560px; display:flex; align-items:center; }
+.floorplan svg { width:100%; height:auto; overflow:visible; }
+.room-shape { fill:#fff; stroke:#111; stroke-width:2; cursor:pointer; transition:fill .22s ease,stroke .22s ease,transform .22s ease; transform-box:fill-box; transform-origin:center; }
+.room-shape:hover,.room-shape:focus-visible { fill:#dce7f7; stroke:var(--blue); transform:scale(1.015); outline:none; }
+.room-shape.selected { fill:#0047ab; stroke:#0047ab; }
+.room-shape.selected + text { fill:#fff; }
+.room-label { pointer-events:none; fill:#171717; font:600 16px var(--body); }
+.room-num { pointer-events:none; fill:#626262; font:12px var(--body); }
+.plan-aside { display:flex; flex-direction:column; }
+.plan-aside h3 { font:600 38px/.98 var(--display); letter-spacing:-.04em; margin-bottom:12px; }
+.plan-aside>p { color:var(--muted); font-size:14px; }
+.room-detail { border-top:1px solid var(--line); margin-top:18px; padding:22px 0; }
+.room-detail h4 { font:600 22px/1.1 var(--display); margin:0 0 8px; }
+.room-detail p { color:var(--muted); font-size:14px; margin-bottom:14px; }
+.room-stats { display:grid; grid-template-columns:1fr 1fr; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.room-stats div { padding:15px 4px; }
+.room-stats div+div { border-left:1px solid var(--line); padding-left:18px; }
+.room-stats strong { display:block; font:600 22px var(--display); }
+.room-stats span { color:var(--muted); font-size:12px; }
+.room-list { display:grid; gap:0; }
+.room-choice { border:0; border-bottom:1px solid var(--line); background:none; text-align:left; padding:14px 2px; display:flex; justify-content:space-between; align-items:center; cursor:pointer; font-size:14px; transition:color .2s ease,padding .2s ease; }
+.room-choice:hover,.room-choice.active { color:var(--blue); padding-left:8px; }
+.room-choice span:last-child { color:var(--muted); font-variant-numeric:tabular-nums; }
+.visit { background:var(--ink); color:#fff; }
+.visit .section-head p { color:#b7b7b7; }
+.visit .section-kicker { color:#8db7ff; }
+.visit-grid { display:grid; grid-template-columns:1fr 1fr; gap:70px; }
+.ticket-panel { padding:28px; background:#1d1d1d; border:1px solid #333; }
+.ticket-row { display:grid; grid-template-columns:1fr auto auto; gap:13px; align-items:center; padding:17px 0; border-bottom:1px solid #424242; }
+.ticket-row label { font-size:15px; }
+.ticket-row small { display:block; color:#aaa; font-size:12px; margin-top:3px; }
+.qty { display:flex; align-items:center; gap:13px; }
+.qty button { width:34px; height:34px; background:transparent; border:1px solid #777; color:white; cursor:pointer; font-size:18px; }
+.qty button:hover { border-color:#8db7ff; color:#8db7ff; }
+.qty output { width:20px; text-align:center; }
+.ticket-price { width:68px; text-align:right; color:#ddd; font-size:14px; }
+.member-row { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:21px 0; border-bottom:1px solid #424242; }
+.member-row p { margin:0; font-size:14px; }
+.member-row small { display:block; color:#aaa; font-size:12px; }
+.switch { width:48px; height:27px; border:0; border-radius:20px; background:#565656; padding:3px; cursor:pointer; transition:background .25s ease; }
+.switch:after { content:""; display:block; width:21px; height:21px; border-radius:50%; background:#fff; transition:transform .25s cubic-bezier(.22,1,.36,1); }
+.switch[aria-checked="true"] { background:#3977d0; }
+.switch[aria-checked="true"]:after { transform:translateX(21px); }
+.total { display:flex; justify-content:space-between; align-items:end; padding:26px 0 22px; }
+.total span { color:#c5c5c5; font-size:13px; }
+.total strong { font:600 38px/1 var(--display); letter-spacing:-.04em; }
+.ticket-panel .button { width:100%; justify-content:space-between; background:var(--yellow); border-color:var(--yellow); color:#111; }
+.ticket-panel .button:hover { background:#ffe36b; }
+.visit-notes { padding:18px 0; }
+.visit-notes h3 { font:600 34px var(--display); letter-spacing:-.04em; }
+.visit-notes p { color:#b7b7b7; max-width:420px; font-size:15px; }
+.visit-fact { display:grid; grid-template-columns:115px 1fr; padding:15px 0; border-top:1px solid #3e3e3e; font-size:14px; }
+.visit-fact span { color:#aaa; }
+.visit-fact strong { font-weight:500; }
+.dial-section { background:#f3f3f1; overflow:hidden; }
+.dial-layout { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:50px; }
+.dial-copy h2 { font:600 clamp(44px,6vw,76px)/.92 var(--display); letter-spacing:-.05em; margin-bottom:20px; }
+.dial-copy p { color:var(--muted); max-width:460px; }
+.dial-wrap { display:grid; place-items:center; min-height:330px; position:relative; }
+.dial { width:245px; height:245px; border-radius:50%; border:1px solid #bbb; background:radial-gradient(circle,#fff 0 47%,#e8e8e6 48% 50%,#fff 51% 67%,#d0d0ce 68% 69%,#f3f3f1 70%); position:relative; cursor:grab; touch-action:none; box-shadow:0 25px 45px #0002,inset 0 3px 7px #fff; }
+.dial:active { cursor:grabbing; }
+.dial-needle { width:3px; height:84px; background:var(--blue); position:absolute; top:37px; left:calc(50% - 1.5px); transform-origin:50% 85px; transform:rotate(-135deg); }
+.dial-center { position:absolute; width:28px; height:28px; border-radius:50%; background:#111; top:calc(50% - 14px); left:calc(50% - 14px); border:5px solid #fff; }
+.dial-readout { position:absolute; bottom:34px; font:600 17px var(--display); background:#fff; padding:3px 9px; }
+.dial-caption { position:absolute; bottom:0; color:var(--muted); font-size:13px; }
+.program { background:#fff; }
+.program-grid { display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--line); }
+.program-card { padding:23px 22px 26px 0; border-bottom:1px solid var(--line); }
+.program-card+.program-card { border-left:1px solid var(--line); padding-left:23px; }
+.program-card span { color:var(--blue); font-size:12px; display:block; margin-bottom:18px; }
+.program-card h3 { font:600 24px/1.08 var(--display); letter-spacing:-.03em; margin-bottom:12px; }
+.program-card p { color:var(--muted); font-size:13px; margin:0; }
+.numbers { background:var(--yellow); }
+.numbers-grid { display:grid; grid-template-columns:1.3fr repeat(3,1fr); align-items:end; gap:25px; }
+.numbers h2 { font:600 52px/.95 var(--display); letter-spacing:-.045em; margin:0; }
+.metric { border-left:1px solid #1115; padding-left:20px; }
+.metric strong { display:block; font:600 clamp(33px,4vw,52px)/1 var(--display); letter-spacing:-.05em; }
+.metric span { display:block; color:#514517; font-size:13px; margin-top:9px; }
+.footer { background:#111; color:#fff; padding:53px 0 30px; }
+.footer-top { display:flex; justify-content:space-between; align-items:start; gap:30px; padding-bottom:45px; }
+.footer .brand { font-size:19px; }
+.footer-links { display:flex; gap:25px; color:#ccc; font-size:13px; }
+.footer-bottom { display:flex; justify-content:space-between; align-items:center; gap:20px; border-top:1px solid #444; padding-top:21px; color:#aaa; font-size:12px; }
+.footer a:hover { color:#fff; }
+.craft { color:#bbb; font-size:12px; max-width:520px; margin-top:20px; }
+.craft summary { cursor:pointer; color:#eee; }
+.craft p { margin:10px 0 0; }
+.modal-backdrop { position:fixed; inset:0; background:#111b; z-index:20; display:none; place-items:center; padding:22px; }
+.modal-backdrop.open { display:grid; }
+.modal { background:#fff; color:#111; max-width:540px; width:100%; padding:35px; position:relative; box-shadow:0 25px 80px #0005; }
+.modal-close { position:absolute; right:17px; top:14px; border:0; background:none; font-size:25px; cursor:pointer; }
+.modal h2 { font:600 36px/.95 var(--display); letter-spacing:-.04em; margin:10px 35px 14px 0; }
+.modal p { color:var(--muted); font-size:14px; }
+.modal-meta { display:flex; gap:18px; border-top:1px solid var(--line); padding-top:14px; font-size:12px; color:var(--muted); }
+.reveal { animation:rise .7s cubic-bezier(.22,1,.36,1) both; }
+@keyframes rise { from { transform:translateY(16px); } to { transform:translateY(0); } }
+@media (max-width:900px) {
+  .wrap { width:min(100% - 42px,720px); }
+  .hero { grid-template-columns:1fr 1fr; gap:10px; min-height:650px; }
+  h1 { font-size:clamp(66px,11vw,100px); }
+  .stage { min-height:430px; height:55vh; }
+  .timeline-layout,.floor-layout { grid-template-columns:1fr; }
+  .floorplan { min-height:420px; }
+  .visit-grid { gap:32px; }
+  .numbers-grid { grid-template-columns:1fr 1fr; }
+}
+@media (max-width:720px) {
+  .wrap { width:calc(100% - 36px); }
+  .topbar { min-height:68px; flex-wrap:wrap; padding:14px 0; gap:12px; }
+  .nav { order:3; width:100%; overflow:auto; gap:19px; padding-bottom:4px; font-size:12px; }
+  .nav .nav-cta { padding:9px 12px; }
+  .hero { display:flex; flex-direction:column; align-items:stretch; padding:32px 0 32px; gap:6px; min-height:0; }
+  .hero-copy { padding:20px 0 5px; }
+  .eyeline { margin-bottom:20px; }
+  h1 { font-size:clamp(67px,18vw,100px); }
+  .hero-copy>p { font-size:16px; max-width:360px; }
+  .stage { height:84vw; min-height:300px; max-height:490px; margin:0 0 18px 4%; }
+  .stage-note { display:none; }
+  .hero-index { position:static; }
+  .section { padding:76px 0; }
+  .section-head { display:block; margin-bottom:32px; }
+  .section-head h2 { margin-bottom:15px; }
+  .section-head p { font-size:14px; }
+  .timeline-layout { gap:25px; }
+  .timeline-art { min-height:330px; }
+  .floorplan { min-height:0; padding:10px; }
+  .floor-layout { gap:28px; }
+  .visit-grid,.dial-layout { grid-template-columns:1fr; gap:30px; }
+  .ticket-panel { padding:20px; }
+  .dial-wrap { min-height:290px; }
+  .program-grid { grid-template-columns:1fr; }
+  .program-card,.program-card+.program-card { padding:20px 0; border-left:0; }
+  .numbers-grid { grid-template-columns:1fr 1fr; gap:20px 12px; }
+  .numbers h2 { grid-column:1/-1; margin-bottom:10px; font-size:42px; }
+  .metric { padding-left:12px; }
+  .footer-top,.footer-bottom { flex-direction:column; align-items:flex-start; }
+  .footer-links { flex-wrap:wrap; gap:16px; }
+  .modal { padding:28px 22px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*:before,*:after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
+}
+</style>
+</head>
+<body>
+<header class="topbar wrap">
+  <a class="brand" href="#top" aria-label="Kunsthalle 27 home"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Kunsthalle 27</a>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="#exhibitions">Exhibitions</a><a href="#rooms">The building</a><a href="#visit">Plan a visit</a><a href="#program">Public program</a>
+    <a class="return" href="../index.html">← Playground</a><a class="nav-cta" href="#visit">Book a timed entry</a>
+  </nav>
+</header>
+<main id="top">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyeline">A museum for ideas in motion</p>
+      <h1 id="hero-title"><span>Look</span><span>again.</span></h1>
+      <p>Modern art is never finished. Find your way through the work, the rooms, and the questions that connect them.</p>
+      <a class="button" href="#exhibitions">Explore the current show <span class="arrow">↗</span></a>
+    </div>
+    <div class="stage" id="stage" aria-label="Interactive Bauhaus inspired geometric composition">
+      <div class="stage-frame">
+        <div class="block block-red"></div><div class="block block-blue"></div><div class="block block-yellow"></div>
+        <div class="block block-black"></div><div class="circle"></div>
+        <span class="stage-label">Composition in four planes, 2025</span>
+      </div>
+      <span class="stage-note">Move your pointer to shift the planes</span>
+    </div>
+    <div class="hero-index"><span>Gallery White</span> / Sculptural scale / Berlin</div>
+  </section>
+
+  <section class="section exhibitions" id="exhibitions">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="section-kicker">On view this season</p><h2>Ideas take shape<br>in the gallery.</h2></div>
+        <p>Scrub the exhibition calendar to meet a work at the moment it enters the story. Every stop opens a closer look.</p>
+      </div>
+      <div class="timeline-layout">
+        <div class="timeline">
+          <div class="timeline-art" id="timelineArt" role="button" tabindex="0" aria-label="Open artwork details">
+            <div class="art-canvas"><i class="art-red"></i><i class="art-blue"></i><i class="art-yellow"></i><i class="art-black"></i></div>
+            <span class="art-counter num" id="artCounter">01 / 06</span>
+            <span class="art-caption" id="artCaption">Mira Schendel, Spatial Poem 4, 1967</span>
+          </div>
+          <div class="timeline-control">
+            <label for="timelineRange" class="timeline-readout">Artwork <output id="timelineOutput" class="num">1</output> of 6</label>
+            <span class="timeline-readout" id="timelineYear">1967</span>
+            <input id="timelineRange" type="range" min="0" max="5" step="1" value="0" aria-label="Exhibition artwork timeline">
+            <div class="timeline-dates"><span>May 10</span><span>Jun 14</span><span>Jul 19</span><span>Aug 23</span><span>Sep 27</span><span>Nov 02</span></div>
+          </div>
+        </div>
+        <div class="exhibit-info">
+          <p class="period" id="exhibitPeriod">10 May to 2 November 2025 · Main galleries</p>
+          <h3 id="exhibitTitle">The shape of a thought</h3>
+          <p id="exhibitDescription">Six artists use line, color, and interval to make thought visible. The exhibition follows a century of experiments in how an artwork can organize the space around it.</p>
+          <div class="artist-line"><span class="artist-dot"></span><span>Featured artist</span><strong id="artistName">Mira Schendel</strong></div>
+          <a href="#rooms" class="text-link">Find the work in the building <span>↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section rooms" id="rooms">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="section-kicker">Your route through the museum</p><h2>Eight rooms.<br>One living collection.</h2></div>
+        <p>Select a room to see its current focus, access notes, and the time visitors usually spend there.</p>
+      </div>
+      <div class="floor-layout">
+        <div class="floorplan">
+          <svg viewBox="0 0 760 510" role="img" aria-label="Museum floorplan with eight selectable gallery rooms">
+            <path d="M35 35H725V475H35z" fill="#dededb"/>
+            <path d="M52 52H205V205H52z M220 52H382V205H220z M397 52H548V205H397z M563 52H708V205H563z M52 220H205V458H52z M220 220H382V458H220z M397 220H548V458H397z M563 220H708V458H563z" fill="#fff" stroke="#111" stroke-width="3"/>
+            <path d="M205 113h15M382 113h15M548 113h15M205 330h15M382 330h15M548 330h15" stroke="#0047ab" stroke-width="8"/>
+            <path d="M90 205v15m74-15v15m-74 238v15m74-15v15" stroke="#fff" stroke-width="9"/>
+            <rect class="room-shape selected" data-room="0" x="52" y="52" width="153" height="153" rx="2" tabindex="0" role="button" aria-label="Select room 1, Foundation"></rect>
+            <text class="room-label" x="72" y="115">Foundation</text><text class="room-num" x="72" y="140">Room 01</text>
+            <rect class="room-shape" data-room="1" x="220" y="52" width="162" height="153" rx="2" tabindex="0" role="button" aria-label="Select room 2, Color field"></rect>
+            <text class="room-label" x="240" y="115">Color field</text><text class="room-num" x="240" y="140">Room 02</text>
+            <rect class="room-shape" data-room="2" x="397" y="52" width="151" height="153" rx="2" tabindex="0" role="button" aria-label="Select room 3, Constructed"></rect>
+            <text class="room-label" x="417" y="115">Constructed</text><text class="room-num" x="417" y="140">Room 03</text>
+            <rect class="room-shape" data-room="3" x="563" y="52" width="145" height="153" rx="2" tabindex="0" role="button" aria-label="Select room 4, The body"></rect>
+            <text class="room-label" x="579" y="115">The body</text><text class="room-num" x="579" y="140">Room 04</text>
+            <rect class="room-shape" data-room="4" x="52" y="220" width="153" height="238" rx="2" tabindex="0" role="button" aria-label="Select room 5, Archive"></rect>
+            <text class="room-label" x="72" y="320">Archive</text><text class="room-num" x="72" y="345">Room 05</text>
+            <rect class="room-shape" data-room="5" x="220" y="220" width="162" height="238" rx="2" tabindex="0" role="button" aria-label="Select room 6, New voices"></rect>
+            <text class="room-label" x="240" y="320">New voices</text><text class="room-num" x="240" y="345">Room 06</text>
+            <rect class="room-shape" data-room="6" x="397" y="220" width="151" height="238" rx="2" tabindex="0" role="button" aria-label="Select room 7, Light lab"></rect>
+            <text class="room-label" x="417" y="320">Light lab</text><text class="room-num" x="417" y="345">Room 07</text>
+            <rect class="room-shape" data-room="7" x="563" y="220" width="145" height="238" rx="2" tabindex="0" role="button" aria-label="Select room 8, Reading room"></rect>
+            <text class="room-label" x="579" y="320">Reading room</text><text class="room-num" x="579" y="345">Room 08</text>
+            <text x="58" y="493" font-size="12" fill="#525252">WEST ENTRANCE</text><path d="M175 488h36m-7-7 7 7-7 7" stroke="#0047ab" fill="none" stroke-width="2"/>
+            <text x="594" y="493" font-size="12" fill="#525252">NORTH LIGHT</text>
+          </svg>
+        </div>
+        <aside class="plan-aside">
+          <h3>Choose a room<br>to begin.</h3>
+          <p>The visitor route is yours to compose. Galleries are connected by level access and rest points.</p>
+          <div class="room-detail" aria-live="polite">
+            <h4 id="roomTitle">Foundation</h4>
+            <p id="roomDescription">A compact introduction to the museum's collection, from early abstraction to the first experiments with industrial form.</p>
+            <div class="room-stats">
+              <div><strong id="roomWorks" class="num">12</strong><span>works on view</span></div>
+              <div><strong id="roomMinutes" class="num">18 min</strong><span>average visit</span></div>
+            </div>
+          </div>
+          <div class="room-list" id="roomList" aria-label="Gallery rooms"></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section visit" id="visit">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="section-kicker">A good visit starts here</p><h2>Make time<br>for looking.</h2></div>
+        <p>Choose a timed arrival and group size. Your reservation includes all galleries and the 12:30 curator introduction.</p>
+      </div>
+      <div class="visit-grid">
+        <div class="ticket-panel">
+          <div class="ticket-row"><label for="adultCount">Adult <small>Standard admission</small></label><div class="qty"><button data-kind="adult" data-step="-1" aria-label="Remove one adult">−</button><output id="adultCount">1</output><button data-kind="adult" data-step="1" aria-label="Add one adult">+</button></div><span class="ticket-price price">€18</span></div>
+          <div class="ticket-row"><label for="reducedCount">Reduced <small>Student, under 27, or over 65</small></label><div class="qty"><button data-kind="reduced" data-step="-1" aria-label="Remove one reduced ticket">−</button><output id="reducedCount">0</output><button data-kind="reduced" data-step="1" aria-label="Add one reduced ticket">+</button></div><span class="ticket-price price">€12</span></div>
+          <div class="ticket-row"><label for="childCount">Under 12 <small>Accompanied by an adult</small></label><div class="qty"><button data-kind="child" data-step="-1" aria-label="Remove one child ticket">−</button><output id="childCount">0</output><button data-kind="child" data-step="1" aria-label="Add one child ticket">+</button></div><span class="ticket-price price">Free</span></div>
+          <div class="member-row"><p>Member rate <small>20% off paid tickets</small></p><button class="switch" id="memberSwitch" role="switch" aria-checked="false" aria-label="Apply member discount"></button></div>
+          <div class="member-row"><p for="entryTime">Timed arrival <small>Entry window, valid for 30 minutes</small></p><select id="entryTime" aria-label="Choose arrival time"><option>10:00</option><option>10:30</option><option>11:00</option><option>11:30</option><option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option><option>14:00</option><option>14:30</option><option>15:00</option><option>15:30</option><option>16:00</option></select></div>
+          <div class="total"><span id="ticketSummary">1 adult · 10:00 arrival</span><strong id="ticketTotal" class="price">€18.00</strong></div>
+          <button class="button" id="reserveButton">Reserve this visit <span class="arrow">↗</span></button>
+        </div>
+        <div class="visit-notes">
+          <h3>Know before you go</h3>
+          <p>Choose the quieter first hour or arrive after lunch. Your ticket supports free access for local school groups.</p>
+          <div class="visit-fact"><span>Open</span><strong>Tuesday to Sunday, 10:00–18:00</strong></div>
+          <div class="visit-fact"><span>Late opening</span><strong>Thursday until 21:00</strong></div>
+          <div class="visit-fact"><span>Address</span><strong>27 Linienstraße, Mitte, Berlin</strong></div>
+          <div class="visit-fact"><span>Access</span><strong>Step-free entrance, lifts to all floors, quiet room</strong></div>
+          <div class="visit-fact"><span>Getting here</span><strong>U8 Rosenthaler Platz, 6 minute walk</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dial-section">
+    <div class="wrap dial-layout">
+      <div class="dial-copy">
+        <p class="section-kicker">A small museum instrument</p>
+        <h2>Set your pace<br>for looking.</h2>
+        <p>Turn the gallery dial to set aside a little more time. The route recommendation adjusts as your visit expands from a quick orientation to a slow afternoon.</p>
+        <a href="#rooms" class="text-link">Build a room route <span>↗</span></a>
+      </div>
+      <div class="dial-wrap">
+        <div class="dial" id="paceDial" role="slider" aria-label="Gallery visit pace" aria-valuemin="30" aria-valuemax="180" aria-valuenow="90" tabindex="0">
+          <i class="dial-needle"></i><i class="dial-center"></i><output class="dial-readout" id="dialReadout">90 min</output>
+        </div>
+        <span class="dial-caption">Drag the rim or use the arrow keys</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section program" id="program">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="section-kicker">Alongside the exhibitions</p><h2>Keep the conversation going.</h2></div>
+        <p>Small groups, clear ideas, and room to ask a better question. All sessions are included with museum admission.</p>
+      </div>
+      <div class="program-grid">
+        <article class="program-card"><span>Saturday · 11:00 · Studio 2</span><h3>Looking slowly: line and interval</h3><p>A guided close reading of three works, with time to draw what you notice. Materials supplied, no experience needed.</p></article>
+        <article class="program-card"><span>Thursday · 18:30 · Lecture room</span><h3>Can a color be a place?</h3><p>Curator Lena Vogt traces how artists use color to make a room feel larger, closer, or entirely imagined.</p></article>
+        <article class="program-card"><span>Sunday · 14:00 · Family studio</span><h3>Build a portable museum</h3><p>Families make a folding paper gallery and choose one object to carry into a new composition.</p></article>
+        <article class="program-card"><span>Wednesday · 13:00 · Room 6</span><h3>New voices, open table</h3><p>Meet the artists in our rotating project room and hear how a first sketch becomes a public work.</p></article>
+        <article class="program-card"><span>Friday · 16:00 · Main galleries</span><h3>Architecture for listening</h3><p>Explore the acoustics of the museum through a short walk and a live sound study with composer Niko Brandt.</p></article>
+        <article class="program-card"><span>First Sunday · 10:30 · Welcome desk</span><h3>A quieter way in</h3><p>A relaxed introduction before opening, with lower sound levels, softer lighting, and a flexible route.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section numbers">
+    <div class="wrap numbers-grid">
+      <h2>A place to<br>return to.</h2>
+      <div class="metric"><strong class="num">8,400</strong><span>works in the collection</span></div>
+      <div class="metric"><strong class="num">1968</strong><span>museum founded</span></div>
+      <div class="metric"><strong class="num">14,200</strong><span>young visitors welcomed yearly</span></div>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <a class="brand" href="#top"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Kunsthalle 27</a>
+      <nav class="footer-links" aria-label="Footer navigation"><a href="#exhibitions">Exhibitions</a><a href="#rooms">Visit the galleries</a><a href="#visit">Admission</a><a href="../index.html">← Playground</a></nav>
+    </div>
+    <details class="craft"><summary>Craft notes</summary><p>The identity borrows the clarity of modernist exhibition graphics: primary color, open white space, and modular forms. The floorplan, kinetic composition, timeline, and ticket planner are drawn and programmed directly in this page.</p></details>
+    <div class="footer-bottom"><span>© Kunsthalle 27 · Berlin</span><span>Art is a way to keep looking.</span></div>
+  </div>
+</footer>
+<div class="modal-backdrop" id="artModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal"><button class="modal-close" id="modalClose" aria-label="Close artwork details">×</button>
+    <p class="section-kicker">Work in focus</p><h2 id="modalTitle">Spatial Poem 4</h2>
+    <p id="modalText">A suspended line turns the wall into a field of possible readings.</p>
+    <div class="modal-meta"><span id="modalArtist">Mira Schendel</span><span id="modalDate">1967</span><span>Room 02</span></div>
+  </div>
+</div>
+<script>
+const exhibits=[
+ {artist:"Mira Schendel",title:"Spatial Poem 4",year:"1967",caption:"Mira Schendel, Spatial Poem 4, 1967",desc:"A suspended line turns the wall into a field of possible readings. The work asks what a mark can hold when it is almost weightless.",period:"10 May to 2 November 2025 · Main galleries"},
+ {artist:"Anni Albers",title:"Study for a woven field",year:"1936",caption:"Anni Albers, Study for a woven field, 1936",desc:"Threads cross and recede, making a material surface behave like a drawing. Albers treats structure as a language that can be learned by hand.",period:"10 May to 2 November 2025 · Main galleries"},
+ {artist:"László Moholy-Nagy",title:"Light Modulator",year:"1930",caption:"László Moholy-Nagy, Light Modulator, 1930",desc:"A study of reflected light and moving planes. Each shift changes the balance between object and shadow, asking the visitor to follow time as a material.",period:"10 May to 2 November 2025 · North gallery"},
+ {artist:"Sonia Delaunay",title:"Rhythm in orange",year:"1938",caption:"Sonia Delaunay, Rhythm in orange, 1938",desc:"Circular fragments move across the picture plane with the energy of a city crossing. Repeated color creates a pulse without a single fixed center.",period:"10 May to 2 November 2025 · Main galleries"},
+ {artist:"Josef Albers",title:"Homage to the square",year:"1964",caption:"Josef Albers, Homage to the square, 1964",desc:"Nested color fields make the eye compare relationships rather than objects. The smallest change in value can alter the apparent temperature of the whole.",period:"10 May to 2 November 2025 · Room 03"},
+ {artist:"Lygia Clark",title:"Bichos, study no. 7",year:"1962",caption:"Lygia Clark, Bichos, study no. 7, 1962",desc:"A hinged sculpture changes with the hands that meet it. Form becomes an agreement between material, movement, and the person willing to participate.",period:"10 May to 2 November 2025 · Room 04"}
+];
+const rooms=[
+ {name:"Foundation",works:12,minutes:18,desc:"A compact introduction to the museum's collection, from early abstraction to the first experiments with industrial form."},
+ {name:"Color field",works:9,minutes:22,desc:"Large canvases use adjacency and scale to make color feel architectural. Benches are placed for a longer view."},
+ {name:"Constructed",works:16,minutes:25,desc:"Models, drawings, and assembled objects reveal how artists turn a plan into a physical proposition."},
+ {name:"The body",works:7,minutes:14,desc:"Sculpture and performance documents consider gesture, balance, and how a viewer occupies a work's space."},
+ {name:"Archive",works:34,minutes:20,desc:"Printed matter, letters, and photographs trace friendships and arguments that shaped the collection."},
+ {name:"New voices",works:5,minutes:18,desc:"A changing project room for artists working with today's questions and the museum's older collection."},
+ {name:"Light lab",works:4,minutes:16,desc:"Light-sensitive studies change across the day. A low glare setting protects the objects and helps the eye adjust."},
+ {name:"Reading room",works:28,minutes:30,desc:"A calm place to browse artist books, collection notes, and a rotating selection of research materials."}
+];
+const range=document.querySelector("#timelineRange");
+function showExhibit(index){
+ const item=exhibits[index];
+ document.querySelector("#timelineOutput").value=index+1;
+ document.querySelector("#timelineYear").textContent=item.year;
+ document.querySelector("#artCounter").textContent=String(index+1).padStart(2,"0")+" / 06";
+ document.querySelector("#artCaption").textContent=item.caption;
+ document.querySelector("#exhibitTitle").textContent=index===0?"The shape of a thought":item.title;
+ document.querySelector("#exhibitDescription").textContent=item.desc;
+ document.querySelector("#artistName").textContent=item.artist;
+ document.querySelector("#exhibitPeriod").textContent=item.period;
+ const colors=[["#d92f24","#164db5","#f0c32d","#171717"],["#b94b37","#375b82","#dfb852","#222"],["#e2ad2c","#436a8c","#d84e3b","#181818"],["#e65b30","#17458f","#f0bb29","#34223f"],["#dfc252","#4167a8","#d04937","#1c1c1c"],["#cf4233","#174b9a","#edc63a","#111"]];
+ document.querySelector(".art-red").style.background=colors[index][0];
+ document.querySelector(".art-blue").style.background=colors[index][1];
+ document.querySelector(".art-yellow").style.background=colors[index][2];
+ document.querySelector(".art-black").style.background=colors[index][3];
+}
+range.addEventListener("input",()=>showExhibit(Number(range.value)));
+function openArtwork(){
+ const index=Number(range.value), item=exhibits[index];
+ document.querySelector("#modalTitle").textContent=item.title;
+ document.querySelector("#modalText").textContent=item.desc;
+ document.querySelector("#modalArtist").textContent=item.artist;
+ document.querySelector("#modalDate").textContent=item.year;
+ document.querySelector("#artModal").classList.add("open");
+ document.querySelector("#modalClose").focus();
+}
+document.querySelector("#timelineArt").addEventListener("click",openArtwork);
+document.querySelector("#timelineArt").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openArtwork();}});
+document.querySelector("#modalClose").addEventListener("click",()=>document.querySelector("#artModal").classList.remove("open"));
+document.querySelector("#artModal").addEventListener("click",e=>{if(e.target.id==="artModal")e.currentTarget.classList.remove("open");});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelector("#artModal").classList.remove("open");});
+const roomDetail=(index)=>{
+ const room=rooms[index];
+ document.querySelectorAll(".room-shape").forEach((el,i)=>el.classList.toggle("selected",i===index));
+ document.querySelectorAll(".room-choice").forEach((el,i)=>el.classList.toggle("active",i===index));
+ document.querySelector("#roomTitle").textContent=room.name;
+ document.querySelector("#roomDescription").textContent=room.desc;
+ document.querySelector("#roomWorks").textContent=room.works;
+ document.querySelector("#roomMinutes").textContent=room.minutes+" min";
+};
+document.querySelectorAll(".room-shape").forEach(el=>{
+ const choose=()=>roomDetail(Number(el.dataset.room));
+ el.addEventListener("click",choose);
+ el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();choose();}});
+});
+const roomList=document.querySelector("#roomList");
+rooms.forEach((room,index)=>{
+ const button=document.createElement("button");
+ button.className="room-choice"+(index===0?" active":"");
+ button.innerHTML="<span>"+room.name+"</span><span>"+String(index+1).padStart(2,"0")+"</span>";
+ button.addEventListener("click",()=>roomDetail(index));
+ roomList.append(button);
+});
+const counts={adult:1,reduced:0,child:0}, rates={adult:18,reduced:12,child:0};
+let member=false;
+function updateTickets(){
+ let sum=0,people=0;
+ Object.keys(counts).forEach(kind=>{
+  document.querySelector("#"+kind+"Count").value=counts[kind];
+  sum+=counts[kind]*rates[kind]; people+=counts[kind];
+ });
+ if(member)sum=Math.round(sum*.8*100)/100;
+ const time=document.querySelector("#entryTime").value;
+ document.querySelector("#ticketTotal").textContent="€"+sum.toFixed(2);
+ document.querySelector("#ticketSummary").textContent=people+" "+(people===1?"guest":"guests")+" · "+time+" arrival"+(member?" · member rate":"");
+}
+document.querySelectorAll("[data-kind]").forEach(button=>button.addEventListener("click",()=>{
+ const kind=button.dataset.kind;
+ counts[kind]=Math.max(0,Math.min(8,counts[kind]+Number(button.dataset.step)));
+ updateTickets();
+}));
+document.querySelector("#memberSwitch").addEventListener("click",e=>{
+ member=!member;e.currentTarget.setAttribute("aria-checked",String(member));updateTickets();
+});
+document.querySelector("#entryTime").addEventListener("change",updateTickets);
+document.querySelector("#reserveButton").addEventListener("click",()=>{
+ const total=document.querySelector("#ticketTotal").textContent;
+ document.querySelector("#reserveButton").innerHTML="Visit selected · "+total+" <span class='arrow'>✓</span>";
+});
+const dial=document.querySelector("#paceDial"), needle=document.querySelector(".dial-needle");
+let dragging=false;
+function setDial(value){
+ const minutes=Math.max(30,Math.min(180,Math.round(value/15)*15));
+ const angle=-135+(minutes-30)/150*270;
+ needle.style.transform="rotate("+angle+"deg)";
+ document.querySelector("#dialReadout").textContent=minutes+" min";
+ dial.setAttribute("aria-valuenow",minutes);
+}
+function dialMove(event){
+ const rect=dial.getBoundingClientRect(),x=event.clientX-(rect.left+rect.width/2),y=event.clientY-(rect.top+rect.height/2);
+ let angle=Math.atan2(y,x)*180/Math.PI+90;
+ if(angle< -135)angle=angle+360;
+ setDial(30+(Math.max(-135,Math.min(135,angle))+135)/270*150);
+}
+dial.addEventListener("pointerdown",e=>{dragging=true;dial.setPointerCapture(e.pointerId);dialMove(e);});
+dial.addEventListener("pointermove",e=>{if(dragging)dialMove(e);});
+dial.addEventListener("pointerup",()=>dragging=false);
+dial.addEventListener("pointercancel",()=>dragging=false);
+dial.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowUp"){e.preventDefault();setDial(Number(dial.getAttribute("aria-valuenow"))+15);}if(e.key==="ArrowLeft"||e.key==="ArrowDown"){e.preventDefault();setDial(Number(dial.getAttribute("aria-valuenow"))-15);}});
+const stage=document.querySelector("#stage");
+stage.addEventListener("pointermove",e=>{
+ const rect=stage.getBoundingClientRect(),x=(e.clientX-rect.left)/rect.width-.5,y=(e.clientY-rect.top)/rect.height-.5;
+ stage.querySelector(".stage-frame").style.transform="rotateY("+(-5+x*8)+"deg) rotateX("+(-y*5)+"deg)";
+ stage.querySelector(".block-red").style.transform="translate("+x*8+"px,"+y*7+"px)";
+ stage.querySelector(".block-blue").style.transform="translate("+x*-10+"px,"+y*-8+"px)";
+ stage.querySelector(".block-yellow").style.transform="translate("+x*5+"px,"+y*-5+"px)";
+});
+stage.addEventListener("pointerleave",()=>{
+ stage.querySelector(".stage-frame").style.transform="";
+ stage.querySelectorAll(".block").forEach(el=>el.style.transform="");
+});
+let scrollQueued=false;
+function updateAtmosphere(){
+ const max=document.documentElement.scrollHeight-innerHeight;
+ const progress=max>0?scrollY/max:0;
+ const r=Math.round(255-31*progress),g=Math.round(255-14*progress),b=Math.round(255-3*progress);
+ document.documentElement.style.setProperty("--ambient","rgba(0,"+(70-Math.round(35*progress))+",171,"+(.04+progress*.11)+")");
+ document.documentElement.style.setProperty("--paper","rgb("+r+","+g+","+b+")");
+ scrollQueued=false;
+}
+window.addEventListener("scroll",()=>{if(!scrollQueued){scrollQueued=true;requestAnimationFrame(updateAtmosphere);}},{passive:true});
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("reveal");observer.unobserve(entry.target);}}),{threshold:.08});
+document.querySelectorAll(".section-head,.program-card,.metric,.dial").forEach(el=>observer.observe(el));
+updateTickets();showExhibit(0);
+</script>
+</body>
+</html>
