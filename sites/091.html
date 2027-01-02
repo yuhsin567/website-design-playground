@@ -3,544 +3,478 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f6f8fa">
-<title>Compound Arc | Growth planner</title>
+<meta name="theme-color" content="#F3F4F6">
+<title>Nomad Carry | Precision travel luggage</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-
 :root{
---bg:#F6F8FA;
---paper:#fff;
---ink:#0F172A;
---muted:#475569;
---accent:#0D9488;
---line:#DCE4E9;
---soft:#E9F5F3;
-font-family:Inter,Arial,sans-serif;
-color:var(--ink);
-background:var(--bg);
-font-synthesis:none;
-font-optical-sizing:auto}
-*{
-box-sizing:border-box}
-body{
-margin:0;
-background:var(--bg);
-font-size:15px}
-button,input{
-font:inherit}
-button{
-cursor:pointer}
-a{
-color:inherit}
-.top{
-height:72px;
-border-bottom:1px solid var(--line);
-display:flex;
-align-items:center;
-justify-content:space-between;
-padding:0 clamp(20px,5vw,80px);
-background:rgba(246,248,250,.9)}
-.brand{
-font:800 19px 'Plus Jakarta Sans';
-letter-spacing:-.04em}
-.brand i{
-font-style:normal;
-color:var(--accent)}
-.top nav{
-display:flex;
-gap:25px;
-color:var(--muted);
-font-size:14px}
-.top a{
-text-decoration:none}
-.shell{
-max-width:1250px;
-margin:auto;
-padding:34px 28px 90px}
-.intro{
-display:flex;
-align-items:end;
-justify-content:space-between;
-margin-bottom:25px}
-.intro h1{
-font:700 clamp(29px,3.5vw,43px)/1.08 'Plus Jakarta Sans';
-letter-spacing:-.045em;
-margin:0 0 8px}
-.intro p{
-color:var(--muted);
-margin:0;
-max-width:640px;
-line-height:1.55}
-.saved{
-color:var(--muted);
-font-size:13px}
-.saved strong{
-color:var(--accent);
-font-variant-numeric:tabular-nums}
-.workspace{
-display:grid;
-grid-template-columns:1.7fr .83fr;
-gap:18px;
-align-items:start}
-.card{
-background:var(--paper);
-border:1px solid var(--line);
-border-radius:16px;
-box-shadow:0 12px 36px #1020300b}
-.chartCard{
-padding:21px 22px 16px}
-.cardHead{
-display:flex;
-justify-content:space-between;
-align-items:center}
-.cardHead h2{
-font-size:16px;
-margin:0}
-.toggle{
-display:flex;
-gap:2px;
-background:#eef2f4;
-padding:3px;
-border-radius:8px}
-.toggle button{
-border:0;
-background:transparent;
-border-radius:6px;
-padding:7px 10px;
-color:var(--muted);
-font-size:13px}
-.toggle button[aria-pressed=true]{
-background:white;
-color:var(--ink);
-box-shadow:0 1px 3px #17202a20}
-.big{
-font:700 32px 'Plus Jakarta Sans';
-letter-spacing:-.04em;
-margin:18px 0 2px;
-font-variant-numeric:tabular-nums}
-.sub{
-color:var(--muted);
-font-size:13px}
-.plot{
-height:290px;
-margin-top:8px;
-position:relative}
-.plot svg{
-width:100%;
-height:100%;
-overflow:visible}
-.gridline{
-stroke:#e7ecef;
-stroke-width:1}
-.axis{
-font:13px Inter;
-fill:#64748b}
-.area{
-fill:url(#wash)}
-.linePrincipal{
-fill:none;
-stroke:#94a3b8;
-stroke-width:2;
-stroke-dasharray:5 5}
-.lineTotal{
-fill:none;
-stroke:var(--accent);
-stroke-width:3}
-.cursorLine{
-stroke:#607786;
-stroke-dasharray:4 5}
-.legend{
-display:flex;
-gap:22px;
-color:var(--muted);
-font-size:13px;
-margin-top:3px}
-.legend span:before{
-content:'';
-display:inline-block;
-width:9px;
-height:9px;
-border-radius:50%;
-background:var(--accent);
-margin-right:7px}
-.legend span+span:before{
-background:#94a3b8}
-.controls{
-padding:21px}
-.controls h2{
-font-size:16px;
-margin:0 0 21px}
-.control{
-margin:20px 0}
-.control label{
-display:flex;
-justify-content:space-between;
-align-items:center;
-font-size:13px;
-color:var(--muted);
-margin-bottom:10px}
-.control output{
-color:var(--ink);
-font-weight:700;
-font-variant-numeric:tabular-nums}
-.control input[type=range]{
-width:100%;
-accent-color:var(--accent)}
-.rangeEnds{
-display:flex;
-justify-content:space-between;
-color:#718096;
-font-size:13px;
-margin-top:4px}
-.principalBreak{
-border-top:1px solid var(--line);
-padding-top:16px;
-margin-top:18px}
-.breakRow{
-display:flex;
-justify-content:space-between;
-padding:6px 0;
-font-size:13px;
-color:var(--muted)}
-.breakRow b{
-color:var(--ink);
-font-variant-numeric:tabular-nums}
-.infl{
-display:flex;
-gap:10px;
-align-items:center;
-margin-top:18px;
-padding:14px;
-background:var(--soft);
-border-radius:11px;
-font-size:13px}
-.infl input{
-width:18px;
-height:18px;
-accent-color:var(--accent)}
-.milestones{
-margin-top:18px;
-padding:21px}
-.milestones h2{
-font-size:16px;
-margin:0 0 17px}
-.milestoneGrid{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:12px}
-.milestone{
-padding:14px;
-border:1px solid var(--line);
-border-radius:11px}
-.milestone small{
-color:var(--muted)}
-.milestone strong{
-display:block;
-margin:8px 0 3px;
-font:700 19px 'Plus Jakarta Sans';
-font-variant-numeric:tabular-nums}
-.milestone p{
-font-size:13px;
-color:var(--muted);
-margin:0}
-.foot{
-padding:32px 0 0;
-color:var(--muted);
-font-size:13px;
-display:flex;
-justify-content:space-between}
-.craft{
-max-width:1250px;
-margin:0 auto 30px;
-padding:0 28px}
-.craft details{
-border-top:1px solid var(--line);
-padding:14px 0;
-color:var(--muted);
-font-size:13px}
-.craft summary{
-cursor:pointer;
-color:#334155}
-.craft p{
-max-width:700px;
-line-height:1.6}
-.sr{
-position:absolute;
-width:1px;
-height:1px;
-padding:0;
-margin:-1px;
-overflow:hidden;
-clip:rect(0,0,0,0);
-white-space:nowrap;
-border:0}
-@media(max-width:760px){
-.top{
-height:60px;
-padding:0 18px}
-.top nav{
-gap:13px;
-font-size:13px}
-.shell{
-padding:25px 15px 55px}
-.intro{
-display:block}
-.saved{
-margin-top:12px}
-.workspace{
-grid-template-columns:1fr}
-.plot{
-height:230px}
-.milestoneGrid{
-grid-template-columns:1fr}
-.foot{
-display:block}
-.foot span{
-display:block;
-margin-top:12px}
-}
-@media(prefers-reduced-motion:reduce){
-*,*:before,*:after{
-scroll-behavior:auto!important;
-animation-duration:.01ms!important;
-transition-duration:.01ms!important}
-}
-
+--bg:#F3F4F6;--surface:#E4E7EC;--ink:#111418;--muted:#525B66;--accent:#E85D04;
+--white:#fff;--line:#C9CED6;--dark:#262A30;--radius:18px}
+*{box-sizing:border-box}
+html,body{overflow-x:clip;max-width:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+button,input,select{font:inherit}
+button,a{cursor:pointer}
+a{color:inherit;text-decoration:none}
+img,canvas,svg{display:block;max-width:100%}
+.grid>*,.hero>*,.split>*,.rail>*,.specGrid>*{min-width:0}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #A43A00;outline-offset:3px}
+.siteHeader{position:sticky;top:0;z-index:50;height:74px;padding:0 clamp(18px,4vw,64px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #11141818;background:#F3F4F6E8;backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:10px;font:700 21px Space Grotesk,system-ui,sans-serif;letter-spacing:-.04em}
+.brandMark{width:34px;height:34px;border:2px solid var(--ink);border-radius:50%;position:relative}
+.brandMark:before{content:"";position:absolute;width:12px;height:12px;border:2px solid var(--accent);border-radius:50%;left:9px;top:9px}
+.nav{display:flex;align-items:center;gap:24px}
+.nav a{font-size:14px;color:var(--muted)}
+.cartButton{height:42px;border:1px solid var(--ink);background:transparent;border-radius:24px;padding:0 15px;color:var(--ink);display:flex;align-items:center;gap:8px}
+.cartCount{min-width:20px;height:20px;border-radius:50%;background:var(--accent);color:white;display:grid;place-items:center;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.hero{min-height:720px;display:grid;grid-template-columns:minmax(0,.86fr) minmax(420px,1.14fr);border-bottom:1px solid var(--line)}
+.heroCopy{padding:clamp(48px,7vw,96px) clamp(22px,6vw,82px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.eyebrow{font-size:14px;font-weight:700;color:var(--accent);letter-spacing:.02em;margin-bottom:18px}
+h1,h2,h3{font-family:Space Grotesk,system-ui,sans-serif;line-height:.98;letter-spacing:-.055em;margin:0}
+h1{font-size:clamp(48px,6.4vw,94px);max-width:760px}
+.heroCopy p{max-width:580px;color:var(--muted);font-size:clamp(17px,1.4vw,20px);margin:24px 0 30px}
+.heroActions{display:flex;gap:12px;flex-wrap:wrap}
+.primary,.secondary{min-height:52px;border-radius:4px;padding:0 20px;font-weight:700;letter-spacing:-.02em}
+.primary{border:1px solid var(--accent);background:var(--accent);color:white}
+.secondary{border:1px solid var(--ink);background:transparent;color:var(--ink)}
+.trustRow{display:flex;gap:28px;margin-top:38px;color:var(--muted);font-size:13px}
+.trustRow strong{display:block;color:var(--ink);font-size:16px;font-variant-numeric:tabular-nums}
+.visual{position:relative;min-height:650px;overflow:hidden;background:linear-gradient(145deg,#D8DCE2,#EEF0F3);border-left:1px solid var(--line);perspective:900px}
+.visual:before{content:"";position:absolute;left:-20%;right:-20%;top:55%;height:1px;background:#11141833;transform:rotate(-28deg)}
+.visual:after{content:"";position:absolute;width:700px;height:700px;border:1px solid #11141812;border-radius:50%;right:-340px;top:-280px}
+.caseStage{position:absolute;inset:38px 24px 150px;display:grid;place-items:center;transform-style:preserve-3d;perspective:850px}
+.case{width:min(390px,72%);height:min(520px,78%);position:relative;border-radius:44px 44px 34px 34px;background:var(--shell,#AEB5BD);box-shadow:0 38px 32px #11141838,inset 0 0 0 2px #707883,inset 14px 0 26px #FFFFFF55,inset -12px 0 24px #59616A55;transform-style:preserve-3d;transform:rotateX(4deg) rotateY(-20deg) rotateZ(1deg);transition:transform 700ms cubic-bezier(.22,1,.36,1),background 300ms cubic-bezier(.22,1,.36,1)}
+.case:before{content:"";position:absolute;inset:18px;border:2px solid #FFFFFF66;border-radius:36px 36px 26px 26px;box-shadow:inset 0 0 0 1px #6F7780}
+.case:after{content:"";position:absolute;left:50%;top:-54px;width:150px;height:58px;border:9px solid #5C6269;border-bottom:0;border-radius:16px 16px 0 0;transform:translateX(-50%) translateZ(18px)}
+.shellLine{position:absolute;left:0;right:0;top:20%;height:2px;background:#FFFFFF55}
+.shellLine.two{top:50%}
+.shellLine.three{top:76%}
+.wheel{position:absolute;bottom:-18px;width:66px;height:26px;border-radius:0 0 16px 16px;background:#30343A;border:5px solid #171A1E;box-shadow:0 8px 10px #11141840}
+.wheel.left{left:46px}.wheel.right{right:46px}
+.handle{position:absolute;left:50%;bottom:-68px;width:180px;height:60px;transform:translateX(-50%);border:12px solid #25292E;border-top:0;border-radius:0 0 20px 20px}
+.visualPanel{position:absolute;left:22px;right:22px;bottom:20px;height:118px;background:#FFFFFFE8;border:1px solid #11141822;border-radius:12px;padding:16px 18px;display:grid;grid-template-columns:1fr 1fr 1.25fr;align-items:center;gap:12px;backdrop-filter:blur(8px)}
+.panelLabel{font-size:12px;color:var(--muted);margin-bottom:7px}
+.swatches{display:flex;gap:7px}
+.swatch{width:30px;height:30px;border:2px solid white;border-radius:50%;box-shadow:0 0 0 1px #11141833}
+.sizeButtons{display:flex;gap:5px}
+.sizeButtons button{border:1px solid var(--line);background:white;padding:8px 9px;border-radius:3px;font-size:13px}
+.sizeButtons button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:white}
+.section{max-width:1320px;margin:auto;padding:clamp(70px,9vw,120px) clamp(22px,5vw,64px)}
+.sectionHead{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:42px}
+.sectionHead h2{font-size:clamp(38px,5vw,68px);max-width:760px}
+.sectionHead p{max-width:420px;color:var(--muted)}
+.configGrid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
+.blueprint{min-height:520px;position:relative;border:1px solid var(--line);background:#E9EBEF;overflow:hidden}
+.blueprint svg{width:100%;height:100%;position:absolute;inset:0}
+.drawPath{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1200;stroke-dashoffset:1200}
+.mapLabel{position:absolute;left:24px;bottom:20px;font-size:13px;background:#fff;padding:8px 10px;border:1px solid var(--line)}
+.productSpec{border:1px solid var(--line);padding:clamp(24px,4vw,48px);background:white}
+.productSpec h3{font-size:34px;margin-bottom:14px}
+.productSpec p{color:var(--muted)}
+.specGrid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin:26px 0}
+.spec{background:white;padding:16px;font-size:14px}
+.spec strong{display:block;font:700 20px Space Grotesk,system-ui,sans-serif;font-variant-numeric:tabular-nums;margin-bottom:4px}
+.progressLine{height:8px;background:var(--surface);border-radius:8px;overflow:hidden}
+.progressLine span{display:block;height:100%;width:72%;background:var(--accent);transform-origin:left}
+.beforeAfter{height:460px;position:relative;overflow:hidden;border:1px solid var(--line);background:#BEC4CB;touch-action:none}
+.before,.after{position:absolute;inset:0}
+.before{background:radial-gradient(circle at 55% 45%,#F9FAFB 0 7%,#AEB5BC 8% 16%,#D5D9DE 17% 38%,#A9AFB6 39% 65%,#7C848D 66%)}
+.after{background:radial-gradient(circle at 55% 45%,#1A1D21 0 7%,#3E444A 8% 16%,#626A73 17% 38%,#34393F 39% 65%,#17191C 66%);clip-path:inset(0 0 0 50%)}
+.caseShape{position:absolute;left:50%;top:50%;width:190px;height:300px;transform:translate(-50%,-50%);border:10px solid #11141880;border-radius:32px 32px 22px 22px}
+.caseShape:before{content:"";position:absolute;width:82px;height:38px;left:44px;top:-44px;border:8px solid #11141880;border-bottom:0;border-radius:12px 12px 0 0}
+.veil{position:absolute;top:0;bottom:0;left:50%;width:2px;background:white;box-shadow:0 0 0 1px #11141840}
+.veilHandle{position:absolute;left:50%;top:50%;width:56px;height:56px;transform:translate(-50%,-50%);border:1px solid #111418;background:white;border-radius:50%;display:grid;place-items:center;font-weight:700}
+.comparison{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.checker{border:1px solid var(--line);background:white;padding:32px}
+.checker h3{font-size:34px;margin-bottom:20px}
+.checker select{width:100%;height:54px;border:1px solid var(--line);background:var(--bg);padding:0 12px;margin-bottom:12px}
+.compat{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:16px 0;font-size:14px}
+.compat b{color:#237A50;font-size:18px;font-variant-numeric:tabular-nums}
+.packing{border:1px solid var(--line);background:var(--surface);padding:32px}
+.packing h3{font-size:34px;margin-bottom:20px}
+.packingBars{display:grid;gap:14px}
+.packRow{display:grid;grid-template-columns:110px 1fr 48px;align-items:center;gap:10px;font-size:14px}
+.packTrack{height:10px;background:white;border-radius:8px;overflow:hidden}
+.packTrack i{display:block;height:100%;background:var(--accent);width:var(--w)}
+.packRow output{text-align:right;font-variant-numeric:tabular-nums}
+.bundle{margin-top:24px;border-top:1px solid var(--line);padding-top:20px;display:flex;justify-content:space-between;align-items:center}
+.bundle strong{font:700 24px Space Grotesk,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.products{background:var(--dark);color:white}
+.products .sectionHead p{color:#C8CDD4}
+.railWrap{position:relative;height:620px;overflow:hidden}
+.rail{position:absolute;left:0;top:0;height:100%;display:flex;gap:18px;will-change:transform}
+.productCard{width:390px;flex:none;border:1px solid #FFFFFF26;background:#343941;position:relative;padding:18px}
+.productArt{height:350px;display:grid;place-items:center;position:relative;background:linear-gradient(145deg,#C9CDD3,#6B7178)}
+.miniCase{width:180px;height:260px;border-radius:30px 30px 20px 20px;background:var(--c,#AEB5BD);box-shadow:inset 0 0 0 2px #FFFFFF66,0 26px 24px #11141855;position:relative}
+.miniCase:before{content:"";position:absolute;left:40px;top:-52px;width:92px;height:54px;border:8px solid #555C64;border-bottom:0;border-radius:12px 12px 0 0}
+.miniCase:after{content:"";position:absolute;inset:12px;border:1px solid #FFFFFF66;border-radius:22px}
+.productCard h3{font-size:28px;margin:20px 0 4px}
+.priceRow{display:flex;align-items:center;justify-content:space-between}
+.price{font:700 22px Space Grotesk,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.addButton{border:0;background:var(--accent);color:white;height:44px;padding:0 16px;border-radius:3px;position:relative}
+.scrub{width:100%;height:6px;margin-top:18px;background:#FFFFFF22;overflow:hidden}
+.scrub i{display:block;width:33.333%;height:100%;background:var(--accent);transform:translateX(var(--p,0))}
+.exploded{height:520px;border:1px solid var(--line);background:#DCE0E4;position:relative;perspective:900px;overflow:hidden;touch-action:none}
+.layer{position:absolute;left:50%;top:50%;width:260px;height:340px;transform-style:preserve-3d;border-radius:30px 30px 22px 22px;transform:translate(-50%,-50%) translateZ(var(--z)) rotateX(58deg) rotateZ(-18deg);border:2px solid #11141855;background:var(--c);box-shadow:0 18px 30px #11141825}
+.layer.shell{--c:#B9BEC5;--z:70px}.layer.frame{--c:#E6A15A;--z:20px}.layer.liner{--c:#F1F2F3;--z:-30px}.layer.base{--c:#686F77;--z:-80px}
+.explodedLabel{position:absolute;right:20px;top:20px;font-size:13px}
+.quoteBlock{height:520px;border:1px solid var(--line);background:white;padding:32px;display:flex;flex-direction:column}
+.quoteBlock h3{font-size:34px;margin-bottom:20px}
+.quoteRows{display:grid;gap:10px}
+.quoteRow{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.quoteTotal{margin-top:auto;border-top:2px solid var(--ink);padding-top:16px;display:flex;justify-content:space-between;font:700 24px Space Grotesk,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.quoteBlock .addButton{margin-top:18px;width:100%}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.review{border-top:1px solid var(--ink);padding-top:18px}
+.review p{font-size:18px;min-height:110px}
+.review small{color:var(--muted)}
+.faq{max-width:900px}
+.faqItem{border-top:1px solid var(--line)}
+.faqItem:last-child{border-bottom:1px solid var(--line)}
+.faqItem summary{list-style:none;padding:21px 0;font:600 20px Space Grotesk,system-ui,sans-serif;cursor:pointer}
+.faqItem summary::-webkit-details-marker{display:none}
+.faqItem summary:after{content:"+";float:right}
+.faqItem[open] summary:after{content:"-"}
+.faqItem p{color:var(--muted);padding:0 40px 20px 0}
+footer{background:var(--surface);padding:52px clamp(22px,5vw,64px);display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+footer h3{font-size:24px;margin-bottom:12px}
+footer p,footer a{font-size:14px;color:var(--muted)}
+.craftFooter{border-top:1px solid var(--line);padding:18px clamp(22px,5vw,64px);background:var(--surface);font-size:13px;color:var(--muted)}
+.craftFooter summary{cursor:pointer;color:var(--ink)}
+.cartOverlay{position:fixed;z-index:80;inset:0;background:#11141866;opacity:0;pointer-events:none;transition:opacity 300ms cubic-bezier(.22,1,.36,1)}
+.cartOverlay.open{opacity:1;pointer-events:auto}
+.cartDrawer{position:absolute;right:0;top:0;bottom:0;width:min(430px,94vw);background:white;padding:24px;transform:translateX(100%);transition:transform 400ms cubic-bezier(.22,1,.36,1);overflow-y:auto}
+.cartOverlay.open .cartDrawer{transform:translateX(0)}
+.cartHead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:16px}
+.cartHead h2{font-size:30px}
+.closeCart{border:0;background:transparent;font-size:25px}
+.cartItems{min-height:240px}
+.cartItem{display:grid;grid-template-columns:70px 1fr auto;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.cartThumb{height:84px;border-radius:8px;background:var(--surface);display:grid;place-items:center}
+.cartThumb i{width:42px;height:62px;border:4px solid #737B84;border-radius:8px}
+.qty{display:flex;align-items:center;gap:8px;margin-top:8px}
+.qty button{width:28px;height:28px;border:1px solid var(--line);background:white}
+.cartSummary{margin-top:20px;border-top:2px solid var(--ink);padding-top:16px}
+.summaryRow{display:flex;justify-content:space-between;margin:8px 0;font-size:14px}
+.summaryRow.total{font:700 24px Space Grotesk,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.checkout{width:100%;height:54px;border:0;background:var(--accent);color:white;margin-top:12px;border-radius:3px;font-weight:700}
+.flyParticle{position:fixed;z-index:100;width:10px;height:10px;border-radius:50%;background:var(--accent);pointer-events:none}
+@media(max-width:900px){
+.siteHeader{height:auto;min-height:64px;flex-wrap:wrap;padding:10px 16px;gap:8px}
+.nav{gap:12px}.nav a:nth-child(1),.nav a:nth-child(2){display:none}
+.hero{grid-template-columns:1fr;min-height:0}.heroCopy{padding:58px 20px}.visual{min-height:570px;border-left:0}
+.visualPanel{grid-template-columns:1fr 1fr}.visualPanel>div:last-child{grid-column:1/-1}
+.section{padding:70px 16px}.sectionHead{display:block}.sectionHead p{margin-top:16px}
+.configGrid,.comparison{grid-template-columns:1fr}.beforeAfter{height:360px}
+.products .railWrap{height:560px}.productCard{width:min(330px,82vw)}
+.reviews{grid-template-columns:1fr}.review p{min-height:0}
+footer{grid-template-columns:1fr}
+h1{font-size:48px}.sectionHead h2{font-size:42px}}
+@media(max-width:390px){h1{font-size:43px}.trustRow{gap:14px}.visual{min-height:530px}.caseStage{inset:30px 12px 150px}.visualPanel{left:10px;right:10px}.cartDrawer{width:100vw}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header class="top">
-<a class="brand" href="#home">compound <i>arc</i>
-</a>
-<nav>
-<a href="#planner">Planner</a>
-<a href="#milestones">Milestones</a>
-<a href="../index.html">← Playground</a>
+<header class="siteHeader">
+<a class="brand" href="#top" aria-label="Nomad Carry home"><span class="brandMark"></span>Nomad Carry</a>
+<nav class="nav" aria-label="Primary">
+<a href="#design">Design</a><a href="#carry">Cabin fit</a><a href="../index.html">← Playground</a>
+<button class="cartButton" id="openCart" aria-label="Open shopping bag">Bag <span class="cartCount" id="cartCount">0</span></button>
 </nav>
 </header>
-<main class="shell" id="home">
-<section class="intro">
-<div>
-<h1>Give your future a longer runway.</h1>
-<p>Shape a monthly habit into a clear picture of what time and steady growth can build.</p>
+<main id="top">
+<section class="hero">
+<div class="heroCopy">
+<div class="eyebrow">Precision luggage for the technically minded traveler</div>
+<h1>Built to move. Made to last.</h1>
+<p>The Nomad 38 pairs a pressure-tested shell with silent 360-degree motion and a modular interior for one-bag weeks.</p>
+<div class="heroActions"><button class="primary" id="heroBuy">Build your carry-on</button><a class="secondary" href="#carry" style="display:grid;place-items:center">Check your airline</a></div>
+<div class="trustRow"><div><strong>38L</strong>Carry-on capacity</div><div><strong>4.7 kg</strong>Lightweight shell</div><div><strong>10 yr</strong>Warranty</div></div>
 </div>
-<div class="saved">Projected balance <strong id="headlineTotal">$0</strong>
+<div class="visual" id="caseVisual">
+<div class="caseStage"><div class="case" id="caseModel"><i class="shellLine"></i><i class="shellLine two"></i><i class="shellLine three"></i><i class="wheel left"></i><i class="wheel right"></i><i class="handle"></i></div></div>
+<div class="visualPanel">
+<div><div class="panelLabel">Shell color</div><div class="swatches" role="group" aria-label="Shell color"><button class="swatch" data-color="#AEB5BD" aria-label="Titanium" style="background:#AEB5BD"></button><button class="swatch" data-color="#343A40" aria-label="Graphite" style="background:#343A40"></button><button class="swatch" data-color="#E85D04" aria-label="Signal orange" style="background:#E85D04"></button></div></div>
+<div><div class="panelLabel">Capacity</div><div class="sizeButtons" role="group" aria-label="Capacity"><button data-size="38" aria-pressed="true">38L</button><button data-size="68" aria-pressed="false">68L</button><button data-size="95" aria-pressed="false">95L</button></div></div>
+<div><div class="panelLabel">Cabin fit</div><strong id="fitStatus">Fits 10 of 12 carriers</strong></div>
+</div>
 </div>
 </section>
-<section class="workspace" id="planner">
-<article class="card chartCard">
-<div class="cardHead">
-<h2>Your growth curve</h2>
-<div class="toggle" role="group" aria-label="Chart view">
-<button id="nominal" aria-pressed="true">Future dollars</button>
-<button id="real" aria-pressed="false">Today's dollars</button>
+<section class="section" id="design">
+<div class="sectionHead"><div><div class="eyebrow">Layered architecture</div><h2>Every surface earns its space.</h2></div><p>Impact-tested corners, reversible compression, and a guarded zip path. Scrub the blueprint as you move down the frame.</p></div>
+<div class="configGrid">
+<div class="blueprint" id="blueprint"><svg viewBox="0 0 700 520" aria-label="Architectural luggage blueprint"><g fill="none" stroke="#7C838C" stroke-width="2"><rect x="215" y="36" width="270" height="410" rx="48"/><rect x="238" y="68" width="224" height="342" rx="28"/><path d="M238 180H462M238 320H462"/><rect x="320" y="20" width="60" height="32" rx="8"/></g><path class="drawPath" d="M215 446V84q0-48 48-48h174q48 0 48 48v362M238 180h224M238 320h224M350 68v342"/><path class="drawPath" d="M215 446l-60 32M485 446l60 32M300 446v38M400 446v38"/><g fill="#111418" font-family="Inter" font-size="13"><text x="24" y="96">1. impact frame</text><text x="500" y="205">2. compression</text><text x="24" y="370">3. magnetic divider</text><text x="500" y="410">4. silent wheel</text></g></svg><span class="mapLabel">Drawn as your scroll advances</span></div>
+<div class="productSpec">
+<h3>Nomad 38 Carry-On</h3><p>One-bag geometry for 3 to 7 day trips. The 38L shell is optimised for overhead bins with a false-lean profile that reduces outside depth.</p>
+<div class="specGrid"><div class="spec"><strong>38 L</strong>Interior volume</div><div class="spec"><strong>55 cm</strong>Cabin height</div><div class="spec"><strong>4.7 kg</strong>Shell weight</div><div class="spec"><strong>55 dB</strong>Wheel noise</div></div>
+<div class="panelLabel">Compression efficiency</div><div class="progressLine"><span id="compressionBar"></span></div>
 </div>
-</div>
-<div class="big" id="balance">$0</div>
-<div class="sub" id="caption">Estimated balance at the end of your plan</div>
-<div class="plot">
-<svg viewBox="0 0 720 290" role="img" aria-labelledby="chartTitle chartDesc">
-<title id="chartTitle">Projected savings growth</title>
-<desc id="chartDesc">Area chart showing your contributions and investment growth over time.</desc>
-<defs>
-<linearGradient id="wash" x1="0" y1="0" x2="0" y2="1">
-<stop offset="0" stop-color="#0D9488" stop-opacity=".28"/>
-<stop offset="1" stop-color="#0D9488" stop-opacity=".025"/>
-</linearGradient>
-</defs>
-<g id="grid">
-</g>
-<path id="principalArea" class="area">
-</path>
-<path id="principalLine" class="linePrincipal">
-</path>
-<path id="totalLine" class="lineTotal">
-</path>
-<line id="cursorLine" class="cursorLine" y1="14" y2="260"/>
-<circle id="dot" r="5" fill="#0D9488" stroke="white" stroke-width="3"/>
-<g id="axes">
-</g>
-</svg>
-</div>
-<div class="legend">
-<span>Balance including growth</span>
-<span>Contributions</span>
-</div>
-</article>
-<aside class="card controls">
-<h2>Set your assumptions</h2>
-<div class="control">
-<label for="deposit">Monthly contribution <output id="depositOut">$500</output>
-</label>
-<input id="deposit" type="range" min="50" max="3000" step="50" value="500">
-<div class="rangeEnds">
-<span>$50</span>
-<span>$3,000</span>
-</div>
-</div>
-<div class="control">
-<label for="rate">Annual return <output id="rateOut">6.0%</output>
-</label>
-<input id="rate" type="range" min="0" max="12" step="0.1" value="6">
-<div class="rangeEnds">
-<span>0%</span>
-<span>12%</span>
-</div>
-</div>
-<div class="control">
-<label for="years">Time horizon <output id="yearsOut">25 years</output>
-</label>
-<input id="years" type="range" min="1" max="50" value="25">
-<div class="rangeEnds">
-<span>1 year</span>
-<span>50 years</span>
-</div>
-</div>
-<label class="infl">
-<input id="inflation" type="checkbox">
-<span>Adjust for 2.5% inflation</span>
-</label>
-<div class="principalBreak">
-<div class="breakRow">
-<span>Your contributions</span>
-<b id="contrib">$0</b>
-</div>
-<div class="breakRow">
-<span>Potential growth</span>
-<b id="growth">$0</b>
-</div>
-</div>
-</aside>
-</section>
-<section class="card milestones" id="milestones">
-<h2>Milestones along your way</h2>
-<div class="milestoneGrid" id="milestoneGrid">
 </div>
 </section>
-<footer class="foot">
-<a href="../index.html">← Playground</a>
-<span>Illustrative math for planning conversations. Returns are not guaranteed.</span>
-</footer>
+<section class="section" id="carry">
+<div class="sectionHead"><div><div class="eyebrow">Compare before you queue</div><h2>Know its place overhead.</h2></div><p>Dimensions are checked against published cabin limits for 12 major carriers. Always confirm on the day of travel.</p></div>
+<div class="comparison">
+<div class="beforeAfter" id="beforeAfter" aria-label="Before and after luggage condition slider"><div class="before"></div><div class="after" id="afterPane"></div><div class="caseShape"></div><div class="veil" id="veil"></div><div class="veilHandle" id="veilHandle">‹›</div></div>
+<div class="checker">
+<h3>Cabin-fit checker</h3>
+<label class="panelLabel" for="carrier">Carrier</label>
+<select id="carrier"><option value="United">United Airlines</option><option value="Delta">Delta</option><option value="American">American Airlines</option><option value="Lufthansa">Lufthansa</option><option value="British">British Airways</option><option value="Air Canada">Air Canada</option><option value="Qantas">Qantas</option><option value="Emirates">Emirates</option><option value="Singapore">Singapore Airlines</option><option value="KLM">KLM</option><option value="ANA">ANA</option><option value="Qatar">Qatar Airways</option></select>
+<div class="compat"><span>Nomad 38 · 55 × 36 × 23 cm</span><b id="compatResult">Fits</b></div>
+<div class="compat"><span>Published overhead limit</span><b id="limitText">Fits standard</b></div>
+</div>
+</div>
+</section>
+<section class="section">
+<div class="sectionHead"><div><div class="eyebrow">Pack less, find more</div><h2>Compression with a clear volume plan.</h2></div><p>Build a trip bundle and keep your bag under the 38L interior line.</p></div>
+<div class="comparison">
+<div class="packing"><h3>Volume breakdown</h3><div class="packingBars">
+<div class="packRow"><span>Core clothes</span><div class="packTrack"><i style="--w:72%"></i></div><output>27L</output></div>
+<div class="packRow"><span>Compressions</span><div class="packTrack"><i style="--w:48%"></i></div><output>18L</output></div>
+<div class="packRow"><span>Tech kit</span><div class="packTrack"><i style="--w:31%"></i></div><output>12L</output></div>
+<div class="packRow"><span>Daily pocket</span><div class="packTrack"><i style="--w:16%"></i></div><output>6L</output></div>
+</div><div class="bundle"><span>One-week kit</span><strong>$1,048</strong></div></div>
+<div class="exploded" id="exploded" aria-label="Exploded luggage layer view"><span class="explodedLabel">Drag to unfold</span><div class="layer base"></div><div class="layer liner"></div><div class="layer frame"></div><div class="layer shell"></div></div>
+</div>
+</section>
+<section class="products">
+<div class="section">
+<div class="sectionHead"><div><div class="eyebrow">Complete the system</div><h2>Three shells. One system.</h2></div><p>Choose a size, add a shell, and build a coordinated set in the bag.</p></div>
+<div class="railWrap" id="railWrap"><div class="rail" id="rail">
+<article class="productCard"><div class="productArt"><div class="miniCase" style="--c:#AEB5BD"></div></div><h3>Nomad 38</h3><div class="priceRow"><span class="price">$348</span><button class="addButton" data-name="Nomad 38" data-price="348">Add to bag</button></div></article>
+<article class="productCard"><div class="productArt"><div class="miniCase" style="--c:#343A40"></div></div><h3>Nomad 68</h3><div class="priceRow"><span class="price">$498</span><button class="addButton" data-name="Nomad 68" data-price="498">Add to bag</button></div></article>
+<article class="productCard"><div class="productArt"><div class="miniCase" style="--c:#E85D04"></div></div><h3>Nomad 95</h3><div class="priceRow"><span class="price">$648</span><button class="addButton" data-name="Nomad 95" data-price="648">Add to bag</button></div></article>
+</div></div><div class="scrub"><i id="railScrub"></i></div>
+</div>
+</section>
+<section class="section">
+<div class="sectionHead"><div><div class="eyebrow">In their own words</div><h2>Trusted by frequent flyers.</h2></div></div>
+<div class="reviews">
+<article class="review"><p>"The 38 disappears into overhead bins while carrying a full work week."</p><small>Marcus T., product director, verified buyer</small></article>
+<article class="review"><p>"Silent until you notice the graphite shell. The divider keeps shirts composed."</p><small>Leila H., architect, verified buyer</small></article>
+<article class="review"><p>"My airline switch is no longer a guessing game. The checker is genuinely useful."</p><small>Andre W., independent consultant, verified buyer</small></article>
+</div>
+</section>
+<section class="section faq">
+<div class="sectionHead"><div><div class="eyebrow">Useful details</div><h2>Before you take off.</h2></div></div>
+<details class="faqItem"><summary>Is the 38L accepted as cabin baggage?</summary><p>The Nomad 38 is designed to fit major cabin limits, but final acceptance depends on aircraft type and fare. Use the checker and confirm with your carrier.</p></details>
+<details class="faqItem"><summary>What is covered by the warranty?</summary><p>The 10-year warranty covers manufacturing defects in the shell, frame, zipper, handle, and wheels. Airline damage is evaluated separately.</p></details>
+<details class="faqItem"><summary>How fast is shipping?</summary><p>In-stock shells ship in 1 to 2 business days. Standard delivery is free above $500, with trackable delivery estimates shown at checkout.</p></details>
+<details class="faqItem"><summary>Can I change or return a shell?</summary><p>Unused luggage may be returned within 30 days. Original packaging is recommended for a smooth return.</p></details>
+</section>
 </main>
-<aside class="craft">
-<details>
-<summary>Craft notes</summary>
-<p>Compound Arc turns a familiar savings formula into a calm, hands-on planner. The SVG is redrawn from monthly compounding assumptions, with a principal baseline, an optional inflation-adjusted view, and milestones sampled from the same calculation.</p>
-</details>
-</aside>
+<footer>
+<div><h3>Nomad Carry</h3><p>Technical luggage for considered movement.</p></div>
+<div><h3>Visit and support</h3><p>142 Mercer Street, New York<br>Mon to Sat, 10:00 to 18:00</p><p>hello@nomadcarry.example</p></div>
+<div><h3>Travel policies</h3><p>Shipping, returns, repairs, and warranty terms are available with every order summary.</p></div>
+</footer>
+<aside class="craftFooter"><details><summary>Craft notes</summary><p>Nomad Carry combines a pointer-tilting shell customizer, scroll-drawn technical blueprint, airline dimension checker, draggable before-and-after veil, horizontal rail, exploded layers, and local bag cart.</p></details></aside>
+<div class="cartOverlay" id="cartOverlay" aria-hidden="true"><aside class="cartDrawer" role="dialog" aria-modal="true" aria-label="Shopping bag">
+<div class="cartHead"><h2>Your bag</h2><button class="closeCart" id="closeCart" aria-label="Close bag">×</button></div>
+<div class="cartItems" id="cartItems"></div>
+<div class="cartSummary"><div class="summaryRow"><span>Subtotal</span><b id="subtotal">$0</b></div><div class="summaryRow"><span>Shipping</span><b id="shipping">Free</b></div><div class="summaryRow total"><span>Total</span><b id="cartTotal">$0</b></div><button class="checkout" id="checkout">Proceed to secure checkout</button></div>
+</aside></div>
 <script>
-
-const $=s=>document.querySelector(s), money=n=>new Intl.NumberFormat('en-US',{
-style:'currency',currency:'USD',maximumFractionDigits:0}
-).format(n);
-let inReal=false;
-const grid=$('#grid'),axes=$('#axes');
-for(let i=0;
-i<5;
-i++){
-let y=260-i*58;
-grid.insertAdjacentHTML('beforeend',`<line class="gridline" x1="58" x2="708" y1="${
-y}
-" y2="${
-y}
-"/>`)}
-function calculate(){
-let m=+$ ('#deposit').value,r=+$ ('#rate').value/100/12,y=+$ ('#years').value,inf=$('#inflation').checked;
-$('#depositOut').value=money(m);
-$('#rateOut').value=(r*1200).toFixed(1)+'%';
-$('#yearsOut').value=y+' '+(y===1?'year':'years');
-let pts=[],p=0,c=0;
-for(let month=0;
-month<=y*12;
-month++){
-if(month&&month%1===0){
-p=(p+m)*(1+r);
-c+=m}
-if(month%12===0)pts.push({
-yr:month/12,total:p,principal:c}
-)}
-const factor=inf?Math.pow(1.025,y):1;
-let view=pts.map(a=>({
-...a,total:a.total/factor,principal:a.principal/factor}
-)),max=Math.max(...view.map(v=>v.total))*1.08||1,x=i=>58+i/(view.length-1)*650,yy=v=>260-v/max*238;
-let path=view.map((v,i)=>(i?'L':'M')+x(i)+','+yy(v.total)).join(' '),pr=view.map((v,i)=>(i?'L':'M')+x(i)+','+yy(v.principal)).join(' ');
-$('#totalLine').setAttribute('d',path);
-$('#principalLine').setAttribute('d',pr);
-$('#principalArea').setAttribute('d',path+' L 708,260 L 58,260 Z');
-$('#axes').innerHTML='';
-[0,1,2,3,4].forEach(i=>{
-let value=max*i/4,ypos=260-i*59;
-axes.insertAdjacentHTML('beforeend',`<text class="axis" x="2" y="${
-ypos+4}
-">${
-money(value)}
-</text>`)}
-);
-[0,.25,.5,.75,1].forEach(f=>axes.insertAdjacentHTML('beforeend',`<text class="axis" text-anchor="middle" x="${
-58+650*f}
-" y="282">Year ${
-Math.round(y*f)}
-</text>`));
-let end=view.at(-1),total=end.total;
-$('#balance').textContent=money(total);
-$('#headlineTotal').textContent=money(total);
-$('#contrib').textContent=money(c);
-$('#growth').textContent=money(Math.max(0,p-c));
-$('#caption').textContent=(inf?'In today\x27s dollars':'Estimated balance')+' at the end of '+y+' years';
-$('#real').setAttribute('aria-pressed',inReal?'true':'false');
-$('#nominal').setAttribute('aria-pressed',inReal?'false':'true');
-$('#milestoneGrid').innerHTML=[.25,.5,.75].map((f,i)=>{
-let idx=Math.min(view.length-1,Math.max(1,Math.round((view.length-1)*f))),a=view[idx];
-return `<article class="milestone">
-<small>Year ${
-a.yr}
-</small>
-<strong>${
-money(a.total)}
-</strong>
-<p>${
-money(a.principal)}
- contributed · ${
-money(a.total-a.principal)}
- growth</p>
-</article>`}
-).join('');
-window.points=view;
-window.chartX=x;
-window.chartY=yy}
-document.querySelectorAll('input[type=range],#inflation').forEach(el=>el.addEventListener('input',calculate));
-$('#real').onclick=()=>{
-inReal=true;
-$('#inflation').checked=true;
-calculate()}
-;
-$('#nominal').onclick=()=>{
-inReal=false;
-$('#inflation').checked=false;
-calculate()}
-;
-const svg=document.querySelector('.plot svg');
-svg.addEventListener('pointermove',e=>{
-let box=svg.getBoundingClientRect(),u=(e.clientX-box.left)/box.width,idx=Math.max(0,Math.min(points.length-1,Math.round(u*(points.length-1)))),a=points[idx],cx=chartX(idx),cy=chartY(a.total);
-$('#cursorLine').setAttribute('x1',cx);
-$('#cursorLine').setAttribute('x2',cx);
-$('#dot').setAttribute('cx',cx);
-$('#dot').setAttribute('cy',cy);
-$('#balance').textContent=money(a.total);
-$('#caption').textContent=`Year ${
-a.yr}
-: ${
-money(a.principal)}
- contributed and ${
-money(a.total-a.principal)}
- growth`}
-);
-svg.addEventListener('pointerleave',calculate);
-calculate();
-
+const money=n=>'$'+Math.round(n).toLocaleString('en-US');
+const $=s=>document.querySelector(s);
+const caseModel=$('#caseModel');
+let cart=[];
+$('#caseVisual').addEventListener('pointermove',e=>{
+ const r=$('#caseVisual').getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+ caseModel.style.transform=`rotateX(${-y*18}deg) rotateY(${20+x*30}deg)`;
+});
+$('#caseVisual').addEventListener('pointerleave',()=>caseModel.style.transform='rotateX(4deg) rotateY(-20deg) rotateZ(1deg)');
+document.querySelectorAll('.swatch').forEach(b=>b.addEventListener('click',()=>caseModel.style.setProperty('--shell',b.dataset.color)|| (caseModel.style.background=b.dataset.color)));
+document.querySelectorAll('.sizeButtons button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.sizeButtons button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');$('#fitStatus').textContent=b.dataset.size==='38'?'Fits 10 of 12 carriers':b.dataset.size==='68'?'Checked luggage size':'Oversize checked system'}));
+const afterPane=$('#afterPane'),veil=$('#veil'),veilHandle=$('#veilHandle');
+function split(e){const r=$('#beforeAfter').getBoundingClientRect(),p=Math.max(8,Math.min(92,(e.clientX-r.left)/r.width*100));afterPane.style.clipPath=`inset(0 0 0 ${p}%)`;veil.style.left=p+'%';veilHandle.style.left=p+'%'}
+$('#beforeAfter').addEventListener('pointerdown',e=>{split(e);$('#beforeAfter').setPointerCapture(e.pointerId)});
+$('#beforeAfter').addEventListener('pointermove',e=>{if(e.buttons)split(e)});
+const carrierLimits={United:'Fits standard',Delta:'Fits standard',American:'Fits standard',Lufthansa:'Fits EU standard',British:'Fits standard', 'Air Canada':'Fits standard',Qantas:'Fits standard',Emirates:'Fits standard',Singapore:'Fits standard',KLM:'Fits standard',ANA:'Fits standard',Qatar:'Fits standard'};
+$('#carrier').addEventListener('change',e=>{const c=e.target.value;$('#limitText').textContent=carrierLimits[c]||'Fits standard';$('#compatResult').textContent=c==='Lufthansa'?'Verify fare':'Fits'});
+const rail=$('#rail'),railWrap=$('#railWrap');
+function railScroll(){const r=$('#blueprint').getBoundingClientRect();const total=document.documentElement.scrollHeight-innerHeight;const p=window.scrollY/total;const max=Math.max(0,rail.scrollWidth-railWrap.clientWidth);rail.style.transform=`translateX(${-p*max*.75}px)`;$('#railScrub').style.setProperty('--p',(p*66)+'%');const bp=$('#blueprint').getBoundingClientRect();if(bp.top<innerHeight&&bp.bottom>0){const progress=Math.max(0,Math.min(1,(innerHeight-bp.top)/(innerHeight+bp.height)));document.querySelectorAll('.drawPath').forEach(path=>path.style.strokeDashoffset=1200*(1-progress));}}
+addEventListener('scroll',railScroll,{passive:true});railScroll();
+const exploded=$('#exploded');
+exploded.addEventListener('pointermove',e=>{const r=exploded.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5;exploded.querySelectorAll('.layer').forEach((l,i)=>{const z=(i-1)*Math.abs(x)*70;l.style.setProperty('--z',`${70-i*50+z}px`)})});
+exploded.addEventListener('pointerleave',()=>exploded.querySelectorAll('.layer').forEach((l,i)=>l.style.setProperty('--z',`${70-i*50}px`)));
+function chirp(){try{const ctx=new (window.AudioContext||window.webkitAudioContext)(),osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.value=520;gain.gain.setValueAtTime(.025,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.08);osc.connect(gain).connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.08)}catch(e){}}
+function renderCart(){const el=$('#cartItems');el.innerHTML=cart.length?cart.map((item,i)=>`<div class="cartItem"><div class="cartThumb"><i></i></div><div><strong>${item.name}</strong><div class="qty"><button data-minus="${i}" aria-label="Decrease quantity">-</button><span>${item.qty}</span><button data-plus="${i}" aria-label="Increase quantity">+</button></div></div><b>$${item.price*item.qty}</b></div>`).join(''):'<p style="color:#525B66;padding:20px 0">Your bag is ready for a shell.</p>';const count=cart.reduce((n,i)=>n+i.qty,0),subtotal=cart.reduce((n,i)=>n+i.price*i.qty,0);$('#cartCount').textContent=count;$('#subtotal').textContent=money(subtotal);$('#cartTotal').textContent=money(subtotal);$('#shipping').textContent=subtotal>=500?'Free':'Calculated at checkout';document.querySelectorAll('[data-minus]').forEach(b=>b.onclick=()=>{const i=+b.dataset.minus;cart[i].qty--;if(cart[i].qty<1)cart.splice(i,1);chirp();renderCart()});document.querySelectorAll('[data-plus]').forEach(b=>b.onclick=()=>{cart[+b.dataset.plus].qty++;chirp();renderCart()});}
+document.querySelectorAll('.addButton[data-name]').forEach(b=>b.addEventListener('click',e=>{chirp();const found=cart.find(i=>i.name===b.dataset.name);found?found.qty++:cart.push({name:b.dataset.name,price:+b.dataset.price,qty:1});renderCart();const r=b.getBoundingClientRect(),p=document.createElement('i');p.className='flyParticle';p.style.left=r.left+r.width/2+'px';p.style.top=r.top+r.height/2+'px';document.body.appendChild(p);const target=$('#cartCount').getBoundingClientRect(),sx=r.left+r.width/2,sy=r.top+r.height/2,tx=target.left+target.width/2,ty=target.top+target.height/2;let start;function fly(t){if(!start)start=t;const k=Math.min(1,(t-start)/650),ease=1-Math.pow(1-k,3),x=sx+(tx-sx)*ease+Math.sin(k*Math.PI*3)*28,y=sy+(ty-sy)*ease-Math.sin(k*Math.PI)*100;p.style.transform=`translate(${x-sx}px,${y-sy}px) scale(${1-k*.5})`;if(k<1)requestAnimationFrame(fly);else p.remove()}requestAnimationFrame(fly)}));
+function openCart(){ $('#cartOverlay').classList.add('open');$('#cartOverlay').setAttribute('aria-hidden','false')}
+function closeCart(){ $('#cartOverlay').classList.remove('open');$('#cartOverlay').setAttribute('aria-hidden','true')}
+$('#openCart').onclick=openCart;$('#closeCart').onclick=closeCart;$('#cartOverlay').addEventListener('click',e=>{if(e.target.id==='cartOverlay')closeCart()});$('#heroBuy').onclick=()=>document.querySelector('#railWrap').scrollIntoView({behavior:'smooth'});
+$('#checkout').onclick=()=>{if(!cart.length){return}$('#checkout').textContent='Reservation ready';setTimeout(()=>$('#checkout').textContent='Proceed to secure checkout',1800)};
+renderCart();
 </script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
