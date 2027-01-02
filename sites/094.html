@@ -3,399 +3,1393 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kelvin Studio | Light, considered</title>
+<title>Kelvin Studio | Architectural Lighting</title>
+<meta name="description" content="Architectural pendant, table and floor lamps shaped for warm, considered interiors.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
-
-:root{
---bg:#141312;
---surface:#211f1d;
---ink:#f5f1eb;
---muted:#ada69c;
---accent:#ffb347;
---kelvin:#ffc77c}
-*{
-box-sizing:border-box}
-body{
-margin:0;
-background:var(--bg);
-color:var(--ink);
-font:14px Inter,Arial,sans-serif;
-transition:background-color .45s cubic-bezier(.22,1,.36,1)}
-a{
-color:inherit;
-text-decoration:none}
-header{
-height:70px;
-padding:0 5vw;
-display:flex;
-justify-content:space-between;
-align-items:center;
-border-bottom:1px solid #fff2}
-.logo{
-font:600 24px 'Cormorant Garamond';
-letter-spacing:-.025em}
-nav{
-display:flex;
-gap:25px;
-color:var(--muted);
-font-size:13px}
-.intro{
-padding:31px 5vw 19px}
-.intro h1{
-font:500 clamp(30px,4vw,50px)/1 'Cormorant Garamond';
-letter-spacing:-.035em;
-margin:0 0 9px}
-.intro p{
-color:var(--muted);
-margin:0;
-max-width:650px;
-line-height:1.55}
-.room{
-margin:0 5vw;
-min-height:410px;
-background:radial-gradient(ellipse at 54% 58%,#8e63352b 0,transparent 46%),linear-gradient(135deg,#26211d,#171513 68%);
-position:relative;
-overflow:hidden;
-border:1px solid #fff1}
-.room:before{
-content:'';
-position:absolute;
-inset:0;
-background:linear-gradient(90deg,transparent 55%,#0002),repeating-linear-gradient(90deg,transparent 0 99px,#ffffff08 100px);
-pointer-events:none}
-.glow{
-position:absolute;
-width:380px;
-height:340px;
-top:65px;
-left:50%;
-transform:translateX(-50%);
-background:radial-gradient(ellipse at 50% 18%,color-mix(in srgb,var(--kelvin),transparent 64%) 0, color-mix(in srgb,var(--kelvin),transparent 80%) 23%,transparent 69%);
-filter:blur(7px);
-transition:background .4s cubic-bezier(.22,1,.36,1),opacity .4s cubic-bezier(.22,1,.36,1);
-opacity:.8}
-.pendant{
-position:absolute;
-left:50%;
-top:42px;
-transform:translateX(-50%);
-width:185px;
-height:240px;
-display:flex;
-align-items:center;
-flex-direction:column;
-z-index:1}
-.wire{
-width:1px;
-height:84px;
-background:#8d887e}
-.shade{
-width:166px;
-height:83px;
-background:linear-gradient(160deg,#817b70,#37332e 68%,#191715);
-clip-path:polygon(15% 0,85% 0,100% 82%,0 82%);
-border-radius:30% 30% 10% 10%;
-position:relative;
-filter:drop-shadow(0 13px 7px #0008)}
-.shade:after{
-content:'';
-position:absolute;
-inset:65px 17px 10px;
-background:var(--kelvin);
-border-radius:50%;
-filter:blur(8px);
-opacity:.85;
-transition:background .4s cubic-bezier(.22,1,.36,1)}
-.stem{
-width:11px;
-height:57px;
-background:linear-gradient(90deg,#252321,#6f675c,#201e1b);
-margin-top:-7px}
-.table{
-position:absolute;
-bottom:50px;
-left:13%;
-right:13%;
-height:12px;
-background:linear-gradient(#76634f,#45392f);
-box-shadow:0 9px 0 #2c251f}
-.table:after{
-content:'';
-position:absolute;
-top:10px;
-left:8%;
-right:8%;
-height:100px;
-background:linear-gradient(90deg,#2b2520,#55483b 50%,#29231e);
-clip-path:polygon(0 0,100% 0,94% 100%,6% 100%)}
-.roomCaption{
-position:absolute;
-bottom:17px;
-left:20px;
-color:#d3c7b6;
-font:13px 'Cormorant Garamond';
-z-index:2}
-.controls{
-display:grid;
-grid-template-columns:1fr 1fr 1fr;
-gap:1px;
-background:#453e37;
-margin:0 5vw;
-border:1px solid #453e37}
-.control{
-background:var(--surface);
-padding:19px 22px}
-.control label{
-display:flex;
-justify-content:space-between;
-color:#d6cec4;
-font-size:13px}
-.control output{
-font-variant-numeric:tabular-nums;
-color:var(--accent);
-font-weight:600}
-.control input{
-width:100%;
-accent-color:var(--accent);
-margin-top:15px}
-.control small{
-display:block;
-color:var(--muted);
-margin-top:5px;
-font-size:13px}
-.lampKinds{
-display:flex;
-gap:7px;
-margin-top:12px}
-.lampKinds button{
-background:transparent;
-color:var(--muted);
-border:1px solid #51483f;
-padding:7px 9px;
-font-size:13px}
-.lampKinds button[aria-pressed=true]{
-border-color:var(--accent);
-color:var(--ink)}
-.collection{
-padding:37px 5vw;
-display:grid;
-grid-template-columns:1fr 2fr;
-gap:45px}
-.collection h2{
-font:500 27px 'Cormorant Garamond';
-margin:0}
-.collection p{
-color:var(--muted);
-line-height:1.6;
-max-width:350px}
-.specs{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:10px}
-.spec{
-border-top:1px solid #fff3;
-padding-top:11px}
-.spec strong{
-font:500 17px 'Cormorant Garamond';
-display:block}
-.spec span{
-font-size:13px;
-color:var(--muted)}
-.craft{
-padding:0 5vw 26px;
-color:var(--muted);
-font-size:13px}
-.craft details{
-border-top:1px solid #fff3;
-padding-top:13px}
-.craft summary{
-cursor:pointer;
-color:var(--ink)}
-.craft p{
-line-height:1.6;
-max-width:680px}
-button{
-font:inherit;
-cursor:pointer}
-button:focus-visible,a:focus-visible,input:focus-visible{
-outline:2px solid var(--accent);
-outline-offset:3px}
-@media(max-width:700px){
-header{
-height:60px;
-padding:0 17px}
-nav{
-gap:12px;
-font-size:13px}
-.intro{
-padding:25px 17px 17px}
-.room{
-margin:0 12px;
-min-height:350px}
-.glow{
-width:310px;
-height:300px}
-.pendant{
-top:35px}
-.controls{
-margin:0 12px;
-grid-template-columns:1fr}
-.control{
-padding:14px 17px}
-.collection{
-padding:30px 18px;
-grid-template-columns:1fr;
-gap:18px}
-.craft{
-padding:0 17px 22px}
+:root {
+  --bg:#141312;
+  --surface:#211f1d;
+  --ink:#f5f1eb;
+  --muted:#ada69c;
+  --accent:#ffb347;
+  --kelvin-rgb:255,195,135;
+  --brightness:.72;
+  --line:#403d38;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --spring:cubic-bezier(.16,1,.3,1);
 }
-@media(prefers-reduced-motion:reduce){
-*,*:before,*:after{
-transition-duration:.01ms!important;
-animation-duration:.01ms!important}
+html,body {
+  overflow-x:clip;
+  max-width:100%;
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Inter",system-ui,sans-serif;
+  font-size:16px;
+  scroll-behavior:smooth;
 }
-
+* {
+  box-sizing:border-box;
+  min-width:0;
+}
+body {
+  background:
+    radial-gradient(circle at var(--spot-x,76%) var(--spot-y,12%),rgba(var(--kelvin-rgb),.055),transparent 28rem),
+    var(--bg);
+  transition:background .6s var(--ease);
+}
+::selection {
+  background:var(--accent);
+  color:#24160b;
+}
+a {
+  color:inherit;
+  text-decoration:none;
+}
+button,input {
+  font:inherit;
+}
+button {
+  cursor:pointer;
+}
+.price,.metric,output,time,.odometer {
+  font-variant-numeric:tabular-nums;
+}
+.site-header {
+  position:sticky;
+  top:0;
+  z-index:50;
+  height:74px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  padding:12px 5vw;
+  border-bottom:1px solid rgba(245,241,235,.09);
+  background:rgba(20,19,18,.84);
+  backdrop-filter:blur(18px);
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-height:48px;
+}
+.brand-mark {
+  width:42px;
+  height:42px;
+  position:relative;
+  border:1px solid var(--line);
+  border-radius:50%;
+}
+.brand-mark:before {
+  content:"";
+  position:absolute;
+  width:12px;
+  height:12px;
+  left:14px;
+  top:14px;
+  border-radius:50%;
+  background:rgb(var(--kelvin-rgb));
+  box-shadow:0 0 18px rgba(var(--kelvin-rgb),.8);
+}
+.brand-copy strong {
+  display:block;
+  font:600 24px "Cormorant Garamond",serif;
+  letter-spacing:-.02em;
+}
+.brand-copy small {
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+}
+nav {
+  display:flex;
+  align-items:center;
+  gap:24px;
+}
+nav a {
+  color:var(--muted);
+  font-size:14px;
+  transition:color .25s var(--ease);
+}
+nav a:hover {
+  color:var(--ink);
+}
+.quote-button {
+  min-height:44px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--ink);
+  padding:0 16px;
+  transition:transform .25s var(--ease),border-color .25s var(--ease);
+}
+.quote-button:hover {
+  border-color:var(--accent);
+}
+.hero {
+  min-height:760px;
+  display:grid;
+  grid-template-columns:minmax(360px,.82fr) minmax(0,1.18fr);
+  align-items:center;
+  gap:4vw;
+  padding:48px 5vw 72px;
+}
+.hero-copy {
+  position:relative;
+  z-index:4;
+}
+.kicker {
+  margin:0 0 18px;
+  color:var(--accent);
+  font-size:14px;
+  letter-spacing:.08em;
+}
+.hero h1 {
+  max-width:680px;
+  margin:0;
+  font:500 clamp(58px,7vw,104px)/.86 "Cormorant Garamond",serif;
+  letter-spacing:-.055em;
+}
+.hero h1 span {
+  display:block;
+  color:rgb(var(--kelvin-rgb));
+  font-style:normal;
+  text-shadow:0 0 32px rgba(var(--kelvin-rgb),.18);
+  transition:color .45s var(--ease);
+}
+.lede {
+  max-width:540px;
+  margin:28px 0;
+  color:var(--muted);
+  line-height:1.75;
+  font-size:18px;
+}
+.hero-actions {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.primary,.secondary {
+  min-height:52px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid var(--accent);
+  padding:0 22px;
+  transition:transform .25s var(--ease),background .25s var(--ease),color .25s var(--ease);
+}
+.primary {
+  background:var(--accent);
+  color:#24160b;
+}
+.secondary {
+  background:transparent;
+  color:var(--ink);
+  border-color:var(--line);
+}
+.hero-proof {
+  display:flex;
+  gap:28px;
+  margin-top:38px;
+  color:var(--muted);
+  font-size:14px;
+}
+.hero-proof strong {
+  display:block;
+  color:var(--ink);
+  font:600 24px "Cormorant Garamond",serif;
+  font-variant-numeric:tabular-nums;
+}
+.room-stage {
+  height:630px;
+  position:relative;
+  perspective:1200px;
+  overflow:hidden;
+  border:1px solid rgba(245,241,235,.07);
+  background:
+    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px) 0 0/72px 72px,
+    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px) 0 0/72px 72px,
+    linear-gradient(150deg,#292521,#171615 72%);
+  clip-path:inset(0);
+  transition:clip-path .9s var(--ease),background .6s var(--ease);
+}
+.room-stage:before {
+  content:"";
+  position:absolute;
+  width:55%;
+  height:84%;
+  left:22%;
+  top:12%;
+  clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);
+  background:linear-gradient(180deg,rgba(var(--kelvin-rgb),.34),rgba(var(--kelvin-rgb),calc(.04 * var(--brightness))));
+  filter:blur(12px);
+  opacity:var(--brightness);
+  transform-origin:50% 0;
+  transition:background .45s var(--ease),opacity .45s var(--ease);
+}
+.room-stage:after {
+  content:"";
+  position:absolute;
+  width:58%;
+  height:11%;
+  left:21%;
+  bottom:11%;
+  background:linear-gradient(145deg,#63584b,#312d28);
+  clip-path:polygon(4% 0,96% 0,100% 100%,0 100%);
+  box-shadow:0 24px 30px #080707;
+}
+.lamp-sculpture {
+  position:absolute;
+  z-index:3;
+  width:320px;
+  height:480px;
+  left:50%;
+  top:7%;
+  transform-style:preserve-3d;
+  transform:translateX(-50%);
+  transition:transform .12s linear;
+}
+.lamp-wire {
+  position:absolute;
+  width:2px;
+  height:180px;
+  left:159px;
+  top:0;
+  background:linear-gradient(#766f65,#332f2a);
+}
+.lamp-head {
+  position:absolute;
+  width:250px;
+  height:130px;
+  left:35px;
+  top:172px;
+  border-radius:45% 45% 26% 26%;
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.2),transparent 25%),
+    linear-gradient(155deg,#8b8173,#3b3731 72%,#1b1a18);
+  clip-path:polygon(18% 0,82% 0,100% 72%,87% 100%,13% 100%,0 72%);
+  box-shadow:0 30px 38px #080707;
+  transform:translateZ(70px) rotateX(4deg);
+}
+.lamp-head:after {
+  content:"";
+  position:absolute;
+  width:70%;
+  height:34px;
+  left:15%;
+  bottom:-3px;
+  border-radius:50%;
+  background:rgb(var(--kelvin-rgb));
+  box-shadow:0 0 30px rgba(var(--kelvin-rgb),.9);
+  opacity:var(--brightness);
+  filter:blur(3px);
+  transition:background .45s var(--ease),opacity .45s var(--ease);
+}
+.lamp-stem {
+  position:absolute;
+  width:32px;
+  height:164px;
+  left:144px;
+  top:286px;
+  background:linear-gradient(90deg,#1c1b19,#777064,#24221f);
+  transform:translateZ(45px);
+}
+.lamp-base {
+  position:absolute;
+  width:170px;
+  height:42px;
+  left:75px;
+  top:435px;
+  border-radius:50%;
+  background:linear-gradient(145deg,#777064,#272522);
+  box-shadow:0 18px 20px #080707;
+  transform:translateZ(62px);
+}
+.stage-reticle {
+  position:absolute;
+  z-index:8;
+  width:86px;
+  height:86px;
+  left:0;
+  top:0;
+  border:1px solid rgba(var(--kelvin-rgb),.8);
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .2s var(--ease);
+  box-shadow:0 0 18px rgba(var(--kelvin-rgb),.2),inset 0 0 18px rgba(var(--kelvin-rgb),.12);
+}
+.stage-reticle:before,.stage-reticle:after {
+  content:"";
+  position:absolute;
+  background:rgba(var(--kelvin-rgb),.8);
+}
+.stage-reticle:before {
+  width:28px;
+  height:1px;
+  left:28px;
+  top:42px;
+}
+.stage-reticle:after {
+  width:1px;
+  height:28px;
+  left:42px;
+  top:28px;
+}
+.room-stage:hover .stage-reticle {
+  opacity:1;
+}
+.section {
+  padding:92px 5vw;
+  border-top:1px solid rgba(245,241,235,.07);
+  clip-path:inset(0);
+  transition:clip-path 1s var(--ease);
+}
+.section-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:30px;
+  margin-bottom:34px;
+}
+.section-head h2 {
+  margin:0;
+  max-width:760px;
+  font:500 clamp(40px,5vw,68px)/.95 "Cormorant Garamond",serif;
+  letter-spacing:-.04em;
+}
+.section-head p {
+  max-width:440px;
+  color:var(--muted);
+  line-height:1.7;
+}
+.control-deck {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+.control-panel {
+  padding:34px;
+  border:1px solid var(--line);
+  background:
+    radial-gradient(circle at 90% 20%,rgba(var(--kelvin-rgb),.08),transparent 30%),
+    var(--surface);
+}
+.control-title {
+  display:flex;
+  justify-content:space-between;
+  align-items:start;
+  gap:20px;
+  margin-bottom:28px;
+}
+.control-title h3 {
+  margin:0;
+  font:600 30px "Cormorant Garamond",serif;
+}
+.control-title output {
+  color:rgb(var(--kelvin-rgb));
+  font:600 22px "Cormorant Garamond",serif;
+  text-align:right;
+}
+.kelvin-track {
+  position:relative;
+  height:82px;
+  border:1px solid var(--line);
+  background:linear-gradient(90deg,#ff9a55,#ffe3bd 48%,#b8c5ff);
+  overflow:hidden;
+}
+.kelvin-track input {
+  position:absolute;
+  width:calc(100% - 20px);
+  left:10px;
+  bottom:10px;
+  accent-color:#fff;
+}
+.kelvin-labels {
+  display:flex;
+  justify-content:space-between;
+  margin-top:10px;
+  color:var(--muted);
+  font-size:13px;
+}
+.dimmer-grid {
+  display:grid;
+  grid-template-columns:1fr 1.2fr;
+  gap:22px;
+  align-items:center;
+}
+.dimmer-dial {
+  position:relative;
+  width:210px;
+  height:210px;
+  border-radius:50%;
+  touch-action:none;
+  background:
+    repeating-conic-gradient(from -90deg,var(--line) 0 2deg,transparent 2deg 9deg),
+    radial-gradient(circle,#302c28 0 48%,#171615 49% 62%,#514a42 63% 65%,#171615 66%);
+  border:1px solid #5b554c;
+  box-shadow:0 24px 50px #090807;
+}
+.dimmer-dial:before {
+  content:"";
+  position:absolute;
+  width:3px;
+  height:74px;
+  left:103px;
+  top:21px;
+  background:var(--accent);
+  transform-origin:50% 84px;
+  transform:rotate(-85deg);
+  box-shadow:0 0 16px rgba(var(--kelvin-rgb),.7);
+}
+.dimmer-dial:after {
+  content:"";
+  position:absolute;
+  inset:44%;
+  border-radius:50%;
+  background:rgb(var(--kelvin-rgb));
+  box-shadow:0 0 20px rgba(var(--kelvin-rgb),.45);
+}
+.metric-list {
+  display:grid;
+  gap:10px;
+}
+.metric-row {
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  padding:12px 0;
+  border-bottom:1px solid var(--line);
+  color:var(--muted);
+  font-size:14px;
+}
+.metric-row strong {
+  color:var(--ink);
+  font-weight:600;
+}
+.gallery {
+  background:linear-gradient(180deg,rgba(33,31,29,.72),transparent);
+}
+.gallery-switcher {
+  display:flex;
+  gap:8px;
+  margin-bottom:20px;
+  flex-wrap:wrap;
+}
+.gallery-switcher button {
+  min-height:44px;
+  border:1px solid var(--line);
+  background:transparent;
+  color:var(--muted);
+  padding:0 14px;
+  font-size:13px;
+  transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease);
+}
+.gallery-switcher button.active {
+  background:rgba(var(--kelvin-rgb),.12);
+  color:var(--ink);
+  border-color:rgb(var(--kelvin-rgb));
+}
+.gallery-grid {
+  display:grid;
+  grid-template-columns:1.35fr .65fr;
+  gap:12px;
+  min-height:560px;
+}
+.gallery-main {
+  position:relative;
+  overflow:hidden;
+  border:1px solid var(--line);
+  background:
+    radial-gradient(circle at 50% 47%,rgba(var(--kelvin-rgb),.21),transparent 22%),
+    linear-gradient(145deg,#292623,#171615);
+}
+.gallery-main:before {
+  content:"";
+  position:absolute;
+  width:230px;
+  height:330px;
+  left:calc(50% - 115px);
+  bottom:64px;
+  background:
+    linear-gradient(90deg,transparent 49%,#70695f 50%,transparent 51%) top/100% 150px no-repeat,
+    linear-gradient(145deg,#948b7d,#393631 72%);
+  clip-path:polygon(34% 0,66% 0,74% 22%,100% 100%,0 100%,26% 22%);
+  filter:drop-shadow(0 35px 30px #080707);
+  transition:transform .5s var(--spring);
+}
+.gallery-main[data-kind="table"]:before {
+  width:270px;
+  height:170px;
+  left:calc(50% - 135px);
+  bottom:150px;
+  clip-path:ellipse(50% 42% at 50% 58%);
+  background:linear-gradient(145deg,#948b7d,#393631);
+}
+.gallery-main[data-kind="floor"]:before {
+  width:180px;
+  height:380px;
+  left:calc(50% - 90px);
+  bottom:50px;
+  clip-path:polygon(25% 0,75% 0,82% 10%,70% 70%,82% 100%,18% 100%,30% 70%,18% 10%);
+  background:linear-gradient(145deg,#948b7d,#393631);
+}
+.gallery-caption {
+  position:absolute;
+  z-index:3;
+  left:24px;
+  bottom:22px;
+}
+.gallery-caption strong {
+  display:block;
+  font:600 28px "Cormorant Garamond",serif;
+}
+.gallery-caption span {
+  color:var(--muted);
+  font-size:13px;
+}
+.detail-lens {
+  position:absolute;
+  z-index:5;
+  width:150px;
+  height:150px;
+  left:50%;
+  top:50%;
+  border:1px solid rgba(var(--kelvin-rgb),.86);
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+  opacity:0;
+  pointer-events:none;
+  background:
+    radial-gradient(circle,rgba(var(--kelvin-rgb),.18),transparent 68%);
+  box-shadow:0 0 30px rgba(var(--kelvin-rgb),.15),inset 0 0 24px rgba(var(--kelvin-rgb),.12);
+  backdrop-filter:contrast(1.18) brightness(1.12);
+}
+.gallery-main:hover .detail-lens {
+  opacity:1;
+}
+.lens-spec {
+  position:absolute;
+  width:118px;
+  left:16px;
+  top:43px;
+  text-align:center;
+  color:var(--ink);
+  font-size:12px;
+  line-height:1.45;
+  text-shadow:0 1px 4px #000;
+}
+.gallery-side {
+  display:grid;
+  grid-template-rows:1fr 1fr;
+  gap:12px;
+}
+.detail-card {
+  position:relative;
+  overflow:hidden;
+  border:1px solid var(--line);
+  padding:22px;
+  background:
+    repeating-linear-gradient(90deg,transparent 0 29px,rgba(255,255,255,.025) 30px),
+    var(--surface);
+}
+.detail-card:before {
+  content:"";
+  position:absolute;
+  width:140px;
+  height:140px;
+  right:-54px;
+  bottom:-55px;
+  border:18px solid #4f4a43;
+  border-radius:50%;
+  box-shadow:inset 0 0 20px #0a0908,0 0 30px rgba(var(--kelvin-rgb),.08);
+}
+.detail-card h3 {
+  margin:0 0 12px;
+  font:600 24px "Cormorant Garamond",serif;
+}
+.detail-card p {
+  max-width:240px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.65;
+}
+.story-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:12px;
+}
+.story-card {
+  min-height:360px;
+  display:flex;
+  flex-direction:column;
+  justify-content:end;
+  padding:28px;
+  border:1px solid var(--line);
+  background:
+    radial-gradient(circle at 50% 34%,rgba(var(--kelvin-rgb),.11),transparent 24%),
+    linear-gradient(155deg,#2b2824,#171615);
+  transition:transform .45s var(--spring);
+}
+.story-card:hover {
+  transform:translateY(-8px);
+}
+.story-card strong {
+  font:600 29px "Cormorant Garamond",serif;
+}
+.story-card p {
+  color:var(--muted);
+  line-height:1.65;
+  font-size:14px;
+}
+.quote-section {
+  display:grid;
+  grid-template-columns:.8fr 1.2fr;
+  gap:18px;
+}
+.quote-summary {
+  min-height:420px;
+  padding:32px;
+  border:1px solid var(--line);
+  background:rgba(33,31,29,.72);
+}
+.quote-summary h2 {
+  margin:0 0 22px;
+  font:500 46px "Cormorant Garamond",serif;
+}
+.quote-summary p {
+  color:var(--muted);
+  line-height:1.7;
+}
+.quote-form {
+  display:grid;
+  gap:14px;
+  padding:28px;
+  border:1px solid var(--line);
+  background:var(--surface);
+}
+.field-row {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+label {
+  display:grid;
+  gap:8px;
+  color:var(--muted);
+  font-size:14px;
+}
+input,select {
+  width:100%;
+  min-height:48px;
+  border:1px solid #504c45;
+  border-radius:0;
+  background:#171615;
+  color:var(--ink);
+  padding:0 13px;
+  color-scheme:dark;
+}
+.quote-line {
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  padding:12px 0;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  font-size:14px;
+}
+.quote-line strong {
+  color:var(--ink);
+}
+.faq-grid {
+  display:grid;
+  grid-template-columns:.72fr 1.28fr;
+  gap:50px;
+}
+.faq-grid h2 {
+  margin:0;
+  font:500 48px "Cormorant Garamond",serif;
+}
+.faq details {
+  border-top:1px solid var(--line);
+}
+.faq details:last-child {
+  border-bottom:1px solid var(--line);
+}
+.faq summary {
+  min-height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  cursor:pointer;
+  list-style:none;
+  font:600 17px "Cormorant Garamond",serif;
+}
+.faq summary::-webkit-details-marker {
+  display:none;
+}
+.faq summary:after {
+  content:"+";
+  color:var(--accent);
+  font:400 24px "Inter",sans-serif;
+}
+.faq details[open] summary:after {
+  content:"-";
+}
+.faq p {
+  margin:0;
+  max-width:700px;
+  padding:0 40px 24px 0;
+  color:var(--muted);
+  line-height:1.7;
+}
+.reviews {
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:12px;
+}
+.review-feature {
+  min-height:320px;
+  display:flex;
+  flex-direction:column;
+  justify-content:end;
+  padding:38px;
+  border:1px solid var(--line);
+  background:
+    radial-gradient(circle at 82% 18%,rgba(var(--kelvin-rgb),.16),transparent 24%),
+    var(--surface);
+}
+.review-feature blockquote {
+  margin:0 0 20px;
+  max-width:740px;
+  font:500 clamp(28px,4vw,46px)/1.1 "Cormorant Garamond",serif;
+}
+.review-feature cite {
+  color:var(--muted);
+  font-style:normal;
+  font-size:14px;
+}
+.review-stack {
+  display:grid;
+  gap:8px;
+}
+.review {
+  border:1px solid var(--line);
+  padding:20px;
+  background:rgba(33,31,29,.55);
+}
+.review strong {
+  color:rgb(var(--kelvin-rgb));
+  letter-spacing:.12em;
+}
+.review p {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.65;
+}
+footer {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:30px;
+  padding:44px 5vw;
+  border-top:1px solid var(--line);
+  background:#0f0e0d;
+}
+.footer-brand {
+  font:600 28px "Cormorant Garamond",serif;
+}
+.footer-meta {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.8;
+}
+.footer-meta a {
+  color:var(--ink);
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+.craft details {
+  margin-top:16px;
+  color:var(--muted);
+  font-size:13px;
+}
+.craft summary {
+  cursor:pointer;
+  color:var(--ink);
+}
+.drawer {
+  position:fixed;
+  z-index:100;
+  right:0;
+  top:0;
+  width:min(440px,100%);
+  height:100dvh;
+  padding:24px;
+  background:#191816;
+  border-left:1px solid var(--line);
+  transform:translateX(101%);
+  transition:transform .58s var(--spring);
+  box-shadow:-30px 0 80px #0009;
+}
+.drawer.open {
+  transform:translateX(0);
+}
+.drawer-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-bottom:16px;
+  border-bottom:1px solid var(--line);
+}
+.drawer-head h2 {
+  margin:0;
+  font:600 28px "Cormorant Garamond",serif;
+}
+.close-drawer {
+  width:44px;
+  height:44px;
+  border:1px solid var(--line);
+  background:transparent;
+  color:var(--ink);
+}
+.drawer-body {
+  display:grid;
+  gap:14px;
+  padding-top:20px;
+}
+.drawer-summary {
+  min-height:230px;
+  display:flex;
+  flex-direction:column;
+  justify-content:end;
+  padding:20px;
+  border:1px solid var(--line);
+  background:
+    radial-gradient(circle at 50% 30%,rgba(var(--kelvin-rgb),.16),transparent 25%),
+    #151412;
+}
+.drawer-summary strong {
+  font:600 34px "Cormorant Garamond",serif;
+}
+.drawer-summary span {
+  color:var(--muted);
+  font-size:14px;
+}
+.drawer-total {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:16px 0;
+  border-top:1px solid var(--line);
+}
+.drawer-total strong {
+  font:600 28px "Cormorant Garamond",serif;
+  font-variant-numeric:tabular-nums;
+}
+.toast {
+  position:fixed;
+  z-index:120;
+  left:50%;
+  bottom:24px;
+  transform:translate(-50%,120%);
+  min-height:48px;
+  display:flex;
+  align-items:center;
+  padding:0 18px;
+  border:1px solid #655c50;
+  background:#211f1c;
+  color:var(--ink);
+  transition:transform .45s var(--ease);
+  box-shadow:0 16px 40px #0009;
+}
+.toast.show {
+  transform:translate(-50%,0);
+}
+@media (max-width:980px) {
+  nav a { display:none; }
+  .hero {
+    grid-template-columns:1fr;
+  }
+  .room-stage {
+    height:560px;
+  }
+  .control-deck,.quote-section,.faq-grid {
+    grid-template-columns:1fr;
+  }
+  .gallery-grid {
+    grid-template-columns:1fr;
+  }
+  .gallery-side {
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:auto;
+  }
+  .detail-card {
+    min-height:230px;
+  }
+  .story-grid,.reviews {
+    grid-template-columns:1fr;
+  }
+}
+@media (max-width:620px) {
+  .site-header {
+    height:auto;
+    min-height:74px;
+    flex-wrap:wrap;
+    padding:10px 16px;
+  }
+  .brand-copy small { display:none; }
+  nav { margin-left:auto; }
+  .hero {
+    min-height:auto;
+    padding:42px 16px 48px;
+  }
+  .hero h1 {
+    font-size:50px;
+  }
+  .lede {
+    font-size:16px;
+  }
+  .hero-proof {
+    gap:14px;
+  }
+  .room-stage {
+    height:440px;
+  }
+  .lamp-sculpture {
+    width:280px;
+    height:430px;
+  }
+  .lamp-head {
+    width:220px;
+    left:30px;
+  }
+  .lamp-stem {
+    left:124px;
+  }
+  .lamp-base {
+    left:55px;
+  }
+  .lamp-wire {
+    left:139px;
+  }
+  .section {
+    padding:68px 16px;
+  }
+  .section-head {
+    align-items:start;
+    flex-direction:column;
+  }
+  .section-head h2 {
+    font-size:40px;
+  }
+  .control-deck {
+    gap:10px;
+  }
+  .control-panel {
+    padding:22px;
+  }
+  .dimmer-grid {
+    grid-template-columns:1fr;
+  }
+  .dimmer-dial {
+    width:190px;
+    height:190px;
+  }
+  .gallery-grid {
+    min-height:720px;
+  }
+  .gallery-main {
+    min-height:430px;
+  }
+  .gallery-side {
+    grid-template-columns:1fr;
+  }
+  .story-card {
+    min-height:280px;
+  }
+  .field-row {
+    grid-template-columns:1fr;
+  }
+  footer {
+    grid-template-columns:1fr;
+  }
+  .faq-grid h2 {
+    font-size:40px;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  *,*:before,*:after {
+    transition-duration:.01ms !important;
+    animation-duration:.01ms !important;
+  }
+}
 </style>
 </head>
 <body>
-<header>
-<a class="logo" href="#home">Kelvin Studio</a>
-<nav>
-<a href="#lighting">Lighting</a>
-<a href="#collection">Collection</a>
-<a href="../index.html">← Playground</a>
-</nav>
+<header class="site-header">
+  <a class="brand" href="../index.html" aria-label="Return to playground">
+    <span class="brand-mark"></span>
+    <span class="brand-copy"><strong>Kelvin Studio</strong><small>Architectural light</small></span>
+  </a>
+  <nav aria-label="Primary navigation">
+    <a href="#light">Light lab</a>
+    <a href="#gallery">Collection</a>
+    <a href="#project">Project</a>
+    <button class="quote-button magnetic" type="button" id="openQuote">Project drawer</button>
+  </nav>
 </header>
-<main id="home">
-<section class="intro">
-<h1>Light changes how a room remembers.</h1>
-<p>Objects for quiet corners, long tables, and the gentle shift from afternoon into evening.</p>
-</section>
-<section class="room" id="lighting" aria-label="Lighting preview room">
-<div class="glow" id="glow">
-</div>
-<div class="pendant">
-<i class="wire">
-</i>
-<div class="shade">
-</div>
-<i class="stem">
-</i>
-</div>
-<div class="table">
-</div>
-<div class="roomCaption" id="caption">Pendant · brushed graphite · warm alabaster light</div>
-</section>
-<section class="controls">
-<div class="control">
-<label for="temp">Color temperature <output id="tempOut">2700 K</output>
-</label>
-<input id="temp" type="range" min="2200" max="6500" step="50" value="2700">
-<small>Candle warmth to clear daylight</small>
-</div>
-<div class="control">
-<label for="dim">Room brightness <output id="dimOut">72% · 864 lm</output>
-</label>
-<input id="dim" type="range" min="10" max="100" value="72">
-<small id="watt">11 W at this setting</small>
-</div>
-<div class="control">
-<label>Lamp form <output id="formOut">Pendant</output>
-</label>
-<div class="lampKinds">
-<button aria-pressed="true" data-form="Pendant">Pendant</button>
-<button aria-pressed="false" data-form="Table">Table</button>
-<button aria-pressed="false" data-form="Floor">Floor</button>
-</div>
-</div>
-</section>
-<section class="collection" id="collection">
-<div>
-<h2>Made to give light a place.</h2>
-<p>Each form begins with a simple question: how should a pool of light make the room feel? Then comes spun metal, turned wood, and the right shade of glass. Each part is checked against the light it throws across a wall, table, or reading chair.</p>
-</div>
-<div class="specs">
-<div class="spec">
-<strong>North pendant</strong>
-<span>Hand-spun aluminum · 38 cm</span>
-</div>
-<div class="spec">
-<strong>Low table light</strong>
-<span>Oak base · opal glass</span>
-</div>
-<div class="spec">
-<strong>Evening floor lamp</strong>
-<span>Adjustable shade · 140 cm</span>
-</div>
-</div>
-</section>
-<section class="collection" aria-label="Material and light specifications">
-<div>
-<h2>Materials hold the glow.</h2>
-<p>We finish each fixture for the light it gives back. A brushed surface softens a bright source, while a pale interior keeps the color honest from dusk into the late hours. The preview above offers a sense of atmosphere before choosing a form. A pendant creates a soft center over shared meals; a table lamp sits lower for reading and conversation; a floor lamp can turn an empty corner into a place to pause. Use the temperature control to move from intimate amber to a clearer studio white, then lower the dimmer to understand how the pool of light recedes. The readout pairs brightness with an approximate electrical load so the room study can inform a practical choice.</p>
-</div>
-<div class="specs">
-<div class="spec">
-<strong>Light source</strong>
-<span>Replaceable 12 W LED · E27 base</span>
-</div>
-<div class="spec">
-<strong>Shade interior</strong>
-<span>Warm matte coating · reduced glare · room-tested</span>
-</div>
-<div class="spec">
-<strong>Care</strong>
-<span>Dry cloth · no harsh cleaners</span>
-</div>
-</div>
-</section>
+<main>
+  <section class="hero" id="top">
+    <div class="hero-copy">
+      <p class="kicker">Architectural lamps for considered interiors</p>
+      <h1>Shape the room.<span>Shift the feeling.</span></h1>
+      <p class="lede">Sculptural pendant, table and floor lights designed in Copenhagen. Tune the warmth, brightness and shadow before specifying a fixture.</p>
+      <div class="hero-actions">
+        <a class="primary magnetic" href="#light">Tune the light</a>
+        <a class="secondary magnetic" href="#gallery">View collection</a>
+      </div>
+      <div class="hero-proof">
+        <div><strong>2200-6500</strong>Kelvin range</div>
+        <div><strong>10-100%</strong>Dimming</div>
+        <div><strong>5 year</strong>Fixture warranty</div>
+      </div>
+    </div>
+    <div class="room-stage" id="roomStage" aria-label="Interactive sculptural lamp casting a live light cone">
+      <span class="stage-reticle" id="reticle"></span>
+      <div class="lamp-sculpture" id="lampSculpture">
+        <span class="lamp-wire"></span>
+        <span class="lamp-head"></span>
+        <span class="lamp-stem"></span>
+        <span class="lamp-base"></span>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="light">
+    <div class="section-head">
+      <h2>Light, calibrated live.</h2>
+      <p>Kelvin changes the character of an entire room. Brightness determines the practical output and electrical draw.</p>
+    </div>
+    <div class="control-deck">
+      <div class="control-panel">
+        <div class="control-title">
+          <h3>Kelvin temperature</h3>
+          <output id="kelvinReadout">2700 K<br>Candle warm</output>
+        </div>
+        <div class="kelvin-track">
+          <input id="kelvin" type="range" min="2200" max="6500" value="2700" step="100" aria-label="Kelvin color temperature">
+        </div>
+        <div class="kelvin-labels"><span>2200 Candle</span><span>6500 Daylight</span></div>
+      </div>
+      <div class="control-panel">
+        <div class="control-title">
+          <h3>Dimmer</h3>
+          <output id="dimReadout">72%</output>
+        </div>
+        <div class="dimmer-grid">
+          <div class="dimmer-dial" id="dimmerDial" role="slider" aria-label="Brightness dimmer" aria-valuemin="10" aria-valuemax="100" aria-valuenow="72" tabindex="0"></div>
+          <div class="metric-list">
+            <div class="metric-row"><span>Light output</span><strong id="lumens">684 lm</strong></div>
+            <div class="metric-row"><span>Electrical draw</span><strong id="watts">7.7 W</strong></div>
+            <div class="metric-row"><span>Beam angle</span><strong>38 degrees</strong></div>
+            <div class="metric-row"><span>CRI</span><strong>94+</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section gallery" id="gallery">
+    <div class="section-head">
+      <h2>One family. Three silhouettes.</h2>
+      <p>Switch the collection to see how each proportion shapes a pendant, table or floor composition.</p>
+    </div>
+    <div class="gallery-switcher" id="gallerySwitcher">
+      <button class="active" type="button" data-kind="pendant">Pendant</button>
+      <button type="button" data-kind="table">Table</button>
+      <button type="button" data-kind="floor">Floor</button>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-main" id="galleryMain" data-kind="pendant">
+        <div class="detail-lens" id="detailLens"><span class="lens-spec" id="lensSpec">Machined aluminum<br>1.2 mm spun shell<br>38 degree beam</span></div>
+        <div class="gallery-caption"><strong id="lampName">Arc Pendant 01</strong><span id="lampSpec">Powder-coated aluminum / 8.4 kg</span></div>
+      </div>
+      <div class="gallery-side">
+        <article class="detail-card"><h3>Precision optics</h3><p>A deep recess removes glare while a frosted edge layer softens the pool of light below.</p></article>
+        <article class="detail-card"><h3>Hand-applied finish</h3><p>Micro-abrasion gives the warm metal a quiet, tactile grain that shifts in changing light.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="materials">
+    <div class="section-head">
+      <h2>Built for the long view.</h2>
+      <p>Materials, optics and repairable components specified for residential and boutique hospitality projects.</p>
+    </div>
+    <div class="story-grid">
+      <article class="story-card"><strong>Recycled aluminum</strong><p>Spun shells use 78 percent recycled metal, finished for repair rather than replacement.</p></article>
+      <article class="story-card"><strong>Tool-free optics</strong><p>Lens and diffusers release from below, so maintenance stays clean and controlled.</p></article>
+      <article class="story-card"><strong>Modular driver</strong><p>Replaceable 24V components support long-life dimming and future service.</p></article>
+    </div>
+  </section>
+  <section class="section" id="project">
+    <div class="quote-section">
+      <div class="quote-summary">
+        <h2>Specify with confidence.</h2>
+        <p>Build a local project estimate for a residence or small commercial interior. No account or payment is required.</p>
+        <div class="quote-line"><span>Design lead time</span><strong>3 to 5 weeks</strong></div>
+        <div class="quote-line"><span>Fixture warranty</span><strong>5 years</strong></div>
+        <div class="quote-line"><span>Trade delivery</span><strong>EU and UK</strong></div>
+      </div>
+      <form class="quote-form" id="quoteForm">
+        <div class="field-row">
+          <label for="projectName">Project name
+            <input id="projectName" name="projectName" required placeholder="Apartment, residence or site">
+          </label>
+          <label for="fixtureCount">Fixtures
+            <input id="fixtureCount" type="number" min="1" max="40" value="4">
+          </label>
+        </div>
+        <div class="field-row">
+          <label for="model">Model
+            <select id="model"><option value="760">Arc Pendant / JPY 76,000</option><option value="920">Halo Table / JPY 92,000</option><option value="1180">Oblique Floor / JPY 118,000</option></select>
+          </label>
+          <label for="finish">Finish
+            <select id="finish"><option value="0">Brushed aluminum</option><option value="4800">Dark graphite / JPY 4,800</option><option value="6200">Aged brass / JPY 6,200</option></select>
+          </label>
+        </div>
+        <div class="quote-line"><span>Model subtotal</span><strong id="modelSubtotal">JPY 304,000</strong></div>
+        <div class="quote-line"><span>Finish allowance</span><strong id="finishSubtotal">JPY 0</strong></div>
+        <div class="quote-line"><span>Estimated project total</span><strong id="projectTotal">JPY 304,000</strong></div>
+        <button class="primary" type="submit">Create project reservation</button>
+      </form>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-head">
+      <h2>Rooms, reviewed.</h2>
+      <p>Warm, restrained lighting across residential and hospitality projects.</p>
+    </div>
+    <div class="reviews">
+      <article class="review-feature">
+        <blockquote>"The finish is quiet, but the light changes the whole dining room. Every adjustment felt immediate."</blockquote>
+        <cite>Elena M. / Interior architect, Copenhagen</cite>
+      </article>
+      <div class="review-stack">
+        <article class="review"><strong>★★★★★</strong><p>Our specification team got precise photometry without losing the emotional character of the fixture.</p></article>
+        <article class="review"><strong>★★★★★</strong><p>The table lamp has an unusually soft pool of light. It feels considered even from across the room.</p></article>
+        <article class="review"><strong>★★★★★</strong><p>Trade delivery arrived complete, with the replaceable driver and optics clearly labeled.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="faq-grid">
+      <h2>Project questions.</h2>
+      <div class="faq">
+        <details><summary>Can fixtures connect to a dimming system?</summary><p>All models support phase-cut dimming, with 0 to 10V and DALI options available for commercial projects.</p></details>
+        <details><summary>How are Kelvin values specified?</summary><p>The standard driver range is 2200K to 6500K. A fixed-Kelvin version can be prepared for repeated room layouts.</p></details>
+        <details><summary>Do you provide photometric files?</summary><p>IES and LDT files are supplied after finish and optic selection, alongside mounting and clearance drawings.</p></details>
+        <details><summary>What is the lead time?</summary><p>Standard finishes ship in three to five weeks. Aged brass and made-to-measure colors are scheduled after drawing approval.</p></details>
+      </div>
+    </div>
+  </section>
 </main>
-<aside class="craft">
-<details>
-<summary>Craft notes</summary>
-<p>This lighting study uses a controllable Kelvin color and dimmer to change the room's luminous field in place. The readouts show approximate lumens and watts for a 12 W LED reference lamp. The lamp forms are illustrated with CSS geometry, with no remote assets beyond the declared typefaces.</p>
-</details>
+<footer>
+  <div>
+    <div class="footer-brand">Kelvin Studio</div>
+    <div class="footer-meta">Frederiksgade 18, Copenhagen K<br>Monday to Friday, 09:00 to 17:30<br><a href="../index.html">← Playground</a></div>
+  </div>
+  <div class="craft">
+    <div class="footer-meta">Design: Copenhagen / Manufacture: Denmark / CRI: 94+</div>
+    <details><summary>Craft notes</summary><p>The room uses live Kelvin, dimmer and pointer spotlight controls. Spring interpolation moves the drawer while scroll reveals clip the major sections.</p></details>
+  </div>
+</footer>
+<aside class="drawer" id="projectDrawer" aria-label="Project reservation drawer">
+  <div class="drawer-head"><h2>Project drawer</h2><button class="close-drawer" type="button" id="closeDrawer" aria-label="Close project drawer">×</button></div>
+  <div class="drawer-body">
+    <div class="drawer-summary"><strong id="drawerName">Untitled project</strong><span id="drawerSpec">4 Arc Pendant fixtures</span></div>
+    <div class="drawer-total"><span>Estimated total</span><strong id="drawerTotal">JPY 304,000</strong></div>
+    <button class="primary" type="button" id="drawerConfirm">Confirm locally</button>
+  </div>
 </aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-
-const temp=document.querySelector('#temp'),dim=document.querySelector('#dim');
-function hexMix(k){
-let t=(k-2200)/(6500-2200),a=[255,170,82],b=[202,224,255];
-return `rgb(${
-a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')}
-)`}
-function update(){
-let k=+temp.value,d=+dim.value,c=hexMix(k);
-document.documentElement.style.setProperty('--kelvin',c);
-document.querySelector('#tempOut').textContent=k.toLocaleString()+' K';
-document.querySelector('#dimOut').textContent=d+'% · '+Math.round(12*d/100*100)+' lm';
-document.querySelector('#watt').textContent=(12*d/100).toFixed(1)+' W at this setting';
-document.querySelector('#glow').style.opacity=(.18+d/100*.95).toFixed(2);
-let t=(k-2200)/4300;
-document.body.style.backgroundColor=`rgb(${
-Math.round(20+15*t)}
-,${
-Math.round(19+7*t)}
-,${
-Math.round(18+3*t)}
-)`}
-temp.oninput=dim.oninput=update;
-document.querySelectorAll('.lampKinds button').forEach(b=>b.onclick=()=>{
-document.querySelectorAll('.lampKinds button').forEach(q=>q.setAttribute('aria-pressed','false'));
-b.setAttribute('aria-pressed','true');
-let f=b.dataset.form;
-document.querySelector('#formOut').textContent=f;
-document.querySelector('#caption').textContent=f+' · brushed graphite · warm alabaster light';
-document.querySelector('.pendant').style.transform=`translateX(-50%) scale(${
-f==='Table'?.73:f==='Floor'?1.12:1}
-)`;
-document.querySelector('.wire').style.height=f==='Table'?'42px':f==='Floor'?'108px':'84px'}
-);
-update();
-
+(() => {
+  const $ = (selector, scope=document) => scope.querySelector(selector);
+  const $$ = (selector, scope=document) => [...scope.querySelectorAll(selector)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = document.documentElement;
+  const toast = $('#toast');
+  let brightness = 72;
+  let kelvin = 2700;
+  let springX = 0;
+  let springY = 0;
+  let targetX = 0;
+  let targetY = 0;
+  function notify(message) {
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(notify.timer);
+    notify.timer=setTimeout(()=>toast.classList.remove('show'),2200);
+  }
+  function kelvinRgb(k) {
+    const temp=k/100;
+    let r,g,b;
+    r=temp<=66?255:329.698727446*Math.pow(temp-60,-0.1332047592);
+    g=temp<=66?99.4708025861*Math.log(temp)-161.1195681661:288.1221695283*Math.pow(temp-60,-0.0755148492);
+    b=temp>=66?255:(temp<=19?0:138.5177312231*Math.log(temp-10)-305.0447927307);
+    return [Math.max(0,Math.min(255,r)),Math.max(0,Math.min(255,g)),Math.max(0,Math.min(255,b))].map(Math.round);
+  }
+  function updateKelvin(value) {
+    kelvin=Number(value);
+    const rgb=kelvinRgb(kelvin);
+    root.style.setProperty('--kelvin-rgb',rgb.join(','));
+    let name='Candle warm';
+    if(kelvin>=6000) name='Daylight';
+    else if(kelvin>=4000) name='Neutral';
+    else if(kelvin>=3000) name='Warm white';
+    $('#kelvinReadout').innerHTML=`${kelvin} K<br>${name}`;
+  }
+  $('#kelvin').addEventListener('input',event=>updateKelvin(event.target.value));
+  function updateBrightness(value) {
+    brightness=Math.max(10,Math.min(100,Number(value)));
+    root.style.setProperty('--brightness',(brightness/100).toFixed(2));
+    $('#dimReadout').textContent=`${brightness}%`;
+    $('#dimmerDial').setAttribute('aria-valuenow',brightness);
+    $('#lumens').textContent=`${Math.round(950*brightness/100).toLocaleString('en-US')} lm`;
+    $('#watts').textContent=`${(10.7*brightness/100).toFixed(1)} W`;
+  }
+  const dimmer=$('#dimmerDial');
+  let dimming=false;
+  function dimMove(event) {
+    if(!dimming) return;
+    const r=dimmer.getBoundingClientRect();
+    const x=event.clientX-(r.left+r.width/2);
+    const y=event.clientY-(r.top+r.height/2);
+    let angle=Math.atan2(y,x)*180/Math.PI+90;
+    if(angle<0) angle+=360;
+    const value=Math.round(10+(Math.min(330,angle)/330)*90);
+    updateBrightness(value);
+  }
+  dimmer.addEventListener('pointerdown',event=>{
+    dimming=true;
+    dimmer.setPointerCapture(event.pointerId);
+    dimMove(event);
+  });
+  dimmer.addEventListener('pointermove',dimMove);
+  dimmer.addEventListener('pointerup',()=>dimming=false);
+  dimmer.addEventListener('keydown',event=>{
+    if(event.key==='ArrowRight'||event.key==='ArrowUp') updateBrightness(brightness+5);
+    if(event.key==='ArrowLeft'||event.key==='ArrowDown') updateBrightness(brightness-5);
+  });
+  updateKelvin(2700);
+  updateBrightness(72);
+  const stage=$('#roomStage');
+  const lamp=$('#lampSculpture');
+  const reticle=$('#reticle');
+  stage.addEventListener('pointermove',event=>{
+    const r=stage.getBoundingClientRect();
+    const x=event.clientX-r.left;
+    const y=event.clientY-r.top;
+    reticle.style.left=`${x}px`;
+    reticle.style.top=`${y}px`;
+    root.style.setProperty('--spot-x',`${event.clientX/innerWidth*100}%`);
+    root.style.setProperty('--spot-y',`${event.clientY/innerHeight*100}%`);
+    if(reduce) return;
+    targetX=(x/r.width-.5)*12;
+    targetY=(y/r.height-.5)*-8;
+  });
+  stage.addEventListener('pointerleave',()=>{
+    targetX=0;
+    targetY=0;
+  });
+  function springLamp() {
+    springX+=(targetX-springX)*.12;
+    springY+=(targetY-springY)*.12;
+    lamp.style.transform=`translateX(-50%) rotateY(${springX}deg) rotateX(${springY}deg)`;
+    requestAnimationFrame(springLamp);
+  }
+  if(!reduce) springLamp();
+  $$('.gallery-switcher button').forEach(button=>{
+    button.addEventListener('click',()=>{
+      $$('.gallery-switcher button').forEach(item=>item.classList.remove('active'));
+      button.classList.add('active');
+      const kind=button.dataset.kind;
+      $('#galleryMain').dataset.kind=kind;
+      const copy={
+        pendant:['Arc Pendant 01','Powder-coated aluminum / 8.4 kg','Machined aluminum<br>1.2 mm spun shell<br>38 degree beam'],
+        table:['Halo Table 02','Hand-brushed alloy / 3.1 kg','Rotational diffuser<br>USB-C dimmer<br>Touch-free lens'],
+        floor:['Oblique Floor 03','Blackened steel / 12.8 kg','Weighted ballast<br>Continuous stem<br>96 degree wash']
+      }[kind];
+      $('#lampName').textContent=copy[0];
+      $('#lampSpec').textContent=copy[1];
+      $('#lensSpec').innerHTML=copy[2];
+    });
+  });
+  const gallery=$('#galleryMain');
+  const lens=$('#detailLens');
+  gallery.addEventListener('pointermove',event=>{
+    const r=gallery.getBoundingClientRect();
+    lens.style.left=`${event.clientX-r.left}px`;
+    lens.style.top=`${event.clientY-r.top}px`;
+  });
+  const quoteForm=$('#quoteForm');
+  function updateQuote() {
+    const count=Math.max(1,Math.min(40,Number($('#fixtureCount').value||1)));
+    const model=Number($('#model').value);
+    const finish=Number($('#finish').value);
+    const modelTotal=count*model*1000;
+    const finishTotal=count*finish;
+    const total=modelTotal+finishTotal;
+    $('#modelSubtotal').textContent=`JPY ${modelTotal.toLocaleString('ja-JP')}`;
+    $('#finishSubtotal').textContent=`JPY ${finishTotal.toLocaleString('ja-JP')}`;
+    $('#projectTotal').textContent=`JPY ${total.toLocaleString('ja-JP')}`;
+    $('#drawerName').textContent=$('#projectName').value.trim()||'Untitled project';
+    $('#drawerSpec').textContent=`${count} fixtures / ${$('#model').selectedOptions[0].text.split(' / ')[0]}`;
+    $('#drawerTotal').textContent=`JPY ${total.toLocaleString('ja-JP')}`;
+  }
+  quoteForm.addEventListener('input',updateQuote);
+  quoteForm.addEventListener('change',updateQuote);
+  quoteForm.addEventListener('submit',event=>{
+    event.preventDefault();
+    updateQuote();
+    $('#projectDrawer').classList.add('open');
+  });
+  $('#openQuote').addEventListener('click',()=>{
+    updateQuote();
+    $('#projectDrawer').classList.add('open');
+  });
+  $('#closeDrawer').addEventListener('click',()=>$('#projectDrawer').classList.remove('open'));
+  $('#drawerConfirm').addEventListener('click',()=>{
+    notify('Project reservation created locally');
+    $('#projectDrawer').classList.remove('open');
+  });
+  $$('.magnetic').forEach(button=>{
+    button.addEventListener('pointermove',event=>{
+      if(reduce) return;
+      const r=button.getBoundingClientRect();
+      const x=(event.clientX-r.left-r.width/2)*.12;
+      const y=(event.clientY-r.top-r.height/2)*.12;
+      button.style.transform=`translate(${x}px,${y}px)`;
+    });
+    button.addEventListener('pointerleave',()=>button.style.transform='');
+  });
+  const reveals=$$('.section');
+  addEventListener('scroll',()=>{
+    reveals.forEach(section=>{
+      if(reduce) { section.style.clipPath='inset(0)'; return; }
+      const r=section.getBoundingClientRect();
+      const view=innerHeight;
+      const progress=Math.max(0,Math.min(1,(view-r.top)/(view*.72)));
+      const inset=Math.round((1-progress)*18);
+      section.style.clipPath=`inset(${inset}% ${Math.round(inset*.35)}% ${Math.round(inset*.35)}%)`;
+    });
+  });
+  updateQuote();
+})();
 </script>
 </body>
 </html>
