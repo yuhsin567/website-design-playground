@@ -1,450 +1,508 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Kojima Loom · denim with a future past</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      :root {
-        --bg: #0e1a2b;
-        --surface: #172842;
-        --ink: #f0f4f8;
-        --muted: #9bb0cc;
-        --accent: #d97b43;
-        --denim: #1e3e68;
-      }
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--ink);
-        font:
-          15px "Plus Jakarta Sans",
-          sans-serif;
-      }
-      a {
-        color: inherit;
-      }
-      header {
-        height: 61px;
-        padding: 0 4vw;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        border-bottom: 1px solid #344966;
-      }
-      .logo {
-        font: 22px "Bebas Neue";
-        letter-spacing: 0.08em;
-      }
-      .loom {
-        position: relative;
-        padding: 38px 5vw 45px;
-        background:
-          repeating-linear-gradient(0deg, #172842 0 1px, #1a2c47 1px 3px),
-          repeating-linear-gradient(90deg, #b8c7d20d 0 1px, transparent 1px 4px);
-        overflow: hidden;
-      }
-      .loom:after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: repeating-linear-gradient(
-          45deg,
-          transparent 0 3px,
-          #d7e1ed09 4px 5px
-        );
-        pointer-events: none;
-      }
-      .loomtop {
-        position: relative;
-        z-index: 1;
-        display: flex;
-        justify-content: space-between;
-        align-items: start;
-      }
-      .loom h1 {
-        font: clamp(62px, 11vw, 140px)/0.76 "Bebas Neue";
-        letter-spacing: 0.015em;
-        margin: 0;
-        max-width: 740px;
-      }
-      .loom p {
-        max-width: 250px;
-        line-height: 1.6;
-        color: #d2deed;
-      }
-      .slider {
-        position: relative;
-        z-index: 1;
-        margin-top: 44px;
-        max-width: 620px;
-      }
-      .slider label {
-        display: flex;
-        justify-content: space-between;
-      }
-      .slider input {
-        width: 100%;
-        accent-color: var(--accent);
-        margin-top: 13px;
-      }
-      .month {
-        font: 24px "Bebas Neue";
-        color: #efaa79;
-      }
-      .swatch {
-        height: 190px;
-        margin-top: 25px;
-        background-color: var(--denim);
-        background-image:
-          repeating-linear-gradient(0deg, #ffffff08 0 1px, transparent 1px 3px),
-          repeating-linear-gradient(90deg, #0714274a 0 1px, transparent 1px 5px);
-        position: relative;
-        border: 1px solid #6e89aa;
-      }
-      .swatch:before,
-      .swatch:after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background:
-          radial-gradient(ellipse at 35% 80%, #c0b09a88, transparent 20%),
-          radial-gradient(ellipse at 70% 30%, #c2b9a888, transparent 18%);
-        mix-blend-mode: screen;
-        opacity: var(--wear, 0.1);
-        transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-      .swatch:after {
-        background: linear-gradient(
-          90deg,
-          transparent 48%,
-          #d97b43 49% 52%,
-          transparent 53%
-        );
-        opacity: 0.85;
-      }
-      .age {
-        position: absolute;
-        right: 14px;
-        bottom: 10px;
-        color: #eef4f8;
-        font-size: 12px;
-      }
-      .specs {
-        padding: 42px 5vw;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 55px;
-      }
-      .specs h2,
-      .hem h2 {
-        font: 36px "Bebas Neue";
-        letter-spacing: 0.03em;
-        margin: 0 0 15px;
-      }
-      .specs p {
-        color: var(--muted);
-        line-height: 1.7;
-      }
-      .table {
-        width: 100%;
-        border-collapse: collapse;
-      }
-      .table th,
-      .table td {
-        padding: 11px 7px;
-        text-align: left;
-        border-bottom: 1px solid #344966;
-      }
-      .table th {
-        font-size: 13px;
-        color: var(--muted);
-        font-weight: 500;
-      }
-      .table td:first-child {
-        color: var(--accent);
-      }
-      .fits {
-        display: flex;
-        gap: 8px;
-        margin: 14px 0;
-      }
-      .fits button {
-        border: 1px solid #526985;
-        background: none;
-        color: var(--ink);
-        padding: 10px 13px;
-      }
-      .fits button[aria-pressed="true"] {
-        background: var(--accent);
-        border-color: var(--accent);
-        color: #171b22;
-      }
-      .hem {
-        padding: 36px 5vw;
-        background: var(--surface);
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 45px;
-      }
-      .measure {
-        display: flex;
-        gap: 10px;
-        align-items: center;
-      }
-      .measure input {
-        padding: 11px;
-        background: #101e31;
-        border: 1px solid #526985;
-        color: white;
-        width: 130px;
-      }
-      .measure button {
-        padding: 11px 14px;
-        background: var(--accent);
-        border: 0;
-      }
-      .roll {
-        height: 90px;
-        position: relative;
-        margin-top: 18px;
-        background: repeating-linear-gradient(
-          0deg,
-          transparent 0 18px,
-          #8299b254 19px 20px
-        );
-        border-bottom: 3px solid #a7b7c9;
-      }
-      .roll:before {
-        content: "";
-        position: absolute;
-        height: 100%;
-        width: 4px;
-        left: 45%;
-        background: var(--accent);
-      }
-      .roll span {
-        position: absolute;
-        left: 47%;
-        top: 12px;
-        font-size: 12px;
-        color: var(--muted);
-      }
-      details {
-        padding: 20px 5vw;
-        color: var(--muted);
-      }
-      summary {
-        cursor: pointer;
-      }
-      footer {
-        padding: 18px 4vw;
-        border-top: 1px solid #344966;
-        color: var(--muted);
-        font-size: 13px;
-      }
-      @media (max-width: 700px) {
-        .loomtop,
-        .specs,
-        .hem {
-          display: block;
-        }
-        .loomtop p {
-          margin-top: 20px;
-        }
-        .specs > div + div,
-        .hem > div + div {
-          margin-top: 30px;
-        }
-        .swatch {
-          height: 150px;
-        }
-        .table {
-          font-size: 13px;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        *,
-        *:before,
-        *:after {
-          transition-duration: 0.01ms !important;
-          animation-duration: 0.01ms !important;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <header>
-      <a class="logo" href="../index.html">Kojima Loom</a
-      ><span>Okayama, Japan · since 1974</span
-      ><a href="../index.html">← Playground</a>
-    </header>
-    <section class="loom">
-      <div class="loomtop">
-        <h1>WEAR<br />THE<br />YEARS.</h1>
-        <p>Raw denim woven slowly, cut cleanly, and left to become yours.</p>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0E1A2B">
+<meta name="description" content="A small-batch selvedge denim workshop, built around cloth, time, and repair.">
+<title>Kojima Loom | Denim with a life ahead</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0E1A2B;
+  --surface: #172842;
+  --surface-2: #203650;
+  --ink: #F0F4F8;
+  --muted: #9BB0CC;
+  --accent: #D97B43;
+  --line: #d6e5f022;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  font-variant-numeric: tabular-nums;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: clip; max-width: 100%; }
+body { margin: 0; overflow-x: clip; max-width: 100%; background: var(--bg); color: var(--ink); font: 14px/1.6 'Plus Jakarta Sans', system-ui, sans-serif; }
+a { color: inherit; text-decoration: none; }
+button, input, select { font: inherit; }
+button { color: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.wrap { width: min(1440px, 100%); margin-inline: auto; }
+.topbar { position: absolute; z-index: 10; inset: 0 0 auto; min-height: 76px; padding: 18px clamp(20px, 5vw, 74px); display: flex; align-items: center; justify-content: space-between; gap: 22px; border-bottom: 1px solid #ffffff20; }
+.brand { font: 400 26px/.9 'Bebas Neue', Impact, sans-serif; letter-spacing: .015em; white-space: nowrap; }
+.brand span { color: var(--accent); }
+.nav { display: flex; align-items: center; gap: clamp(16px, 2.5vw, 38px); color: #d9e3ed; font-size: 13px; }
+.nav a { transition: color .24s var(--ease); }
+.nav a:hover { color: var(--accent); }
+.return { border-left: 1px solid #ffffff30; padding-left: 22px; color: var(--ink); }
+.hero { min-height: min(860px, 100svh); position: relative; overflow: hidden; display: grid; align-items: end; padding: 130px clamp(22px, 7vw, 104px) 62px; isolation: isolate; background: radial-gradient(ellipse at 72% 35%, #345274 0, #192e49 34%, #0e1a2b 72%); }
+.hero::before { content: ''; position: absolute; z-index: -1; inset: 0; opacity: .22; background-image: repeating-linear-gradient(45deg, transparent 0 3px, #9bb0cc55 3.5px 4px, transparent 4.5px 9px), repeating-linear-gradient(135deg, transparent 0 7px, #020a1688 7px 8px, transparent 9px 14px); mask-image: linear-gradient(90deg, transparent, #000 25% 90%, transparent); }
+.hero::after { content: ''; position: absolute; z-index: -1; inset: 22% 4% 8% 38%; background: radial-gradient(ellipse at 50% 50%, #d97b4327, transparent 57%); filter: blur(28px); }
+.hero-grid { width: min(1260px, 100%); margin: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(290px, .72fr); align-items: end; gap: clamp(26px, 5vw, 90px); }
+.hero-title { margin: 0; max-width: 850px; font: 400 clamp(5.3rem, 14vw, 13.5rem)/.76 'Bebas Neue', Impact, sans-serif; letter-spacing: -.035em; text-transform: uppercase; }
+.hero-title span { color: var(--accent); display: block; transform: translateX(clamp(0px, 8vw, 120px)); }
+.hero-copy { max-width: 360px; margin: 0 0 12px; color: #d8e2ed; font-size: clamp(15px, 1.3vw, 18px); }
+.hero-copy strong { color: var(--ink); font-weight: 600; }
+.cta { margin-top: 26px; display: inline-flex; align-items: center; gap: 13px; min-height: 52px; padding: 0 19px; border: 1px solid var(--accent); background: var(--accent); color: #101b29; font-weight: 700; transition: transform .3s var(--ease), background-color .3s var(--ease); }
+.cta:hover { transform: translateY(-3px); background: #ee925b; }
+.cta span { font-size: 19px; }
+.loom-mark { width: 100%; max-width: 310px; margin-top: 40px; opacity: .85; }
+.section { padding: clamp(74px, 10vw, 145px) clamp(22px, 7vw, 104px); border-top: 1px solid var(--line); }
+.section-inner { width: min(1220px, 100%); margin-inline: auto; }
+.section-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(250px, .45fr); align-items: end; gap: 36px; margin-bottom: 46px; }
+h2 { max-width: 860px; margin: 0; font: 400 clamp(3.8rem, 8.2vw, 8rem)/.84 'Bebas Neue', Impact, sans-serif; letter-spacing: -.028em; }
+.section-head p { max-width: 380px; margin: 0 0 5px; color: var(--muted); font-size: 15px; }
+.fade-section { background: linear-gradient(135deg, #14253d, #0e1a2b 66%); }
+.fade-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(255px, .75fr); gap: 24px; align-items: stretch; }
+.fade-stage { min-height: 440px; padding: 24px; position: relative; overflow: hidden; display: grid; align-items: end; border: 1px solid #ffffff20; background: linear-gradient(145deg, #253c5b, #101f34 65%, #0a1422); }
+.fade-stage::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(45deg, #bbc9d414 0 1px, transparent 1px 5px), repeating-linear-gradient(135deg, #040b181a 0 2px, transparent 2px 7px); }
+.denim-art { position: absolute; inset: 11% 8% 20%; transform: perspective(900px) rotateY(-13deg) rotateX(4deg); transform-style: preserve-3d; transition: transform .6s var(--ease); }
+.denim-art:hover { transform: perspective(900px) rotateY(-7deg) rotateX(2deg) translateY(-5px); }
+.jean-leg { position: absolute; inset: 0 12% 0 8%; clip-path: polygon(15% 0, 81% 0, 96% 100%, 57% 100%, 47% 49%, 34% 100%, 0 100%); background: linear-gradient(100deg,#09152b 0%,#16345b 19%,#204977 39%,#132e55 58%,#0b1a32 78%,#254b74); box-shadow: inset 25px 0 30px #061021, inset -18px 0 28px #060e1f; }
+.jean-leg::before { content: ''; position: absolute; inset: 0; opacity: .38; background: repeating-linear-gradient(45deg,transparent 0 2px,#b5cee12b 2px 3px,transparent 3px 6px),repeating-linear-gradient(135deg,#08152d55 0 1px,transparent 1px 4px); }
+.jean-leg::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 43% 58%,#c6d4df 0, #9eafbd55 9%,transparent 27%),radial-gradient(ellipse at 75% 32%,#b5c3d444 0,transparent 22%); opacity: var(--fade, .08); mix-blend-mode: screen; }
+.seam { position: absolute; z-index: 2; width: 2px; top: 1%; bottom: 1%; left: 44%; background: linear-gradient(#e8ad67,#8a522f 55%,#e9a269); box-shadow: 1px 0 0 #09152b; }
+.selvedge { position: absolute; z-index: 3; right: 17%; top: 2%; bottom: 1%; width: 9px; border-left: 2px solid #f3eee1; border-right: 2px solid #a4403b; background: repeating-linear-gradient(to bottom,#f7f0e4 0 6px,#c85c54 6px 8px); }
+.fade-caption { position: relative; z-index: 4; display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 12px; }
+.fade-caption strong { color: var(--ink); font-size: 15px; }
+.control-panel { padding: 27px; background: var(--surface); border: 1px solid #ffffff1d; }
+.control-label { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; font-weight: 600; }
+.control-label output { color: var(--accent); font: 400 34px/.9 'Bebas Neue', Impact, sans-serif; }
+input[type="range"] { width: 100%; accent-color: var(--accent); cursor: ew-resize; }
+.range-ends { display: flex; justify-content: space-between; margin-top: 7px; color: var(--muted); font-size: 12px; }
+.fade-copy { min-height: 78px; margin: 24px 0 21px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); }
+.wear-facts { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+.wear-fact { padding: 15px 7px 0 0; min-width: 0; }
+.wear-fact strong { display: block; color: var(--ink); font-size: 14px; }
+.wear-fact span { color: var(--muted); font-size: 11px; }
+.weight-section { background: var(--accent); color: #14253b; }
+.weight-section .section-head p { color: #24364b; }
+.weight-section .section-head h2 { color: #102039; }
+.weight-wrap { overflow-x: auto; border-top: 1px solid #14253b66; border-bottom: 1px solid #14253b66; }
+.weight-chart { width: 100%; min-width: 680px; border-collapse: collapse; text-align: left; }
+.weight-chart th, .weight-chart td { padding: 16px 14px; border-bottom: 1px solid #14253b36; }
+.weight-chart th { font-size: 12px; color: #263a51; font-weight: 600; }
+.weight-chart td { font-size: 14px; }
+.weight-chart tbody tr { cursor: pointer; transition: background-color .2s var(--ease); }
+.weight-chart tbody tr:hover, .weight-chart tbody tr[aria-selected="true"] { background: #f5a17455; }
+.weight-chart tbody tr:last-child td { border-bottom: 0; }
+.weight-value { font: 400 30px/.9 'Bebas Neue', Impact, sans-serif; }
+.bar-cell { width: 25%; }
+.bar-track { height: 6px; background: #14253b33; }
+.bar-track span { display: block; height: 100%; background: #132941; }
+.selection-note { min-height: 54px; margin: 15px 0 0; color: #20354c; }
+.fit-section { background: #111f34; }
+.fit-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.fit-card { min-width: 0; padding: 24px; border: 1px solid #ffffff20; background: #172842; cursor: pointer; text-align: left; transition: border-color .25s var(--ease), transform .25s var(--ease), background-color .25s var(--ease); }
+.fit-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+.fit-card[aria-pressed="true"] { border-color: var(--accent); background: #223852; }
+.fit-card h3 { margin: 0 0 12px; font: 400 35px/.9 'Bebas Neue', Impact, sans-serif; }
+.fit-card p { min-height: 64px; margin: 0 0 22px; color: var(--muted); }
+.fit-silhouette { height: 108px; position: relative; display: flex; justify-content: center; align-items: end; gap: 4px; }
+.fit-silhouette i { display: block; height: 96px; background: linear-gradient(90deg,#10213a,#41648a 48%,#162d4d); clip-path: polygon(18% 0,82% 0,100% 100%,56% 100%,49% 46%,41% 100%,0 100%); }
+.fit-silhouette.slim i { width: 35px; }
+.fit-silhouette.straight i { width: 43px; }
+.fit-silhouette.relaxed i { width: 54px; }
+.fit-measure { display: flex; justify-content: space-between; gap: 10px; padding-top: 13px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+.fit-measure b { color: var(--ink); font-weight: 600; }
+.hem-section { background: linear-gradient(115deg,#0e1a2b,#172b45); }
+.hem-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(290px, .75fr); gap: 34px; }
+.hem-visual { min-height: 450px; display: grid; place-items: center; padding: 24px; overflow: hidden; background: #0b1525; border: 1px solid #ffffff20; perspective: 1000px; }
+.hem-stack { width: min(100%, 640px); aspect-ratio: 1.5; position: relative; transform-style: preserve-3d; transform: rotateX(52deg) rotateZ(-18deg); transition: transform .5s var(--ease); }
+.hem-stack:hover { transform: rotateX(47deg) rotateZ(-14deg) translateY(-4px); }
+.cloth-layer { position: absolute; left: 4%; right: 4%; height: 38%; border: 1px solid #b5c9dd45; background: repeating-linear-gradient(45deg,#2b4b70 0 2px,#35577c 2px 4px); box-shadow: 0 12px 17px #0005; }
+.cloth-layer.top { top: 3%; transform: translateZ(56px); background: repeating-linear-gradient(45deg,#426187 0 2px,#284569 2px 4px); }
+.cloth-layer.mid { top: 31%; transform: translateZ(28px); }
+.cloth-layer.base { top: 59%; background: repeating-linear-gradient(45deg,#1d385b 0 2px,#102641 2px 4px); }
+.cloth-layer b { position: absolute; left: 0; right: 0; top: 48%; border-top: 3px dashed var(--accent); }
+.hem-label { position: absolute; padding: 4px 8px; background: #0e1a2b; color: var(--ink); font-size: 11px; transform: rotateZ(18deg) rotateX(-52deg); }
+.hem-label.one { top: 13%; left: 37%; }
+.hem-label.two { top: 45%; left: 53%; }
+.hem-label.three { top: 74%; left: 31%; }
+.hem-form { padding: 27px; background: var(--surface); border: 1px solid #ffffff1d; }
+.hem-form label { display: block; margin: 0 0 8px; font-weight: 600; }
+.hem-form input, .hem-form select { width: 100%; min-height: 48px; margin: 0 0 20px; padding: 0 13px; border: 1px solid #ffffff32; background: #0e1a2b; color: var(--ink); }
+.hem-result { padding: 16px; border-left: 3px solid var(--accent); background: #ffffff08; }
+.hem-result strong { display: block; color: var(--accent); font: 400 34px/.95 'Bebas Neue', Impact, sans-serif; }
+.hem-result span { color: var(--muted); font-size: 12px; }
+.hem-note { margin: 15px 0 0; color: var(--muted); font-size: 12px; }
+.story-section { padding-bottom: 0; overflow: hidden; }
+.kinetic { margin: 38px 0 48px; overflow: hidden; white-space: nowrap; font: 400 clamp(5rem, 15vw, 15rem)/.8 'Bebas Neue', Impact, sans-serif; letter-spacing: -.02em; color: #203a5b; }
+.kinetic span { display: inline-block; transform: translateX(var(--shift,0px)); transition: transform .12s linear; }
+.story-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 7vw, 100px); align-items: start; padding-bottom: 94px; }
+.story-copy { max-width: 420px; color: var(--muted); font-size: 16px; }
+.story-copy strong { color: var(--ink); }
+.story-copy p { margin-bottom: 17px; }
+.orbit-card { padding: 24px; background: var(--surface); border: 1px solid #ffffff20; }
+.orbit-card h3 { margin: 0 0 7px; font: 400 30px/.95 'Bebas Neue', Impact, sans-serif; }
+.orbit-card > p { color: var(--muted); margin-bottom: 15px; font-size: 12px; }
+.orbit-frame { height: 300px; display: grid; place-items: center; overflow: hidden; background: radial-gradient(circle,#294b70,#0b1627 70%); touch-action: none; cursor: grab; }
+.orbit-frame:active { cursor: grabbing; }
+.orbit-svg { width: 84%; max-height: 260px; transform: rotateY(var(--ry, -18deg)) rotateX(var(--rx, 4deg)); transform-style: preserve-3d; transition: transform .2s linear; }
+.orbit-svg .plane { fill: #1b385e; stroke: #a5bbd2; stroke-width: 1.2; }
+.orbit-svg .grain { stroke: #9bb0cc55; stroke-width: .7; }
+.orbit-svg .copper { fill: #d97b43; stroke: #f3bd88; stroke-width: 1; }
+.orbit-svg .selv { stroke: #f1e9da; stroke-width: 4; }
+.orbit-footer { display: flex; justify-content: space-between; gap: 14px; align-items: center; padding-top: 15px; color: var(--muted); font-size: 12px; }
+.text-button { padding: 8px 11px; border: 1px solid #ffffff30; background: transparent; cursor: pointer; transition: border-color .2s var(--ease), color .2s var(--ease); }
+.text-button:hover { border-color: var(--accent); color: var(--accent); }
+.repair-section { background: #172842; }
+.repair-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1px; background: #ffffff20; border: 1px solid #ffffff20; }
+.repair-item { min-width: 0; padding: 26px; background: #172842; }
+.repair-item h3 { margin: 0 0 11px; font-size: 16px; }
+.repair-item p { margin: 0; color: var(--muted); font-size: 13px; }
+.repair-item strong { display: block; margin-top: 20px; color: var(--accent); font: 400 27px/.9 'Bebas Neue', Impact, sans-serif; }
+.visit-section { display: grid; grid-template-columns: minmax(0,1fr) minmax(280px,.7fr); gap: 45px; align-items: end; }
+.visit-section p { max-width: 480px; color: var(--muted); }
+.visit-panel { padding: 25px; border: 1px solid #ffffff24; background: #172842; }
+.visit-panel h3 { margin: 0 0 15px; font: 400 28px/.95 'Bebas Neue', Impact, sans-serif; }
+.hours { width: 100%; border-collapse: collapse; color: var(--muted); font-size: 12px; }
+.hours td { padding: 8px 0; border-top: 1px solid var(--line); }
+.hours td:last-child { text-align: right; color: var(--ink); }
+.footer { padding: 35px clamp(22px,7vw,104px); display: flex; align-items: flex-start; justify-content: space-between; gap: 30px; border-top: 1px solid var(--line); color: var(--muted); }
+.footer-brand { color: var(--ink); font: 400 26px/.9 'Bebas Neue', Impact, sans-serif; }
+.footer-note { max-width: 550px; font-size: 12px; }
+.footer details { margin-top: 12px; }
+.footer summary { width: max-content; cursor: pointer; color: var(--ink); }
+.footer details p { max-width: 470px; }
+.numeric { font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) {
+  .topbar { min-height: 68px; padding: 14px 20px; flex-wrap: wrap; gap: 12px; }
+  .nav { width: 100%; justify-content: space-between; gap: 10px; font-size: 12px; }
+  .return { padding-left: 12px; }
+  .hero { min-height: 780px; padding: 145px 22px 42px; }
+  .hero-grid { grid-template-columns: minmax(0,1fr); gap: 26px; }
+  .hero-title { font-size: clamp(5rem, 24vw, 9rem); }
+  .hero-title span { transform: translateX(8vw); }
+  .hero-copy { max-width: 420px; }
+  .loom-mark { width: 170px; margin-top: 22px; }
+  .section-head, .fade-layout, .hem-layout, .story-grid, .visit-section { grid-template-columns: minmax(0,1fr); }
+  .section-head { gap: 17px; margin-bottom: 31px; }
+  h2 { font-size: clamp(3.8rem, 18vw, 6.6rem); }
+  .fade-stage { min-height: 340px; }
+  .control-panel { padding: 22px; }
+  .fit-grid, .repair-grid { grid-template-columns: minmax(0,1fr); }
+  .fit-card p { min-height: 0; }
+  .hem-visual { min-height: 340px; }
+  .orbit-frame { height: 250px; }
+  .story-grid { padding-bottom: 70px; }
+  .kinetic { margin-block: 28px 38px; font-size: 21vw; }
+  .footer { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  .kinetic span { transform: none !important; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="Kojima Loom home">Kojima <span>Loom</span></a>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="#fade">Wear study</a>
+    <a href="#cloth">Cloth & fit</a>
+    <a href="#hem">Hemming</a>
+    <a href="#workshop">Workshop</a>
+    <a class="return" href="../index.html">← Playground</a>
+  </nav>
+</header>
+<main id="top">
+  <section class="hero">
+    <div class="hero-grid">
+      <h1 class="hero-title">Made to <span>wear in</span></h1>
+      <div class="hero-copy">
+        <p><strong>Cloth with a memory.</strong> Small-run selvedge denim, cut and sewn in Kojima, Okayama, then shaped by the days you put into it.</p>
+        <a class="cta" href="#fade">Explore a pair <span aria-hidden="true">↘</span></a>
+        <svg class="loom-mark" viewBox="0 0 300 95" role="img" aria-label="Woven diagonal twill pattern">
+          <path d="M0 12h300M0 30h300M0 48h300M0 66h300M0 84h300" stroke="#9bb0cc" stroke-opacity=".27"/>
+          <path d="M20 0v95M48 0v95M76 0v95M104 0v95M132 0v95M160 0v95M188 0v95M216 0v95M244 0v95M272 0v95" stroke="#d97b43" stroke-opacity=".65" stroke-width="2"/>
+          <path d="m0 72 75-75m0 95 92-92m0 92 92-92m0 92 45-45" stroke="#dce8f3" stroke-opacity=".38" stroke-width="5"/>
+        </svg>
       </div>
-      <div class="slider">
-        <label for="age"
-          >Wear and fade <span class="month" id="month">New cloth</span></label
-        ><input id="age" type="range" min="0" max="36" value="0" />
-        <div class="swatch" id="swatch">
-          <span class="age" id="ageText">Month 0 · loom state</span>
+    </div>
+  </section>
+
+  <section class="section fade-section" id="fade">
+    <div class="section-inner">
+      <div class="section-head">
+        <h2>Time is the finish</h2>
+        <p>Indigo sits on the yarn surface. Creases protect the dye while exposed ridges slowly turn pale. Move through a three-year wear study.</p>
+      </div>
+      <div class="fade-layout">
+        <div class="fade-stage" id="fadeStage" aria-label="Denim fabric fade visualization">
+          <div class="denim-art" aria-hidden="true"><div class="jean-leg"></div><i class="seam"></i><i class="selvedge"></i></div>
+          <div class="fade-caption"><span>Warp dyed rope indigo</span><strong id="fadeCaption">New cloth</strong></div>
+        </div>
+        <div class="control-panel">
+          <label class="control-label" for="months">Wear time <output id="monthReadout" for="months">0 months</output></label>
+          <input id="months" type="range" min="0" max="36" value="0" aria-label="Denim wear duration in months">
+          <div class="range-ends"><span>First wear</span><span>36 months</span></div>
+          <p class="fade-copy" id="fadeDescription">Deep indigo, crisp edges, and a little stiffness. The cloth has not met your routine yet.</p>
+          <div class="wear-facts">
+            <div class="wear-fact"><strong id="washCount">0</strong><span>suggested washes</span></div>
+            <div class="wear-fact"><strong id="wearDays">0 days</strong><span>approx. wear days</span></div>
+            <div class="wear-fact"><strong id="fadeTone">Ink blue</strong><span>surface tone</span></div>
+          </div>
         </div>
       </div>
-    </section>
-    <section class="specs">
-      <div>
-        <h2>Find your cloth</h2>
-        <p>
-          Weight changes the way a jean moves. Compare the loom weights and
-          choose a cut with room for your own creases to arrive.
-        </p>
-        <table class="table">
-          <thead>
-            <tr>
-              <th>Weight</th>
-              <th>Hand</th>
-              <th>Best for</th>
-            </tr>
-          </thead>
+    </div>
+  </section>
+
+  <section class="section weight-section" id="cloth">
+    <div class="section-inner">
+      <div class="section-head">
+        <h2>Choose your ounce</h2>
+        <p>Weight describes one square yard of denim. It changes drape, break-in, heat, and the way a crease holds its line.</p>
+      </div>
+      <div class="weight-wrap">
+        <table class="weight-chart">
+          <thead><tr><th scope="col">Cloth</th><th scope="col">Character</th><th scope="col">Break-in</th><th scope="col">Best season</th><th scope="col">Relative hand</th></tr></thead>
           <tbody>
-            <tr>
-              <td>12 oz</td>
-              <td>Soft, open</td>
-              <td>Warm days</td>
-            </tr>
-            <tr>
-              <td>14 oz</td>
-              <td>Balanced</td>
-              <td>Everyday wear</td>
-            </tr>
-            <tr>
-              <td>16 oz</td>
-              <td>Dense, steady</td>
-              <td>Year round</td>
-            </tr>
-            <tr>
-              <td>21 oz</td>
-              <td>Firm, sculptural</td>
-              <td>Slow breaking in</td>
-            </tr>
+            <tr tabindex="0" aria-selected="false" data-weight="12 oz" data-detail="12 oz is a lighter, pliable cloth with easy movement and a quick, comfortable break-in. A good first raw denim for warm climates."><td class="weight-value">12 oz</td><td>Airy and mobile</td><td>1 to 3 weeks</td><td>Spring / summer</td><td class="bar-cell"><div class="bar-track"><span style="width:42%"></span></div></td></tr>
+            <tr tabindex="0" aria-selected="false" data-weight="14 oz" data-detail="14 oz balances structure and comfort. It is substantial enough to hold a clean silhouette without feeling like protective gear."><td class="weight-value">14 oz</td><td>Balanced staple</td><td>3 to 6 weeks</td><td>All year</td><td class="bar-cell"><div class="bar-track"><span style="width:57%"></span></div></td></tr>
+            <tr tabindex="0" aria-selected="true" data-weight="16 oz" data-detail="16 oz is our everyday standard: a firm face, a defined crease, and enough body for crisp whiskers after consistent wear."><td class="weight-value">16 oz</td><td>Firm, defined</td><td>6 to 10 weeks</td><td>Autumn / winter</td><td class="bar-cell"><div class="bar-track"><span style="width:72%"></span></div></td></tr>
+            <tr tabindex="0" aria-selected="false" data-weight="18 oz" data-detail="18 oz gives strong shape retention and a slower, more pronounced break-in. Choose it when you enjoy feeling the denim soften under your hands."><td class="weight-value">18 oz</td><td>Dense and sculpted</td><td>8 to 14 weeks</td><td>Cool weather</td><td class="bar-cell"><div class="bar-track"><span style="width:84%"></span></div></td></tr>
+            <tr tabindex="0" aria-selected="false" data-weight="21 oz" data-detail="21 oz has a substantial, almost dry handle. It rewards regular wear, but needs patience and room to move during the first month."><td class="weight-value">21 oz</td><td>Heavy, high contrast</td><td>12 to 18 weeks</td><td>Cold weather</td><td class="bar-cell"><div class="bar-track"><span style="width:98%"></span></div></td></tr>
           </tbody>
         </table>
       </div>
-      <div>
-        <h2>Select a fit</h2>
-        <div class="fits">
-          <button aria-pressed="true" data-fit="Straight">Straight</button
-          ><button data-fit="Tapered">Tapered</button
-          ><button data-fit="Relaxed">Relaxed</button>
+      <p class="selection-note" id="weightNote" aria-live="polite">16 oz is our everyday standard: a firm face, a defined crease, and enough body for crisp whiskers after consistent wear.</p>
+    </div>
+  </section>
+
+  <section class="section fit-section">
+    <div class="section-inner">
+      <div class="section-head">
+        <h2>Shape follows use</h2>
+        <p>Fit names vary from one maker to another. Compare the actual cut through thigh, knee, and hem before choosing your size.</p>
+      </div>
+      <div class="fit-grid" role="group" aria-label="Select a denim cut">
+        <button class="fit-card" type="button" aria-pressed="false" data-fit="Slim taper">
+          <h3>Slim taper</h3><p>Close through the seat and thigh, narrowing from knee to a clean opening.</p>
+          <div class="fit-silhouette slim" aria-hidden="true"><i></i><i></i></div>
+          <div class="fit-measure"><span>Hem opening</span><b>15.5 in</b></div>
+        </button>
+        <button class="fit-card" type="button" aria-pressed="true" data-fit="Straight">
+          <h3>Straight</h3><p>Room through the top block with a direct line from knee to hem.</p>
+          <div class="fit-silhouette straight" aria-hidden="true"><i></i><i></i></div>
+          <div class="fit-measure"><span>Hem opening</span><b>17.5 in</b></div>
+        </button>
+        <button class="fit-card" type="button" aria-pressed="false" data-fit="Relaxed">
+          <h3>Relaxed</h3><p>More ease at the seat and thigh, with a wider opening for boots.</p>
+          <div class="fit-silhouette relaxed" aria-hidden="true"><i></i><i></i></div>
+          <div class="fit-measure"><span>Hem opening</span><b>19.5 in</b></div>
+        </button>
+      </div>
+      <p class="selection-note" id="fitNote" aria-live="polite">Straight cut selected. The hem opening is measured flat across one leg, then doubled for circumference.</p>
+    </div>
+  </section>
+
+  <section class="section hem-section" id="hem">
+    <div class="section-inner">
+      <div class="section-head">
+        <h2>Set the break</h2>
+        <p>A useful inseam starts with the shoes you actually wear. Take three measurements, then keep a little room for a first rinse.</p>
+      </div>
+      <div class="hem-layout">
+        <div class="hem-visual" aria-label="Interactive three-layer cuff and hem construction illustration">
+          <div class="hem-stack" id="hemStack">
+            <div class="cloth-layer top"><b></b></div><div class="cloth-layer mid"><b></b></div><div class="cloth-layer base"><b></b></div>
+            <span class="hem-label one">Outer fold</span><span class="hem-label two">Turnback</span><span class="hem-label three">Chain stitch</span>
+          </div>
         </div>
-        <p id="fitnote">
-          Straight · an honest leg from hip to hem, with a little ease.
-        </p>
-        <p>
-          Our denim is rope-dyed in deep indigo so the surface fades while the
-          core stays blue. Selvedge edges are woven on vintage shuttle looms in
-          narrow widths.
-        </p>
-        <p>
-          Every pair is cut and sewn in Kojima. We keep the construction
-          repairable, from the copper rivets to the chain-stitched hem.
-        </p>
+        <form class="hem-form" id="hemForm">
+          <label for="inseam">Your measured inseam</label>
+          <input id="inseam" type="number" min="24" max="40" step="0.25" value="31" inputmode="decimal">
+          <label for="shoe">Shoe and break</label>
+          <select id="shoe"><option value="0">Low shoe, slight stack</option><option value="0.5">Boot, clean break</option><option value="-0.5">Cropped, no break</option></select>
+          <label for="shrink">Fabric state</label>
+          <select id="shrink"><option value="0.5">Unsanforized, allow ½ in</option><option value="0">Sanforized or rinsed</option><option value="0.25">One wash, cautious allowance</option></select>
+          <div class="hem-result" aria-live="polite"><strong id="hemOutput">31½ in</strong><span>Suggested finished inseam. Confirm by pinning the hem while wearing your chosen shoes.</span></div>
+          <p class="hem-note">Measure from the crotch seam to the floor at the inside leg, then subtract your preferred clearance. Our workshop can chain stitch the original hem.</p>
+        </form>
       </div>
-    </section>
-    <section class="hem">
-      <div>
-        <h2>Mark your hem.</h2>
-        <p>
-          Measure from the crotch seam to the point where you want the cuff to
-          finish. We will chain stitch to your inseam before dispatch.
-        </p>
-        <div class="measure">
-          <label for="inseam">Inseam cm</label
-          ><input
-            id="inseam"
-            type="number"
-            min="65"
-            max="100"
-            value="80"
-          /><button id="hemBtn">Set my length</button>
+    </div>
+  </section>
+
+  <section class="story-section" id="workshop">
+    <div class="kinetic" aria-hidden="true"><span id="kineticText">WEAR THE DAYS / KEEP THE CLOTH / </span></div>
+    <div class="section-inner story-grid">
+      <div class="story-copy">
+        <h2>Built in Kojima</h2>
+        <p>Okayama's coastal district has made workwear cloth for generations. Our workshop keeps the scale small: familiar hands, a few carefully chosen looms, and time to inspect every seam.</p>
+        <p><strong>Rope-dyed warp.</strong> Indigo coats the outside of each yarn while its core stays pale. That contrast is why a cuff can tell the story of a life.</p>
+        <p>We use a 3 × 1 right-hand twill, cotton sewing thread at stress points, and a chain-stitch hem that rolls into a rope-like edge with wear.</p>
+      </div>
+      <div class="orbit-card">
+        <h3>Inside the selvedge</h3>
+        <p>Drag the cloth to orbit its woven edge and copper hardware.</p>
+        <div class="orbit-frame" id="orbitFrame" role="img" aria-label="Draggable 3D denim swatch with selvedge, twill and copper rivets">
+          <svg class="orbit-svg" id="orbitSvg" viewBox="0 0 520 300" aria-hidden="true">
+            <defs><linearGradient id="denimFace" x1="0" x2="1"><stop stop-color="#10213a"/><stop offset=".48" stop-color="#31577e"/><stop offset="1" stop-color="#10213a"/></linearGradient><linearGradient id="copperFace" x2="0" y2="1"><stop stop-color="#f1a66c"/><stop offset="1" stop-color="#98502d"/></linearGradient></defs>
+            <path class="plane" fill="url(#denimFace)" d="M74 35 430 26 472 235 119 267Z"/>
+            <path class="grain" d="m88 46 39 212m-18-214 39 212m-18-214 39 212m-18-214 39 212m-18-214 39 212m-18-214 39 212m-18-214 39 212m-18-214 39 212m-18-214 39 212m-18-214 39 212m-18-214 39 212"/>
+            <path class="grain" d="m76 75 360-9m-355 30 360-9m-354 30 360-9m-354 30 360-9m-349 30 360-9m-348 30 360-9m-343 30 360-9"/>
+            <path class="selv" d="m108 39 40 219"/><path stroke="#a84642" stroke-width="3" d="m114 38 40 219"/>
+            <circle class="copper" cx="399" cy="67" r="9"/><circle class="copper" cx="423" cy="187" r="9"/><circle class="copper" cx="158" cy="223" r="9"/>
+            <path fill="none" stroke="#d97b43" stroke-width="2" d="m365 51 28 2m-250 163 31-3"/>
+          </svg>
         </div>
-        <p id="hemout" aria-live="polite">Standard hem · 80 cm</p>
+        <div class="orbit-footer"><span id="orbitReadout">Drag to inspect construction</span><button class="text-button" id="exportSpec" type="button">Download wear spec</button></div>
       </div>
-      <div>
-        <div class="roll"><span>chain stitch line</span></div>
-        <p style="color: var(--muted); line-height: 1.7">
-          A small roll of the cuff reveals the selvedge ID. The orange thread is
-          the signature of the house and a quiet reminder that the cloth came
-          from a real loom.
-        </p>
+    </div>
+  </section>
+
+  <section class="section repair-section">
+    <div class="section-inner">
+      <div class="section-head">
+        <h2>Keep good cloth going</h2>
+        <p>Repair is part of the garment. Bring a worn pair back before a small opening becomes a lost panel.</p>
       </div>
-    </section>
-    <details>
-      <summary>Craft notes</summary>
-      <p>
-        The fade simulator blends a denim swatch from raw indigo to high-wear
-        contrast. Weight comparisons, fit selection, and hem measurement reflect
-        the workshop spec.
-      </p>
-    </details>
-    <footer>Kojima Loom · Cloth with a life after the loom</footer>
-    <script>
-      const age = document.querySelector("#age"),
-        labels = [
-          "New cloth",
-          "First creases",
-          "Softening",
-          "Blue in motion",
-          "A personal map",
-        ];
-      age.oninput = () => {
-        let n = +age.value;
-        document.querySelector("#month").textContent =
-          n === 0 ? labels[0] : labels[Math.min(4, Math.ceil(n / 8))];
-        document.querySelector("#ageText").textContent =
-          `Month ${n} · ${n < 8 ? "loom state" : n < 18 ? "crease lines emerging" : n < 28 ? "high points brightening" : "well travelled"}`;
-        document
-          .querySelector("#swatch")
-          .style.setProperty("--wear", String(0.08 + n / 44));
-        document.querySelector("#swatch").style.backgroundColor =
-          `hsl(214 ${Math.max(24, 57 - n * 0.7)}% ${Math.min(43, 25 + n * 0.42)}%)`;
-      };
-      const fits = {
-        Straight:
-          "Straight · an honest leg from hip to hem, with a little ease.",
-        Tapered:
-          "Tapered · extra room at the thigh, a clean narrowing to the ankle.",
-        Relaxed: "Relaxed · a generous seat and leg for easy movement.",
-      };
-      document.querySelectorAll(".fits button").forEach(
-        (b) =>
-          (b.onclick = () => {
-            document
-              .querySelectorAll(".fits button")
-              .forEach((x) => x.setAttribute("aria-pressed", x === b));
-            document.querySelector("#fitnote").textContent =
-              fits[b.dataset.fit];
-          }),
-      );
-      document.querySelector("#hemBtn").onclick = () => {
-        let n = Math.max(
-          65,
-          Math.min(100, +document.querySelector("#inseam").value || 80),
-        );
-        document.querySelector("#hemout").textContent =
-          `Custom chain stitch · ${n} cm inseam`;
-      };
-    </script>
-  </body>
+      <div class="repair-grid">
+        <article class="repair-item"><h3>Seat reinforcement</h3><p>Soft patch under the damaged area, stitched in rows that follow the original twill.</p><strong>from ¥3,300</strong></article>
+        <article class="repair-item"><h3>Chain-stitch hem</h3><p>Original roping restored with a Union Special style chain stitch and cotton thread.</p><strong>from ¥1,650</strong></article>
+        <article class="repair-item"><h3>Button or rivet</h3><p>Hardware replacement matched to the existing finish. We keep copper and antique nickel in stock.</p><strong>from ¥880</strong></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section visit-section">
+    <div>
+      <h2>Come feel the cloth</h2>
+      <p>Visit the fitting room in Kojima or send us your favorite pair's measurements. We can help compare rise, thigh, and hem before you order.</p>
+      <a class="cta" href="mailto:atelier@kojimaloom.example">Plan a fitting <span aria-hidden="true">↗</span></a>
+    </div>
+    <aside class="visit-panel"><h3>Workshop hours</h3><table class="hours"><tbody><tr><td>Tuesday to Friday</td><td>11:00 to 18:00</td></tr><tr><td>Saturday</td><td>10:00 to 17:00</td></tr><tr><td>Sunday and Monday</td><td>Closed</td></tr><tr><td>Repairs intake</td><td>Until 16:00</td></tr></tbody></table></aside>
+  </section>
+</main>
+<footer class="footer">
+  <div><a class="footer-brand" href="#top">Kojima Loom</a><p><a href="../index.html">← Playground</a></p></div>
+  <div class="footer-note"><p>Small-batch denim and repair from Kojima, Okayama. Cloth notes are workshop guidance; fit and shrink vary by fabric and wear.</p><details><summary>Craft notes</summary><p>The fade simulator is an interpretive visualization, not a guaranteed wash schedule. Denim abrasion depends on activity, climate, fit, detergent, and how often a garment is washed. Measure a pair that already fits before choosing an inseam.</p></details></div>
+</footer>
+<script>
+const monthSlider = document.querySelector('#months');
+const monthReadout = document.querySelector('#monthReadout');
+const fadeStage = document.querySelector('#fadeStage');
+const fadeDescription = document.querySelector('#fadeDescription');
+const fadeCaption = document.querySelector('#fadeCaption');
+const washCount = document.querySelector('#washCount');
+const wearDays = document.querySelector('#wearDays');
+const fadeTone = document.querySelector('#fadeTone');
+const fadeStates = [
+  [0, 'New cloth', 'Deep indigo, crisp edges, and a little stiffness. The cloth has not met your routine yet.', 'Ink blue'],
+  [6, 'Creases appear', 'High-friction ridges start to brighten. A honeycomb at the knee and soft whiskers begin to settle.', 'Night indigo'],
+  [12, 'A year in', 'The seat and pocket edges show use. Keep wearing before washing if the cloth is clean and comfortable.', 'Blue black'],
+  [24, 'Your pattern', 'Contrast is clearer around seams and folds. A careful cold wash can lift grit without erasing the story.', 'Worn indigo'],
+  [36, 'Three years', 'The warp has softened and the pale ridges are personal. Mend weak spots early and let the cloth keep going.', 'Clouded blue']
+];
+function updateFade() {
+  const months = Number(monthSlider.value);
+  let stage = fadeStates[0];
+  for (const item of fadeStates) if (months >= item[0]) stage = item;
+  const fade = months / 36;
+  fadeStage.style.setProperty('--fade', String(.08 + fade * .78));
+  monthReadout.value = `${months} ${months === 1 ? 'month' : 'months'}`;
+  monthReadout.textContent = monthReadout.value;
+  fadeCaption.textContent = stage[1];
+  fadeDescription.textContent = stage[2];
+  washCount.textContent = String(Math.floor(months / 4));
+  wearDays.textContent = `${Math.round(months * 18)} days`;
+  fadeTone.textContent = stage[3];
+}
+monthSlider.addEventListener('input', updateFade);
+updateFade();
+
+const weightRows = [...document.querySelectorAll('.weight-chart tbody tr')];
+const weightNote = document.querySelector('#weightNote');
+function chooseWeight(row) {
+  weightRows.forEach(item => item.setAttribute('aria-selected', String(item === row)));
+  weightNote.textContent = row.dataset.detail;
+}
+weightRows.forEach(row => {
+  row.addEventListener('click', () => chooseWeight(row));
+  row.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); chooseWeight(row); } });
+});
+
+const fitCopy = {
+  'Slim taper': 'Slim taper selected. A 15.5 inch opening gives a neat line over low-profile shoes.',
+  'Straight': 'Straight cut selected. The hem opening is measured flat across one leg, then doubled for circumference.',
+  'Relaxed': 'Relaxed cut selected. The 19.5 inch opening leaves space for boots and a visible cuff.'
+};
+document.querySelectorAll('.fit-card').forEach(card => card.addEventListener('click', () => {
+  document.querySelectorAll('.fit-card').forEach(item => item.setAttribute('aria-pressed', String(item === card)));
+  document.querySelector('#fitNote').textContent = fitCopy[card.dataset.fit];
+}));
+
+const inseam = document.querySelector('#inseam');
+const shoe = document.querySelector('#shoe');
+const shrink = document.querySelector('#shrink');
+function updateHem() {
+  const value = Number(inseam.value || 0) + Number(shoe.value) + Number(shrink.value);
+  const rounded = Math.round(value * 4) / 4;
+  document.querySelector('#hemOutput').textContent = `${rounded.toFixed(rounded % 1 ? 2 : 0)} in`;
+}
+[inseam, shoe, shrink].forEach(control => control.addEventListener('input', updateHem));
+updateHem();
+
+const orbitFrame = document.querySelector('#orbitFrame');
+const orbitSvg = document.querySelector('#orbitSvg');
+let drag = null;
+let rotationX = 4;
+let rotationY = -18;
+orbitFrame.addEventListener('pointerdown', event => {
+  drag = { x: event.clientX, y: event.clientY, rx: rotationX, ry: rotationY };
+  orbitFrame.setPointerCapture(event.pointerId);
+});
+orbitFrame.addEventListener('pointermove', event => {
+  if (!drag) return;
+  rotationY = drag.ry + (event.clientX - drag.x) * .55;
+  rotationX = Math.max(-18, Math.min(22, drag.rx - (event.clientY - drag.y) * .3));
+  orbitSvg.style.setProperty('--ry', `${rotationY}deg`);
+  orbitSvg.style.setProperty('--rx', `${rotationX}deg`);
+  document.querySelector('#orbitReadout').textContent = `View ${Math.round((rotationY + 360) % 360)}° around the swatch`;
+});
+orbitFrame.addEventListener('pointerup', () => { drag = null; });
+orbitFrame.addEventListener('pointercancel', () => { drag = null; });
+
+document.querySelector('#exportSpec').addEventListener('click', () => {
+  const selectedFit = document.querySelector('.fit-card[aria-pressed="true"]').dataset.fit;
+  const selectedWeight = document.querySelector('.weight-chart tr[aria-selected="true"]').dataset.weight;
+  const report = {
+    studio: 'Kojima Loom',
+    wearMonths: Number(monthSlider.value),
+    clothWeight: selectedWeight,
+    cut: selectedFit,
+    suggestedFinishedInseamInches: Number(document.querySelector('#hemOutput').textContent.replace(' in', '')),
+    note: 'Workshop guidance; confirm fit and shrink on the actual garment.'
+  };
+  const file = new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(file);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'kojima-loom-wear-spec.json';
+  link.click();
+  URL.revokeObjectURL(url);
+});
+
+const kineticText = document.querySelector('#kineticText');
+let scrollFrame = 0;
+function updateScrollType() {
+  scrollFrame = 0;
+  const box = kineticText.getBoundingClientRect();
+  const progress = Math.min(1, Math.max(0, (innerHeight - box.top) / (innerHeight + box.height)));
+  kineticText.style.setProperty('--shift', `${-progress * 180}px`);
+}
+addEventListener('scroll', () => {
+  if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScrollType);
+}, { passive: true });
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+    entry.target.dataset.inView = String(entry.isIntersecting);
+  }), { threshold: .1 });
+  document.querySelectorAll('.section, .repair-item').forEach(section => observer.observe(section));
+}
+</script>
+</body>
 </html>
