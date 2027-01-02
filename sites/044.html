@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#F7FAF4" />
+    <title>Rooftop Acre · This week above the city</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f7faf4;
+        --surface: #e6f0df;
+        --ink: #172b17;
+        --muted: #4d664d;
+        --accent: #2b9348;
+        --line: #c7d8bf;
+        --display: "Bricolage Grotesque", sans-serif;
+        --body: "Plus Jakarta Sans", sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 15px var(--body);
+      }
+      button,
+      input {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+        color: inherit;
+      }
+      .nav {
+        height: 66px;
+        padding: 0 5vw;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .nav a {
+        color: var(--muted);
+        text-decoration: none;
+      }
+      .logo {
+        font: 600 20px var(--display);
+        letter-spacing: -0.04em;
+      }
+      .page {
+        max-width: 1200px;
+        margin: auto;
+        padding: 32px 5vw 80px;
+      }
+      .intro {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      .intro h1 {
+        font: 500 clamp(38px, 5.8vw, 69px) / 0.96 var(--display);
+        letter-spacing: -0.055em;
+        max-width: 680px;
+        margin: 0;
+      }
+      .intro p {
+        max-width: 270px;
+        color: var(--muted);
+        line-height: 1.6;
+        margin: 0 0 4px;
+      }
+      .harvest {
+        margin-top: 26px;
+        background: var(--surface);
+        padding: 25px 27px;
+        display: grid;
+        grid-template-columns: 1.35fr 0.65fr;
+        gap: 26px;
+        border: 1px solid #d1e0c9;
+      }
+      .harvest h2,
+      .lower h2 {
+        font: 500 25px var(--display);
+        letter-spacing: -0.04em;
+        margin: 0 0 6px;
+      }
+      .harvest p,
+      .lower p {
+        color: var(--muted);
+        margin: 0;
+      }
+      .produce {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: 17px;
+      }
+      .produce label {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 8px;
+        background: #f6faf3;
+        padding: 10px 11px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .produce input {
+        accent-color: var(--accent);
+      }
+      .produce b {
+        color: var(--ink);
+        font-size: 14px;
+      }
+      .box-total {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border-left: 1px solid #c7d8bf;
+        padding-left: 24px;
+      }
+      .box-total strong {
+        font: 500 45px var(--display);
+        font-variant-numeric: tabular-nums;
+      }
+      .box-total button {
+        background: var(--accent);
+        color: #fff;
+        border: 0;
+        padding: 12px 14px;
+      }
+      .seasons {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        margin-top: 25px;
+        align-items: center;
+      }
+      .wheel {
+        width: min(100%, 340px);
+        margin: auto;
+        display: block;
+      }
+      .wheel path {
+        stroke: #f7faf4;
+        stroke-width: 2;
+      }
+      .wheel .season-active {
+        stroke: var(--ink);
+        stroke-width: 4;
+      }
+      .wheel-label {
+        font: 500 13px var(--body);
+        fill: var(--ink);
+      }
+      .wheel-center {
+        fill: #f7faf4;
+        stroke: #bfd4b5;
+        stroke-width: 2;
+      }
+      .wheel-center-text {
+        font: 600 14px var(--display);
+        fill: var(--ink);
+        text-anchor: middle;
+      }
+      .crop-info {
+        padding: 23px;
+        background: #edf4e9;
+      }
+      .crop-info h3 {
+        font: 500 30px var(--display);
+        margin: 0 0 8px;
+        letter-spacing: -0.04em;
+      }
+      .crop-info p {
+        color: var(--muted);
+        line-height: 1.65;
+      }
+      .crop-info strong {
+        display: block;
+        margin-top: 16px;
+        font-weight: 600;
+      }
+      .lower {
+        margin-top: 30px;
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 22px;
+      }
+      .lower article {
+        padding: 23px;
+        background: #edf4e9;
+      }
+      .pickup {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-top: 15px;
+      }
+      .pickup button {
+        padding: 11px 12px;
+        border: 1px solid #c1d7b8;
+        background: #f7faf4;
+        text-align: left;
+      }
+      .pickup button[aria-pressed="true"] {
+        border-color: var(--accent);
+        box-shadow: inset 3px 0 var(--accent);
+      }
+      .frequency {
+        margin-top: 16px;
+        display: flex;
+        gap: 8px;
+      }
+      .frequency button {
+        border: 1px solid #c1d7b8;
+        background: transparent;
+        padding: 9px 12px;
+      }
+      .frequency button[aria-pressed="true"] {
+        background: var(--ink);
+        color: white;
+      }
+      .delivery-total {
+        margin-top: 13px;
+        font-variant-numeric: tabular-nums;
+        color: var(--muted);
+      }
+      .delivery-total b {
+        color: var(--ink);
+        font-size: 22px;
+      }
+      .craft {
+        max-width: 1100px;
+        margin: 24px auto;
+        padding: 0 5vw;
+        color: var(--muted);
+      }
+      .craft summary {
+        cursor: pointer;
+      }
+      .craft p {
+        color: var(--ink);
+        max-width: 700px;
+      }
+      .foot {
+        border-top: 1px solid var(--line);
+        padding: 22px 5vw;
+        display: flex;
+        justify-content: space-between;
+        color: var(--muted);
+      }
+      @media (max-width: 720px) {
+        .nav {
+          padding: 0 18px;
+        }
+        .page {
+          padding: 25px 18px 55px;
+        }
+        .intro {
+          display: block;
+        }
+        .intro h1 {
+          font-size: 46px;
+        }
+        .intro p {
+          margin-top: 13px;
+        }
+        .harvest {
+          grid-template-columns: 1fr;
+          padding: 19px;
+        }
+        .produce {
+          grid-template-columns: 1fr 1fr;
+        }
+        .box-total {
+          border-left: 0;
+          border-top: 1px solid #c7d8bf;
+          padding: 15px 0 0;
+          gap: 12px;
+        }
+        .seasons,
+        .lower {
+          grid-template-columns: 1fr;
+        }
+        .wheel {
+          max-width: 300px;
+        }
+        .foot {
+          padding: 20px;
+          display: block;
+        }
+        .foot span {
+          display: block;
+          margin: 5px 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *:before,
+        *:after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <a href="../index.html">← Playground</a>
+      <div class="logo">Rooftop Acre</div>
+      <span>Fresh from the 8th floor</span>
+    </header>
+    <main class="page">
+      <section class="intro">
+        <h1>Good things grow above the street.</h1>
+        <p>Our small rooftop farm gathers a bright, seasonal box for the neighborhood each week.</p>
+      </section>
+      <section class="harvest">
+        <div>
+          <h2>This week's harvest box</h2>
+          <p>Build your own mix from what is ready now.</p>
+          <div class="produce">
+            <label><input type="checkbox" checked data-cost="3.5" /><b>Baby kale</b><span>$3.50</span></label
+            ><label><input type="checkbox" checked data-cost="2" /><b>Thai basil</b><span>$2</span></label
+            ><label><input type="checkbox" checked data-cost="4" /><b>Rainbow roots</b><span>$4</span></label
+            ><label><input type="checkbox" data-cost="3" /><b>Snap peas</b><span>$3</span></label
+            ><label><input type="checkbox" data-cost="2.5" /><b>Mint bunch</b><span>$2.50</span></label
+            ><label><input type="checkbox" data-cost="3.5" /><b>Butter lettuce</b><span>$3.50</span></label>
+          </div>
+        </div>
+        <div class="box-total">
+          <div>
+            <p>Your box subtotal</p>
+            <strong id="subtotal">$9.50</strong>
+            <p id="itemcount">3 picks</p>
+          </div>
+          <button id="saveBox">Save this box</button>
+        </div>
+      </section>
+      <section class="seasons">
+        <svg class="wheel" viewBox="0 0 340 340" role="img" aria-label="Interactive seasonal harvest wheel">
+          <path data-season="Spring" fill="#9abc74" d="M170 170 170 14A156 156 0 0 1 326 170Z" />
+          <path data-season="Summer" fill="#6eaa58" d="M170 170 326 170A156 156 0 0 1 170 326Z" />
+          <path data-season="Autumn" fill="#c5a35f" d="M170 170 170 326A156 156 0 0 1 14 170Z" />
+          <path data-season="Winter" fill="#88a99a" d="M170 170 14 170A156 156 0 0 1 170 14Z" />
+          <circle class="wheel-center" cx="170" cy="170" r="57" />
+          <text class="wheel-center-text" x="170" y="176">On the roof</text>
+          <text class="wheel-label" x="218" y="89">Spring</text>
+          <text class="wheel-label" x="220" y="261">Summer</text>
+          <text class="wheel-label" x="63" y="261">Autumn</text>
+          <text class="wheel-label" x="61" y="89">Winter</text>
+        </svg>
+        <div class="crop-info">
+          <h2>Follow the growing season</h2>
+          <p>Choose a season in the wheel to see what the beds are making room for.</p>
+          <h3 id="seasonTitle">Spring beds</h3>
+          <p id="seasonText">Tender leaves, soft herbs, and the first bright roots come in from the new planting rows.</p>
+          <strong id="seasonMonths">March through May</strong>
+        </div>
+      </section>
+      <section class="lower">
+        <article>
+          <h2>Meet us around the block</h2>
+          <p>Select the pickup point that works with your week.</p>
+          <div class="pickup">
+            <button aria-pressed="true">North stairs · Wednesdays</button><button aria-pressed="false">Market corner · Saturday</button
+            ><button aria-pressed="false">Studio lobby · Thursday</button><button aria-pressed="false">Home delivery · Friday</button>
+          </div>
+        </article>
+        <article>
+          <h2>Set a steady rhythm</h2>
+          <p>Choose how often your seasonal box arrives.</p>
+          <div class="frequency"><button aria-pressed="false">Weekly</button><button aria-pressed="true">Every 2 weeks</button><button aria-pressed="false">Monthly</button></div>
+          <div class="delivery-total">Typical visit <b id="visitTotal">$19.00</b> including $3 delivery</div>
+        </article>
+      </section>
+    </main>
+    <details class="craft">
+      <summary>Craft notes</summary>
+      <p>
+        The harvest controls update a local basket total. The wheel reveals crop notes for the season, and pickup and delivery frequency controls recalculate an example visit cost.
+      </p>
+    </details>
+    <footer class="foot"><span>Rooftop Acre · Grown close to home</span><span>Soil, water, sunlight, and a few good neighbors.</span></footer>
+    <script>
+      const money = (n) => "$" + n.toFixed(2);
+      function box() {
+        let sum = 0,
+          count = 0;
+        document.querySelectorAll(".produce input").forEach((x) => {
+          if (x.checked) {
+            sum += +x.dataset.cost;
+            count++;
+          }
+        });
+        document.querySelector("#subtotal").textContent = money(sum);
+        document.querySelector("#itemcount").textContent = count + (count === 1 ? " pick" : " picks");
+        window.boxCost = sum;
+        visit();
+      }
+      document.querySelectorAll(".produce input").forEach((x) => (x.onchange = box));
+      let freq = 2,
+        delivery = 3;
+      function visit() {
+        const servings = freq === 1 ? 1 : freq === 2 ? 1 : 0.8;
+        document.querySelector("#visitTotal").textContent = money((window.boxCost || 9.5) * servings + delivery);
+      }
+      const seasons = {
+        Spring: ["Spring beds", "Tender leaves, soft herbs, and the first bright roots come in from the new planting rows.", "March through May"],
+        Summer: ["Summer beds", "Tomatoes warm on the vine while basil, peas, and crisp greens fill the early morning baskets.", "June through August"],
+        Autumn: ["Autumn beds", "Roots deepen, sturdy greens return, and the last herbs hold their scent in the cool air.", "September through November"],
+        Winter: ["Winter beds", "Mild winter leaves and greenhouse herbs keep the rooftop generous through shorter days.", "December through February"],
+      };
+      document.querySelectorAll(".wheel path").forEach(
+        (p) =>
+          (p.onclick = () => {
+            document.querySelectorAll(".wheel path").forEach((x) => x.classList.remove("season-active"));
+            p.classList.add("season-active");
+            const s = seasons[p.dataset.season];
+            document.querySelector("#seasonTitle").textContent = s[0];
+            document.querySelector("#seasonText").textContent = s[1];
+            document.querySelector("#seasonMonths").textContent = s[2];
+          }),
+      );
+      document.querySelectorAll(".pickup button").forEach(
+        (b) =>
+          (b.onclick = () => {
+            document.querySelectorAll(".pickup button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+            delivery = b.textContent.includes("Home") ? 3 : 0;
+            visit();
+          }),
+      );
+      document.querySelectorAll(".frequency button").forEach(
+        (b, i) =>
+          (b.onclick = () => {
+            freq = [1, 2, 4][i];
+            document.querySelectorAll(".frequency button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+            visit();
+          }),
+      );
+      document.querySelector("#saveBox").onclick = (e) => {
+        e.currentTarget.textContent = "Box saved for this visit";
+        setTimeout(() => (e.currentTarget.textContent = "Save this box"), 1900);
+      };
+      document.querySelector(".wheel path").classList.add("season-active");
+      box();
+    </script>
+  </body>
+</html>

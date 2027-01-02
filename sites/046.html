@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#FCFBF8" />
+    <title>Cipher Monograph · A reader for careful ideas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #fcfbf8;
+        --surface: #f2efe6;
+        --ink: #1c1b18;
+        --muted: #5c584f;
+        --accent: #8b1e3f;
+        --line: #dcd8ce;
+        --display: Newsreader, Georgia, serif;
+        --body: "Source Serif 4", Georgia, serif;
+        --size: 17px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: var(--size) / 1.68 var(--body);
+      }
+      button {
+        font: inherit;
+        color: inherit;
+      }
+      .top {
+        height: 62px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 4vw;
+        font: 14px var(--body);
+      }
+      .top a {
+        color: var(--muted);
+        text-decoration: none;
+      }
+      .top button {
+        background: none;
+        border: 1px solid var(--line);
+        padding: 7px 10px;
+        cursor: pointer;
+      }
+      .layout {
+        max-width: 1250px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: 190px minmax(0, 680px) 190px;
+        gap: 38px;
+        padding: 32px 4vw 80px;
+      }
+      .toc {
+        position: sticky;
+        top: 22px;
+        align-self: start;
+        font: 13px/1.5 var(--body);
+      }
+      .toc strong {
+        display: block;
+        font: 600 13px var(--display);
+        margin-bottom: 10px;
+      }
+      .toc a {
+        display: block;
+        color: var(--muted);
+        text-decoration: none;
+        padding: 4px 0 4px 10px;
+        border-left: 1px solid transparent;
+      }
+      .toc a.active {
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+      article h1 {
+        font: 500 clamp(40px, 5vw, 58px) / 1.04 var(--display);
+        letter-spacing: -0.04em;
+        margin: 0 0 14px;
+      }
+      article .deck {
+        font: 21px/1.45 var(--display);
+        color: #514b43;
+        margin: 0 0 26px;
+      }
+      .byline {
+        font-size: 13px;
+        color: var(--muted);
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 19px;
+        margin-bottom: 32px;
+      }
+      .paper h2 {
+        font: 500 30px/1.2 var(--display);
+        letter-spacing: -0.025em;
+        margin: 43px 0 10px;
+        scroll-margin-top: 24px;
+      }
+      .paper p {
+        margin: 0 0 18px;
+      }
+      .paper .equation {
+        background: var(--surface);
+        padding: 15px 17px;
+        margin: 19px 0;
+        text-align: center;
+        font-size: 20px;
+        color: var(--accent);
+      }
+      .note-ref {
+        border: 0;
+        border-bottom: 1px solid var(--accent);
+        background: none;
+        color: var(--accent);
+        padding: 0 2px;
+        cursor: pointer;
+      }
+      .side-note {
+        position: sticky;
+        top: 30px;
+        align-self: start;
+        background: var(--surface);
+        border-top: 2px solid var(--accent);
+        padding: 15px;
+        font-size: 13px;
+        line-height: 1.5;
+        min-height: 120px;
+      }
+      .side-note strong {
+        display: block;
+        font: 600 15px var(--display);
+        margin-bottom: 5px;
+      }
+      .cite {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 16px;
+      }
+      .cite button {
+        font-size: 12px;
+        background: none;
+        border: 0;
+        color: var(--accent);
+        text-decoration: underline;
+        cursor: pointer;
+        padding: 0;
+      }
+      .progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        background: var(--accent);
+        width: 0;
+        z-index: 5;
+      }
+      .font-tools {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font: 13px var(--body);
+      }
+      .font-tools button {
+        width: 28px;
+        height: 28px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        cursor: pointer;
+      }
+      .algorithm {
+        background: var(--surface);
+        padding: 19px;
+        margin: 20px 0;
+      }
+      .algorithm h3 {
+        font: 500 20px var(--display);
+        margin: 0;
+      }
+      .stepview {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 15px;
+        margin-top: 14px;
+      }
+      .stepview button {
+        background: var(--accent);
+        border: 0;
+        color: white;
+        padding: 8px 12px;
+        cursor: pointer;
+      }
+      .step-number {
+        font: 500 32px var(--display);
+        color: var(--accent);
+        font-variant-numeric: tabular-nums;
+      }
+      .step-text {
+        min-height: 55px;
+      }
+      .craft {
+        margin: 20px auto 38px;
+        max-width: 1040px;
+        padding: 0 4vw;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .craft summary {
+        cursor: pointer;
+      }
+      .craft p {
+        color: var(--ink);
+      }
+      .foot {
+        padding: 21px 4vw;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 13px;
+        display: flex;
+        justify-content: space-between;
+      }
+      .toast {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: var(--ink);
+        color: white;
+        padding: 10px 14px;
+        opacity: 0;
+        transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .toast.on {
+        opacity: 1;
+      }
+      @media (max-width: 950px) {
+        .layout {
+          grid-template-columns: 150px minmax(0, 1fr);
+          gap: 25px;
+        }
+        .side-note {
+          grid-column: 2;
+          position: static;
+          min-height: 0;
+          order: 3;
+        }
+      }
+      @media (max-width: 650px) {
+        .top {
+          padding: 0 16px;
+        }
+        .layout {
+          display: flex;
+          flex-direction: column;
+          padding: 25px 19px 55px;
+          gap: 20px;
+        }
+        .toc {
+          position: static;
+          display: flex;
+          gap: 8px;
+          overflow: auto;
+          white-space: nowrap;
+          border-bottom: 1px solid var(--line);
+          padding-bottom: 9px;
+        }
+        .toc strong {
+          display: none;
+        }
+        .toc a {
+          border-left: 0;
+          border-bottom: 2px solid transparent;
+          padding: 4px;
+        }
+        .toc a.active {
+          border-color: var(--accent);
+        }
+        .side-note {
+          order: 0;
+        }
+        .paper h2 {
+          font-size: 27px;
+        }
+        .foot {
+          padding: 19px;
+          display: block;
+        }
+        .foot span {
+          display: block;
+          margin: 5px 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *:before,
+        *:after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="progress" id="progress"></div>
+    <header class="top">
+      <a href="../index.html">← Playground</a><span>Cipher Monograph · Volume 04</span>
+      <div class="font-tools" aria-label="Text size">
+        <span>Reading size</span><button id="smaller" aria-label="Smaller text">−</button><button id="larger" aria-label="Larger text">+</button>
+      </div>
+    </header>
+    <main class="layout">
+      <nav class="toc" aria-label="Contents">
+        <strong>In this paper</strong><a href="#question">The question</a><a href="#model">A compact model</a><a href="#steps">Protocol steps</a
+        ><a href="#limits">Limits and use</a>
+      </nav>
+      <article class="paper">
+        <h1>Trust without a central witness</h1>
+        <p class="deck">A short note on proving that a message belongs to a shared history, without asking one office to remember for everyone.</p>
+        <div class="byline">Research note · 12 minute read · Updated for this edition</div>
+        <section id="question">
+          <h2>The question</h2>
+          <p>
+            Imagine a ledger copied across many independent desks. A reader receives one entry and needs to check that it belongs to the ledger's current history. The natural
+            temptation is to ask a trusted clerk. A stronger design lets the reader test a small proof against a public commitment.
+          </p>
+          <p>
+            The commitment is a summary of a larger structure. The summary is compact, but its construction gives each leaf a place in a tree. A witness can show the path from one
+            leaf to the root. The reader recomputes the path and compares the result with the known root.<button
+              class="note-ref"
+              data-note="A commitment binds a publisher to one structured history. A later edit changes the root unless the publisher can explain the revision."
+            >
+              [1]
+            </button>
+          </p>
+          <div class="equation">root = H(H(a, b), H(c, d))</div>
+          <p>
+            This toy expression leaves out domain separation and encoding rules. Real protocols must specify both. Ambiguous encodings can make distinct trees appear to have the
+            same pieces.
+          </p>
+        </section>
+        <section id="model">
+          <h2>A compact model</h2>
+          <p>
+            Let each record be a leaf. Pair neighboring nodes, hash the pair, and repeat until one root remains. To verify record
+            <em>c</em>, a witness supplies its sibling <em>d</em> and the sibling subtree <em>H(a,b)</em>. The verifier hashes upward in the correct order.
+          </p>
+          <p>
+            Only a path is needed. With a balanced tree, the witness grows with the number of levels rather than the number of records. That makes proofs useful for devices that
+            can check a short path but cannot keep a full archive.
+          </p>
+          <p>
+            Hashing proves consistency with a root. It does not establish who published the root, whether the archive omitted a record, or whether two readers were shown different
+            roots. Those questions need signatures, gossip, and an append-only policy.<button
+              class="note-ref"
+              data-note="Consistency and completeness are different properties. A compact inclusion proof answers only whether an item matches the committed structure."
+            >
+              [2]
+            </button>
+          </p>
+        </section>
+        <section id="steps">
+          <h2>Protocol steps</h2>
+          <p>Walk through a small inclusion proof. Each step adds one sibling to the path and reduces the remaining structure to a single commitment.</p>
+          <div class="algorithm">
+            <h3>One record, three checks</h3>
+            <div class="stepview">
+              <button id="prev" aria-label="Previous algorithm step">Back</button>
+              <div>
+                <span class="step-number" id="stepNo">1</span>
+                <p class="step-text" id="stepText">Start with the record's leaf digest. Keep the record index so the verifier knows the order of every sibling pair.</p>
+              </div>
+              <button id="next" aria-label="Next algorithm step">Next</button>
+            </div>
+          </div>
+          <p>
+            In a deployed system, the path should carry enough structure to detect malformed or incomplete proofs. A verifier should reject missing levels, unexpected encodings,
+            and roots outside its trust policy.
+          </p>
+        </section>
+        <section id="limits">
+          <h2>Limits and use</h2>
+          <p>
+            A proof is a claim about data and a particular root. It becomes useful only when the root has a trustworthy origin and a time context. A signed root can be
+            authenticated, then compared across observers to reveal equivocation.
+          </p>
+          <p>
+            Small proofs reduce storage and bandwidth. They do not remove the need to decide who may append records, how conflicts are resolved, or how old roots are retained.
+            Protocol details matter as much as the diagram.
+          </p>
+          <p class="cite">[1] A commitment should bind a canonical encoding.<br />[2] Inclusion does not imply completeness.</p>
+          <p>
+            <button
+              class="note-ref"
+              data-note="Citation notes are intentionally brief in this specimen. The surrounding copy describes design considerations rather than a deployed security guarantee."
+            >
+              Open citation note
+            </button>
+          </p>
+        </section>
+      </article>
+      <aside class="side-note" id="note" aria-live="polite"><strong>Margin note</strong><span>Choose a numbered note in the text to read its context here.</span></aside>
+    </main>
+    <details class="craft">
+      <summary>Craft notes</summary>
+      <p>This reader pairs an active section index and reading progress with inline margin notes, a citation note, type-size controls, and a step-through proof sketch.</p>
+    </details>
+    <footer class="foot"><span>Cipher Monograph · Reading room</span><span>Typeset for patient attention.</span></footer>
+    <div id="toast" class="toast" role="status"></div>
+    <script>
+      const note = document.querySelector("#note");
+      document.querySelectorAll(".note-ref").forEach(
+        (b) =>
+          (b.onclick = () => {
+            note.innerHTML = "<strong>Margin note</strong><span></span>";
+            note.querySelector("span").textContent = b.dataset.note;
+          }),
+      );
+      document.querySelector("#smaller").onclick = () => {
+        const s = parseFloat(getComputedStyle(document.body).fontSize);
+        document.documentElement.style.setProperty("--size", Math.max(15, s - 1) + "px");
+      };
+      document.querySelector("#larger").onclick = () => {
+        const s = parseFloat(getComputedStyle(document.body).fontSize);
+        document.documentElement.style.setProperty("--size", Math.min(23, s + 1) + "px");
+      };
+      const steps = [
+        "Start with the record’s leaf digest. Keep the record index so the verifier knows the order of every sibling pair.",
+        "Read the sibling digest at the current level. If the index is odd, place the sibling on the left; otherwise place it on the right.",
+        "Hash the ordered pair, update the index to its parent, and repeat until the computed digest equals the trusted root.",
+      ];
+      let step = 0;
+      function show() {
+        document.querySelector("#stepNo").textContent = String(step + 1).padStart(2, "0");
+        document.querySelector("#stepText").textContent = steps[step];
+        document.querySelector("#prev").disabled = step === 0;
+        document.querySelector("#next").disabled = step === steps.length - 1;
+      }
+      document.querySelector("#prev").onclick = () => {
+        step = Math.max(0, step - 1);
+        show();
+      };
+      document.querySelector("#next").onclick = () => {
+        step = Math.min(steps.length - 1, step + 1);
+        show();
+      };
+      const sections = [...document.querySelectorAll(".paper section")],
+        links = [...document.querySelectorAll(".toc a")];
+      function read() {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        document.querySelector("#progress").style.width = (max > 0 ? (scrollY / max) * 100 : 0) + "%";
+        let active = 0;
+        sections.forEach((s, i) => {
+          if (s.getBoundingClientRect().top < 180) active = i;
+        });
+        links.forEach((a, i) => a.classList.toggle("active", i === active));
+      }
+      addEventListener("scroll", read, { passive: true });
+      read();
+      document.querySelectorAll(".cite button").forEach((b) => (b.onclick = () => {}));
+      show();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#F5F9F8" />
+    <title>Salt &amp; Balsa · Surf craft studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f5f9f8;
+        --surface: #e0efec;
+        --ink: #0f2a2e;
+        --muted: #486b70;
+        --accent: #008b8b;
+        --line: #bad5d0;
+        --display: "Archivo Black", sans-serif;
+        --body: "DM Sans", sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 15px var(--body);
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+        color: inherit;
+      }
+      .nav {
+        height: 68px;
+        padding: 0 5vw;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--line);
+      }
+      .nav a {
+        color: var(--muted);
+        text-decoration: none;
+      }
+      .logo {
+        font: 24px var(--display);
+        letter-spacing: -0.04em;
+      }
+      .shell {
+        max-width: 1220px;
+        margin: auto;
+        padding: 40px 5vw 90px;
+      }
+      .headline {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 30px;
+      }
+      .headline h1 {
+        font: clamp(35px, 5vw, 62px) / 0.98 var(--display);
+        letter-spacing: -0.06em;
+        margin: 0;
+        max-width: 680px;
+      }
+      .headline p {
+        max-width: 240px;
+        line-height: 1.6;
+        color: var(--muted);
+        margin: 0 0 4px;
+      }
+      .boardstage {
+        margin-top: 34px;
+        background: linear-gradient(135deg, #e7f2ef, #d5eae5);
+        min-height: 365px;
+        position: relative;
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+        border: 1px solid #c2dbd6;
+      }
+      .boardstage:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(168deg, transparent 0 38px, #ffffff55 39px 40px);
+      }
+      .board {
+        width: min(78vw, 760px);
+        height: 260px;
+        filter: drop-shadow(0 18px 12px #2348);
+        position: relative;
+        z-index: 1;
+        transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .board path {
+        fill: #fffefa;
+        stroke: #0f4449;
+        stroke-width: 2.5;
+      }
+      .board .stringer {
+        fill: none;
+        stroke: #c08a52;
+        stroke-width: 3;
+      }
+      .board .rail {
+        fill: none;
+        stroke: #008b8b;
+        stroke-width: 7;
+        opacity: 0.75;
+      }
+      .shaper-mark {
+        position: absolute;
+        bottom: 18px;
+        left: 24px;
+        color: #486b70;
+        font: 11px var(--body);
+        letter-spacing: 0.08em;
+      }
+      .telemetry {
+        position: absolute;
+        z-index: 2;
+        right: 26px;
+        top: 20px;
+        display: flex;
+        gap: 25px;
+      }
+      .metric {
+        display: grid;
+        gap: 2px;
+      }
+      .metric b {
+        font: 24px var(--display);
+        font-variant-numeric: tabular-nums;
+      }
+      .metric small {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: 1.02fr 0.98fr;
+        gap: 22px;
+        margin-top: 22px;
+      }
+      .panel {
+        background: var(--surface);
+        padding: 24px 26px;
+        border: 1px solid #c8dfd9;
+      }
+      .panel h2 {
+        font: 24px var(--display);
+        letter-spacing: -0.045em;
+        margin: 0 0 6px;
+      }
+      .panel > p {
+        color: var(--muted);
+        margin: 0 0 18px;
+      }
+      .shapes {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 7px;
+      }
+      .shapes button,
+      .finset button {
+        background: #f6faf8;
+        border: 1px solid #bad5d0;
+        padding: 10px 5px;
+      }
+      .shapes button[aria-pressed="true"],
+      .finset button[aria-pressed="true"] {
+        background: var(--ink);
+        color: #fff;
+      }
+      .range-row {
+        display: grid;
+        grid-template-columns: 1fr 80px;
+        align-items: center;
+        gap: 10px;
+        margin: 17px 0;
+      }
+      .range-row label {
+        grid-column: 1/-1;
+      }
+      .range-row input {
+        accent-color: var(--accent);
+        width: 100%;
+      }
+      .range-row output {
+        font-variant-numeric: tabular-nums;
+        text-align: right;
+      }
+      .calc-result {
+        display: flex;
+        align-items: baseline;
+        gap: 9px;
+        border-top: 1px solid #bad5d0;
+        margin-top: 20px;
+        padding-top: 17px;
+      }
+      .calc-result strong {
+        font: 38px var(--display);
+        font-variant-numeric: tabular-nums;
+      }
+      .finset {
+        display: flex;
+        gap: 8px;
+        margin: 15px 0;
+      }
+      .spec {
+        padding: 18px;
+        background: #f6faf8;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 9px;
+        color: var(--muted);
+      }
+      .spec b {
+        color: var(--ink);
+      }
+      .bottom {
+        border-top: 1px solid var(--line);
+        padding: 24px 5vw;
+        display: flex;
+        justify-content: space-between;
+        color: var(--muted);
+      }
+      .craft {
+        max-width: 1100px;
+        margin: 24px auto 42px;
+        padding: 0 5vw;
+        color: var(--muted);
+      }
+      .craft summary {
+        cursor: pointer;
+      }
+      .craft p {
+        max-width: 700px;
+        color: var(--ink);
+      }
+      @media (max-width: 720px) {
+        .nav {
+          padding: 0 20px;
+        }
+        .shell {
+          padding: 28px 18px 60px;
+        }
+        .headline {
+          display: block;
+        }
+        .headline h1 {
+          font-size: 43px;
+        }
+        .headline p {
+          margin-top: 14px;
+        }
+        .boardstage {
+          min-height: 300px;
+          margin-top: 23px;
+        }
+        .board {
+          width: 96%;
+          height: 205px;
+        }
+        .telemetry {
+          top: 12px;
+          right: 13px;
+          gap: 14px;
+        }
+        .metric b {
+          font-size: 19px;
+        }
+        .cards {
+          grid-template-columns: 1fr;
+        }
+        .bottom {
+          padding: 20px;
+          display: block;
+        }
+        .bottom span {
+          display: block;
+          margin: 5px 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *:before,
+        *:after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <a href="../index.html">← Playground</a>
+      <div class="logo">Salt &amp; Balsa</div>
+      <span>Shape room · Pacific coast</span>
+    </header>
+    <main class="shell">
+      <section class="headline">
+        <h1>A board for your kind of water.</h1>
+        <p>We shape honest foam and timber into a line that feels like yours.</p>
+      </section>
+      <section class="boardstage" aria-label="Surfboard profile designer">
+        <div class="telemetry">
+          <div class="metric"><b id="length">6′2″</b><small>Length</small></div>
+          <div class="metric"><b id="width">20.5″</b><small>Width</small></div>
+          <div class="metric"><b id="volume">34.1 L</b><small>Volume</small></div>
+        </div>
+        <svg class="board" viewBox="0 0 760 260" role="img" aria-label="Custom surfboard outline">
+          <path id="silhouette" d="M380 9 C348 42 295 81 281 122 C266 170 329 231 380 250 C431 231 494 170 479 122 C465 81 412 42 380 9Z" />
+          <path class="stringer" d="M380 18 L380 243" />
+          <path class="rail" id="rail" d="M380 9 C348 42 295 81 281 122 C266 170 329 231 380 250 C431 231 494 170 479 122 C465 81 412 42 380 9Z" />
+          <path d="M370 226l10 16 10-16" fill="#0f4449" /></svg
+        ><span class="shaper-mark">S&amp;B / hand finished</span>
+      </section>
+      <div class="cards">
+        <section class="panel">
+          <h2>Start with a silhouette</h2>
+          <p>Choose the outline that matches your pace.</p>
+          <div class="shapes" role="group" aria-label="Board outline">
+            <button data-shape="Fish" aria-pressed="false">Fish</button><button data-shape="Mid-length" aria-pressed="true">Mid-length</button
+            ><button data-shape="Longboard" aria-pressed="false">Longboard</button><button data-shape="Shortboard" aria-pressed="false">Shortboard</button>
+          </div>
+          <div class="range-row"><label for="rider">Rider weight</label><input id="rider" type="range" min="45" max="120" value="72" /><output id="weight">72 kg</output></div>
+          <div class="range-row">
+            <label for="skill">Wave confidence</label><input id="skill" type="range" min="1" max="5" value="3" /><output id="skillName">Finding flow</output>
+          </div>
+          <div class="calc-result"><strong id="recommended">34.1</strong><span>liters suggested volume</span></div>
+        </section>
+        <section class="panel">
+          <h2>Find your fin language</h2>
+          <p>Fin placement changes the way a board holds and releases.</p>
+          <div class="finset" role="group" aria-label="Fin setup">
+            <button aria-pressed="false">Single</button><button aria-pressed="false">Twin</button><button aria-pressed="true">Thruster</button
+            ><button aria-pressed="false">Quad</button>
+          </div>
+          <div class="spec">
+            <span>Feel</span><b id="feel">Balanced, trusted hold</b><span>Suggested build</span><b id="build">2 + 1 set / 4.6 kg</b><span>Rail character</span
+            ><b id="railFeel">Smooth entry, quick release</b>
+          </div>
+          <p style="margin-top: 20px">Every custom shape includes a hand drawn template, a foam blank from a regional supplier, and a final water test with you.</p>
+        </section>
+      </div>
+    </main>
+    <details class="craft">
+      <summary>Craft notes</summary>
+      <p>The silhouette morph, volume recommendation, and fin selector are local interactive controls. The profile is drawn as an editable SVG with no external service calls.</p>
+    </details>
+    <footer class="bottom"><span>Salt &amp; Balsa · Made near the water</span><span>Custom work begins with a conversation.</span></footer>
+    <script>
+      const shapes = {
+        Fish: {
+          d: "M380 17 C343 38 308 68 289 106 C266 151 318 217 380 249 C442 217 494 151 471 106 C452 68 417 38 380 17Z",
+          l: 5.6,
+          w: 21.2,
+          base: 1.08,
+        },
+        "Mid-length": {
+          d: "M380 9 C348 42 295 81 281 122 C266 170 329 231 380 250 C431 231 494 170 479 122 C465 81 412 42 380 9Z",
+          l: 6.2,
+          w: 20.5,
+          base: 1,
+        },
+        Longboard: {
+          d: "M380 5 C353 30 322 69 316 116 C310 165 337 224 380 255 C423 224 450 165 444 116 C438 69 407 30 380 5Z",
+          l: 9,
+          w: 22.4,
+          base: 1.2,
+        },
+        Shortboard: {
+          d: "M380 17 C350 45 314 77 299 117 C281 163 335 224 380 248 C425 224 479 163 461 117 C446 77 410 45 380 17Z",
+          l: 5.1,
+          w: 19.1,
+          base: 0.91,
+        },
+      };
+      let shape = "Mid-length",
+        fin = "Thruster";
+      const skillName = ["New to it", "Building ease", "Finding flow", "Confident", "Experienced"];
+      const finInfo = {
+        Single: ["Glide and drawn out turns", "One deep center fin / 4.1 kg", "Long smooth arcs"],
+        Twin: ["Loose, quick, and playful", "Two keel fins / 3.8 kg", "Fast release through the tail"],
+        Thruster: ["Balanced, trusted hold", "2 + 1 set / 4.6 kg", "Smooth entry, quick release"],
+        Quad: ["Fast drive with extra hold", "Four fins / 4.9 kg", "Speed through flatter sections"],
+      };
+      function update() {
+        let s = shapes[shape],
+          weight = +document.querySelector("#rider").value,
+          skill = +document.querySelector("#skill").value,
+          volume = weight * (s.base + (4 - skill) * 0.065);
+        document.querySelector("#silhouette").setAttribute("d", s.d);
+        document.querySelector("#rail").setAttribute("d", s.d);
+        document.querySelector("#length").textContent = s.l + `′${shape === "Longboard" ? "0" : "2"}″`;
+        document.querySelector("#width").textContent = s.w.toFixed(1) + "″";
+        document.querySelector("#volume").textContent = volume.toFixed(1) + " L";
+        document.querySelector("#recommended").textContent = volume.toFixed(1);
+        document.querySelector("#weight").textContent = weight + " kg";
+        document.querySelector("#skillName").textContent = skillName[skill - 1];
+        document.querySelector("#feel").textContent = finInfo[fin][0];
+        document.querySelector("#build").textContent = finInfo[fin][1];
+        document.querySelector("#railFeel").textContent = finInfo[fin][2];
+      }
+      document.querySelectorAll("[data-shape]").forEach(
+        (b) =>
+          (b.onclick = () => {
+            shape = b.dataset.shape;
+            document.querySelectorAll("[data-shape]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+            update();
+          }),
+      );
+      document.querySelectorAll(".finset button").forEach(
+        (b) =>
+          (b.onclick = () => {
+            fin = b.textContent;
+            document.querySelectorAll(".finset button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+            update();
+          }),
+      );
+      document.querySelectorAll("input[type=range]").forEach((x) => (x.oninput = update));
+      update();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0A0E1A" />
+    <title>Blue Note Cellar · Tonight in the room</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #0a0e1a;
+        --surface: #141b30;
+        --ink: #f5f0e6;
+        --muted: #b1bad0;
+        --accent: #e0a43b;
+        --line: #343d58;
+        --display: "Playfair Display", Georgia, serif;
+        --body: Manrope, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 15px var(--body);
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      .mast {
+        height: 70px;
+        border-bottom: 1px solid var(--line);
+        padding: 0 5vw;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .mast a {
+        color: var(--muted);
+        text-decoration: none;
+      }
+      .brand {
+        font: 600 21px var(--display);
+        letter-spacing: -0.03em;
+      }
+      .room {
+        max-width: 1200px;
+        margin: auto;
+        padding: 40px 5vw 80px;
+      }
+      .stage {
+        position: relative;
+        min-height: 430px;
+        overflow: hidden;
+        border-bottom: 1px solid var(--line);
+        background: radial-gradient(ellipse at 50% 10%, #bd842b2c, transparent 45%), linear-gradient(180deg, #10172b, #0a0e1a 75%);
+      }
+      #brass {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .stage-copy {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+        padding: 50px 20px 20px;
+      }
+      .stage h1 {
+        font: 500 clamp(45px, 7vw, 88px) / 0.98 var(--display);
+        letter-spacing: -0.045em;
+        margin: 0 auto;
+        max-width: 820px;
+      }
+      .stage p {
+        color: var(--muted);
+        max-width: 460px;
+        margin: 18px auto 0;
+        line-height: 1.65;
+      }
+      .calendar {
+        display: grid;
+        grid-template-columns: 0.92fr 1.08fr;
+        gap: 44px;
+        margin-top: 38px;
+      }
+      .calendar h2,
+      .seats h2 {
+        font: 500 31px var(--display);
+        letter-spacing: -0.035em;
+        margin: 0 0 8px;
+      }
+      .calendar p,
+      .seats p {
+        color: var(--muted);
+        margin: 0;
+      }
+      .night-nav {
+        display: flex;
+        gap: 8px;
+        margin: 22px 0;
+      }
+      .night-nav button,
+      .set-toggle button {
+        background: transparent;
+        border: 1px solid #47516c;
+        padding: 10px 12px;
+      }
+      .night-nav button[aria-pressed="true"],
+      .set-toggle button[aria-pressed="true"] {
+        background: var(--accent);
+        color: #161512;
+        border-color: var(--accent);
+      }
+      .showcard {
+        border-left: 2px solid var(--accent);
+        padding: 12px 18px;
+        background: linear-gradient(90deg, #e0a43b12, transparent);
+      }
+      .showcard strong {
+        display: block;
+        font: 500 24px var(--display);
+      }
+      .showcard span {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .time-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 18px;
+      }
+      .time-row label {
+        color: var(--muted);
+      }
+      .set-toggle {
+        display: flex;
+        gap: 7px;
+      }
+      .seats {
+        margin-top: 36px;
+        background: var(--surface);
+        padding: 26px;
+        border: 1px solid #27324d;
+        display: grid;
+        grid-template-columns: 1fr 1.1fr;
+        gap: 20px;
+        align-items: center;
+      }
+      .map {
+        position: relative;
+        min-height: 260px;
+        background: #10172a;
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+        border: 1px solid #2d3954;
+      }
+      .map svg {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        inset: 0;
+      }
+      .table {
+        position: absolute;
+        border: 1px solid #977b48;
+        background: #2b2d39;
+        color: var(--ink);
+        border-radius: 50%;
+        width: 58px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+        font-size: 12px;
+        cursor: pointer;
+      }
+      .table[aria-pressed="true"] {
+        background: var(--accent);
+        color: #17140e;
+        border-color: #f5c45b;
+        box-shadow: 0 0 18px #e0a43b88;
+      }
+      .t1 {
+        top: 25%;
+        left: 15%;
+      }
+      .t2 {
+        top: 25%;
+        right: 15%;
+      }
+      .t3 {
+        bottom: 22%;
+        left: 15%;
+      }
+      .t4 {
+        bottom: 22%;
+        right: 15%;
+      }
+      .t5 {
+        top: 43%;
+        left: calc(50% - 29px);
+      }
+      .map-note {
+        position: absolute;
+        top: 12px;
+        left: 13px;
+        color: #c0c8da;
+        font-size: 12px;
+      }
+      .booking {
+        display: flex;
+        align-items: end;
+        gap: 16px;
+        margin-top: 17px;
+      }
+      .booking strong {
+        display: block;
+        font: 500 31px var(--display);
+        font-variant-numeric: tabular-nums;
+        color: var(--accent);
+      }
+      .booking button {
+        background: var(--accent);
+        border: 0;
+        padding: 11px 15px;
+        color: #17140e;
+      }
+      .craft {
+        margin: 24px auto 34px;
+        max-width: 1100px;
+        padding: 0 5vw;
+        color: var(--muted);
+      }
+      .craft summary {
+        cursor: pointer;
+      }
+      .craft p {
+        max-width: 720px;
+        color: var(--ink);
+      }
+      .foot {
+        padding: 24px 5vw;
+        border-top: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      @media (max-width: 720px) {
+        .mast {
+          padding: 0 19px;
+        }
+        .room {
+          padding: 24px 18px 58px;
+        }
+        .stage {
+          min-height: 355px;
+        }
+        .stage-copy {
+          padding-top: 65px;
+        }
+        .stage h1 {
+          font-size: 54px;
+        }
+        .calendar {
+          grid-template-columns: 1fr;
+          gap: 26px;
+        }
+        .seats {
+          grid-template-columns: 1fr;
+          padding: 20px;
+        }
+        .foot {
+          padding: 20px;
+          display: block;
+        }
+        .foot span {
+          display: block;
+          margin: 5px 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *:before,
+        *:after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="mast">
+      <a href="../index.html">← Playground</a>
+      <div class="brand">Blue Note Cellar</div>
+      <span>Basement room · Est. 1962</span>
+    </header>
+    <main class="room">
+      <section class="stage">
+        <canvas id="brass" aria-label="Animated brass light visualization"></canvas>
+        <div class="stage-copy">
+          <h1>Stay for the second set.</h1>
+          <p>Small room, long improvisations, a little brass light caught in the smoke.</p>
+        </div>
+      </section>
+      <section class="calendar">
+        <div>
+          <h2>Tonight, by the piano</h2>
+          <p>Choose a night to see who's carrying the melody.</p>
+          <div class="night-nav" id="nights"></div>
+          <div class="showcard">
+            <strong id="quartet">Mara Vale Quartet</strong><span id="description">Standards recast with room for surprise</span>
+            <div class="time-row">
+              <label>Set time</label>
+              <div class="set-toggle"><button aria-pressed="true">8 PM</button><button aria-pressed="false">10:30 PM</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="seats">
+          <div>
+            <h2>Find your corner</h2>
+            <p>Pick a table to see the room from your seat.</p>
+            <div class="booking">
+              <div>
+                <span id="seatName">Stage front</span><strong id="seatPrice">$32</strong><span style="color: var(--muted); font-size: 12px">per guest · includes first set</span>
+              </div>
+              <button id="reserve">Hold this table</button>
+            </div>
+          </div>
+          <div class="map" aria-label="Interactive cellar floorplan">
+            <svg viewBox="0 0 500 260" aria-hidden="true">
+              <path d="M20 40H480V232H20Z" fill="none" stroke="#44506b" />
+              <rect x="190" y="17" width="120" height="34" fill="#765c33" />
+              <text x="250" y="39" fill="#f5f0e6" text-anchor="middle" font-size="12">STAGE</text>
+              <path d="M70 115h360M70 172h360M250 53v171" stroke="#252f49" stroke-dasharray="3 7" /></svg
+            ><span class="map-note">Choose a table</span><button class="table t1" aria-pressed="false">T1</button><button class="table t2" aria-pressed="false">T2</button
+            ><button class="table t3" aria-pressed="true">T3</button><button class="table t4" aria-pressed="false">T4</button
+            ><button class="table t5" aria-pressed="false">Bar</button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <details class="craft">
+      <summary>Craft notes</summary>
+      <p>A canvas brass glow reacts gently to pointer movement, while the calendar, set-time toggle, and seating map work without a server or tracking.</p>
+    </details>
+    <footer class="foot"><span>Blue Note Cellar · 18 Mercer Alley</span><span>Doors open at 7:15 PM, music starts on time.</span></footer>
+    <script>
+      const nights = [
+        ["Thursday", "Mara Vale Quartet", "Standards recast with room for surprise"],
+        ["Friday", "The Ellis / Park Group", "A bright late night conversation"],
+        ["Saturday", "Nico Reyes Trio", "Originals for the last train home"],
+        ["Sunday", "House Session", "A rotating ensemble, open ears"],
+      ];
+      let day = 0,
+        late = false;
+      const nav = document.querySelector("#nights");
+      nights.forEach((x, i) => {
+        const b = document.createElement("button");
+        b.textContent = x[0];
+        b.setAttribute("aria-pressed", String(i === 0));
+        b.onclick = () => {
+          day = i;
+          nav.querySelectorAll("button").forEach((y) => y.setAttribute("aria-pressed", String(y === b)));
+          document.querySelector("#quartet").textContent = x[1];
+          document.querySelector("#description").textContent = x[2];
+        };
+        nav.append(b);
+      });
+      document.querySelectorAll(".set-toggle button").forEach(
+        (b) =>
+          (b.onclick = () => {
+            late = b.textContent.includes("10");
+            document.querySelectorAll(".set-toggle button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+          }),
+      );
+      let chosen = "T3";
+      const tables = {
+        T1: ["Stage left", "$38"],
+        T2: ["Stage right", "$38"],
+        T3: ["Stage front", "$32"],
+        T4: ["Back banquette", "$26"],
+        Bar: ["Bar rail", "$22"],
+      };
+      document.querySelectorAll(".table").forEach(
+        (b) =>
+          (b.onclick = () => {
+            chosen = b.textContent;
+            document.querySelectorAll(".table").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+            document.querySelector("#seatName").textContent = tables[chosen][0];
+            document.querySelector("#seatPrice").textContent = tables[chosen][1];
+          }),
+      );
+      document.querySelector("#reserve").onclick = () => {
+        document.querySelector("#reserve").textContent = `${chosen} selected`;
+        document.querySelector("#reserve").setAttribute("aria-label", `${tables[chosen][0]} selected for ${late ? "10:30 PM" : "8 PM"} on ${nights[day][0]}`);
+      };
+      const canvas = document.querySelector("#brass"),
+        ctx = canvas.getContext("2d"),
+        reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let px = 0.5,
+        py = 0.3;
+      function resize() {
+        const r = canvas.getBoundingClientRect(),
+          d = devicePixelRatio || 1;
+        canvas.width = r.width * d;
+        canvas.height = r.height * d;
+        ctx.setTransform(d, 0, 0, d, 0, 0);
+      }
+      canvas.onpointermove = (e) => {
+        const r = canvas.getBoundingClientRect();
+        px = (e.clientX - r.left) / r.width;
+        py = (e.clientY - r.top) / r.height;
+        if (reduced) draw();
+      };
+      function draw() {
+        const w = canvas.clientWidth,
+          h = canvas.clientHeight;
+        ctx.clearRect(0, 0, w, h);
+        const x = w * (0.5 + (px - 0.5) * 0.15),
+          y = h * (0.23 + (py - 0.3) * 0.1);
+        for (let i = 0; i < 5; i++) {
+          const g = ctx.createRadialGradient(x, y, 8 + i * 9, x, y, 100 + i * 35);
+          g.addColorStop(0, `rgba(224,164,59,${0.12 - i * 0.014})`);
+          g.addColorStop(1, "rgba(224,164,59,0)");
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.ellipse(x, y, 110 + i * 32, 180 + i * 20, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        if (!reduced) requestAnimationFrame(draw);
+      }
+      resize();
+      window.addEventListener("resize", () => {
+        resize();
+        if (reduced) draw();
+      });
+      draw();
+    </script>
+  </body>
+</html>
