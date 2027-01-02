@@ -219,6 +219,11 @@ background:radial-gradient(circle at 50% 43%,#fff8ea 0 24%,#ead2ae 59%,#dec19a 1
 perspective:900px;
 clip-path:polygon(13% 0,100% 0,100% 100%,0 100%)
 }
+.hero-photo { width:100%; height:100%; object-fit:cover; display:block; }
+.heroVisual > .hero-photo { position:absolute; inset:0; z-index:1; }
+.heroVisual .cupWrap,
+.heroVisual .orbitLabel,
+.heroVisual:before { display:none; }
 .heroVisual:before {
 content:'';
 position:absolute;
@@ -1050,6 +1055,7 @@ transition:none
 </div>
 </div>
 <div class="heroVisual" id="heroVisual" aria-label="Layered amber tea cup preview">
+<img class="hero-photo" src="../assets/photos/097-hero.jpg" alt="Chilled fluted glass of brown sugar roasted oolong milk tea with tapioca pearls on travertine" loading="eager" decoding="async" style="width: 100%; height: 100%; object-fit: cover; display: block;">
 <div class="cupWrap" id="heroCup">
 <div class="lid"></div><div class="rim"></div><div class="straw"></div>
 <div class="cup"><div class="iceLayer"></div><div class="teaLayer"></div><div class="milkLayer" id="heroMilk"></div><div class="bobaLayer" id="heroBoba"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>

@@ -136,7 +136,13 @@
       place-items: center;
       perspective: 950px;
       touch-action: none;
+      position: relative;
+      overflow: hidden;
+      border-radius: 2px;
     }
+    .hero-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .box-stage > .hero-photo { position: absolute; inset: 0; }
+    .box-stage .exploded-box, .box-stage .stage-note { display: none; }
     .exploded-box {
       position: relative;
       width: 320px;
@@ -447,6 +453,7 @@
           <p id="taste">Red fruit, toasted almond, a long warm finish.</p>
         </div>
         <div class="box-stage" id="boxStage" aria-label="Interactive exploded cacao tasting box">
+          <img class="hero-photo" src="../assets/photos/081-hero.jpg" alt="Glossy snapped 72 percent dark chocolate on volcanic basalt with cacao pods and sea salt" loading="eager" decoding="async" style="width: 100%; height: 100%; object-fit: cover; display: block;">
           <div class="exploded-box" id="explodedBox">
             <div class="box-face back"></div>
             <div class="box-face top"></div>

@@ -158,7 +158,13 @@
       perspective: 1200px;
       transform-style: preserve-3d;
       cursor: grab;
+      overflow: hidden;
     }
+    .hero-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .lighting-stage > .hero-photo { position: absolute; inset: 0; z-index: 1; }
+    .spotlight { display: none; }
+    .lighting-stage .table-shadow,
+    .lighting-stage .brunch-stack { display: none; }
     .table-shadow {
       position: absolute;
       left: 8%;
@@ -734,6 +740,7 @@
         </div>
       </div>
       <div class="lighting-stage" id="lightingStage" aria-label="Interactive sunlit brunch scene">
+        <img class="hero-photo" src="../assets/photos/086-hero.jpg" alt="Sunlit specialty coffee roastery table with rosetta latte art and sourdough ricotta fig tartine" loading="eager" decoding="async" style="width: 100%; height: 100%; object-fit: cover; display: block;">
         <div class="table-shadow"></div>
         <div class="brunch-stack" id="brunchStack">
           <div class="plate"></div>

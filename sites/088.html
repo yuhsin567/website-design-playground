@@ -132,7 +132,14 @@ a { color: inherit; }
   place-items: center;
   transform-style: preserve-3d;
   transform: translateZ(20px);
+  overflow: hidden;
 }
+.hero-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+.serumStage > .hero-photo { position: absolute; inset: 0; z-index: 1; }
+.serumStage #serumBottle,
+.serumStage .ritualSwitch { display: none; }
+#ambience { display: none; }
+.ritualSwitch { display: none; }
 .serumBottle {
   position: relative;
   width: 210px;
@@ -703,6 +710,7 @@ a { color: inherit; }
       <button class="primary" type="button" onclick="document.querySelector('#ritual').scrollIntoView({behavior:'smooth'})">Build your ritual</button>
     </div>
     <div class="serumStage" id="serumStage">
+      <img class="hero-photo" src="../assets/photos/088-hero.jpg" alt="Fluted smoked amber and clear crystal wine carafe and tumblers on pale travertine in sunlight" loading="eager" decoding="async" style="width: 100%; height: 100%; object-fit: cover; display: block;">
       <div class="serumBottle" id="serumBottle">
         <div class="bottleDropper"></div>
         <div class="bottleCap"></div>

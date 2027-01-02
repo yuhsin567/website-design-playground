@@ -70,10 +70,12 @@
     .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
     .rig-stage {
       position: relative; min-height: 620px; overflow: hidden; perspective: 1200px;
-      background:
-        radial-gradient(circle at var(--light-x,72%) var(--light-y,24%), rgba(255,255,255,.95), transparent 18%),
-        linear-gradient(135deg,#c8c8c4,#efefec 48%,#b8b8b4);
+      background: #b8b8b4;
     }
+    .hero-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .rig-stage > .hero-photo { position: absolute; inset: 0; }
+    .rig-stage .camera { display: none; }
+    .rig-stage .light-dial { display: none; }
     .rig-stage:before {
       content: ""; position: absolute; inset: 42px; border: 1px solid rgba(20,20,20,.12);
     }
@@ -319,6 +321,7 @@
         </div>
       </div>
       <div class="rig-stage" id="rigStage" aria-label="Interactive silver and black mechanical camera">
+        <img class="hero-photo" src="../assets/photos/076-hero.jpg" alt="Precision silver and matte-black rangefinder camera beside film canisters on dark slate" loading="eager" decoding="async" style="width: 100%; height: 100%; object-fit: cover; display: block;">
         <div class="camera" id="camera">
           <div class="camera-body"></div>
           <div class="lens-ring"></div>
