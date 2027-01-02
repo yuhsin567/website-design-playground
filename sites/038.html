@@ -1,5 +1,522 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cardamom &amp; Smoke</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600&family=Yeseva+One&display=swap" rel="stylesheet"><style>
-:root{--bg:#FFF8E7;--surface:#F6E8C3;--ink:#1F1830;--muted:#5F5475;--accent:#C94A1A;--blue:#26346a;--gold:#dfaa30}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 'Work Sans',sans-serif}a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}.nav{height:70px;padding:0 6vw;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #352e4930}.brand{font:24px 'Yeseva One'}.navlinks{display:flex;gap:24px;font-size:13px;color:#494060}.hero{padding:42px 6vw 50px;background:var(--surface);display:grid;grid-template-columns:.9fr 1.1fr;gap:35px;align-items:center}.hero h1{font:clamp(48px,7vw,88px)/.96 'Yeseva One';letter-spacing:-.06em;margin:0}.hero p{max-width:395px;color:#4a405e}.hero a.cta{display:inline-block;margin-top:12px;color:white;background:var(--accent);padding:12px 16px}.map{background:var(--blue);min-height:370px;position:relative;overflow:hidden;padding:18px}.map svg{width:100%;height:340px}.map path{stroke:#d7c6a1;stroke-width:1.5;fill:#283a75;cursor:pointer}.map path:hover,.map path.active{fill:#d48b2c}.map text{font:12px 'Work Sans';fill:#fff;pointer-events:none}.maplabel{position:absolute;left:28px;bottom:18px;color:#eee4cc;font:15px 'Yeseva One'}.section{padding:70px 7vw}.head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:25px}.head h2{font:clamp(34px,5vw,55px)/1 'Yeseva One';letter-spacing:-.04em;margin:0}.head p{max-width:390px;color:var(--muted);margin:0}.origin{display:grid;grid-template-columns:1fr 1fr;gap:20px}.origin-card{background:var(--blue);color:#fff;padding:25px;min-height:245px;position:relative;overflow:hidden}.origin-card:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #dfaa30aa;right:-55px;bottom:-65px;border-radius:50%;box-shadow:0 0 0 19px #dfaa3015,0 0 0 40px #dfaa3010}.origin-card h3{font:26px 'Yeseva One';margin:0}.origin-card p{max-width:340px;color:#d6d8e7}.origin-card strong{color:#f2ca66}.origin-card button{position:absolute;bottom:20px;left:25px;background:none;border:0;border-bottom:1px solid #f2ca66;padding:0 0 4px;color:#f2ca66}.builder{background:#1f1830;color:#fff;padding:72px 7vw}.builder .head p{color:#c0b6d0}.mix{display:grid;grid-template-columns:1fr .85fr;gap:24px}.ingredients{background:#2b2340;padding:22px}.ingredient{display:grid;grid-template-columns:1fr 105px 40px;gap:13px;align-items:center;border-bottom:1px solid #ffffff18;padding:11px 0}.ingredient input{width:100%;accent-color:#f2b93f}.ingredient output{text-align:right;font-variant-numeric:tabular-nums;color:#ffca57}.ingredient span small{display:block;color:#c1b5d1;font-size:11px}.blend{background:var(--gold);color:#251b2c;padding:25px}.blend h3{font:27px 'Yeseva One';margin:0}.blend p{font-size:13px}.recipe{background:#fff8e7;color:#1f1830;padding:17px;margin:16px 0;min-height:100px;white-space:pre-line}.blend button{background:#1f1830;color:white;border:0;padding:11px 15px}.heat{padding:70px 7vw}.filters{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}.filters button{border:1px solid #c9bda4;color:var(--ink);background:none;padding:8px 12px}.filters button.active{background:var(--accent);border-color:var(--accent);color:white}.spicegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}.spice{background:#f5e8cb;padding:18px;min-height:160px;border-bottom:3px solid var(--heat)}.spice[hidden]{display:none}.spice h3{font:20px 'Yeseva One';margin:13px 0 3px}.spice p{font-size:12px;color:var(--muted);margin:0}.meter{height:5px;background:#dfd2b6;margin-top:15px}.meter i{display:block;width:var(--heat);height:100%;background:var(--accent)}.footer{padding:24px 6vw;border-top:1px solid #30284924;display:flex;justify-content:space-between;color:var(--muted);font-size:12px}summary{cursor:pointer;color:var(--ink)}@media(max-width:740px){.navlinks a:nth-child(2){display:none}.hero{grid-template-columns:1fr;padding:33px 6vw}.hero h1{font-size:clamp(52px,14vw,78px)}.map{min-height:280px}.map svg{height:260px}.section,.builder,.heat{padding:55px 6vw}.head{display:block}.head p{margin-top:10px}.origin,.mix{grid-template-columns:1fr}.spicegrid{grid-template-columns:1fr 1fr}.ingredient{grid-template-columns:1fr 86px 32px}.footer{flex-wrap:wrap;gap:14px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
-</style></head><body><header class="nav"><a class="brand" href="#top">Cardamom &amp; Smoke</a><nav class="navlinks"><a href="#origins">Origins</a><a href="#blend">Blend a masala</a><a href="../index.html">← Playground</a></nav></header><main><section class="hero" id="top"><div><h1>Good cooking<br>starts here.</h1><p>Whole spices, grown with care and ground at home. Follow a fragrance back to its place of origin.</p><a class="cta" href="#origins">Explore the spice map</a></div><div class="map"><svg viewBox="0 0 560 350" role="img" aria-label="Interactive map of spice-growing regions"><path class="active" data-place="Kerala" d="M232 88q31 10 42 50l-13 71-24 41-19-60 5-58z"/><path data-place="Kashmir" d="M205 35q50-20 96 4l-10 40-54 22-34-18z"/><path data-place="Zanzibar" d="M320 220q20-13 32 4l-8 37-18 11-14-28z"/><path data-place="Sumatra" d="M365 230q55-13 88 8l-8 22-73 2z"/><path data-place="Morocco" d="M104 110q38-19 65 3l-4 49-43 16-24-31z"/><path data-place="Andes" d="M113 190q22 28 9 80l-20 40-12-58z"/><text x="238" y="151">Kerala</text><text x="221" y="61">Kashmir</text><text x="310" y="250">Zanzibar</text><text x="383" y="247">Sumatra</text><text x="110" y="139">Morocco</text><text x="85" y="274">Andes</text></svg><span class="maplabel" id="maplabel">Kerala · Malabar coast</span></div></section><section class="section" id="origins"><div class="head"><h2>Origin has a flavor</h2><p>Soil, rain, altitude, and harvest shape each spice. Pick a region on the map and meet an ingredient from the place.</p></div><div class="origin"><article class="origin-card"><span>Selected region</span><h3 id="originname">Kerala, India</h3><p id="origindesc">Pepper vines climb the evergreen slopes above the Malabar coast. The monsoon brings a warm, resinous depth to each berry.</p><strong id="originspice">Malabar black pepper · 70 g</strong><button id="sample">Add a sample to my list</button></article><article class="origin-card" style="background:#c94a1a"><span>Harvest note</span><h3>Small lots, full aroma</h3><p>We buy directly from growers and pack whole spices soon after harvest. Toast gently and grind only what you need.</p><strong>Freshness you can smell</strong></article></div></section><section class="builder" id="blend"><div class="head"><h2>Mix a house masala</h2><p>Adjust each ingredient by ratio. The recipe card updates to a balanced 100 gram blend.</p></div><div class="mix"><div class="ingredients"><label class="ingredient"><span>Black pepper<small>Warm and woody</small></span><input type="range" min="0" max="50" value="26"><output>26 g</output></label><label class="ingredient"><span>Coriander<small>Citrus and gentle sweetness</small></span><input type="range" min="0" max="50" value="30"><output>30 g</output></label><label class="ingredient"><span>Cumin<small>Earthy, toasted depth</small></span><input type="range" min="0" max="50" value="20"><output>20 g</output></label><label class="ingredient"><span>Cardamom<small>Bright floral lift</small></span><input type="range" min="0" max="50" value="14"><output>14 g</output></label><label class="ingredient"><span>Clove<small>Sweet, concentrated warmth</small></span><input type="range" min="0" max="50" value="10"><output>10 g</output></label></div><div class="blend"><h3>Your recipe</h3><p id="blendtotal">100 g total · Balanced warmth</p><div class="recipe" id="recipe">26 g black pepper · 30 g coriander · 20 g cumin · 14 g cardamom · 10 g clove</div><button id="copy">Copy recipe</button></div></div></section><section class="heat"><div class="head"><h2>Browse by character</h2><p>Filter the shelf by heat and aroma, then build a pantry around the way you like to cook.</p></div><div class="filters"><button class="active" data-filter="all">All spices</button><button data-filter="warm">Warm</button><button data-filter="bright">Bright</button><button data-filter="earthy">Earthy</button></div><div class="spicegrid"><article class="spice" data-kind="warm" style="--heat:72%"><small>Kerala · India</small><h3>Black pepper</h3><p>Resinous heat and a citrus edge.</p><div class="meter"><i></i></div></article><article class="spice" data-kind="bright" style="--heat:30%"><small>Alleppy · India</small><h3>Green cardamom</h3><p>Floral lift with cool sweetness.</p><div class="meter"><i></i></div></article><article class="spice" data-kind="earthy" style="--heat:42%"><small>Rajasthan · India</small><h3>Whole cumin</h3><p>Toasty earth, warm and steady.</p><div class="meter"><i></i></div></article><article class="spice" data-kind="warm" style="--heat:90%"><small>Guntur · India</small><h3>Byadgi chili</h3><p>Deep color and a slow, full heat.</p><div class="meter"><i></i></div></article><article class="spice" data-kind="bright" style="--heat:21%"><small>Morocco</small><h3>Sweet coriander</h3><p>Orange peel and a mellow finish.</p><div class="meter"><i></i></div></article><article class="spice" data-kind="earthy" style="--heat:52%"><small>Zanzibar</small><h3>Clove</h3><p>Dense fragrance in a small pinch.</p><div class="meter"><i></i></div></article><article class="spice" data-kind="bright" style="--heat:18%"><small>Sumatra</small><h3>Long pepper</h3><p>Fruit, warmth, and a gentle prickle.</p><div class="meter"><i></i></div></article><article class="spice" data-kind="warm" style="--heat:59%"><small>Kashmir</small><h3>Kashmiri chili</h3><p>Soft warmth and vivid red color.</p><div class="meter"><i></i></div></article></div></section></main><footer class="footer"><span>Cardamom &amp; Smoke · Whole spices, thoughtfully grown</span><details><summary>Craft notes</summary><p>A spice merchant's origin map, gram-based masala blender, and heat and aroma filters. Recipe data stays in this page.</p></details><span>Cook by instinct</span></footer><script>
-let places={Kerala:['Kerala, India','Pepper vines climb the evergreen slopes above the Malabar coast. The monsoon brings a warm, resinous depth to each berry.','Malabar black pepper · 70 g','Kerala · Malabar coast'],Kashmir:['Kashmir, India','Cool mountain days and bright sun nurture a chili with rich color and a rounded heat.','Kashmiri chili · 60 g','Kashmir · mountain valley'],Zanzibar:['Zanzibar, Tanzania','Clove trees grow in warm sea air, yielding buds with an intense, sweet fragrance.','Zanzibar clove · 40 g','Zanzibar · Indian Ocean'],Sumatra:['Sumatra, Indonesia','Volcanic soils and humid forests give long pepper a fruity, lingering warmth.','Long pepper · 50 g','Sumatra · forest edge'],Morocco:['Marrakesh, Morocco','Dry days and careful seed selection bring coriander with orange notes and gentle sweetness.','Sweet coriander · 80 g','Morocco · foothills'],Andes:['Cusco, Peru','High-altitude farms produce a vivid pepper with a slow warmth and bright color.','Andean chili · 45 g','Andes · high valley']};document.querySelectorAll('[data-place]').forEach(p=>p.onclick=()=>{document.querySelectorAll('[data-place]').forEach(x=>x.classList.toggle('active',x===p));let d=places[p.dataset.place];document.querySelector('#originname').textContent=d[0];document.querySelector('#origindesc').textContent=d[1];document.querySelector('#originspice').textContent=d[2];document.querySelector('#maplabel').textContent=d[3]});document.querySelector('#sample').onclick=e=>e.currentTarget.textContent='Sample added to my list';function blend(){let total=0,lines=[];document.querySelectorAll('.ingredient').forEach(l=>{let n=+l.querySelector('input').value;total+=n;l.querySelector('output').textContent=n+' g';lines.push(n+' g '+l.querySelector('span').childNodes[0].textContent.trim().toLowerCase())});document.querySelector('#blendtotal').textContent=total+' g total · '+(total===100?'Balanced warmth':total>100?'Reduce for a 100 g batch':'Add for a 100 g batch');document.querySelector('#recipe').textContent=lines.join(' · ')}document.querySelectorAll('.ingredient input').forEach(i=>i.oninput=blend);document.querySelector('#copy').onclick=async e=>{try{await navigator.clipboard.writeText(document.querySelector('#recipe').textContent);e.currentTarget.textContent='Recipe copied'}catch{e.currentTarget.textContent='Select the recipe text to copy'}};document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.spice').forEach(c=>c.hidden=b.dataset.filter!=='all'&&c.dataset.kind!==b.dataset.filter)});
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff8e7">
+<title>Cardamom &amp; Smoke | Whole spices, carefully sourced</title>
+<meta name="description" content="Trace the harvest, build a spice blend, and shop whole spices by origin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&family=Yeseva+One&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream:#fff8e7;
+  --saffron:#f1b72e;
+  --surface:#f6e8c3;
+  --indigo:#1f1830;
+  --muted:#5f5475;
+  --rust:#c94a1a;
+  --line:#d8cba7;
+  --display:"Yeseva One",Georgia,serif;
+  --body:"Work Sans",Arial,sans-serif;
+  --spot-x:50%;
+  --spot-y:30%;
+}
+* { box-sizing:border-box; }
+html,body { margin:0; min-height:100%; max-width:100%; overflow-x:clip; }
+html { scroll-behavior:smooth; }
+body { background:var(--cream); color:var(--indigo); font-family:var(--body); line-height:1.55; }
+button,input,select { font:inherit; }
+a { color:inherit; text-decoration:none; }
+button { color:inherit; }
+.wrap { width:min(1320px,calc(100% - 64px)); margin-inline:auto; min-width:0; }
+.num,.amount,.number { font-variant-numeric:tabular-nums; }
+.topbar { min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:25px; position:relative; z-index:6; border-bottom:1px solid #1f183024; }
+.brand { display:flex; align-items:center; gap:12px; white-space:nowrap; font:22px/1 var(--display); letter-spacing:-.04em; }
+.seal { width:31px; height:31px; display:grid; place-items:center; border-radius:50%; color:var(--cream); background:var(--rust); font:17px var(--display); }
+.nav { display:flex; align-items:center; gap:25px; font-size:13px; }
+.nav a { transition:color .25s cubic-bezier(.22,1,.36,1); }
+.nav a:hover,.nav a:focus-visible { color:var(--rust); }
+.nav .nav-cta { background:var(--indigo); color:var(--cream); padding:12px 17px; }
+.nav .return { border-bottom:1px solid #817a6d; padding-bottom:3px; }
+.hero { min-height:min(820px,calc(100svh - 76px)); position:relative; isolation:isolate; display:flex; align-items:center; overflow:hidden; padding:55px 0 60px; }
+.hero:before { content:""; position:absolute; z-index:-3; inset:0; background:radial-gradient(ellipse at var(--spot-x) var(--spot-y),#f5c84c7a,transparent 42%),linear-gradient(115deg,#fff8e7 3%,#f1b72e 54%,#c94a1a 100%); }
+.hero:after { content:""; position:absolute; z-index:-2; width:48vw; height:48vw; min-width:520px; min-height:520px; border:1px solid #1f18302a; border-radius:50%; right:-15vw; top:-17vw; box-shadow:0 0 0 38px #fff4,0 0 0 76px #fff2; }
+.hero-copy { width:54%; max-width:680px; padding:30px 0; position:relative; z-index:2; }
+.eyeline { display:flex; align-items:center; gap:11px; margin:0 0 25px; font-size:14px; color:#42364d; }
+.eyeline:before { content:""; width:27px; height:1px; background:var(--rust); }
+h1,h2,h3,p { margin-top:0; }
+h1 { font:400 clamp(70px,10vw,142px)/.84 var(--display); letter-spacing:-.055em; margin:0 0 25px; }
+h1 span { display:block; }
+.hero-copy>p { color:#362c43; font-size:17px; max-width:425px; margin-bottom:28px; }
+.button { min-height:50px; padding:14px 19px; border:1px solid var(--indigo); background:var(--indigo); color:var(--cream); display:inline-flex; align-items:center; justify-content:space-between; gap:30px; cursor:pointer; font-size:14px; font-weight:600; transition:transform .25s cubic-bezier(.22,1,.36,1),background .25s cubic-bezier(.22,1,.36,1),box-shadow .25s cubic-bezier(.22,1,.36,1); }
+.button:hover { transform:translateY(-3px); background:var(--rust); box-shadow:0 12px 24px #68240e35; }
+.button .arrow { font-size:19px; line-height:1; }
+.hero-composition { position:absolute; width:56%; height:88%; right:-1%; top:7%; perspective:1200px; transform-style:preserve-3d; }
+.curtain { position:absolute; inset:0; clip-path:polygon(11% 0,100% 0,100% 100%,0 100%); background:linear-gradient(130deg,#1f1830 3%,#46334e 48%,#c94a1a 49%,#e88720 100%); box-shadow:0 28px 50px #351d303d; transform:rotateY(-8deg); }
+.origin-map { position:absolute; inset:8% 2% 3% 8%; width:92%; height:89%; filter:drop-shadow(0 18px 18px #22162d55); }
+.continent { fill:#fae7b0; stroke:#1f1830; stroke-width:2; cursor:pointer; transform-box:fill-box; transform-origin:center; transition:fill .28s ease,transform .28s cubic-bezier(.22,1,.36,1); }
+.continent:hover,.continent:focus-visible { fill:#ffcf4a; transform:scale(1.04); outline:none; }
+.continent.active { fill:var(--rust); }
+.map-route { fill:none; stroke:#fff8e7; stroke-width:1.8; stroke-dasharray:5 5; opacity:.9; }
+.map-pin { fill:var(--rust); stroke:var(--cream); stroke-width:2; }
+.map-caption { position:absolute; right:4%; bottom:3%; color:var(--cream); font-size:13px; }
+.hero-index { position:absolute; bottom:23px; left:0; font-size:13px; color:#352b42; }
+.hero-index span { font-weight:600; }
+.map-tooltip { position:absolute; right:3%; top:11%; width:190px; padding:15px 17px; background:var(--cream); box-shadow:0 12px 35px #1f18302e; z-index:3; }
+.map-tooltip span { display:block; color:var(--rust); font-size:12px; }
+.map-tooltip strong { display:block; font:20px/1.1 var(--display); margin:3px 0; }
+.map-tooltip small { color:var(--muted); font-size:13px; }
+.section { padding:108px 0; position:relative; }
+.section-head { display:flex; justify-content:space-between; align-items:end; gap:32px; margin-bottom:45px; }
+.section-kicker { font-size:13px; color:var(--rust); margin-bottom:14px; }
+.section-head h2,.blend-copy h2 { font:400 clamp(44px,6.5vw,83px)/.94 var(--display); letter-spacing:-.045em; margin:0; max-width:750px; }
+.section-head>p { max-width:380px; margin:0; color:var(--muted); font-size:14px; }
+.origin { background:var(--indigo); color:var(--cream); }
+.origin .section-head>p { color:#c2bbd0; }
+.origin .section-kicker { color:#f4c557; }
+.origin-grid { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(260px,.6fr); gap:42px; align-items:center; }
+.world-map { background:#30283f; min-height:470px; position:relative; padding:20px; overflow:hidden; }
+.world-map:before { content:""; position:absolute; inset:0; opacity:.3; background:linear-gradient(0deg,transparent 49.8%,#a69ab455 50%,transparent 50.2%),linear-gradient(90deg,transparent 49.8%,#a69ab455 50%,transparent 50.2%); background-size:50px 50px; }
+.world-map svg { width:100%; height:auto; position:relative; }
+.land { fill:#615871; stroke:#91869e; stroke-width:1; }
+.origin-point { fill:#f1b72e; stroke:#fff8e7; stroke-width:2; cursor:pointer; transform-box:fill-box; transform-origin:center; transition:r .2s ease,fill .2s ease; }
+.origin-point:hover,.origin-point.active { fill:#c94a1a; r:9; }
+.origin-label { fill:#fff8e7; font:12px var(--body); pointer-events:none; }
+.origin-side { border-top:1px solid #ffffff38; }
+.origin-side h3 { font:400 39px/.98 var(--display); margin:0 0 13px; }
+.origin-side p { color:#c2bbd0; font-size:14px; }
+.origin-facts { display:grid; grid-template-columns:1fr 1fr; border-top:1px solid #ffffff38; border-bottom:1px solid #ffffff38; margin:22px 0; }
+.origin-facts div { padding:14px 0; }
+.origin-facts div+div { border-left:1px solid #ffffff38; padding-left:16px; }
+.origin-facts strong { display:block; font:23px var(--display); }
+.origin-facts span { font-size:12px; color:#c2bbd0; }
+.origin-products { display:grid; gap:0; }
+.origin-product { border:0; border-bottom:1px solid #ffffff38; background:none; color:inherit; cursor:pointer; text-align:left; padding:13px 0; display:flex; justify-content:space-between; gap:12px; }
+.origin-product:hover { color:#f1b72e; }
+.origin-product span:last-child { color:#c2bbd0; font-variant-numeric:tabular-nums; }
+.blend { background:#f6e8c3; }
+.blend-layout { display:grid; grid-template-columns:.8fr 1.2fr; gap:60px; align-items:start; }
+.blend-copy h2 { margin-bottom:19px; }
+.blend-copy>p { color:var(--muted); font-size:15px; max-width:400px; }
+.vessel-stage { perspective:900px; min-height:340px; display:grid; place-items:center; position:relative; overflow:hidden; background:radial-gradient(ellipse,#fff4cf 0,#f6e8c3 57%,#eeddb2 100%); }
+.vessel { width:205px; height:255px; position:relative; transform-style:preserve-3d; transform:rotateX(-7deg) rotateY(-15deg); transition:transform .35s cubic-bezier(.22,1,.36,1); }
+.vessel-body { position:absolute; inset:15px 7px 0; border-radius:35% 35% 43% 43% / 13% 13% 28% 28%; background:linear-gradient(95deg,#aa431f,#e27a2f 25%,#f2ba51 48%,#b85027 76%,#733025); box-shadow:inset 12px 0 17px #fff5,inset -15px 0 22px #4b191b65,0 28px 27px #44251d4a; transform:translateZ(10px); }
+.vessel-rim { position:absolute; top:9px; left:25px; width:155px; height:49px; border-radius:50%; background:radial-gradient(ellipse,#3f273b 0 57%,#d77b3c 59% 70%,#9b3c23 73%); transform:translateZ(20px); box-shadow:inset 0 5px 8px #120f1c; }
+.vessel-neck { position:absolute; top:30px; left:53px; width:101px; height:48px; background:linear-gradient(90deg,#7d3426,#da7537 48%,#873a27); transform:translateZ(15px); }
+.vessel-label { position:absolute; top:115px; left:26px; width:154px; padding:11px 8px; text-align:center; background:#f8e6b6; color:#351e35; font:14px/1.2 var(--display); transform:translateZ(35px); box-shadow:3px 7px 9px #351e3530; }
+.vessel-label small { display:block; font:10px var(--body); margin-top:4px; }
+.vessel-shadow { position:absolute; bottom:41px; width:255px; height:42px; background:#351e3529; filter:blur(15px); border-radius:50%; }
+.blend-controls { display:grid; grid-template-columns:1fr 1fr; gap:15px; margin-top:21px; }
+.spice-control { padding:13px 15px; background:#fff8e7; border:1px solid #e8d9b4; }
+.spice-top { display:flex; justify-content:space-between; gap:10px; font-size:13px; margin-bottom:9px; }
+.spice-top span:last-child { color:var(--muted); }
+.spice-control input { display:block; width:100%; accent-color:var(--rust); cursor:ew-resize; }
+.blend-total { display:flex; justify-content:space-between; gap:20px; align-items:center; margin-top:15px; padding:12px 0; border-top:1px solid #d5c59f; border-bottom:1px solid #d5c59f; font-size:13px; }
+.blend-total output { font-size:15px; font-weight:600; }
+.recipe-card { margin-top:16px; padding:22px; background:#fff8e7; border-left:4px solid var(--rust); }
+.recipe-card-head { display:flex; justify-content:space-between; align-items:start; gap:20px; }
+.recipe-card h3 { font:400 29px/1 var(--display); margin:0 0 9px; }
+.recipe-card p { color:var(--muted); font-size:12px; margin:0; }
+.copy-button { border:1px solid #81746a; background:transparent; padding:8px 11px; cursor:pointer; font-size:12px; white-space:nowrap; transition:background .2s ease,color .2s ease; }
+.copy-button:hover { background:var(--indigo); color:var(--cream); }
+.recipe-breakdown { display:flex; flex-wrap:wrap; gap:8px 15px; margin-top:17px; font-size:12px; }
+.recipe-breakdown span { border-top:1px solid #cbbd9f; padding-top:7px; }
+.intensity { background:#fff8e7; }
+.scatter-layout { display:grid; grid-template-columns:1.1fr .9fr; gap:45px; align-items:center; }
+.scatter { background:#f6e8c3; min-height:420px; position:relative; padding:27px 32px 42px 49px; }
+.scatter svg { width:100%; height:100%; position:absolute; inset:0; }
+.axis { stroke:#81766b; stroke-width:1; }
+.gridline { stroke:#d1c29e; stroke-width:1; stroke-dasharray:3 5; }
+.axis-label { fill:#5f5475; font:12px var(--body); }
+.scatter-dot { stroke:#fff8e7; stroke-width:2; cursor:pointer; opacity:.9; transition:r .2s ease,opacity .2s ease; }
+.scatter-dot:hover { r:10; opacity:1; }
+.scatter-dot.filtered { opacity:.12; }
+.scatter-list { display:grid; gap:0; }
+.scatter-row { display:grid; grid-template-columns:1fr auto; gap:4px 15px; border-bottom:1px solid var(--line); padding:12px 0; font-size:13px; }
+.scatter-row strong { font-weight:600; }
+.scatter-row span { color:var(--muted); font-size:12px; }
+.filter-controls { display:flex; gap:10px; flex-wrap:wrap; margin:0 0 20px; }
+.filter-button { border:1px solid #8c8092; background:transparent; padding:8px 12px; cursor:pointer; font-size:12px; transition:background .2s ease,color .2s ease; }
+.filter-button:hover,.filter-button.active { background:var(--indigo); color:var(--cream); }
+.filter-explain { color:var(--muted); font-size:13px; margin-top:20px; }
+.catalog { background:#ead9ad; }
+.catalog-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:#d4c398; border:1px solid #d4c398; }
+.product { background:#fff8e7; min-width:0; }
+.product-art { min-height:195px; display:grid; place-items:center; position:relative; overflow:hidden; background:linear-gradient(145deg,#f2bd4c,#e58b34); }
+.product:nth-child(4n+2) .product-art { background:linear-gradient(145deg,#d5963b,#803a2a); }
+.product:nth-child(4n+3) .product-art { background:linear-gradient(145deg,#e8d18e,#c94a1a); }
+.product:nth-child(4n+4) .product-art { background:linear-gradient(145deg,#9b8aa5,#352944); }
+.spice-dish { width:125px; height:125px; border-radius:50%; border:10px solid #fff8e7; box-shadow:0 17px 25px #271a2b44,inset 0 5px 13px #4020154a; position:relative; }
+.spice-dish:before { content:""; position:absolute; inset:14px; border-radius:50%; background:radial-gradient(circle at 35% 35%,#e8a236 0 10%,transparent 11%),radial-gradient(circle at 65% 52%,#4c1f17 0 13%,transparent 14%),radial-gradient(circle at 45% 72%,#d6a944 0 12%,transparent 13%),radial-gradient(circle at 65% 25%,#392342 0 9%,transparent 10%),#a9471f; }
+.product-body { padding:17px; }
+.product-origin { font-size:11px; color:var(--rust); margin-bottom:6px; }
+.product h3 { font:400 24px/1.05 var(--display); margin:0 0 8px; }
+.product p { color:var(--muted); font-size:12px; min-height:40px; margin-bottom:13px; }
+.product-buy { display:flex; justify-content:space-between; align-items:center; gap:8px; border-top:1px solid var(--line); padding-top:12px; }
+.product-buy strong { font-size:14px; font-variant-numeric:tabular-nums; }
+.product-buy button { border:1px solid var(--indigo); background:transparent; padding:7px 10px; cursor:pointer; font-size:12px; transition:background .2s ease,color .2s ease; }
+.product-buy button:hover { background:var(--indigo); color:#fff8e7; }
+.journal { background:var(--indigo); color:var(--cream); overflow:hidden; }
+.journal .section-head>p { color:#c2bbd0; }
+.journal .section-kicker { color:#f1b72e; }
+.journal-grid { display:grid; grid-template-columns:1.2fr .8fr; gap:1px; background:#51465f; }
+.journal-story { min-height:305px; padding:28px; background:#2a223b; display:flex; flex-direction:column; justify-content:end; position:relative; overflow:hidden; }
+.journal-story:before { content:""; position:absolute; width:260px; height:260px; border:1px solid #f3d68f77; border-radius:50%; right:-60px; top:-90px; box-shadow:0 0 0 24px #f3d68f13,0 0 0 48px #f3d68f0d; }
+.journal-story:first-child { background:linear-gradient(145deg,#392b48,#1f1830); }
+.journal-story:first-child:after { content:""; position:absolute; width:170px; height:220px; right:17%; top:24px; background:linear-gradient(110deg,#c94a1a,#f1b72e 50%,#763d36); border-radius:49% 49% 20% 20%; transform:rotate(14deg); filter:drop-shadow(10px 20px 15px #0007); }
+.journal-story>* { position:relative; z-index:1; max-width:500px; }
+.journal-story span { color:#f1b72e; font-size:12px; margin-bottom:10px; }
+.journal-story h3 { font:400 35px/.98 var(--display); margin:0 0 10px; max-width:390px; }
+.journal-story p { color:#c2bbd0; font-size:13px; margin:0; }
+.metrics { background:#f1b72e; }
+.metrics-grid { display:grid; grid-template-columns:1.3fr repeat(3,1fr); align-items:end; gap:25px; }
+.metrics h2 { font:400 51px/.95 var(--display); margin:0; }
+.metric { padding-left:18px; border-left:1px solid #1f18304a; }
+.metric strong { display:block; font:400 clamp(35px,4vw,53px)/1 var(--display); letter-spacing:-.04em; }
+.metric span { color:#49341c; font-size:12px; display:block; margin-top:7px; }
+.footer { background:#1f1830; color:#fff8e7; padding:50px 0 28px; }
+.footer-top { display:flex; align-items:start; justify-content:space-between; gap:28px; padding-bottom:42px; }
+.footer .brand { font-size:24px; }
+.footer-links { display:flex; gap:22px; flex-wrap:wrap; font-size:13px; color:#c5bdcf; }
+.footer-links a:hover { color:#fff8e7; }
+.craft { color:#c5bdcf; font-size:12px; max-width:520px; margin-bottom:26px; }
+.craft summary { cursor:pointer; color:#fff8e7; }
+.craft p { margin:9px 0 0; }
+.footer-bottom { display:flex; justify-content:space-between; gap:20px; border-top:1px solid #ffffff3d; padding-top:18px; color:#c5bdcf; font-size:12px; }
+.reveal { animation:curtainIn .8s cubic-bezier(.22,1,.36,1) both; }
+@keyframes curtainIn { from { clip-path:inset(0 0 0 100%); } to { clip-path:inset(0 0 0 0); } }
+@media (max-width:900px) {
+  .wrap { width:min(100% - 42px,720px); }
+  .hero { min-height:720px; align-items:start; }
+  .hero-copy { width:61%; padding-top:70px; }
+  .hero-composition { width:67%; right:-12%; top:24%; height:70%; }
+  .map-tooltip { right:1%; top:12%; }
+  .origin-grid { grid-template-columns:1fr; }
+  .world-map { min-height:390px; }
+  .blend-layout { grid-template-columns:1fr; gap:28px; }
+  .scatter-layout { grid-template-columns:1fr; }
+  .catalog-grid { grid-template-columns:repeat(2,1fr); }
+  .metrics-grid { grid-template-columns:1fr 1fr; }
+}
+@media (max-width:720px) {
+  .wrap { width:calc(100% - 36px); }
+  .topbar { min-height:68px; flex-wrap:wrap; padding:13px 0; gap:11px; }
+  .brand { font-size:19px; }
+  .nav { order:3; width:100%; overflow:auto; padding-bottom:4px; gap:18px; font-size:12px; }
+  .nav .nav-cta { padding:9px 12px; }
+  .hero { min-height:790px; padding:18px 0; display:block; }
+  .hero-copy { width:100%; padding:26px 0 0; }
+  h1 { font-size:clamp(73px,18vw,112px); }
+  .hero-copy>p { max-width:360px; font-size:15px; }
+  .hero-composition { width:112%; height:51%; right:-26%; top:46%; }
+  .hero:after { right:-43vw; top:50%; }
+  .map-tooltip { width:158px; right:0; top:48%; padding:11px; }
+  .hero-index { bottom:12px; }
+  .section { padding:76px 0; }
+  .section-head { display:block; margin-bottom:30px; }
+  .section-head h2 { margin-bottom:14px; }
+  .section-head>p { font-size:13px; }
+  .world-map { min-height:280px; padding:8px; }
+  .origin-grid { gap:26px; }
+  .origin-label { font-size:10px; }
+  .blend-controls { grid-template-columns:1fr; gap:9px; }
+  .blend-layout { gap:15px; }
+  .vessel-stage { min-height:300px; }
+  .scatter { min-height:325px; padding:12px; }
+  .catalog-grid { grid-template-columns:1fr 1fr; }
+  .product-art { min-height:145px; }
+  .spice-dish { width:95px; height:95px; border-width:8px; }
+  .product-body { padding:12px; }
+  .product h3 { font-size:19px; }
+  .product p { font-size:11px; min-height:50px; }
+  .product-buy { align-items:start; flex-direction:column; }
+  .journal-grid { grid-template-columns:1fr; }
+  .journal-story { min-height:250px; padding:21px; }
+  .journal-story:first-child:after { right:5%; opacity:.6; }
+  .metrics-grid { grid-template-columns:1fr 1fr; gap:18px 12px; }
+  .metrics h2 { grid-column:1/-1; font-size:43px; }
+  .metric { padding-left:10px; }
+  .footer-top,.footer-bottom { flex-direction:column; align-items:flex-start; }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*:before,*:after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
+}
+</style>
+</head>
+<body>
+<header class="topbar wrap">
+  <a class="brand" href="#top" aria-label="Cardamom and Smoke home"><span class="seal" aria-hidden="true">C</span>Cardamom &amp; Smoke</a>
+  <nav class="nav" aria-label="Main navigation"><a href="#origins">Origins</a><a href="#blend">Blend room</a><a href="#intensity">Flavor map</a><a href="#catalog">Shop spices</a><a class="return" href="../index.html">← Playground</a><a class="nav-cta" href="#blend">Build a blend</a></nav>
+</header>
+<main id="top">
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <p class="eyeline">Whole spices, gathered with care</p>
+      <h1>Follow<br>the aroma.</h1>
+      <p>Single-origin harvests, handled by hand and packed while their oils are still vivid. Start with the place, then make it yours.</p>
+      <a class="button magnetic" href="#origins">Explore our origins <span class="arrow">↗</span></a>
+    </div>
+    <div class="hero-composition" id="heroMap" aria-label="Illustrated spice origin world map">
+      <div class="curtain"></div>
+      <svg class="origin-map" viewBox="0 0 700 440" role="img" aria-label="Interactive map of spice origins">
+        <path class="continent" data-origin="0" d="M82 75l45-25 50 9 26 26-15 30-33 8-14 24-42-8-31-26z"/>
+        <path class="continent" data-origin="0" d="M171 170l35-12 30 18 11 36-19 27-8 46-24 50-24-13-14-56 8-47-15-26z"/>
+        <path class="continent" data-origin="1" d="M267 68l56-22 63 6 33 25-15 30-36 2-24 23-39-3-21 21-42-10-20-30z"/>
+        <path class="continent" data-origin="2" d="M333 167l35-17 36 16 29 32-16 44-12 42-35 38-24-14-11-48-21-24 8-36z"/>
+        <path class="continent" data-origin="3" d="M446 86l32-19 22 16 16-4 14 18-24 15-19 27-26-11-20-19z"/>
+        <path class="continent" data-origin="4" d="M525 147l51-17 50 20 30 37-21 31-52-3-36 22-37-28-18-36z"/>
+        <path class="continent" data-origin="5" d="M610 312l35-12 20 20-16 25-37 6-23-16z"/>
+        <path class="map-route" d="M326 174Q260 114 193 143T369 248Q456 167 545 180"/>
+        <circle class="map-pin" cx="326" cy="174" r="7"/><circle class="map-pin" cx="193" cy="143" r="7"/>
+        <circle class="map-pin" cx="369" cy="248" r="7"/><circle class="map-pin" cx="545" cy="180" r="7"/>
+        <circle class="map-pin" cx="477" cy="117" r="7"/>
+      </svg>
+      <div class="map-tooltip"><span>Selected origin</span><strong id="heroOriginName">Kerala, India</strong><small id="heroOriginCrop">Green cardamom · monsoon harvest</small></div>
+      <span class="map-caption">Six harvests, one careful route</span>
+    </div>
+    <div class="hero-index"><span>Harvest to kitchen</span> / Small lots / Packed in season</div>
+  </section>
+
+  <section class="section origin" id="origins">
+    <div class="wrap">
+      <div class="section-head"><div><p class="section-kicker">A spice is a place</p><h2>Trace the harvest<br>back to its hillside.</h2></div><p>Choose a growing region to see the harvest window, elevation, and the character that makes each lot distinct.</p></div>
+      <div class="origin-grid">
+        <div class="world-map">
+          <svg viewBox="0 0 800 420" role="img" aria-label="World spice origins with selectable locations">
+            <path class="land" d="M77 92l53-38 67 7 39 40-18 43-44 8-13 32-49 1-39-35zM187 195l45-20 43 24 12 46-24 37-16 60-27 39-28-21-11-56 12-48-20-34zM299 82l59-29 72 9 48 31-12 35-40 13-31 31-53-9-24 22-48-16-23-40zM387 185l46-21 42 19 42 37-22 48-13 49-42 42-29-19-14-53-25-25 11-39zM504 101l36-24 26 18 22-5 17 24-28 19-22 31-29-13-22-23zM602 169l54-22 61 25 34 42-25 33-62-6-43 27-43-33-20-41zM687 328l39-12 24 24-20 28-43 5-27-18z"/>
+            <path class="map-route" d="M365 169Q280 107 204 164Q268 232 405 247Q486 135 574 186"/>
+            <g data-place="0" class="map-pick"><circle class="origin-point active" cx="365" cy="169" r="7"/><text class="origin-label" x="373" y="163">Kerala</text></g>
+            <g data-place="1" class="map-pick"><circle class="origin-point" cx="204" cy="164" r="7"/><text class="origin-label" x="154" y="153">Zanzibar</text></g>
+            <g data-place="2" class="map-pick"><circle class="origin-point" cx="405" cy="247" r="7"/><text class="origin-label" x="412" y="260">Sri Lanka</text></g>
+            <g data-place="3" class="map-pick"><circle class="origin-point" cx="574" cy="186" r="7"/><text class="origin-label" x="582" y="181">Sichuan</text></g>
+            <g data-place="4" class="map-pick"><circle class="origin-point" cx="467" cy="131" r="7"/><text class="origin-label" x="474" y="125">Kashmir</text></g>
+            <g data-place="5" class="map-pick"><circle class="origin-point" cx="650" cy="218" r="7"/><text class="origin-label" x="657" y="231">Sulawesi</text></g>
+          </svg>
+        </div>
+        <aside class="origin-side" aria-live="polite">
+          <p class="section-kicker">Origin profile</p><h3 id="originName">Kerala, India</h3>
+          <p id="originDescription">Cardamom grows under the shade of native forest in the Western Ghats. Small growers harvest pods by hand as the monsoon eases.</p>
+          <div class="origin-facts"><div><strong id="originElevation" class="num">900–1,200 m</strong><span>growing elevation</span></div><div><strong id="originHarvest">Oct–Feb</strong><span>harvest window</span></div></div>
+          <div class="origin-products" id="originProducts"></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section blend" id="blend">
+    <div class="wrap blend-layout">
+      <div class="blend-copy">
+        <p class="section-kicker">Your masala, your measure</p>
+        <h2>Make a blend<br>with a point of view.</h2>
+        <p>Build a balanced whole-spice rub by adjusting each ingredient. The recipe scales to a 100 gram jar and updates with your proportions.</p>
+        <div class="vessel-stage" id="vesselStage" aria-label="Interactive three-dimensional spice jar">
+          <i class="vessel-shadow"></i>
+          <div class="vessel" id="vessel">
+            <i class="vessel-body"></i><i class="vessel-neck"></i><i class="vessel-rim"></i>
+            <div class="vessel-label">Your house masala<small>small batch · whole spice</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="blend-builder">
+        <div class="blend-controls" id="blendControls"></div>
+        <div class="blend-total"><span>Blend weight</span><output id="blendWeight" class="num">100 g</output></div>
+        <div class="recipe-card">
+          <div class="recipe-card-head"><div><h3 id="recipeTitle">Warm market rub</h3><p id="recipeNote">Built for roasted roots, lentils, and slow-cooked beans.</p></div><button class="copy-button" id="copyRecipe">Copy recipe</button></div>
+          <div class="recipe-breakdown" id="recipeBreakdown"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section intensity" id="intensity">
+    <div class="wrap">
+      <div class="section-head"><div><p class="section-kicker">Find your flavor</p><h2>Heat has company.</h2></div><p>Heat is only one coordinate. Filter the map by pungency or fragrance to find a spice that fits the dish you have in mind.</p></div>
+      <div class="filter-controls" role="group" aria-label="Filter spices by intensity">
+        <button class="filter-button active" data-filter="all">All spices</button><button class="filter-button" data-filter="gentle">Gentle heat</button><button class="filter-button" data-filter="medium">Medium heat</button><button class="filter-button" data-filter="bold">Bold heat</button>
+      </div>
+      <div class="scatter-layout">
+        <div class="scatter"><svg id="scatterSvg" viewBox="0 0 620 390" role="img" aria-label="Spice heat and aroma scatter plot">
+          <path class="gridline" d="M80 85H575M80 155H575M80 225H575M80 295H575M180 45V330M280 45V330M380 45V330M480 45V330"/>
+          <path class="axis" d="M80 42V330H580"/>
+          <text class="axis-label" x="254" y="365">Aroma intensity →</text><text class="axis-label" transform="translate(24 270) rotate(-90)">Heat intensity →</text>
+          <text class="axis-label" x="63" y="345">0</text><text class="axis-label" x="555" y="345">10</text><text class="axis-label" x="54" y="60">10</text>
+          <circle class="scatter-dot" data-name="Cardamom" data-heat="2" data-aroma="8" cx="480" cy="272" r="8" fill="#c94a1a"/>
+          <circle class="scatter-dot" data-name="Black pepper" data-heat="6" data-aroma="7" cx="430" cy="158" r="8" fill="#1f1830"/>
+          <circle class="scatter-dot" data-name="Kashmiri chilli" data-heat="4" data-aroma="6" cx="380" cy="214" r="8" fill="#d94323"/>
+          <circle class="scatter-dot" data-name="Sichuan pepper" data-heat="5" data-aroma="9" cx="530" cy="185" r="8" fill="#8055a5"/>
+          <circle class="scatter-dot" data-name="Cinnamon" data-heat="1" data-aroma="6" cx="380" cy="300" r="8" fill="#9b4d2d"/>
+          <circle class="scatter-dot" data-name="Clove" data-heat="3" data-aroma="9" cx="530" cy="243" r="8" fill="#42304c"/>
+          <circle class="scatter-dot" data-name="Turmeric" data-heat="1" data-aroma="5" cx="330" cy="300" r="8" fill="#e4a71c"/>
+          <circle class="scatter-dot" data-name="Long pepper" data-heat="8" data-aroma="7" cx="430" cy="102" r="8" fill="#723526"/>
+        </svg></div>
+        <div><div class="scatter-list" id="scatterList"></div><p class="filter-explain" id="filterExplain">Aroma is measured by our tasting panel on a ten point scale. Heat reflects perceived pungency in a dry roast.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section catalog" id="catalog">
+    <div class="wrap">
+      <div class="section-head"><div><p class="section-kicker">Harvest lots</p><h2>Start with the whole seed.</h2></div><p>Each lot is packed in small batches, with harvest notes and a suggested first use included in the jar.</p></div>
+      <div class="catalog-grid">
+        <article class="product"><div class="product-art"><i class="spice-dish"></i></div><div class="product-body"><span class="product-origin">Kerala · India</span><h3>Green cardamom</h3><p>Bright eucalyptus, citrus peel, and a soft resin finish. Harvested at 1,050 m.</p><div class="product-buy"><strong>€8.50 · 35 g</strong><button>Add to basket</button></div></div></article>
+        <article class="product"><div class="product-art"><i class="spice-dish"></i></div><div class="product-body"><span class="product-origin">Zanzibar · Tanzania</span><h3>Clove buds</h3><p>Deeply aromatic, gently sweet whole buds from family plots near the coast.</p><div class="product-buy"><strong>€6.20 · 40 g</strong><button>Add to basket</button></div></div></article>
+        <article class="product"><div class="product-art"><i class="spice-dish"></i></div><div class="product-body"><span class="product-origin">Galle · Sri Lanka</span><h3>True cinnamon</h3><p>Thin quills with a delicate floral sweetness and a clean, warm finish.</p><div class="product-buy"><strong>€7.80 · 30 g</strong><button>Add to basket</button></div></div></article>
+        <article class="product"><div class="product-art"><i class="spice-dish"></i></div><div class="product-body"><span class="product-origin">Sichuan · China</span><h3>Red peppercorn</h3><p>Floral citrus top notes followed by a bright, lively numbing tingle.</p><div class="product-buy"><strong>€7.10 · 30 g</strong><button>Add to basket</button></div></div></article>
+        <article class="product"><div class="product-art"><i class="spice-dish"></i></div><div class="product-body"><span class="product-origin">Kashmir · India</span><h3>Byadgi chilli</h3><p>Vivid color, a mellow warmth, and a fruit forward aroma suited to slow cooking.</p><div class="product-buy"><strong>€6.80 · 45 g</strong><button>Add to basket</button></div></div></article>
+        <article class="product"><div class="product-art"><i class="spice-dish"></i></div><div class="product-body"><span class="product-origin">Kandy · Sri Lanka</span><h3>Wild turmeric</h3><p>Earthy and woody with a short harvest window and a naturally deep gold hue.</p><div class="product-buy"><strong>€5.60 · 40 g</strong><button>Add to basket</button></div></div></article>
+        <article class="product"><div class="product-art"><i class="spice-dish"></i></div><div class="product-body"><span class="product-origin">Central Highlands · Vietnam</span><h3>Long pepper</h3><p>Slow-building heat with anise and pine notes. Break one spike for a pot of stock.</p><div class="product-buy"><strong>€8.10 · 25 g</strong><button>Add to basket</button></div></div></article>
+        <article class="product"><div class="product-art"><i class="spice-dish"></i></div><div class="product-body"><span class="product-origin">Wayanad · India</span><h3>Black pepper</h3><p>Forest-grown berries sun-dried on the farm for a rounded, fragrant bite.</p><div class="product-buy"><strong>€7.40 · 40 g</strong><button>Add to basket</button></div></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section journal">
+    <div class="wrap">
+      <div class="section-head"><div><p class="section-kicker">Notes from the field</p><h2>Good flavor begins upstream.</h2></div><p>Meet the growers, understand the seasons, and learn how a few minutes in a warm pan can change the whole kitchen.</p></div>
+      <div class="journal-grid">
+        <article class="journal-story"><span>Field note · Kerala · 6 min read</span><h3>Under the cardamom canopy</h3><p>On the steep shaded farms where careful picking keeps each pod green and fragrant.</p></article>
+        <article class="journal-story"><span>Kitchen practice · 4 min read</span><h3>Toast whole, grind just enough</h3><p>How to wake up volatile oils without scorching the delicate edges of a spice.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section metrics">
+    <div class="wrap metrics-grid"><h2>Small lots.<br>Long relationships.</h2><div class="metric"><strong class="num">14</strong><span>grower partners</span></div><div class="metric"><strong class="num">6</strong><span>regions in this harvest</span></div><div class="metric"><strong class="num">42 days</strong><span>average harvest to jar</span></div></div>
+  </section>
+</main>
+<footer class="footer"><div class="wrap">
+  <div class="footer-top"><a class="brand" href="#top"><span class="seal" aria-hidden="true">C</span>Cardamom &amp; Smoke</a><nav class="footer-links" aria-label="Footer navigation"><a href="#origins">Origins</a><a href="#blend">Blend room</a><a href="#catalog">Shop</a><a href="../index.html">← Playground</a></nav></div>
+  <details class="craft"><summary>Craft notes</summary><p>The map follows familiar spice routes through the Indian Ocean, while the palette pairs toasted saffron with dark indigo. The origin map, scatter plot, recipe builder, vessel, and all ingredient studies are rendered with SVG, CSS, and browser-native controls.</p></details>
+  <div class="footer-bottom"><span>© Cardamom &amp; Smoke · Small lots, clear origins</span><span>Packed with care in Berlin</span></div>
+</div></footer>
+<script>
+const originData=[
+ {name:"Kerala, India",crop:"Green cardamom · monsoon harvest",description:"Cardamom grows under the shade of native forest in the Western Ghats. Small growers harvest pods by hand as the monsoon eases.",elevation:"900–1,200 m",harvest:"Oct–Feb",items:["Green cardamom","Black pepper"]},
+ {name:"Zanzibar, Tanzania",crop:"Clove · coastal island harvest",description:"Clove trees thrive in the warm coastal air. Growers pick mature buds before they open, then dry them slowly in the island sun.",elevation:"20–180 m",harvest:"Jun–Aug",items:["Clove buds","Cinnamon leaf"]},
+ {name:"Galle, Sri Lanka",crop:"True cinnamon · inner bark",description:"Cinnamon peelers work with young shoots after the rains. The inner bark curls into light quills as it dries, keeping a soft citrus aroma.",elevation:"50–300 m",harvest:"May–Sep",items:["True cinnamon","Wild turmeric"]},
+ {name:"Sichuan, China",crop:"Red pepper · high valley",description:"A small orchard harvest from the hills of Hanyuan. The husks are sun-dried and sorted for their floral citrus fragrance and gentle tingle.",elevation:"1,000–1,600 m",harvest:"Aug–Oct",items:["Red peppercorn","Star anise"]},
+ {name:"Kashmir, India",crop:"Chilli · autumn sun",description:"The valley's dry autumn days help chilies ripen slowly. Pods are opened, cleaned, and graded for color before they are packed whole.",elevation:"1,500–1,900 m",harvest:"Sep–Nov",items:["Byadgi chilli","Black cumin"]},
+ {name:"Sulawesi, Indonesia",crop:"Nutmeg · island grove",description:"Nutmeg grows in mixed gardens where shade trees protect the fruit. The ripe split fruit is gathered in short passes across the grove.",elevation:"300–700 m",harvest:"Mar–Jul",items:["Whole nutmeg","Mace blades"]}
+];
+function selectOrigin(index){
+ const item=originData[index];
+ document.querySelectorAll(".map-pick").forEach((group,i)=>group.querySelector(".origin-point").classList.toggle("active",i===index));
+ document.querySelectorAll(".continent").forEach((shape,i)=>shape.classList.toggle("active",i===index));
+ document.querySelector("#originName").textContent=item.name;
+ document.querySelector("#originDescription").textContent=item.description;
+ document.querySelector("#originElevation").textContent=item.elevation;
+ document.querySelector("#originHarvest").textContent=item.harvest;
+ document.querySelector("#heroOriginName").textContent=item.name;
+ document.querySelector("#heroOriginCrop").textContent=item.crop;
+ const host=document.querySelector("#originProducts");host.replaceChildren();
+ item.items.forEach((name,i)=>{
+  const button=document.createElement("button");button.className="origin-product";
+  button.innerHTML="<span>"+name+"</span><span>"+(i===0?"View lot ↗":"Read notes ↗")+"</span>";
+  host.append(button);
+ });
+}
+document.querySelectorAll(".map-pick").forEach(group=>group.addEventListener("click",()=>selectOrigin(Number(group.dataset.place))));
+document.querySelectorAll(".origin-map .continent").forEach(shape=>shape.addEventListener("click",()=>selectOrigin(Number(shape.dataset.origin))));
+selectOrigin(0);
+const spices=[
+ {name:"Green cardamom",value:24,color:"#3b573c",role:"bright citrus"},
+ {name:"Black pepper",value:20,color:"#1f1830",role:"dry warmth"},
+ {name:"True cinnamon",value:18,color:"#a44a25",role:"sweet roundness"},
+ {name:"Clove",value:12,color:"#635065",role:"dark aromatic"},
+ {name:"Cumin seed",value:16,color:"#bd8131",role:"earthy base"},
+ {name:"Kashmiri chilli",value:10,color:"#c94a1a",role:"gentle color"}
+];
+const controls=document.querySelector("#blendControls");
+function renderControls(){
+ controls.replaceChildren();
+ spices.forEach((spice,index)=>{
+  const box=document.createElement("label");box.className="spice-control";
+  box.innerHTML="<span class='spice-top'><span>"+spice.name+"</span><span><output class='num'>"+spice.value+"</output>%</span></span><input type='range' min='0' max='50' step='1' value='"+spice.value+"' data-spice='"+index+"' aria-label='"+spice.name+" ratio'>";
+  controls.append(box);
+ });
+ controls.querySelectorAll("input").forEach(input=>input.addEventListener("input",()=>{
+  spices[Number(input.dataset.spice)].value=Number(input.value);updateRecipe();
+ }));
+}
+function updateRecipe(){
+ const total=spices.reduce((sum,spice)=>sum+spice.value,0);
+ document.querySelectorAll(".spice-control").forEach((box,index)=>box.querySelector("output").textContent=spices[index].value);
+ document.querySelector("#blendWeight").textContent=total+" g";
+ const recipe=spices.filter(spice=>spice.value>0);
+ document.querySelector("#recipeTitle").textContent=spices[0].value>30?"Cardamom-forward masala":spices[5].value>18?"Bright ember rub":"Warm market rub";
+ document.querySelector("#recipeNote").textContent="A balanced whole-spice mix with "+recipe.slice(0,3).map(spice=>spice.name.toLowerCase()).join(", ")+(recipe.length>3?" and supporting aromatics.":".");
+ document.querySelector("#recipeBreakdown").innerHTML=recipe.map(spice=>"<span>"+spice.name+" · "+spice.value+" g</span>").join("");
+}
+renderControls();updateRecipe();
+document.querySelector("#copyRecipe").addEventListener("click",async e=>{
+ const text="Cardamom & Smoke recipe: "+spices.filter(spice=>spice.value>0).map(spice=>spice.name+" "+spice.value+" g").join(", ")+". Total "+spices.reduce((sum,spice)=>sum+spice.value,0)+" g.";
+ try{await navigator.clipboard.writeText(text);e.currentTarget.textContent="Copied";}catch{e.currentTarget.textContent="Select recipe above";}
+ setTimeout(()=>e.currentTarget.textContent="Copy recipe",1800);
+});
+const vessel=document.querySelector("#vessel"),vesselStage=document.querySelector("#vesselStage");
+vesselStage.addEventListener("pointermove",e=>{
+ const rect=vesselStage.getBoundingClientRect(),x=(e.clientX-rect.left)/rect.width-.5,y=(e.clientY-rect.top)/rect.height-.5;
+ vessel.style.transform="rotateX("+(-7-y*14)+"deg) rotateY("+(-15+x*23)+"deg)";
+});
+vesselStage.addEventListener("pointerleave",()=>vessel.style.transform="rotateX(-7deg) rotateY(-15deg)");
+const spicePoints=[...document.querySelectorAll(".scatter-dot")];
+function filterHeat(group){
+ document.querySelectorAll(".filter-button").forEach(button=>button.classList.toggle("active",button.dataset.filter===group));
+ const rows=document.querySelector("#scatterList");rows.replaceChildren();
+ spicePoints.forEach(point=>{
+  const heat=Number(point.dataset.heat),category=heat<4?"gentle":heat<7?"medium":"bold";
+  const visible=group==="all"||group===category;point.classList.toggle("filtered",!visible);
+  if(visible){
+   const row=document.createElement("div");row.className="scatter-row";
+   row.innerHTML="<strong>"+point.dataset.name+"</strong><span>"+category+" heat</span><span>Heat "+heat+" / 10</span><span>Aroma "+point.dataset.aroma+" / 10</span>";rows.append(row);
+  }
+ });
+ document.querySelector("#filterExplain").textContent=group==="all"?"Aroma is measured by our tasting panel on a ten point scale. Heat reflects perceived pungency in a dry roast.":"Showing spices with "+group+" perceived heat. Choose any dot to compare its aroma and pungency on the same ten point scale.";
+}
+document.querySelectorAll(".filter-button").forEach(button=>button.addEventListener("click",()=>filterHeat(button.dataset.filter)));
+spicePoints.forEach(point=>point.addEventListener("click",()=>{
+ const hit=point.dataset.name;
+ document.querySelector("#filterExplain").textContent=hit+" scores "+point.dataset.heat+" for heat and "+point.dataset.aroma+" for aroma. Toast whole briefly, then grind to preserve its high notes.";
+}));
+filterHeat("all");
+document.querySelectorAll(".product-buy button").forEach(button=>button.addEventListener("click",()=>{
+ const name=button.closest(".product").querySelector("h3").textContent;
+ button.textContent="Added · "+name;button.setAttribute("aria-label",name+" added to basket");
+}));
+document.querySelectorAll(".magnetic").forEach(button=>{
+ button.addEventListener("pointermove",e=>{
+  const r=button.getBoundingClientRect(),dx=(e.clientX-r.left-r.width/2)*.12,dy=(e.clientY-r.top-r.height/2)*.18;
+  button.style.transform="translate("+dx+"px,"+dy+"px)";
+ });
+ button.addEventListener("pointerleave",()=>button.style.transform="");
+});
+let pointerFrame=false;
+document.addEventListener("pointermove",e=>{
+ if(pointerFrame)return;pointerFrame=true;
+ requestAnimationFrame(()=>{
+  const x=e.clientX/innerWidth*100,y=e.clientY/innerHeight*100;
+  document.documentElement.style.setProperty("--spot-x",x+"%");
+  document.documentElement.style.setProperty("--spot-y",y+"%");
+  pointerFrame=false;
+ });
+},{passive:true});
+let scrollFrame=false;
+function updateScrollCurtains(){
+ const max=document.documentElement.scrollHeight-innerHeight,progress=max>0?scrollY/max:0;
+ const warm=Math.round(185+35*progress);
+ document.documentElement.style.setProperty("--saffron","rgb(241,"+warm+",46)");
+ scrollFrame=false;
+}
+window.addEventListener("scroll",()=>{
+ if(!scrollFrame){scrollFrame=true;requestAnimationFrame(updateScrollCurtains);}
+},{passive:true});
+const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+ if(entry.isIntersecting){entry.target.classList.add("reveal");revealObserver.unobserve(entry.target);}
+}),{threshold:.07});
+document.querySelectorAll(".section-head,.origin-grid,.blend-controls,.recipe-card,.scatter-layout,.product,.journal-story,.metric").forEach(element=>revealObserver.observe(element));
+document.querySelectorAll(".continent").forEach((shape,index)=>shape.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectOrigin(Number(shape.dataset.origin));}}));
+</script>
+</body>
+</html>
