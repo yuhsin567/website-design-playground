@@ -1,5 +1,485 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chalk &amp; Crux | Bouldering gym</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><style>
-*{box-sizing:border-box}body{margin:0;background:#141517;color:#F4F5F6;font-family:Inter,Arial,sans-serif}a{color:inherit}button,input{font:inherit}button{cursor:pointer}.top{padding:15px 5vw;border-bottom:1px solid #34363a;display:flex;justify-content:space-between}.hero{padding:24px 5vw 30px;position:relative;overflow:hidden}.hero h1{font:clamp(68px,13vw,168px)/.83 Anton,Impact,sans-serif;letter-spacing:-.025em;margin:0;position:relative;z-index:1}.hero h1 span{color:#FF5722}.wall{position:absolute;right:4vw;top:12px;width:34%;height:230px;background:linear-gradient(145deg,#2a2c30,#17181a);clip-path:polygon(20% 0,100% 0,100% 100%,0 100%);border:1px solid #555}.hold{position:absolute;width:28px;height:22px;background:#ff5722;clip-path:polygon(20% 0,100% 20%,75% 100%,0 75%)}.wall i:nth-child(1){left:32%;top:24%}.wall i:nth-child(2){left:56%;top:49%;background:#d8bb3d}.wall i:nth-child(3){left:74%;top:72%;background:#61b68d}.dash{margin:20px 5vw;background:#202226;padding:20px}.dashHead{display:flex;justify-content:space-between;gap:20px;align-items:end}.dash h2{font:clamp(29px,4vw,44px) Anton,Impact,sans-serif;margin:0}.dash p{color:#9FA4AD;line-height:1.5}.pyramid{display:grid;grid-template-columns:repeat(11,1fr);gap:6px;margin:20px auto;max-width:750px}.grade{grid-column:var(--start)/span var(--span);border:1px solid #62666d;background:#292b30;color:#F4F5F6;min-height:48px}.grade.done{background:#FF5722;border-color:#FF5722;color:#161616}.grade.current{outline:2px solid white;outline-offset:2px}.session{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.session button,.resets button{background:transparent;color:inherit;border:1px solid #777;padding:9px 12px}.session button:hover,.resets button[aria-pressed=true]{background:#ff5722;border-color:#ff5722;color:#111}.count{margin-left:auto;font-variant-numeric:tabular-nums}.split{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:0 5vw 38px}.module{padding:21px;background:#202226}.resets{display:grid;grid-template-columns:1fr 1fr;gap:8px}.resets button{text-align:left}.resets small{display:block;color:#9fa4ad;margin-top:4px}.calc label{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #414349}.calc input{width:55%;accent-color:#ff5722}.calc output{font-variant-numeric:tabular-nums;color:#ff8c68}.below{padding:30px 5vw;display:grid;grid-template-columns:1fr 1fr;gap:40px;color:#c7c9cd}.below h2{font:32px Anton,sans-serif;color:white}.below p{line-height:1.7}.foot{padding:18px 5vw;border-top:1px solid #34363a;display:flex;justify-content:space-between;gap:20px;font-size:13px;color:#9fa4ad}.foot details{max-width:570px}.foot summary{cursor:pointer;color:white}@media(max-width:680px){.wall{width:52%;opacity:.5;height:170px}.hero{padding:34px 6vw}.dash{margin-inline:6vw}.pyramid{gap:3px}.grade{min-height:39px;font-size:12px}.split,.below{grid-template-columns:1fr}.split{margin-inline:6vw}.foot{padding-inline:6vw;flex-direction:column}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-</style></head><body><header class="top"><a href="../index.html">← Playground</a><b>Chalk &amp; Crux</b><a href="#wall">Plan a session</a></header><section class="hero"><h1>Find your<br><span>next hold.</span></h1><div class="wall" aria-hidden="true"><i class="hold"></i><i class="hold"></i><i class="hold"></i></div></section><main><section class="dash" id="wall"><div class="dashHead"><div><h2>Tonight's pyramid</h2><p>Tap the grade you sent. Your session log builds from the bottom up.</p></div><strong id="sent">0 climbs</strong></div><div class="pyramid" id="pyramid"></div><div class="session"><button id="reset">Clear session</button><span id="sessionText">No climbs logged yet.</span><span class="count" id="total">0 points</span></div></section><section class="split"><article class="module"><h2>Wall reset calendar</h2><p>Set plans by wall section and see what's fresh this week.</p><div class="resets"><button aria-pressed="true" data-wall="Slab">Slab<small>Reset Monday · technical</small></button><button aria-pressed="false" data-wall="Cave">Cave<small>Reset Wednesday · steep</small></button><button aria-pressed="false" data-wall="Overhang">Overhang<small>Reset Friday · power</small></button><button aria-pressed="false" data-wall="Comp wall">Comp wall<small>Reset Sunday · mixed</small></button></div><p id="wallInfo">Slab has 14 fresh problems, from balance drills to a new V6.</p></article><article class="module calc"><h2>Pass or membership?</h2><p>Use your usual visits per month to compare the cost.</p><label>Visits per month<input id="visits" type="range" min="1" max="20" value="6"><output id="visitNum">6</output></label><label>Day pass, $<input id="dayRate" type="number" value="22" min="1"><output id="dayTotal">$132</output></label><label>Monthly membership, $<input id="memberRate" type="number" value="105" min="1"><output id="memberTotal">$105</output></label><p id="savings">Membership saves $27 this month.</p></article></section><section class="below"><article><h2>One wall, many ways up</h2><p>Routes are set for movement and discovery, not only for difficulty. Start with a few problems that feel comfortable, rest between attempts, and give your hands time to warm up. The grade is a useful shorthand, but style and reach can make two climbs feel completely different.</p></article><article><h2>Make room for rest</h2><p>Our weekly resets keep the gym changing without asking every climber to chase novelty. The slab favors balance, the cave asks for body tension, and the overhang rewards efficient footwork. Ask a setter for a hint or an alternate beta whenever a move feels stuck.</p></article></section></main><footer class="foot"><a href="../index.html">← Playground</a><details><summary>Craft notes</summary><p>A plywood and hold-colored gym dashboard. The V0 to V10 pyramid logs sends, reset buttons explain wall sections, and the break-even slider compares day-pass spending with membership. All values are local examples.</p></details></footer><script>
-const pyr=document.querySelector('#pyramid'),grades=Array.from({length:11},(_,i)=>'V'+i);grades.forEach((g,i)=>{let b=document.createElement('button');b.className='grade';b.textContent=g;b.style.setProperty('--span',i+1);b.style.setProperty('--start',6-Math.floor(i/2));b.setAttribute('aria-label','Log '+g+' climb');b.addEventListener('click',()=>{b.classList.toggle('done');update()});pyr.appendChild(b)});function update(){let done=[...document.querySelectorAll('.grade.done')],pts=done.reduce((n,b)=>n+Number(b.textContent.slice(1))+1,0);document.querySelector('#sent').textContent=done.length+' climb'+(done.length===1?'':'s');document.querySelector('#total').textContent=pts+' points';document.querySelector('#sessionText').textContent=done.length?done.map(b=>b.textContent).join(' · '):'No climbs logged yet.'}document.querySelector('#reset').addEventListener('click',()=>{document.querySelectorAll('.grade').forEach(b=>b.classList.remove('done'));update()});let wallCopy={Slab:'Slab has 14 fresh problems, from balance drills to a new V6.',Cave:'Cave has 11 fresh problems, including three powerful roof sequences.',Overhang:'Overhang has 9 fresh problems with long reaches and small footholds.','Comp wall':'Comp wall has 8 fresh problems with coordination and compression.'};document.querySelectorAll('[data-wall]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-wall]').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelector('#wallInfo').textContent=wallCopy[b.dataset.wall]}));function calc(){let visits=+document.querySelector('#visits').value,day=visits*(+document.querySelector('#dayRate').value||0),mem=+document.querySelector('#memberRate').value||0;document.querySelector('#visitNum').textContent=visits;document.querySelector('#dayTotal').textContent='$'+day;document.querySelector('#memberTotal').textContent='$'+mem;document.querySelector('#savings').textContent=day>mem?'Membership saves $'+(day-mem)+' this month.':'Day passes cost $'+(mem-day)+' less at this pace.'}document.querySelectorAll('#visits,#dayRate,#memberRate').forEach(x=>x.addEventListener('input',calc));
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chalk &amp; Crux | Modern bouldering gym</title>
+<meta name="description" content="A modern bouldering gym with reset schedules, grade tracking, pass pricing, and membership planning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#141517;--surface:#202226;--ink:#F4F5F6;--muted:#9FA4AD;--accent:#FF5722;--line:rgba(244,245,246,.14);--yellow:#D8BB3D;--green:#61B68D}
+*{box-sizing:border-box}
+html,body{overflow-x:clip;max-width:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.wrap{width:min(1180px,calc(100% - 48px));margin-inline:auto;min-width:0}
+.topbar{height:74px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:20}
+.brand{display:flex;align-items:center;gap:10px;font:400 19px Anton,Impact,sans-serif;text-decoration:none;text-transform:none}
+.brandmark{width:38px;height:38px;border:2px solid var(--ink);display:grid;place-items:center;transform:rotate(-4deg)}
+.brandmark i{width:20px;height:20px;background:var(--accent);clip-path:polygon(45% 0,100% 30%,78% 100%,0 72%)}
+.navlinks{display:flex;align-items:center;gap:20px;font-size:13px}
+.navlinks a{text-decoration:none}
+.visitbtn{border:1px solid var(--ink);background:transparent;color:var(--ink);padding:12px 15px;position:relative;overflow:hidden}
+.visitbtn::before{content:"";position:absolute;width:40px;height:160%;background:rgba(255,255,255,.18);top:-30%;left:-70px;transform:rotate(18deg);transition:left .55s cubic-bezier(.22,1,.36,1)}
+.visitbtn:hover::before{left:110%}
+.hero{min-height:620px;padding:58px 0 38px;position:relative;overflow:hidden}
+.heroGrid{display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:20px}
+.kicker{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;font-weight:700;margin-bottom:18px}
+.kicker::before{content:"";width:38px;height:2px;background:var(--accent)}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;margin-top:0;text-transform:none}
+h1{font-size:clamp(78px,10vw,150px);line-height:.82;letter-spacing:-.035em;margin:0 0 24px}
+h1 span{color:var(--accent)}
+.lead{font-size:17px;line-height:1.7;color:#C7C9CD;max-width:500px}
+.heroActions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.primary,.secondary{border:0;padding:15px 18px;font-weight:800;text-decoration:none;transition:transform .35s cubic-bezier(.22,1,.36,1),background-color .35s ease,color .35s ease}
+.primary{background:var(--accent);color:#141517}
+.primary:hover{transform:translateY(-3px)}
+.secondary{background:var(--ink);color:var(--bg)}
+.crowdline{display:flex;align-items:center;gap:12px;margin-top:28px;font-size:13px;color:var(--muted)}
+.crowdbars{display:flex;gap:3px;height:28px;align-items:end}
+.crowdbars i{display:block;width:5px;background:var(--accent);border-radius:2px 2px 0 0}
+.wallScene{height:510px;position:relative;perspective:900px;transform-style:preserve-3d}
+.wall{position:absolute;inset:20px 0 20px 8%;background:linear-gradient(145deg,#383A3F,#222326 55%,#18191B);clip-path:polygon(8% 0,100% 0,100% 100%,0 84%,0 22%);border:1px solid #4B4D52;box-shadow:0 40px 70px rgba(0,0,0,.45);transform:rotateY(-8deg) rotateX(3deg);overflow:hidden}
+.wall::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 42px,rgba(255,255,255,.035) 43px 44px),repeating-linear-gradient(0deg,transparent 0 66px,rgba(255,255,255,.025) 67px 68px)}
+.wallAngle{position:absolute;right:7%;top:42%;width:32%;height:54%;background:linear-gradient(160deg,#56585E,#2A2C30);clip-path:polygon(100% 0,100% 100%,0 88%,22% 12%)}
+.hold{position:absolute;width:44px;height:34px;clip-path:polygon(25% 0,100% 18%,78% 100%,0 74%);background:var(--accent);box-shadow:0 12px 15px rgba(0,0,0,.3)}
+.hold.yellow{background:var(--yellow)}.hold.green{background:var(--green)}.hold.blue{background:#69A6FF}.hold.pink{background:#FF72A8}
+.h1{left:28%;top:23%}.h2{left:49%;top:31%}.h3{left:67%;top:18%}.h4{left:38%;top:49%}.h5{left:57%;top:58%}.h6{left:73%;top:48%}.h7{left:23%;top:70%}.h8{left:50%;top:76%}.h9{left:81%;top:68%}
+.spotlight{position:absolute;width:180px;height:180px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,87,34,.19),transparent 68%);left:var(--sx,50%);top:var(--sy,50%);transform:translate(-50%,-50%)}
+.crowdcard{position:absolute;right:-4px;bottom:30px;width:210px;background:var(--surface);border:1px solid var(--line);padding:16px;box-shadow:0 18px 45px rgba(0,0,0,.32);transform:translateZ(45px)}
+.crowdcard span{display:block;color:var(--muted);font-size:12px}
+.crowdcard strong{display:block;font:400 32px Anton,Impact,sans-serif;margin:5px 0;font-variant-numeric:tabular-nums}
+.meter{height:5px;background:#414349}.meter i{display:block;width:68%;height:100%;background:var(--accent)}
+.chapter{padding:86px 0;clip-path:inset(var(--reveal,0) 0 0 0);transition:clip-path .12s linear}
+.chapter.alt{background:linear-gradient(180deg,#1A1B1E,#17181A)}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:34px}
+.sectionhead h2{font-size:clamp(48px,7vw,78px);line-height:.92;letter-spacing:-.02em;margin:0}
+.sectionhead p{max-width:420px;line-height:1.65;color:var(--muted)}
+.dashboard{border:1px solid var(--line);background:var(--surface);padding:28px}
+.dashboardTop{display:flex;justify-content:space-between;align-items:end;gap:20px}
+.dashboardTop h3{font-size:32px;margin:0}
+.sessionCount{font:400 28px Anton,Impact,sans-serif;color:var(--accent);font-variant-numeric:tabular-nums}
+.pyramid{display:flex;flex-direction:column;align-items:center;gap:7px;margin:30px auto 24px}
+.gradeRow{display:flex;justify-content:center;gap:7px;width:100%}
+.grade{width:min(78px,8.2vw);min-width:48px;height:48px;border:1px solid #555960;background:#292B30;color:var(--ink);font-weight:700;transition:transform .25s cubic-bezier(.34,1.56,.64,1),background .25s ease,border-color .25s ease}
+.grade.done{background:var(--accent);color:#141517;border-color:var(--accent);transform:translateY(-3px)}
+.grade.current{box-shadow:0 0 0 2px var(--ink),0 0 0 5px var(--accent)}
+.sessionbar{border-top:1px solid var(--line);padding-top:18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sessionbar button{border:1px solid #62666D;background:transparent;color:var(--ink);padding:10px 12px}
+.sessionText{color:var(--muted);font-size:13px}
+.points{margin-left:auto;font:400 25px Anton,Impact,sans-serif;font-variant-numeric:tabular-nums}
+.splitGrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.module{border:1px solid var(--line);background:var(--surface);padding:26px;min-width:0}
+.module h3{font-size:34px;margin:0 0 8px}
+.module>p{color:var(--muted);line-height:1.6}
+.resetGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.resetGrid button{border:1px solid #565961;background:transparent;color:var(--ink);text-align:left;padding:14px;min-height:76px;transition:transform .25s ease,background .25s ease}
+.resetGrid button[aria-pressed=true]{background:var(--accent);color:#141517;border-color:var(--accent);transform:translateY(-3px)}
+.resetGrid small{display:block;color:inherit;opacity:.72;margin-top:7px}
+.wallInfo{margin-top:16px;border-left:3px solid var(--accent);padding-left:14px;font-size:13px;line-height:1.6}
+.calcrow{display:grid;grid-template-columns:1fr 160px;align-items:center;border-bottom:1px solid var(--line);padding:14px 0;font-size:14px}
+.calcrow input[type=range]{width:100%;accent-color:var(--accent)}
+.calcrow input[type=number]{width:100%;border:1px solid #555960;background:#18191B;color:var(--ink);padding:9px;font-variant-numeric:tabular-nums}
+.calcrow output{text-align:right;font:400 26px Anton,Impact,sans-serif;font-variant-numeric:tabular-nums;color:var(--accent)}
+.savings{margin-top:18px;padding:14px;background:#18191B;font-size:13px}
+.curtain{height:460px;position:relative;overflow:hidden;border:1px solid var(--line);touch-action:none}
+.before,.after{position:absolute;inset:0}
+.before{background:linear-gradient(135deg,#C9A96D,#80684A);color:#141517}
+.after{background:linear-gradient(135deg,#202226,#090A0B);clip-path:inset(0 0 0 50%)}
+.curtainScene{position:absolute;inset:0;display:grid;place-items:center}
+.rawWall,.finishWall{width:min(480px,76%);height:78%;position:relative;border:1px solid rgba(244,245,246,.2);background:repeating-linear-gradient(90deg,transparent 0 58px,rgba(244,245,246,.08) 59px 60px)}
+.rawWall{background:linear-gradient(135deg,#B99A63,#80684A)}
+.finishWall{background:linear-gradient(145deg,#34363A,#17181A);transform:perspective(800px) rotateY(-4deg)}
+.sceneHold{position:absolute;width:46px;height:36px;background:var(--accent);clip-path:polygon(20% 0,100% 20%,74% 100%,0 78%)}
+.finishWall .sceneHold:nth-child(1){left:20%;top:30%}.finishWall .sceneHold:nth-child(2){left:54%;top:48%;background:var(--yellow)}.finishWall .sceneHold:nth-child(3){left:70%;top:66%;background:var(--green)}
+.curtainLabel{position:absolute;bottom:18px;padding:8px 10px;background:rgba(20,21,23,.86);font-size:12px}
+.before .curtainLabel{left:18px}.after .curtainLabel{right:18px}
+.veil{position:absolute;top:0;bottom:0;left:50%;width:3px;background:var(--ink);box-shadow:0 0 22px rgba(244,245,246,.35)}
+.veilHandle{position:absolute;width:54px;height:54px;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);border:2px solid var(--ink);background:var(--bg);display:grid;place-items:center;font-size:19px}
+.featureCopy{display:grid;grid-template-columns:.72fr 1.28fr;gap:18px}
+.featureCopy .module{min-height:260px}
+.featureCopy h3{font-size:48px;line-height:.95}
+.featureCopy p{line-height:1.75;color:var(--muted)}
+.tiltCard{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px;perspective:800px}
+.tiltCard article{border:1px solid var(--line);background:#18191B;padding:18px;min-height:150px;transform-style:preserve-3d;transition:transform .12s ease}
+.tiltCard article span{display:block;color:var(--accent);font:400 34px Anton,Impact,sans-serif;font-variant-numeric:tabular-nums}
+.tiltCard article b{display:block;margin:8px 0;font-size:13px}
+.tiltCard article p{font-size:12px}
+.proofGrid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+.reviewCard{border:1px solid var(--line);background:var(--surface);padding:32px;min-height:310px}
+.reviewCard blockquote{font:400 clamp(32px,4vw,48px)/1.05 Anton,Impact,sans-serif;margin:28px 0}
+.reviewCard span{color:var(--muted);font-size:13px}
+.hoursCard{border-left:5px solid var(--accent);padding:24px;background:#18191B}
+.hoursCard h3{font-size:38px}.hours{display:grid;gap:8px;font-size:13px;font-variant-numeric:tabular-nums}.hours div{display:flex;justify-content:space-between;border-bottom:1px dotted #3D3F44;padding:8px 0}
+.faq{max-width:860px}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{cursor:pointer;font-weight:700}
+.faq p{color:var(--muted);line-height:1.7}
+.bookingStrip{border:1px solid var(--line);background:var(--accent);color:#141517;padding:36px;display:flex;justify-content:space-between;align-items:center;gap:28px;margin:76px 0 34px}
+.bookingStrip h2{font-size:clamp(44px,6vw,72px);line-height:.9;margin:0}
+.bookingStrip .primary{background:#141517;color:var(--ink)}
+.footer{border-top:1px solid var(--line);padding:20px 0 32px;display:flex;justify-content:space-between;gap:20px;font-size:13px;color:var(--muted)}
+.footer details{max-width:520px}.footer summary{cursor:pointer;color:var(--ink)}
+.drawer{position:fixed;right:0;top:0;bottom:0;width:min(430px,100%);background:#1A1B1E;z-index:50;padding:24px;transform:translateX(102%);transition:transform .45s cubic-bezier(.22,1,.36,1);box-shadow:-20px 0 60px rgba(0,0,0,.5);overflow-y:auto}
+.drawer.open{transform:translateX(0)}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.58);z-index:49;opacity:0;pointer-events:none;transition:opacity .35s ease}.scrim.open{opacity:1;pointer-events:auto}
+.drawerHead{display:flex;justify-content:space-between;align-items:center}.drawerHead h2{font-size:38px;margin:0}.close{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink)}
+.bookingForm{display:grid;gap:13px;margin-top:24px}.bookingForm label{font-size:12px;font-weight:700}.bookingForm input,.bookingForm select{width:100%;border:1px solid #555960;border-radius:0;padding:12px;background:#141517;color:var(--ink);margin-top:7px}
+.passOptions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.passOptions button{border:1px solid #555960;background:#141517;color:var(--ink);padding:12px}.passOptions button.active{background:var(--accent);color:#141517;border-color:var(--accent)}
+.confirm{display:none;margin-top:18px;border-left:4px solid var(--accent);background:#23252A;padding:18px}.confirm.show{display:block}.confirm button{border:0;padding:10px 12px;background:var(--ink);color:var(--bg)}
+@media(max-width:900px){.heroGrid{grid-template-columns:1fr}.wallScene{height:430px}.splitGrid,.proofGrid,.featureCopy{grid-template-columns:1fr}.dashboard{padding:20px}.gradeRow{gap:4px}}
+@media(max-width:680px){
+.wrap{width:calc(100% - 32px)}.topbar{height:auto;min-height:74px;flex-wrap:wrap;padding:10px 0}.brand{font-size:17px}.navlinks{width:100%;justify-content:space-between;order:2}.navlinks>a{display:none}
+h1{font-size:68px}.hero{padding-top:32px}.heroGrid{gap:0}.wallScene{height:370px}.wall{left:0}.crowdcard{width:190px;right:0}
+.chapter{padding:58px 0}.sectionhead{align-items:flex-start;flex-direction:column}.sectionhead h2{font-size:44px}.dashboardTop{align-items:start}.grade{min-width:38px;width:38px;height:42px;font-size:12px}.gradeRow{gap:3px}.points{width:100%;margin:4px 0 0}.splitGrid{gap:12px}.resetGrid{grid-template-columns:1fr}.calcrow{grid-template-columns:1fr 120px}.curtain{height:400px}.tiltCard{grid-template-columns:1fr}.bookingStrip{align-items:flex-start;flex-direction:column}.footer{flex-direction:column}.passOptions{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.chapter{clip-path:none}}
+.hero,.heroGrid,.wallScene,.crowdcard{min-width:0}
+.wall{contain:layout paint}
+.wallScene{will-change:transform}
+.spotlight{will-change:left,top}
+.chapter{isolation:isolate}
+.chapter .wrap{min-width:0}
+.dashboard{min-width:0;contain:layout}
+.dashboardTop{min-width:0}
+.sessionCount{font-variant-numeric:tabular-nums}
+.pyramid{min-width:0}
+.gradeRow{min-width:0}
+.grade{font-variant-numeric:tabular-nums}
+.sessionText{font-variant-numeric:tabular-nums}
+.points{font-variant-numeric:tabular-nums}
+.splitGrid{min-width:0}
+.module{min-width:0}
+.resetGrid{min-width:0}
+.wallInfo{min-width:0}
+.calcrow{min-width:0}
+.calcrow output{font-variant-numeric:tabular-nums}
+.curtain{contain:layout paint}
+.before,.after{min-width:0}
+.curtainScene{min-width:0}
+.rawWall,.finishWall{min-width:0}
+.veil{will-change:left}
+.veilHandle{will-change:left}
+.featureCopy{min-width:0}
+.tiltCard{min-width:0}
+.tiltCard article{min-width:0;will-change:transform}
+.proofGrid{min-width:0}
+.reviewCard{min-width:0}
+.hoursCard{min-width:0}
+.hours{font-variant-numeric:tabular-nums}
+.faq{min-width:0}
+.bookingStrip{min-width:0}
+.footer{min-width:0}
+.drawer{overscroll-behavior:contain}
+.bookingForm{min-width:0}
+.bookingForm input{min-width:0}
+.bookingForm select{min-width:0}
+.passOptions{min-width:0}
+.confirm{min-width:0}
+.topbar{min-width:0}
+.navlinks{min-width:0}
+.brand{min-width:0}
+.heroActions{min-width:0}
+.crowdline{min-width:0}
+.crowdcard strong{font-variant-numeric:tabular-nums}
+.sectionhead{min-width:0}
+.sectionhead h2{min-width:0}
+.sectionhead p{min-width:0}
+.savings{font-variant-numeric:tabular-nums}
+.grade.done{box-shadow:0 8px 20px rgba(255,87,34,.2)}
+.grade.current{box-shadow:0 0 0 2px var(--ink),0 0 0 5px var(--accent)}
+.resetGrid button{min-width:0}
+.module p{overflow-wrap:anywhere}
+.featureCopy p{overflow-wrap:anywhere}
+.reviewCard blockquote{min-width:0}
+.bookingStrip h2{min-width:0}
+.reviewCard blockquote{text-wrap:balance}
+.hoursCard p{text-wrap:pretty}
+.featureCopy h3{text-wrap:balance}
+.wallInfo{text-wrap:pretty}
+.module>p{text-wrap:pretty}
+.gradeRow button{touch-action:manipulation}
+.sessionbar button{touch-action:manipulation}
+.resetGrid button{touch-action:manipulation}
+.curtainHandle{touch-action:none}
+.passOptions button{touch-action:manipulation}
+.bookingForm button{touch-action:manipulation}
+.curtainScene{pointer-events:none}
+.before{pointer-events:none}
+.after{pointer-events:none}
+.rawWall{background-blend-mode:multiply}
+.finishWall{background-blend-mode:screen}
+.sceneHold{filter:drop-shadow(0 10px 8px rgba(0,0,0,.35))}
+.meter i{transition:width .45s cubic-bezier(.22,1,.36,1)}
+.crowdcard{backdrop-filter:blur(8px)}
+.wallAngle{contain:layout paint}
+.brandmark i{box-shadow:0 8px 15px rgba(255,87,34,.2)}
+.navlinks a{min-width:0}
+.visitbtn{touch-action:manipulation}
+.heroActions a,.heroActions button{touch-action:manipulation}
+.kicker{min-width:0}
+.lead{text-wrap:pretty}
+.h1,.h2,.h3,.h4,.h5,.h6,.h7,.h8,.h9{pointer-events:none}
+.crowdbars i{pointer-events:none}
+.dashboardTop h3{text-wrap:balance}
+.sessionbar{min-width:0}
+.sessionText{text-wrap:balance}
+.calcrow label{min-width:0}
+.calcrow input{min-width:0}
+.savings{text-wrap:pretty}
+.reviewCard span{overflow-wrap:anywhere}
+.faq summary{touch-action:manipulation}
+.faq p{text-wrap:pretty}
+.footer a{white-space:nowrap}
+.pyramid{contain:layout}
+.gradeRow{contain:layout}
+.sessionbar{contain:layout}
+.resetGrid small{overflow-wrap:anywhere}
+.calcrow output{white-space:nowrap}
+.curtainLabel{user-select:none}
+.veilHandle{touch-action:none}
+.before .curtainLabel{pointer-events:none}
+.after .curtainLabel{pointer-events:none}
+.featureCopy article{overflow-wrap:anywhere}
+.tiltCard b{overflow-wrap:anywhere}
+.tiltCard p{overflow-wrap:anywhere}
+.hours div span{min-width:0}
+.hours div b{white-space:nowrap}
+.proofGrid article{min-width:0}
+.bookingStrip button{flex:0 0 auto}
+.footer details{min-width:0}
+.footer summary{touch-action:manipulation}
+.drawerHead h2{text-wrap:balance}
+.drawerHead button{touch-action:manipulation}
+.close{touch-action:manipulation}
+.bookingForm label{min-width:0}
+.bookingForm input:focus,.bookingForm select:focus{outline:2px solid var(--accent);outline-offset:2px}
+.confirm strong{display:block;margin-bottom:8px}
+.confirm p{text-wrap:pretty}
+</style>
+</head>
+<body>
+<header class="topbar wrap">
+<a class="brand" href="../index.html"><span class="brandmark" aria-hidden="true"><i></i></span>Chalk &amp; Crux</a>
+<nav class="navlinks" aria-label="Primary navigation"><a href="#grades">Session tracker</a><a href="#reset">Resets</a><a href="#pass">Pricing</a><button class="visitbtn" id="openBooking" type="button">Get a day pass</button></nav>
+</header>
+<main>
+<section class="hero wrap">
+<div class="heroGrid">
+<div><div class="kicker">Climb harder. Leave sharper.</div><h1>Find your <span>next hold.</span></h1><p class="lead">Fresh problems, long-angle walls, and a clear weekly rhythm. Track the sends that matter and choose a pass that fits how often you climb.</p><div class="heroActions"><button class="primary" id="heroBook" type="button">View passes</button><a class="secondary" href="#grades">Log a climb</a></div><div class="crowdline"><div class="crowdbars"><i style="height:35%"></i><i style="height:58%"></i><i style="height:82%"></i><i style="height:64%"></i><i style="height:43%"></i></div><span id="crowdText">Gym pace: 68% tonight</span></div></div>
+<div class="wallScene" id="wallScene" aria-label="Three-dimensional bouldering wall"><div class="wall"><i class="hold h1"></i><i class="hold yellow h2"></i><i class="hold green h3"></i><i class="hold blue h4"></i><i class="hold pink h5"></i><i class="hold h6"></i><i class="hold yellow h7"></i><i class="hold green h8"></i><i class="hold h9"></i><div class="spotlight" id="spotlight"></div></div><div class="wallAngle"></div><div class="crowdcard"><span>Current crowd</span><strong id="crowdCount">68 of 100</strong><div class="meter"><i></i></div></div></div>
+</div>
+</section>
+<section class="chapter alt" id="grades" data-reveal>
+<div class="wrap">
+<div class="sectionhead"><h2>Tonight's pyramid.</h2><p>Tap every problem you complete. The pyramid turns sends into a local session record, without an account or a sign-in.</p></div>
+<div class="dashboard">
+<div class="dashboardTop"><h3>Your session</h3><strong class="sessionCount" id="sent">0 climbs</strong></div>
+<div class="pyramid" id="pyramid" aria-label="V0 to V10 grade pyramid"></div>
+<div class="sessionbar"><button id="resetSession" type="button">Clear session</button><span class="sessionText" id="sessionText">No climbs logged yet.</span><strong class="points" id="total">0 points</strong></div>
+</div>
+</div>
+</section>
+<section class="chapter" id="reset" data-reveal>
+<div class="wrap">
+<div class="sectionhead"><h2>Know the wall.</h2><p>Four distinct zones, one predictable reset rhythm, and no need to guess where the week's hardest movement lives.</p></div>
+<div class="splitGrid">
+<article class="module">
+<h3>Weekly reset</h3><p>Choose a wall section to see this week's fresh line-up.</p>
+<div class="resetGrid">
+<button type="button" data-wall="Slab" aria-pressed="true">Slab<small>Monday · technical</small></button>
+<button type="button" data-wall="Cave" aria-pressed="false">Cave<small>Wednesday · steep</small></button>
+<button type="button" data-wall="Overhang" aria-pressed="false">Overhang<small>Friday · power</small></button>
+<button type="button" data-wall="Comp" aria-pressed="false">Comp wall<small>Sunday · mixed</small></button>
+</div>
+<p class="wallInfo" id="wallInfo">Slab has 14 fresh problems, from balance drills to a new V6.</p>
+</article>
+<article class="module" id="pass">
+<h3>Pass or membership?</h3><p>Set a typical month to see the break-even point.</p>
+<div class="calcrow"><label for="visits">Visits per month</label><input id="visits" type="range" min="1" max="20" value="6"></div>
+<div class="calcrow"><label for="dayRate">Day pass, $</label><input id="dayRate" type="number" min="1" value="22"></div>
+<div class="calcrow"><label>Day-pass total</label><output id="dayTotal">$132</output></div>
+<div class="calcrow"><label for="memberRate">Membership, $</label><input id="memberRate" type="number" min="1" value="105"></div>
+<div class="calcrow"><label>Monthly membership</label><output id="memberTotal">$105</output></div>
+<div class="savings" id="savings">Membership saves $27 this month.</div>
+</article>
+</div>
+</div>
+</section>
+<section class="chapter alt" data-reveal>
+<div class="wrap">
+<div class="sectionhead"><h2>Raw to finished.</h2><p>Drag the curtain to inspect the wall material, finish coat, and line clarity before your first move.</p></div>
+<div class="curtain" id="curtain" role="slider" aria-label="Compare raw plywood and finished climbing wall" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+<div class="before"><div class="curtainScene"><div class="rawWall"></div></div><span class="curtainLabel">Raw plywood</span></div>
+<div class="after" id="after"><div class="curtainScene"><div class="finishWall"><i class="sceneHold"></i><i class="sceneHold"></i><i class="sceneHold"></i></div></div><span class="curtainLabel">Route finished</span></div>
+<div class="veil" id="veil"></div><button class="veilHandle" id="veilHandle" type="button" aria-label="Drag split curtain">↔</button>
+</div>
+</div>
+</section>
+<section class="chapter" data-reveal>
+<div class="wrap">
+<div class="sectionhead"><h2>One wall. Many ways up.</h2><p>Choose a style, warm slowly, and let movement matter more than the number beside the route.</p></div>
+<div class="featureCopy">
+<article class="module"><h3>Movement first.</h3><p>Our route setters build for discovery, balance, tension, and fun. The grade is a useful shorthand, but reach and style can make the same problem feel different.</p></article>
+<article class="module"><h3>Route styles</h3><div class="tiltCard">
+<article><span>12%</span><b>Slab</b><p>Balance and precise feet.</p></article>
+<article><span>32°</span><b>Cave</b><p>Body tension and heel control.</p></article>
+<article><span>48°</span><b>Overhang</b><p>Power, plan, and efficient rest.</p></article>
+</div></article>
+</div>
+</div>
+</section>
+<section class="chapter alt" data-reveal>
+<div class="wrap">
+<div class="sectionhead"><h2>Built for real sessions.</h2><p>From first belay-free attempts to hard training cycles, the gym stays legible and the rules stay clear.</p></div>
+<div class="proofGrid">
+<article class="reviewCard"><div style="color:var(--accent);letter-spacing:4px">★★★★★</div><blockquote>“The reset changed the whole week. I found a V5 that finally made me slow down.”</blockquote><span>Marcus · 9 month member</span></article>
+<article class="hoursCard"><h3>Open late.</h3><div class="hours"><div><span>Monday - Friday</span><b>6 AM - 11 PM</b></div><div><span>Saturday</span><b>8 AM - 10 PM</b></div><div><span>Sunday</span><b>8 AM - 9 PM</b></div></div><p style="color:var(--muted);font-size:13px;line-height:1.6">First-time orientation is included with every first visit. Shoes and chalk are available at the desk.</p></article>
+</div>
+</div>
+</section>
+<section class="chapter" data-reveal>
+<div class="wrap">
+<div class="sectionhead"><h2>Questions before chalk.</h2><p>Simple answers for first timers, pass holders, and repeat climbers.</p></div>
+<div class="faq">
+<details><summary>Do I need to know how to boulder?</summary><p>No. Your first visit includes a safety orientation, shoe fit, and a short route-reading walkthrough.</p></details>
+<details><summary>Can I pause or cancel a membership?</summary><p>Members can pause monthly with notice before the next billing cycle. The desk can hold a pass while you travel.</p></details>
+<details><summary>Are rentals included?</summary><p>Shoes and chalk are available separately. Day pass pricing and rental costs are always shown before checkout.</p></details>
+<details><summary>What does a reset mean?</summary><p>Routes are changed in a wall section, with old problems cleaned and new color grades set for that week.</p></details>
+</div>
+</div>
+</section>
+<div class="wrap"><section class="bookingStrip"><h2>Put chalk in the plan.</h2><button class="primary" id="stripBook" type="button">Get a day pass</button></section></div>
+</main>
+<footer class="wrap footer"><a href="../index.html">← Playground</a><details><summary>Craft notes</summary><p>Commercial bouldering hub with a V-grade session pyramid, reset calendar, pass break-even calculator, wall cutaway split curtain, pointer spotlight, elastic tilt, reviews, hours, and a complete local pass flow.</p></details><span>88 Foundry Road · All bouldering, no ropes</span></footer>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Day pass booking" aria-hidden="true">
+<div class="drawerHead"><h2>Start climbing</h2><button class="close" id="closeBooking" type="button" aria-label="Close booking">×</button></div>
+<form class="bookingForm" id="bookingForm">
+<label>Name<input name="name" required autocomplete="name" placeholder="Your name"></label>
+<label>Visit date<input name="date" type="date" required></label>
+<div><label>Pass type</label><div class="passOptions" id="passOptions"><button type="button" data-pass="Day pass" data-price="22" class="active">Day pass · $22</button><button type="button" data-pass="Monthly membership" data-price="105">Membership · $105</button></div></div>
+<label>Climbing goal<select name="goal"><option>First session</option><option>Improve technique</option><option>Train a project</option><option>Meet friends</option></select></label>
+<label>Rental shoes<select name="rentals"><option>No rental shoes</option><option>Rental shoes · $7</option></select></label>
+<button class="primary" type="submit">Hold this plan</button>
+</form>
+<div class="confirm" id="confirm"><strong>Plan held locally</strong><p id="confirmText"></p><button id="doneBooking" type="button">Done</button></div>
+</aside>
+<script>
+(() => {
+  const pyramid=document.querySelector("#pyramid");
+  pyramid.innerHTML="";
+  const grades=["V0","V1","V2","V3","V4","V5","V6","V7","V8","V9","V10"];
+  grades.forEach((grade,index)=>{
+    if(index===0||index===2||index===4||index===6||index===8||index===10){
+      const row=document.createElement("div");row.className="gradeRow";pyramid.appendChild(row);
+    }
+    const rows=[...document.querySelectorAll(".gradeRow")];
+    let rowIndex=Math.floor(index/2);
+    const row=rows[rowIndex];
+    const button=document.createElement("button");
+    button.type="button";button.className="grade";button.textContent=grade;
+    button.setAttribute("aria-label","Log "+grade+" climb");
+    button.addEventListener("click",()=>{button.classList.toggle("done");updateSession()});
+    row.appendChild(button);
+  });
+  function updateSession(){
+    const done=[...document.querySelectorAll(".grade.done")];
+    const points=done.reduce((sum,button)=>sum+Number(button.textContent.slice(1))+1,0);
+    document.querySelector("#sent").textContent=done.length+" climb"+(done.length===1?"":"s");
+    document.querySelector("#total").textContent=points+" points";
+    document.querySelector("#sessionText").textContent=done.length?done.map(button=>button.textContent).join(" · "):"No climbs logged yet.";
+  }
+  document.querySelector("#resetSession").addEventListener("click",()=>{document.querySelectorAll(".grade").forEach(button=>button.classList.remove("done"));updateSession()});
+  const wallCopy={
+    Slab:"Slab has 14 fresh problems, from balance drills to a new V6.",
+    Cave:"Cave has 11 fresh problems, including three powerful roof sequences.",
+    Overhang:"Overhang has 9 fresh problems with long reaches and small footholds.",
+    Comp:"Comp wall has 8 fresh problems built for coordination and compression."
+  };
+  document.querySelectorAll("[data-wall]").forEach(button=>button.addEventListener("click",()=>{
+    document.querySelectorAll("[data-wall]").forEach(b=>b.setAttribute("aria-pressed",b===button?"true":"false"));
+    document.querySelector("#wallInfo").textContent=wallCopy[button.dataset.wall];
+  }));
+  function calc(){
+    const visits=+document.querySelector("#visits").value;
+    const day=visits*(+document.querySelector("#dayRate").value||0);
+    const member=+document.querySelector("#memberRate").value||0;
+    document.querySelector("#dayTotal").textContent="$"+day;
+    document.querySelector("#memberTotal").textContent="$"+member;
+    document.querySelector("#savings").textContent=day>member?"Membership saves $"+(day-member)+" this month.":day===member?"Day pass and membership cost the same this month.":"Day passes cost $"+(member-day)+" less at this pace.";
+  }
+  document.querySelectorAll("#visits,#dayRate,#memberRate").forEach(input=>input.addEventListener("input",calc));calc();
+  const curtain=document.querySelector("#curtain"),after=document.querySelector("#after"),veil=document.querySelector("#veil"),handle=document.querySelector("#veilHandle");
+  let draggingCurtain=false;
+  function setCurtain(clientX){
+    const r=curtain.getBoundingClientRect();
+    let value=Math.max(0,Math.min(100,(clientX-r.left)/r.width*100));
+    after.style.clipPath="inset(0 0 0 "+value+"%)";
+    veil.style.left=value+"%";handle.style.left=value+"%";
+    curtain.setAttribute("aria-valuenow",Math.round(value));
+  }
+  curtain.addEventListener("pointerdown",event=>{draggingCurtain=true;curtain.setPointerCapture(event.pointerId);setCurtain(event.clientX)});
+  curtain.addEventListener("pointermove",event=>{if(draggingCurtain)setCurtain(event.clientX)});
+  curtain.addEventListener("pointerup",()=>draggingCurtain=false);
+  curtain.addEventListener("keydown",event=>{const value=+curtain.getAttribute("aria-valuenow");if(event.key==="ArrowLeft"||event.key==="ArrowRight"){event.preventEvent?.();event.preventDefault();const next=Math.max(0,Math.min(100,value+(event.key==="ArrowLeft"?-5:5)));after.style.clipPath="inset(0 0 0 "+next+"%)";veil.style.left=next+"%";handle.style.left=next+"%";curtain.setAttribute("aria-valuenow",next)}});
+  const wallScene=document.querySelector("#wallScene");
+  wallScene.addEventListener("pointermove",event=>{
+    const r=wallScene.getBoundingClientRect();
+    const x=(event.clientX-r.left)/r.width*100,y=(event.clientY-r.top)/r.height*100;
+    document.querySelector("#spotlight").style.setProperty("--sx",x+"%");
+    document.querySelector("#spotlight").style.setProperty("--sy",y+"%");
+    const wall=wallScene.querySelector(".wall");if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)wall.style.transform="rotateY("+((x-50)*-.08)+"deg) rotateX("+((y-50)*.06)+"deg)";
+  });
+  wallScene.addEventListener("pointerleave",()=>wallScene.querySelector(".wall").style.transform="");
+  document.querySelectorAll(".tiltCard article").forEach(card=>{
+    card.addEventListener("pointermove",event=>{
+      if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+      const r=card.getBoundingClientRect(),x=(event.clientX-r.left)/r.width-.5,y=(event.clientY-r.top)/r.height-.5;
+      card.style.transform="rotateY("+x*10+"deg) rotateX("+y*-10+"deg) translateZ(8px)";
+    });
+    card.addEventListener("pointerleave",()=>card.style.transform="");
+  });
+  const chapters=[...document.querySelectorAll("[data-reveal]")];
+  function reveal(){
+    const h=innerHeight;
+    chapters.forEach(ch=>{
+      const r=ch.getBoundingClientRect();
+      const visible=Math.max(0,Math.min(1,(h-r.top)/(h*.78)));
+      ch.style.setProperty("--reveal",(visible>0.05?0:12)+"%");
+    });
+  }
+  window.addEventListener("scroll",()=>requestAnimationFrame(reveal),{passive:true});reveal();
+  const drawer=document.querySelector("#drawer"),scrim=document.querySelector("#scrim");
+  function openBooking(){drawer.classList.add("open");scrim.classList.add("open");drawer.setAttribute("aria-hidden","false");const date=document.querySelector("[name=date]");if(!date.value){const d=new Date();d.setDate(d.getDate()+2);date.value=d.toISOString().slice(0,10)}}
+  function closeBooking(){drawer.classList.remove("open");scrim.classList.remove("open");drawer.setAttribute("aria-hidden","true")}
+  ["openBooking","heroBook","stripBook"].forEach(id=>document.querySelector("#"+id).addEventListener("click",openBooking));
+  document.querySelector("#closeBooking").addEventListener("click",closeBooking);document.querySelector("#doneBooking").addEventListener("click",closeBooking);scrim.addEventListener("click",closeBooking);
+  let selectedPass="Day pass",selectedPrice="22";
+  document.querySelectorAll("#passOptions button").forEach(button=>button.addEventListener("click",()=>{
+    document.querySelectorAll("#passOptions button").forEach(b=>b.classList.remove("active"));
+    button.classList.add("active");selectedPass=button.dataset.pass;selectedPrice=button.dataset.price;
+  }));
+  document.querySelector("#bookingForm").addEventListener("submit",event=>{
+    event.preventDefault();
+    const data=new FormData(event.currentTarget);
+    const rental=data.get("rentals").includes("$7")?" + $7 rental":"";
+    document.querySelector("#confirmText").textContent=data.get("name")+" · "+data.get("date")+" · "+selectedPass+" · $"+selectedPrice+rental;
+    document.querySelector("#confirm").classList.add("show");
+  });
+  document.querySelectorAll(".primary").forEach(button=>{
+    button.addEventListener("pointermove",event=>{
+      if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+      const r=button.getBoundingClientRect();
+      button.style.transform="translate("+((event.clientX-r.left-r.width/2)*.09)+"px,"+((event.clientY-r.top-r.height/2)*.09)+"px)";
+    });
+    button.addEventListener("pointerleave",()=>button.style.transform="");
+  });
+})();
+</script>
+</body>
+</html>
