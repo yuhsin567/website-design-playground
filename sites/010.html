@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -138,6 +138,10 @@ position:relative;
 display:grid;
 place-items:center;
 perspective:900px}
+.hero-photo-frame{width:100%;aspect-ratio:16/9;overflow:hidden;border:8px solid #ffffff12;box-shadow:0 28px 36px #08060788;background:#2a1718}
+.hero-photo-frame img{transition:transform .55s cubic-bezier(.22,1,.36,1)}
+.hero-photo-frame:hover img{transform:scale(1.025)}
+.hero-bowl,.bowl-glow{display:none}
 .bowl-glow{position:absolute;
 left:50%;
 top:57%;
@@ -703,50 +707,9 @@ scroll-behavior:auto!important}
 </a>
 </div>
  <div class="bowl-scene">
-<div class="bowl-glow" aria-hidden="true">
+<div class="hero-photo-frame">
+<img src="../assets/photos/010-hero.jpg" alt="Steaming Tokyo tonkotsu ramen bowl with chashu and ajitama egg on a warm cedar counter" loading="eager" decoding="async" style="width: 100%; height: 100%; object-fit: cover; display: block;">
 </div>
-<svg class="hero-bowl" viewBox="0 0 520 390" role="img" aria-label="A steaming bowl of ramen with noodles, pork, egg and scallion">
-<defs>
-<linearGradient id="rimGradient" x1="0" x2="1">
-<stop stop-color="#edd9b8"/>
-<stop offset=".5" stop-color="#fff0d4"/>
-<stop offset="1" stop-color="#aa856b"/>
-</linearGradient>
-<radialGradient id="soupGradient" cx="40%" cy="35%">
-<stop stop-color="#e8a65a"/>
-<stop offset=".48" stop-color="#a94c28"/>
-<stop offset="1" stop-color="#4d1a14"/>
-</radialGradient>
-<linearGradient id="bowlGradient" x1="0" x2="1">
-<stop stop-color="#a52227"/>
-<stop offset=".22" stop-color="#67181c"/>
-<stop offset=".52" stop-color="#c72d31"/>
-<stop offset=".81" stop-color="#761719"/>
-<stop offset="1" stop-color="#431114"/>
-</linearGradient>
-</defs>
-  <path class="steam s1" d="M188 133C168 103 205 90 190 63S184 33 200 14"/>
-<path class="steam s2" d="M252 119C232 91 271 78 256 49S250 23 267 4"/>
-<path class="steam s3" d="M312 130C291 99 328 86 316 57S310 30 328 13"/>
-  <path class="bowl-wall" d="M55 164Q260 232 465 164L422 321Q407 369 260 375Q113 369 98 321Z"/>
-<path class="bowl-foot" d="M171 365Q260 382 349 365L340 381Q260 395 180 381Z"/>
-<ellipse class="bowl-rim" cx="260" cy="160" rx="206" ry="66"/>
-<ellipse class="broth-surface" cx="260" cy="158" rx="177" ry="46"/>
-<ellipse class="broth-ring" cx="260" cy="158" rx="143" ry="34"/>
-  <g class="bowl-ingredients">
-<path class="noodle-loop" d="M134 157c15-36 35 39 52 0s36 34 50-2 33 35 48 0 34 34 48-1 34 34 55-2"/>
-<path class="noodle-shadow" d="M141 168c16-24 29 27 45 0s31 23 46-1 29 22 44-1 30 22 45-1 27 20 45-3"/>
-<ellipse class="topping-shape" cx="177" cy="139" rx="37" ry="22" fill="#b65d43"/>
-<ellipse class="topping-shape" cx="177" cy="139" rx="22" ry="12" fill="#e39a70"/>
-<path d="M285 130a28 28 0 1 1 0 56a28 28 0 1 1 0-56" fill="#f3dfb5" stroke="#8a4834" stroke-width="3"/>
-<circle cx="285" cy="158" r="13" fill="#e9a43e"/>
-<path d="M341 134c16-14 26 4 18 18-7 12-18 18-28 14-11-5-4-23 10-32Z" fill="#2f6a49"/>
-<path d="M360 132l9 4m-22 3l11 4m7 8l10 3" stroke="#95b87a" stroke-width="3" stroke-linecap="round"/>
-<circle cx="225" cy="133" r="5" fill="#a7bd6e"/>
-<circle cx="240" cy="177" r="4" fill="#86a55f"/>
-<circle cx="326" cy="166" r="5" fill="#a6b96a"/>
-</g>
-</svg>
 <div class="hero-caption">Pork shoyu · extra scallion<br>House bowl · $19.50</div>
 </div>
 <div class="hero-note right">

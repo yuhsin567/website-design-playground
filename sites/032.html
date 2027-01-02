@@ -76,6 +76,10 @@ overflow:hidden;
 background:#f3c6d2;
 display:grid;
 place-items:center}
+.hero-photo-frame{position:absolute;inset:0;z-index:1;overflow:hidden}
+.hero-photo-frame img{transition:transform .55s cubic-bezier(.22,1,.36,1)}
+.hero-photo-frame:hover img{transform:scale(1.025)}
+.art:before,.art:after,.cone{display:none}
 
 .art:before,.art:after{content:"";
 position:absolute;
@@ -567,22 +571,8 @@ min-height:0}
 <p>Slow-churned each morning, scooped with a generous Roman spirit.</p>
 </div>
 <div class="art">
-<div class="cone">
-<svg viewBox="0 0 220 340" role="img" aria-label="Pistachio gelato in a wafer cone">
-<defs>
-<linearGradient id="wafer" x2="1">
-<stop stop-color="#bd8050"/>
-<stop offset=".5" stop-color="#edc48b"/>
-<stop offset="1" stop-color="#ad7042"/>
-</linearGradient>
-</defs>
-<path d="M48 172h124L110 336z" fill="url(#wafer)" stroke="#915d39" stroke-width="3"/>
-<path d="m60 190 95 89m-82-113 83 78m-54-50 44 40m-88-31 58 54m-46-8 30 29m41-101-82 79m100-91-94 91m78-95-67 65m49-66-38 37" stroke="#9e663d" stroke-width="3" opacity=".6"/>
-<circle cx="81" cy="154" r="50" fill="#84a954"/>
-<circle cx="140" cy="148" r="49" fill="#e78b9d"/>
-<circle cx="110" cy="99" r="48" fill="#f3dc9e"/>
-<path d="M58 137q19-34 45-25M121 89q19-20 35-5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="7" stroke-linecap="round"/>
-</svg>
+<div class="hero-photo-frame">
+<img src="../assets/photos/032-hero.jpg" alt="Italian gelateria Carrara marble counter with pistachio, dark chocolate, and blood orange gelato" loading="eager" decoding="async" style="width: 100%; height: 100%; object-fit: cover; display: block;">
 </div>
 <span class="tagline">Made slowly, served joyfully</span>
 </div>

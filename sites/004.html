@@ -38,6 +38,8 @@ background:var(--bg);
 color:var(--ink);
 font:14px/1.55 'Work Sans',system-ui,sans-serif;
 letter-spacing:-.01em}
+html,body{overflow-x:clip;
+max-width:100%}
 
     a{
 color:inherit;
@@ -95,8 +97,10 @@ max-height:1080px;
 position:relative;
 isolation:isolate;
 overflow:hidden;
-display:flex;
+display:grid;
+grid-template-columns:minmax(300px,.85fr) minmax(420px,1.15fr);
 align-items:center;
+gap:3vw;
 padding:100px 5vw 75px;
 background:radial-gradient(ellipse at 68% 47%,#e5d5bb 0,#f1ede5 24%,var(--bg) 60%)}
 
@@ -110,7 +114,7 @@ background:linear-gradient(112deg,transparent 43%,#ffffff48 43.1%,transparent 43
     .hero-title{
 position:relative;
 z-index:2;
-width:100%;
+width:auto;
 margin:0;
 font:400 clamp(90px,16.2vw,238px)/.72 'Instrument Serif',Georgia,serif;
 letter-spacing:-.055em}
@@ -118,21 +122,30 @@ letter-spacing:-.055em}
     .hero-title span{
 display:block}
 .hero-title .line-two{
-text-align:right;
+text-align:left;
 color:var(--accent);
-padding-right:5vw}
+padding-right:0}
 
-    .hero-cutout{
-width:min(40vw,540px);
-height:min(72vh,700px);
-min-height:410px;
-position:absolute;
+    .hero-media{
+grid-column:2;
+width:100%;
+aspect-ratio:16/9;
+max-height:min(68vh,720px);
+position:relative;
 z-index:3;
-left:50%;
-bottom:-7%;
-transform:translateX(-50%);
-filter:drop-shadow(28px 32px 28px #34221636);
+overflow:hidden;
+border:10px solid #fff9;
+box-shadow:28px 32px 40px #34221636;
+background:#d6c8b3}
+.hero-media img{transition:transform .55s cubic-bezier(.22,1,.36,1)}
+.hero-media:hover img{transform:scale(1.025)}
+.hero-media:after{content:"";
+position:absolute;
+inset:auto 0 0;
+height:28%;
+background:linear-gradient(transparent,#211b1688);
 pointer-events:none}
+.hero-cutout{display:none}
 
     .hero-pot{
 width:100%;
@@ -685,13 +698,12 @@ overflow:hidden}
 
     @media(max-width:850px){
 .hero{
-min-height:720px}
+min-height:720px;
+grid-template-columns:.75fr 1.25fr;
+gap:20px}
 .hero-title{
 font-size:18vw}
-.hero-cutout{
-width:52vw;
-left:55%;
-height:63vh}
+.hero-media{max-height:58vh}
 .section-head{
 grid-template-columns:1fr;
 gap:18px}
@@ -731,19 +743,25 @@ display:none}
 height:100svh;
 min-height:690px;
 max-height:none;
-align-items:flex-start;
-padding:23vh 5vw 40px}
+grid-template-columns:1fr;
+grid-template-rows:auto minmax(0,1fr);
+align-items:start;
+gap:24px;
+padding:14vh 5vw 40px}
 .hero-title{
+grid-row:1;
 font-size:19vw;
 line-height:.76}
 .hero-title .line-two{
 padding-right:0}
-.hero-cutout{
-width:74vw;
-height:56vh;
-min-height:0;
-left:53%;
-bottom:4%}
+.hero-media{
+grid-column:1;
+grid-row:2;
+width:100%;
+aspect-ratio:16/9;
+max-height:none;
+border-width:6px;
+align-self:end}
 .hero-caption{
 left:5vw;
 bottom:4vh;
@@ -850,38 +868,9 @@ transition-duration:.01ms!important}
 <span>Held by</span>
 <span class="line-two">the earth.</span>
 </h1>
-      <svg class="hero-cutout" viewBox="0 0 540 720" role="img" aria-label="Sculptural ash glazed stoneware vase">
-        <defs>
-<linearGradient id="heroClay" x1="0" x2="1">
-<stop stop-color="#62402f"/>
-<stop offset=".18" stop-color="#a56d4e"/>
-<stop offset=".43" stop-color="#dfc19a"/>
-<stop offset=".62" stop-color="#b77e58"/>
-<stop offset=".84" stop-color="#754832"/>
-<stop offset="1" stop-color="#52382c"/>
-</linearGradient>
-<linearGradient id="ashRun" x1="0" y1="0" x2=".8" y2="1">
-<stop stop-color="#e5d6b9"/>
-<stop offset=".34" stop-color="#b5a38a"/>
-<stop offset=".7" stop-color="#765944" stop-opacity=".3"/>
-<stop offset="1" stop-color="#725039" stop-opacity="0"/>
-</linearGradient>
-<filter id="grain">
-<feTurbulence baseFrequency=".64" numOctaves="2" seed="8" type="fractalNoise"/>
-<feColorMatrix values=".4 0 0 0 .1 .4 0 0 0 .1 .4 0 0 0 .1 0 0 0 .11 0"/>
-</filter>
-</defs>
-        <path d="M195 133Q198 94 270 94t75 39l-9 44q-7 25-7 61 0 48 39 126 49 98 58 163 7 54-18 87-32 42-138 42T132 614q-25-33-18-87 9-65 58-163 39-78 39-126 0-36-7-61z" fill="url(#heroClay)" stroke="#593b2c" stroke-width="4"/>
-        <ellipse cx="270" cy="112" rx="74" ry="20" fill="#cdb392" stroke="#74513a" stroke-width="8"/>
-<ellipse cx="270" cy="112" rx="57" ry="11" fill="#55392b"/>
-        <path d="M201 151q38 22 71 11 35 18 70-1-8 32-10 63-1 24 12 54-43 18-67 0-35 15-75-5 15-25 12-54-2-35-13-68z" fill="url(#ashRun)" opacity=".94"/>
-        <path d="M222 176q17 37 0 81m78-83q-17 43 4 77m32-62q-10 29 8 54" fill="none" stroke="#f4e7cd" stroke-opacity=".62" stroke-width="5" stroke-linecap="round"/>
-        <path d="M146 524q124 29 248 0" fill="none" stroke="#603e2d" stroke-opacity=".42" stroke-width="4"/>
-<path d="M161 559q101 16 218 0" fill="none" stroke="#f1d6b6" stroke-opacity=".36" stroke-width="2"/>
-        <path d="M160 200q-32 112-51 244m244-294q37 62 46 127" fill="none" stroke="#fff" stroke-opacity=".23" stroke-width="9" stroke-linecap="round"/>
-        <path d="M118 600q100 55 302 0v65q-106 38-195 3-65-25-107-68z" fill="#2d2119" opacity=".12"/>
-<path d="M95 90h350v550H95z" filter="url(#grain)" opacity=".22"/>
-      </svg>
+      <div class="hero-media">
+<img src="../assets/photos/004-hero.jpg" alt="Sunlit ceramics studio with handmade stoneware bowls and terracotta vases" loading="eager" decoding="async" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+      </div>
       <p class="hero-caption">A vessel remembers the wood, the weather and the hands that shaped it.</p>
       <div class="hero-note">
 <strong>Small batch, fired slowly</strong>Wood kiln · 1,280 °C peak</div>
