@@ -1,518 +1,1035 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Pulse Modular | Signal path</title>
-    <meta name="theme-color" content="#101418" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Orbitron:wght@400;500;600&display=swap" rel="stylesheet" />
-    <style>
-      :root {
-        --bg: #101418;
-        --surface: #1a2229;
-        --ink: #e8f1f5;
-        --muted: #8fa3b0;
-        --accent: #00e5ff;
-        color: var(--ink);
-        background: var(--bg);
-        font:
-          14px "IBM Plex Sans",
-          sans-serif;
-      }
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        background: radial-gradient(ellipse at 60% 20%, #162630 0, #101418 60%);
-      }
-      a {
-        color: inherit;
-      }
-      button,
-      input {
-        font: inherit;
-      }
-      .bar {
-        height: 64px;
-        padding: 0 3vw;
-        border-bottom: 1px solid #293842;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-      }
-      .logo {
-        font: 16px Orbitron;
-        letter-spacing: 0.03em;
-      }
-      .bar nav {
-        display: flex;
-        gap: 24px;
-      }
-      .bar a {
-        text-decoration: none;
-      }
-      .bar nav a {
-        font-size: 12px;
-        color: var(--muted);
-      }
-      .bar nav a:last-child {
-        color: var(--accent);
-      }
-      .console {
-        padding: 25px 3vw 60px;
-      }
-      .console-head {
-        display: flex;
-        align-items: end;
-        justify-content: space-between;
-        margin-bottom: 20px;
-      }
-      .console h1 {
-        font: clamp(32px, 5vw, 62px) / 1 Orbitron;
-        margin: 0;
-        letter-spacing: -0.045em;
-      }
-      .console-head p {
-        margin: 0;
-        color: var(--muted);
-        max-width: 300px;
-        line-height: 1.5;
-      }
-      .rack {
-        display: grid;
-        grid-template-columns: 1fr 310px;
-        gap: 16px;
-      }
-      .scope {
-        position: relative;
-        min-height: 440px;
-        background: #091116;
-        border: 1px solid #38515d;
-        overflow: hidden;
-      }
-      .scope canvas {
-        width: 100%;
-        height: 100%;
-        position: absolute;
-        inset: 0;
-      }
-      .scope-label {
-        position: absolute;
-        left: 18px;
-        top: 14px;
-        color: var(--muted);
-        font: 11px Orbitron;
-      }
-      .hz {
-        position: absolute;
-        bottom: 14px;
-        right: 16px;
-        color: var(--accent);
-        font-variant-numeric: tabular-nums;
-        font: 15px Orbitron;
-      }
-      .panel {
-        background: linear-gradient(135deg, #d4d9d8, #8d9a9d);
-        color: #192027;
-        border-radius: 5px;
-        padding: 20px;
-        box-shadow: inset 0 1px 3px #fff;
-      }
-      .panel h2 {
-        font: 17px Orbitron;
-        margin: 0 0 15px;
-      }
-      .dialrow {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-      }
-      .dial {
-        padding: 11px;
-        background: #b7c1c1;
-        border: 1px solid #69797d;
-      }
-      .dial label {
-        display: block;
-        font-size: 11px;
-        margin-bottom: 12px;
-      }
-      .dial input {
-        width: 100%;
-        accent-color: #087e8b;
-      }
-      .dial output {
-        font: 12px Orbitron;
-        font-variant-numeric: tabular-nums;
-      }
-      .patch {
-        margin-top: 16px;
-        background: #d0d6d5;
-        padding: 11px;
-        border: 1px solid #788688;
-      }
-      .patch svg {
-        width: 100%;
-        height: 174px;
-        touch-action: none;
-      }
-      .patch line {
-        stroke: #087f8d;
-        stroke-width: 5;
-        stroke-linecap: round;
-      }
-      .patch circle {
-        fill: #24373d;
-        stroke: #00a5b2;
-        stroke-width: 2;
-        cursor: grab;
-      }
-      .patch text {
-        fill: #1b292d;
-        font: 10px "IBM Plex Sans";
-      }
-      .switches {
-        display: flex;
-        gap: 7px;
-        margin-top: 13px;
-      }
-      .switches button {
-        flex: 1;
-        padding: 9px 4px;
-        border: 1px solid #42565c;
-        background: #dce0df;
-        color: #182127;
-        cursor: pointer;
-      }
-      .switches button[aria-pressed="true"] {
-        background: #0b6570;
-        color: #fff;
-      }
-      .trigger {
-        margin-top: 12px;
-        width: 100%;
-        padding: 12px;
-        border: 0;
-        background: #12272e;
-        color: #8af6ff;
-        cursor: pointer;
-        font: 12px Orbitron;
-      }
-      .modules {
-        padding: 68px 3vw 76px;
-        border-top: 1px solid #293842;
-      }
-      .modules h2 {
-        font: clamp(28px, 4vw, 48px) Orbitron;
-        letter-spacing: -0.04em;
-      }
-      .module-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 10px;
-      }
-      .module {
-        padding: 18px;
-        background: var(--surface);
-        border-top: 2px solid #31434c;
-        min-height: 170px;
-      }
-      .module:hover {
-        border-color: var(--accent);
-      }
-      .module h3 {
-        font: 15px Orbitron;
-        margin: 0 0 10px;
-      }
-      .module p {
-        color: var(--muted);
-        line-height: 1.55;
-        font-size: 13px;
-      }
-      .module b {
-        color: var(--accent);
-        font-variant-numeric: tabular-nums;
-      }
-      .route {
-        padding: 0 3vw 70px;
-      }
-      .route h2 {
-        font: 28px Orbitron;
-      }
-      .route ol {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 0;
-        list-style: none;
-        padding: 0;
-        border-top: 1px solid #38515d;
-      }
-      .route li {
-        padding: 17px 12px 0 0;
-        color: var(--muted);
-      }
-      .route strong {
-        display: block;
-        color: var(--ink);
-        font-weight: 500;
-        margin-bottom: 7px;
-      }
-      .craft {
-        margin: 0 3vw 24px;
-        border-top: 1px solid #293842;
-        padding-top: 15px;
-        color: var(--muted);
-      }
-      .craft summary {
-        cursor: pointer;
-      }
-      .craft p {
-        max-width: 650px;
-        line-height: 1.6;
-      }
-      footer {
-        padding: 20px 3vw;
-        border-top: 1px solid #293842;
-        color: var(--muted);
-        display: flex;
-        justify-content: space-between;
-      }
-      :focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 3px;
-      }
-      @media (max-width: 760px) {
-        .bar nav {
-          gap: 10px;
-        }
-        .rack {
-          grid-template-columns: 1fr;
-        }
-        .scope {
-          min-height: 300px;
-        }
-        .panel {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 14px;
-        }
-        .panel h2,
-        .patch,
-        .switches,
-        .trigger {
-          grid-column: 1/-1;
-        }
-        .module-grid {
-          grid-template-columns: 1fr 1fr;
-        }
-        .route ol {
-          grid-template-columns: 1fr;
-        }
-        .console-head {
-          display: block;
-        }
-        .console-head p {
-          margin-top: 12px;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        *,
-        *:before,
-        *:after {
-          animation: none !important;
-          scroll-behavior: auto !important;
-          transition: none !important;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <header class="bar">
-      <a class="logo" href="#home">PULSE / MODULAR</a>
-      <nav><a href="#system">System</a><a href="#modules">Modules</a><a href="../index.html">← Playground</a></nav>
-    </header>
-    <main id="home">
-      <section class="console" id="system">
-        <div class="console-head">
-          <h1>Signal path</h1>
-          <p>A playable two-voice instrument with a patch bay you can reroute.</p>
-        </div>
-        <div class="rack">
-          <div class="scope">
-            <canvas id="scope" width="1200" height="600" aria-label="Animated oscilloscope waveform"></canvas><span class="scope-label">DUAL VCO · FILTER RESPONSE</span
-            ><span class="hz" id="readHz">220 Hz</span>
-          </div>
-          <aside class="panel">
-            <h2>Oscillator bench</h2>
-            <div class="dialrow">
-              <div class="dial"><label for="freq">Frequency</label><input id="freq" type="range" min="55" max="880" value="220" /><output id="freqout">220 Hz</output></div>
-              <div class="dial"><label for="cut">Filter cutoff</label><input id="cut" type="range" min="200" max="8000" value="1800" /><output id="cutout">1.8 kHz</output></div>
-            </div>
-            <div class="patch">
-              <svg viewBox="0 0 270 174" aria-label="Patch routing diagram">
-                <text x="12" y="27">VCO A</text>
-                <text x="12" y="158">VCO B</text>
-                <text x="221" y="27">VCF</text>
-                <text x="221" y="158">OUT</text>
-                <line id="cableA" x1="65" y1="27" x2="205" y2="27" />
-                <line id="cableB" x1="65" y1="148" x2="205" y2="148" />
-                <circle class="jack" cx="65" cy="27" r="7" />
-                <circle class="jack" cx="65" cy="148" r="7" />
-                <circle class="jack" cx="205" cy="27" r="7" />
-                <circle class="jack" cx="205" cy="148" r="7" />
-              </svg>
-            </div>
-            <div class="switches">
-              <button data-wave="sine" aria-pressed="true">Sine</button><button data-wave="triangle" aria-pressed="false">Triangle</button
-              ><button data-wave="sawtooth" aria-pressed="false">Saw</button>
-            </div>
-            <button class="trigger" id="play">Start oscillator</button>
-          </aside>
-        </div>
-      </section>
-      <section class="modules" id="modules">
-        <h2>Four voices. One horizon.</h2>
-        <div class="module-grid">
-          <article class="module">
-            <h3>VCO / 01</h3>
-            <p>Temperature-stable analog core with a wide, musical range.</p>
-            <b>55 to 880 Hz</b>
-          </article>
-          <article class="module">
-            <h3>VCF / 02</h3>
-            <p>Four-pole low-pass with a resonant edge and deliberate headroom.</p>
-            <b>24 dB / octave</b>
-          </article>
-          <article class="module">
-            <h3>ENV / 03</h3>
-            <p>Fast transient to slow-release shaping, ready for percussion or pads.</p>
-            <b>1 ms to 8 s</b>
-          </article>
-          <article class="module">
-            <h3>OUT / 04</h3>
-            <p>Balanced output stage keeps the signal clean down the whole chain.</p>
-            <b>+18 dBu</b>
-          </article>
-        </div>
-      </section>
-      <section class="route">
-        <h2>Patch this route</h2>
-        <ol>
-          <li><strong>01 · Choose a source</strong>VCO A feeds the filter for a stable fundamental.</li>
-          <li><strong>02 · Move the cutoff</strong>Lower the filter to soften the upper harmonics.</li>
-          <li><strong>03 · Listen to the result</strong>Touch Start oscillator to hear the current route.</li>
-        </ol>
-      </section>
-      <details class="craft">
-        <summary>Craft notes</summary>
-        <p>The oscilloscope runs as a canvas instrument, Web Audio creates two detuned voices through a low-pass filter, and the SVG patch cords can be dragged between sockets.</p>
-      </details>
-    </main>
-    <footer><span>Pulse Modular · Hand assembled in Berlin</span><a href="../index.html">← Playground</a></footer>
-    <script>
-      const c = document.querySelector("#scope"),
-        ctx = c.getContext("2d"),
-        freq = document.querySelector("#freq"),
-        cut = document.querySelector("#cut");
-      let wave = "sine",
-        phase = 0,
-        playing = false,
-        ac = null,
-        oscs = [],
-        filter = null;
-      function draw() {
-        const w = c.width,
-          h = c.height;
-        ctx.clearRect(0, 0, w, h);
-        ctx.strokeStyle = "#20333b";
-        ctx.lineWidth = 1;
-        for (let x = 0; x < w; x += 60) {
-          ctx.beginPath();
-          ctx.moveTo(x, 0);
-          ctx.lineTo(x, h);
-          ctx.stroke();
-        }
-        for (let y = 0; y < h; y += 50) {
-          ctx.beginPath();
-          ctx.moveTo(0, y);
-          ctx.lineTo(w, y);
-          ctx.stroke();
-        }
-        ctx.beginPath();
-        ctx.strokeStyle = "#00e5ff";
-        ctx.lineWidth = 3;
-        for (let x = 0; x < w; x++) {
-          let t = (x / w) * Math.PI * 8 + phase,
-            v = wave === "sine" ? Math.sin(t) : wave === "triangle" ? (2 / Math.PI) * Math.asin(Math.sin(t)) : 2 * (t / (2 * Math.PI) - Math.floor(0.5 + t / (2 * Math.PI)));
-          ctx.lineTo(x, h / 2 - v * h * 0.28);
-        }
-        ctx.stroke();
-        phase += 0.022;
-        requestAnimationFrame(draw);
-      }
-      draw();
-      function tune() {
-        let f = Number(freq.value),
-          k = Number(cut.value);
-        document.querySelector("#freqout").value = `${f} Hz`;
-        document.querySelector("#readHz").textContent = `${f} Hz`;
-        document.querySelector("#cutout").value = k >= 1000 ? `${(k / 1000).toFixed(1)} kHz` : `${k} Hz`;
-        if (filter) filter.frequency.setTargetAtTime(k, ac.currentTime, 0.04);
-      }
-      freq.addEventListener("input", tune);
-      cut.addEventListener("input", tune);
-      tune();
-      document.querySelectorAll("[data-wave]").forEach((b) =>
-        b.addEventListener("click", () => {
-          wave = b.dataset.wave;
-          document.querySelectorAll("[data-wave]").forEach((x) => x.setAttribute("aria-pressed", x === b));
-          oscs.forEach((o) => (o.type = wave));
-        }),
-      );
-      document.querySelector("#play").addEventListener("click", async () => {
-        if (!playing) {
-          ac = new AudioContext();
-          filter = ac.createBiquadFilter();
-          filter.type = "lowpass";
-          filter.frequency.value = Number(cut.value);
-          filter.connect(ac.destination);
-          oscs = [ac.createOscillator(), ac.createOscillator()];
-          oscs.forEach((o, i) => {
-            o.type = wave;
-            o.frequency.value = Number(freq.value) * (i ? 1.006 : 1);
-            let g = ac.createGain();
-            g.gain.value = 0.045;
-            o.connect(g).connect(filter);
-            o.start();
-          });
-          playing = true;
-          document.querySelector("#play").textContent = "Stop oscillator";
-        } else {
-          oscs.forEach((o) => o.stop());
-          ac.close();
-          playing = false;
-          document.querySelector("#play").textContent = "Start oscillator";
-        }
-      });
-      let drag = null;
-      document.querySelectorAll(".jack").forEach((j) =>
-        j.addEventListener("pointerdown", (e) => {
-          drag = j;
-          e.target.setPointerCapture(e.pointerId);
-        }),
-      );
-      document.addEventListener("pointerup", (e) => {
-        let target = document.elementFromPoint(e.clientX, e.clientY)?.closest(".jack");
-        if (drag && target && drag !== target) {
-          const line = drag.getAttribute("cy") === "27" ? "cableA" : "cableB";
-          document.querySelector("#" + line).setAttribute("x2", target.getAttribute("cx"));
-          document.querySelector("#" + line).setAttribute("y2", target.getAttribute("cy"));
-        }
-        drag = null;
-      });
-    </script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101418">
+<meta name="description" content="Explore the Pulse Modular analog signal path, tune a dual-oscillator voice and build a patch.">
+<title>Pulse Modular | Instruments for the curious</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Orbitron:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;
+--bg:#101418;
+--surface:#1a2229;
+--surface2:#202c34;
+--ink:#e8f1f5;
+--muted:#8fa3b0;
+--accent:#00e5ff;
+--metal:#c5ced0;
+--line:#ffffff20;
+--ease:cubic-bezier(0.22,1,0.36,1);
+font-variant-numeric:tabular-nums}
+
+*{box-sizing:border-box}
+html,body{overflow-x:clip;
+max-width:100%;
+scroll-behavior:smooth}
+body{margin:0;
+background:var(--bg);
+color:var(--ink);
+font:15px/1.55 "IBM Plex Sans",system-ui,sans-serif}
+a{color:inherit;
+text-decoration:none}
+button,input{font:inherit}
+button{color:inherit;
+cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);
+outline-offset:4px}
+.shell{width:min(1500px,100%);
+margin:auto}
+.header{position:absolute;
+z-index:5;
+top:0;
+left:0;
+right:0;
+min-height:72px;
+padding:0 5vw;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:24px;
+border-bottom:1px solid #ffffff1c}
+.brand{font:500 16px/1 Orbitron,sans-serif;
+letter-spacing:-.035em;
+white-space:nowrap}
+.brand span{color:var(--accent)}
+.nav{display:flex;
+align-items:center;
+gap:clamp(14px,2.5vw,36px);
+font-size:13px;
+color:#c1d0d5}
+.nav a{transition:color .25s var(--ease)}
+.nav a:hover{color:var(--accent)}
+.nav .return{color:var(--ink)}
+
+.hero{min-height:min(920px,100svh);
+height:760px;
+max-height:980px;
+position:relative;
+display:flex;
+align-items:flex-end;
+overflow:hidden;
+background:radial-gradient(ellipse at 49% 52%,#18323d 0,#101418 70%)}
+.hero canvas{position:absolute;
+inset:0;
+width:100%;
+height:100%;
+opacity:.84}
+.hero::after{content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(90deg,#101418de 0%,#10141854 47%,transparent 100%),linear-gradient(0deg,#101418 0%,transparent 36%);
+pointer-events:none}
+.hero-copy{z-index:1;
+position:relative;
+width:min(760px,90%);
+padding:0 0 9vh 8vw}
+.hero h1{max-width:760px;
+margin:0;
+font:500 clamp(3.2rem,8vw,7.8rem)/.91 Orbitron,sans-serif;
+letter-spacing:-.065em}
+.hero p{max-width:460px;
+margin:24px 0 27px;
+color:#c0d1d8;
+font-size:17px}
+.button-primary,.button-quiet{min-height:48px;
+padding:0 19px;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+border:1px solid var(--accent);
+background:var(--accent);
+color:#07171b;
+font-weight:600;
+transition:transform .25s var(--ease),background-color .25s var(--ease),color .25s var(--ease)}
+.button-primary:hover{transform:translateY(-2px);
+background:#7af3ff}
+.button-quiet{background:transparent;
+color:var(--ink);
+border-color:#ffffff4d}
+.hero-meta{position:absolute;
+z-index:1;
+right:5vw;
+bottom:7vh;
+display:grid;
+gap:7px;
+text-align:right;
+color:#a6bbc3;
+font-size:13px}
+.hero-meta strong{font:500 19px Orbitron;
+color:var(--accent)}
+
+.section{padding:clamp(68px,9vw,130px) 7vw;
+border-top:1px solid var(--line)}
+.head{display:grid;
+grid-template-columns:minmax(0,1.1fr) minmax(230px,.55fr);
+align-items:end;
+gap:40px;
+margin-bottom:46px}
+.eyebrow{margin:0 0 13px;
+color:var(--accent);
+font-size:13px;
+letter-spacing:.04em}
+.head h2,.section-title{margin:0;
+font:500 clamp(2.35rem,5vw,5rem)/.98 Orbitron,sans-serif;
+letter-spacing:-.055em}
+.head>p{max-width:390px;
+margin:0;
+color:var(--muted);
+font-size:16px}
+.studio{padding-top:38px}
+.studio-top{display:flex;
+justify-content:space-between;
+gap:24px;
+align-items:end;
+margin-bottom:24px}
+.studio-top h2{margin:0;
+font:500 clamp(2.2rem,4vw,4rem)/1 Orbitron;
+letter-spacing:-.055em}
+.studio-top p{max-width:365px;
+color:var(--muted);
+margin:0}
+.bench{display:grid;
+grid-template-columns:minmax(0,1.45fr) minmax(300px,.72fr);
+gap:16px}
+.scope{position:relative;
+min-width:0;
+min-height:490px;
+overflow:hidden;
+border:1px solid #67818b66;
+background:radial-gradient(ellipse,#10242c,#080d10 72%);
+box-shadow:inset 0 0 80px #00e5ff0a}
+.scope canvas{position:absolute;
+inset:0;
+width:100%;
+height:100%}
+.scope-head,.scope-foot{position:absolute;
+z-index:1;
+left:20px;
+right:20px;
+display:flex;
+justify-content:space-between;
+gap:20px;
+color:#9fb4bc;
+font:12px Orbitron}
+.scope-head{top:17px}
+.scope-foot{bottom:17px}
+.scope-foot strong{color:var(--accent);
+font-size:15px}
+.panel{min-width:0;
+padding:24px;
+background:linear-gradient(145deg,#d7dddc,#89999e 85%);
+color:#172126;
+border:1px solid #eff7f7a8;
+box-shadow:inset 0 1px 3px #fff9,0 22px 45px #0003}
+.panel h3{font:500 19px Orbitron;
+margin:0 0 21px;
+letter-spacing:-.035em}
+.control{margin:0 0 19px}
+.control-top{display:flex;
+align-items:baseline;
+justify-content:space-between;
+gap:12px;
+margin-bottom:7px}
+.control label{font-size:13px;
+font-weight:600}
+.control output{font:500 13px Orbitron;
+font-variant-numeric:tabular-nums}
+.control input{width:100%;
+accent-color:#007986}
+.range-ends{display:flex;
+justify-content:space-between;
+font-size:11px;
+color:#475960}
+.wave-row{display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:7px;
+margin:22px 0 16px}
+.wave-row button,.route-clear,.preset{min-height:39px;
+border:1px solid #53666b;
+background:#e5e9e8;
+color:#243138;
+transition:background-color .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease)}
+.wave-row button[aria-pressed=true]{background:#0a5963;
+color:#f0ffff;
+border-color:#0a5963}
+.play-row{display:flex;
+gap:9px}
+.play-row button{flex:1}
+.panel .button-primary{border:0;
+background:#073b43;
+color:#e7fcff}
+.patchbox{margin-top:20px;
+padding:13px;
+background:#bac5c6;
+border:1px solid #78888b}
+.patchbox-top{display:flex;
+justify-content:space-between;
+gap:10px;
+align-items:center;
+font-size:12px;
+font-weight:600}
+.patchbox svg{display:block;
+width:100%;
+height:auto;
+margin-top:6px;
+touch-action:none}
+.patch-path{fill:none;
+stroke:#087f8d;
+stroke-width:5;
+stroke-linecap:round;
+filter:drop-shadow(0 2px 1px #263a3d)}
+.jack{fill:#22383d;
+stroke:#007f8d;
+stroke-width:3;
+cursor:grab;
+touch-action:none}
+.jack:active{cursor:grabbing}
+.patch-label{font:11px "IBM Plex Sans",sans-serif;
+fill:#18282c}
+.route-clear{padding:4px 10px;
+min-height:30px;
+font-size:12px}
+.statusline{min-height:20px;
+margin:12px 0 0;
+color:#40565d;
+font-size:12px}
+
+.readout{display:grid;
+grid-template-columns:repeat(4,1fr);
+margin-top:15px;
+border:1px solid #ffffff1c;
+background:#151d22}
+.readout div{padding:14px 17px;
+border-right:1px solid #ffffff14}
+.readout div:last-child{border:0}
+.readout span{display:block;
+color:var(--muted);
+font-size:12px}
+.readout strong{display:block;
+margin-top:3px;
+font:500 17px Orbitron;
+color:var(--ink);
+font-variant-numeric:tabular-nums}
+.readout strong i{font-style:normal;
+color:var(--accent)}
+
+.catalog{background:#141a1e}
+.catalog-grid{display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:12px}
+.module{min-width:0;
+padding:23px 20px 24px;
+min-height:270px;
+display:flex;
+flex-direction:column;
+background:linear-gradient(160deg,#202a30,#171e23);
+border:1px solid #ffffff18;
+transition:border-color .25s var(--ease),transform .25s var(--ease)}
+.module:hover{border-color:#00e5ff75;
+transform:translateY(-3px)}
+.module-plate{height:100px;
+margin-bottom:20px;
+padding:13px;
+display:flex;
+align-items:center;
+justify-content:center;
+position:relative;
+background:linear-gradient(150deg,#d5dbd9,#819197);
+border:1px solid #f4ffff70;
+box-shadow:inset 0 2px 5px #fff9,0 5px 12px #0004;
+color:#162126}
+.module-plate::before,.module-plate::after{content:"";
+position:absolute;
+width:7px;
+height:7px;
+border-radius:50%;
+background:#33444b;
+box-shadow:inset 0 1px 2px #000}
+.module-plate::before{top:8px;
+left:8px}
+.module-plate::after{bottom:8px;
+right:8px}
+.module-plate svg{width:56px;
+height:56px}
+.module-plate svg *{stroke:#0c6975;
+fill:none;
+stroke-width:1.5}
+.module h3{margin:0 0 6px;
+font:500 17px Orbitron}
+.module p{margin:0 0 20px;
+color:var(--muted);
+font-size:13px}
+.module-foot{display:flex;
+justify-content:space-between;
+gap:10px;
+margin-top:auto;
+padding-top:11px;
+border-top:1px solid #ffffff19;
+color:#d5e0e4;
+font-size:12px}
+.module-foot strong{color:var(--accent);
+font-weight:500;
+font-variant-numeric:tabular-nums}
+
+.design-grid{display:grid;
+grid-template-columns:minmax(0,1fr) minmax(0,.8fr);
+gap:22px}
+.diagram{padding:25px;
+background:#0c1216;
+border:1px solid #ffffff1d}
+.diagram svg{display:block;
+width:100%;
+height:auto}
+.diagram-label{fill:#a9bbc2;
+font:12px "IBM Plex Sans",sans-serif}
+.diagram-title{fill:#e8f1f5;
+font:500 13px Orbitron,sans-serif}
+.diagram-wire{fill:none;
+stroke:#00e5ff;
+stroke-width:2}
+.diagram-soft{fill:none;
+stroke:#ffffff28;
+stroke-width:1}
+.notes{display:grid;
+gap:10px}
+.note{padding:19px 20px;
+background:var(--surface);
+border-left:2px solid var(--accent)}
+.note h3{margin:0 0 6px;
+font:500 16px Orbitron}
+.note p{margin:0;
+color:var(--muted);
+font-size:14px}
+.specs{background:#d9dede;
+color:#172126}
+.specs .head>p{color:#4a5c62}
+.spec-layout{display:grid;
+grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
+gap:52px;
+align-items:start}
+.spec-intro h2{margin:0 0 18px;
+font:500 clamp(2.2rem,4vw,4rem)/.98 Orbitron;
+letter-spacing:-.055em}
+.spec-intro p{max-width:380px;
+color:#52646a}
+.spec-table{width:100%;
+border-collapse:collapse}
+.spec-table th,.spec-table td{padding:15px 4px;
+border-bottom:1px solid #1721262a;
+text-align:left;
+vertical-align:top}
+.spec-table th{width:40%;
+color:#516168;
+font-size:13px;
+font-weight:500}
+.spec-table td{font-variant-numeric:tabular-nums}
+.spec-table tr:last-child th,.spec-table tr:last-child td{border:0}
+.workflow{display:grid;
+grid-template-columns:repeat(3,1fr);
+border-top:1px solid var(--line)}
+.step{padding:21px 24px 5px 0;
+min-width:0}
+.step+.step{padding-left:24px;
+border-left:1px solid var(--line)}
+.step-index{color:var(--accent);
+font:500 13px Orbitron}
+.step h3{margin:14px 0 8px;
+font:500 17px Orbitron}
+.step p{margin:0;
+color:var(--muted);
+font-size:14px}
+.quote{margin-top:50px;
+padding:28px clamp(20px,4vw,52px);
+border:1px solid #ffffff1d;
+display:grid;
+grid-template-columns:1fr auto;
+align-items:center;
+gap:25px;
+background:radial-gradient(ellipse at 100% 50%,#00e5ff10,transparent 52%),var(--surface)}
+.quote blockquote{margin:0;
+max-width:680px;
+font:400 clamp(1.2rem,2.3vw,2rem)/1.3 Orbitron;
+letter-spacing:-.035em}
+.quote cite{color:var(--muted);
+font-size:13px;
+font-style:normal}
+.footer{padding:28px 7vw 40px;
+display:flex;
+align-items:start;
+justify-content:space-between;
+gap:25px;
+border-top:1px solid var(--line);
+color:var(--muted);
+font-size:13px}
+.footer-main{display:grid;
+gap:9px}
+.footer a{color:var(--ink)}
+.craft{max-width:570px}
+.craft summary{cursor:pointer;
+color:var(--ink)}
+.craft p{margin:9px 0 0;
+line-height:1.65}
+
+@media(max-width:900px){.bench{grid-template-columns:1fr}
+.scope{min-height:390px}
+.panel{display:grid;
+grid-template-columns:1fr 1fr;
+gap:0 22px}
+.panel h3,.patchbox,.wave-row,.play-row,.statusline{grid-column:1/-1}
+.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.design-grid,.spec-layout{grid-template-columns:1fr}
+.spec-layout{gap:30px}
+.hero-meta{display:none}
+}
+
+@media(max-width:720px){.header{min-height:64px;
+padding:10px 5vw;
+align-items:flex-start;
+flex-wrap:wrap;
+gap:8px 16px}
+.brand{margin-top:5px;
+font-size:14px}
+.nav{max-width:100%;
+flex-wrap:wrap;
+gap:8px 15px;
+font-size:12px}
+.hero{height:810px;
+min-height:720px;
+max-height:100svh}
+.hero-copy{padding:0 6vw 10vh;
+width:100%}
+.hero h1{font-size:clamp(3rem,13.5vw,6rem)}
+.hero p{font-size:15px}
+.section{padding:68px 6vw}
+.head,.studio-top{display:block}
+.head>p,.studio-top p{margin-top:16px}
+.scope{min-height:310px}
+.panel{display:block;
+padding:19px}
+.readout{grid-template-columns:1fr 1fr}
+.readout div:nth-child(2){border-right:0}
+.readout div:nth-child(-n+2){border-bottom:1px solid #ffffff14}
+.catalog-grid{grid-template-columns:1fr}
+.module{min-height:235px}
+.workflow{grid-template-columns:1fr}
+.step,.step+.step{padding:19px 0;
+border-left:0;
+border-bottom:1px solid var(--line)}
+.quote{grid-template-columns:1fr}
+.footer{display:grid}
+.diagram{padding:12px}
+}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
+*,*::before,*::after{animation-duration:.01ms!important;
+animation-iteration-count:1!important;
+transition-duration:.01ms!important}
+}
+
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="header">
+<a class="brand" href="#top">PULSE <span>/</span> MODULAR</a>
+<nav class="nav" aria-label="Main navigation">
+<a href="#instrument">Instrument</a>
+<a href="#modules">Modules</a>
+<a href="#design">Design notes</a>
+<a class="return" href="../index.html">← Playground</a>
+</nav>
+</header>
+<main id="top">
+<section class="hero" aria-labelledby="hero-title">
+<canvas id="heroScope" aria-label="Animated cyan oscillator trace">
+</canvas>
+<div class="hero-copy">
+<h1 id="hero-title">Make room<br>for sound.</h1>
+<p>A tactile analog voice for the open-ended rack. Tune it, patch it, then follow the current.</p>
+<a class="button-primary" href="#instrument">Enter the signal path</a>
+</div>
+<div class="hero-meta">
+<strong>PM / 04</strong>
+<span>Discrete voltage controlled voice</span>
+<span>Designed and built in Berlin</span>
+</div>
+</section>
+<section class="section studio" id="instrument">
+<div class="studio-top">
+<h2>The voice bench</h2>
+<p>Set a fundamental, shape its harmonics and route two oscillators through a low-pass stage.</p>
+</div>
+<div class="bench">
+<div class="scope">
+<canvas id="scope" aria-label="Live waveform oscilloscope">
+</canvas>
+<div class="scope-head">
+<span>Output monitor</span>
+<span id="scopeMode">Sine / dual voice</span>
+</div>
+<div class="scope-foot">
+<span>Time base 5 ms/div</span>
+<strong id="readHz">220 Hz</strong>
+</div>
+</div>
+<aside class="panel" aria-label="Synthesizer controls">
+<h3>Oscillator bench</h3>
+<div class="control">
+<div class="control-top">
+<label for="freq">VCO pitch</label>
+<output id="freqOut" for="freq">220 Hz</output>
+</div>
+<input id="freq" type="range" min="55" max="880" value="220">
+<div class="range-ends">
+<span>55 Hz</span>
+<span>880 Hz</span>
+</div>
+</div>
+<div class="control">
+<div class="control-top">
+<label for="cutoff">VCF cutoff</label>
+<output id="cutOut" for="cutoff">1.8 kHz</output>
+</div>
+<input id="cutoff" type="range" min="200" max="8000" value="1800">
+<div class="range-ends">
+<span>200 Hz</span>
+<span>8 kHz</span>
+</div>
+</div>
+<div class="control">
+<div class="control-top">
+<label for="detune">Voice spread</label>
+<output id="detuneOut" for="detune">8 cents</output>
+</div>
+<input id="detune" type="range" min="0" max="40" value="8">
+<div class="range-ends">
+<span>Unison</span>
+<span>40 cents</span>
+</div>
+</div>
+<div class="wave-row" role="group" aria-label="Oscillator waveform">
+<button data-wave="sine" aria-pressed="true">Sine</button>
+<button data-wave="triangle" aria-pressed="false">Triangle</button>
+<button data-wave="sawtooth" aria-pressed="false">Sawtooth</button>
+</div>
+<div class="play-row">
+<button class="button-primary" id="play">Start oscillator</button>
+<button class="button-quiet" id="strike">Strike</button>
+</div>
+<div class="patchbox">
+<div class="patchbox-top">
+<span>Patch bay</span>
+<button class="route-clear" id="resetPatch">Reset route</button>
+</div>
+<svg id="patchSvg" viewBox="0 0 400 170" role="img" aria-label="Drag a socket to route oscillator A or B through the filter and output">
+<path class="patch-path" id="routeA" d="M90 42 C165 42 235 42 310 42">
+</path>
+<path class="patch-path" id="routeB" d="M90 128 C165 128 235 128 310 128">
+</path>
+<text class="patch-label" x="8" y="46">VCO A</text>
+<text class="patch-label" x="8" y="132">VCO B</text>
+<text class="patch-label" x="328" y="46">VCF</text>
+<text class="patch-label" x="328" y="132">OUT</text>
+<circle class="jack" data-port="a" cx="90" cy="42" r="9">
+</circle>
+<circle class="jack" data-port="b" cx="90" cy="128" r="9">
+</circle>
+<circle class="jack" data-port="filter" cx="310" cy="42" r="9">
+</circle>
+<circle class="jack" data-port="out" cx="310" cy="128" r="9">
+</circle>
+</svg>
+<p class="statusline" id="patchStatus" aria-live="polite">VCO A to VCF, VCO B to output.</p>
+</div>
+</aside>
+</div>
+<div class="readout">
+<div>
+<span>Pitch</span>
+<strong id="pitchRead">220 <i>Hz</i>
+</strong>
+</div>
+<div>
+<span>Cutoff</span>
+<strong id="cutRead">1.8 <i>kHz</i>
+</strong>
+</div>
+<div>
+<span>Waveform</span>
+<strong id="waveRead">Sine</strong>
+</div>
+<div>
+<span>Voices</span>
+<strong>2 <i>VCO</i>
+</strong>
+</div>
+</div>
+</section>
+<section class="section catalog" id="modules">
+<div class="head">
+<div>
+<p class="eyebrow">The instrument family</p>
+<h2>Built as a system.</h2>
+</div>
+<p>Four focused modules give a compact voice the range to move from a stable tone into restless, evolving texture.</p>
+</div>
+<div class="catalog-grid">
+<article class="module">
+<div class="module-plate">
+<svg viewBox="0 0 60 60" aria-hidden="true">
+<path d="M7 31h8l5-17 9 34 7-25 6 17 5-9h13"/>
+</svg>
+</div>
+<h3>VCO / Core</h3>
+<p>Matched discrete pair with temperature-compensated pitch and a wide musical tracking range.</p>
+<div class="module-foot">
+<span>1 V / octave</span>
+<strong>55 to 880 Hz</strong>
+</div>
+</article>
+<article class="module">
+<div class="module-plate">
+<svg viewBox="0 0 60 60" aria-hidden="true">
+<path d="M6 12h48M6 24h48M6 36h48M6 48h48M12 6v48M24 6v48M36 6v48M48 6v48"/>
+<circle cx="36" cy="24" r="7"/>
+</svg>
+</div>
+<h3>VCF / Ladder</h3>
+<p>Four-pole transistor ladder with voltage control, a resonant edge and measured headroom.</p>
+<div class="module-foot">
+<span>24 dB / octave</span>
+<strong>20 Hz to 18 kHz</strong>
+</div>
+</article>
+<article class="module">
+<div class="module-plate">
+<svg viewBox="0 0 60 60" aria-hidden="true">
+<path d="M8 47V15h8v32M23 47V9h8v38M38 47V21h8v26"/>
+<path d="M8 12h38"/>
+</svg>
+</div>
+<h3>ENV / Shape</h3>
+<p>Quick attack and long release keep transients articulate while slow modulation stays smooth.</p>
+<div class="module-foot">
+<span>Attack to release</span>
+<strong>1 ms to 8 s</strong>
+</div>
+</article>
+<article class="module">
+<div class="module-plate">
+<svg viewBox="0 0 60 60" aria-hidden="true">
+<path d="M8 18h44v24H8zM14 24h32M14 30h32M14 36h19"/>
+<circle cx="43" cy="36" r="3"/>
+</svg>
+</div>
+<h3>OUT / Balanced</h3>
+<p>Low-noise output driver holds detail over long patch runs and protects downstream inputs.</p>
+<div class="module-foot">
+<span>Nominal +4 dBu</span>
+<strong>Headroom +18 dBu</strong>
+</div>
+</article>
+</div>
+</section>
+<section class="section" id="design">
+<div class="head">
+<div>
+<p class="eyebrow">Signal architecture</p>
+<h2>Voltage makes the route.</h2>
+</div>
+<p>Each stage is useful on its own. The wiring is direct, the control response is predictable and the patch remains readable at a glance.</p>
+</div>
+<div class="design-grid">
+<div class="diagram">
+<svg viewBox="0 0 720 340" role="img" aria-label="Pulse Modular signal architecture from two oscillators through filter and output">
+<defs>
+<linearGradient id="glow" x1="0" x2="1">
+<stop stop-color="#00e5ff" stop-opacity=".3"/>
+<stop offset="1" stop-color="#00e5ff" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<path class="diagram-soft" d="M20 48h680M20 110h680M20 170h680M20 230h680M20 292h680"/>
+<path class="diagram-wire" d="M175 105H315V170H445V230H550"/>
+<path class="diagram-wire" d="M175 230H315V170"/>
+<rect x="48" y="72" width="128" height="66" rx="2" fill="#1b2c32" stroke="#00e5ff66"/>
+<rect x="48" y="198" width="128" height="66" rx="2" fill="#1b2c32" stroke="#00e5ff66"/>
+<rect x="315" y="138" width="130" height="64" rx="2" fill="#1b2c32" stroke="#00e5ff"/>
+<rect x="550" y="198" width="120" height="64" rx="2" fill="#1b2c32" stroke="#ffffff55"/>
+<text class="diagram-title" x="75" y="101">VCO A</text>
+<text class="diagram-label" x="75" y="121">pitch core</text>
+<text class="diagram-title" x="75" y="227">VCO B</text>
+<text class="diagram-label" x="75" y="247">detuned voice</text>
+<text class="diagram-title" x="347" y="166">VCF</text>
+<text class="diagram-label" x="341" y="185">4-pole ladder</text>
+<text class="diagram-title" x="580" y="226">OUTPUT</text>
+<text class="diagram-label" x="572" y="246">balanced line</text>
+<circle cx="315" cy="170" r="4" fill="#00e5ff"/>
+<circle cx="445" cy="170" r="4" fill="#00e5ff"/>
+<circle cx="550" cy="230" r="4" fill="#00e5ff"/>
+</svg>
+</div>
+<div class="notes">
+<article class="note">
+<h3>Tracking without drift</h3>
+<p>The VCO pair is calibrated across five octaves. A buffered reference keeps pitch stable as the rack warms.</p>
+</article>
+<article class="note">
+<h3>Resonance with control</h3>
+<p>Feedback rises gradually through the filter range, leaving useful level before self-oscillation.</p>
+</article>
+<article class="note">
+<h3>Patch before playback</h3>
+<p>Move a socket to a destination. The bench updates its route readout and carries the selected filter path into the audio graph.</p>
+</article>
+</div>
+</div>
+</section>
+<section class="section specs">
+<div class="spec-layout">
+<div class="spec-intro">
+<p class="eyebrow">Engineering notes</p>
+<h2>Made for the long patch.</h2>
+<p>Panel geometry, electrical limits and calibration targets are documented so the module can sit comfortably beside a mixed rack. Each unit is burn-tested with a full octave sweep, a sustained filter resonance and a representative capacitive cable load.</p>
+<p>Power figures assume a 12 V Eurorack bus with both voices active. Leave 2 HP between the faceplate and a tall neighbouring control if the rack is installed in a shallow case.</p>
+</div>
+<table class="spec-table">
+<tbody>
+<tr>
+<th scope="row">Format</th>
+<td>14 HP, 40 mm depth</td>
+</tr>
+<tr>
+<th scope="row">Power draw</th>
+<td>+12 V 92 mA / -12 V 68 mA</td>
+</tr>
+<tr>
+<th scope="row">Pitch input</th>
+<td>1 V / octave, ±5 V range</td>
+</tr>
+<tr>
+<th scope="row">Input impedance</th>
+<td>100 kΩ nominal</td>
+</tr>
+<tr>
+<th scope="row">Filter response</th>
+<td>4-pole low-pass, 24 dB / octave</td>
+</tr>
+<tr>
+<th scope="row">Output impedance</th>
+<td>1 kΩ, short-circuit protected</td>
+</tr>
+<tr>
+<th scope="row">Noise floor</th>
+<td>-88 dBu, 20 Hz to 20 kHz</td>
+</tr>
+<tr>
+<th scope="row">Panel material</th>
+<td>2 mm brushed aluminium</td>
+</tr>
+<tr>
+<th scope="row">Calibration window</th>
+<td>20 to 26 °C ambient</td>
+</tr>
+<tr>
+<th scope="row">Warm-up period</th>
+<td>12 minutes before precision tuning</td>
+</tr>
+<tr>
+<th scope="row">Factory burn-in</th>
+<td>8 hours under continuous signal</td>
+</tr>
+<tr>
+<th scope="row">Included hardware</th>
+<td>M3 black screws and keyed power lead</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="section">
+<div class="head">
+<div>
+<p class="eyebrow">A first patch</p>
+<h2>From steady tone to motion.</h2>
+</div>
+<p>A small, repeatable route can teach the whole instrument: establish pitch, add harmonic movement, then balance the two voices.</p>
+</div>
+<div class="workflow">
+<article class="step">
+<span class="step-index">01</span>
+<h3>Set the fundamental</h3>
+<p>Start at 220 Hz with the two oscillators close to unison. Choose a sine wave to hear the clean reference.</p>
+</article>
+<article class="step">
+<span class="step-index">02</span>
+<h3>Open the ladder</h3>
+<p>Raise cutoff until the sawtooth gains a clear edge. Back down slowly to find the point where the upper harmonics settle.</p>
+</article>
+<article class="step">
+<span class="step-index">03</span>
+<h3>Widen the pair</h3>
+<p>Add a few cents of spread and route both outputs into the filter. A restrained detune gives the note width without losing its center.</p>
+</article>
+</div>
+<div class="quote">
+<blockquote>“The instrument should make the next patch feel obvious, then leave room for the unexpected.”</blockquote>
+<cite>Pulse Modular design principle</cite>
+</div>
+</section>
+</main>
+<footer class="footer">
+<div class="footer-main">
+<a href="../index.html">← Playground</a>
+<span>Pulse Modular · Hand assembled in Berlin</span>
+</div>
+<details class="craft">
+<summary>Craft notes</summary>
+<p>The hero and monitor are procedural canvas traces. The playable bench uses two Web Audio oscillators, a resonant low-pass filter and an SVG patch bay. All visuals are drawn in CSS, SVG or canvas without raster assets.</p>
+</details>
+</footer>
+<script>
+(()=>{const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function canvasLoop(canvas,hero=false){const c=canvas,ctx=c.getContext('2d');
+let w=0,h=0,dpr=1,phase=0,raf=0;
+function size(){const r=c.getBoundingClientRect();
+dpr=Math.min(devicePixelRatio||1,2);
+w=Math.max(1,r.width);
+h=Math.max(1,r.height);
+c.width=Math.round(w*dpr);
+c.height=Math.round(h*dpr);
+ctx.setTransform(dpr,0,0,dpr,0,0)}
+function draw(){ctx.clearRect(0,0,w,h);
+const mid=h*(hero?.51:.53),amp=Math.min(h*.27,hero?175:135);
+ctx.strokeStyle=hero?'rgba(0,229,255,.08)':'rgba(125,180,193,.11)';
+ctx.lineWidth=1;
+for(let x=0;
+x<w;
+x+=Math.max(34,w/28)){ctx.beginPath();
+ctx.moveTo(x,0);
+ctx.lineTo(x,h);
+ctx.stroke()}
+for(let y=0;
+y<h;
+y+=Math.max(28,h/14)){ctx.beginPath();
+ctx.moveTo(0,y);
+ctx.lineTo(w,y);
+ctx.stroke()}
+for(let layer=0;
+layer<3;
+layer++){ctx.beginPath();
+ctx.lineWidth=layer===0?2.3:1;
+ctx.strokeStyle=layer===0?'#00e5ff':`rgba(0,229,255,${.21-layer*.05}
+)`;
+for(let x=0;
+x<=w;
+x+=2){const t=x/w*Math.PI*(hero?5.5:7)+phase*(1+layer*.08)+layer*.7;
+const v=Math.sin(t)+.22*Math.sin(t*2.03+phase*.3)+.08*Math.sin(t*3.01-layer);
+const y=mid-v*amp*(layer===0?1:.7);
+if(x===0)ctx.moveTo(x,y);
+else ctx.lineTo(x,y)}
+ctx.stroke()}
+const g=ctx.createRadialGradient(w*.5,mid,1,w*.5,mid,w*.45);
+g.addColorStop(0,'rgba(0,229,255,.045)');
+g.addColorStop(1,'rgba(0,229,255,0)');
+ctx.fillStyle=g;
+ctx.fillRect(0,0,w,h);
+if(!reduced){phase+=.018;
+raf=requestAnimationFrame(draw)}
+}
+size();
+draw();
+new ResizeObserver(()=>{cancelAnimationFrame(raf);
+size();
+draw()}
+).observe(c)}
+canvasLoop(document.querySelector('#heroScope'),true);
+canvasLoop(document.querySelector('#scope'));
+
+const freq=document.querySelector('#freq'),cut=document.querySelector('#cutoff'),det=document.querySelector('#detune'),freqOut=document.querySelector('#freqOut'),cutOut=document.querySelector('#cutOut'),detOut=document.querySelector('#detuneOut');
+let wave='sine',audio=null,filter=null,osc=[],gains=[],started=false,routeA='filter',routeB='out';
+function hz(v){return v>=1000?(v/1000).toFixed(1)+' kHz':v+' Hz'}
+function tune(){const f=+freq.value,k=+cut.value,d=+det.value;
+freqOut.value=f+' Hz';
+cutOut.value=hz(k);
+detOut.value=d+' cents';
+document.querySelector('#readHz').textContent=f+' Hz';
+document.querySelector('#pitchRead').innerHTML=f+' <i>Hz</i>';
+document.querySelector('#cutRead').innerHTML=(k/1000).toFixed(1)+' <i>kHz</i>';
+if(audio){osc[0].frequency.setTargetAtTime(f,audio.currentTime,.025);
+osc[1].frequency.setTargetAtTime(f,audio.currentTime,.025);
+osc[1].detune.setTargetAtTime(d,audio.currentTime,.025);
+filter.frequency.setTargetAtTime(k,audio.currentTime,.04)}
+}
+[freq,cut,det].forEach(e=>e.addEventListener('input',tune));
+tune();
+function setWave(next){wave=next;
+document.querySelector('#waveRead').textContent=next[0].toUpperCase()+next.slice(1);
+document.querySelector('#scopeMode').textContent=next+' / dual voice';
+document.querySelectorAll('[data-wave]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.wave===next)));
+osc.forEach(o=>o.type=next)}
+document.querySelectorAll('[data-wave]').forEach(b=>b.addEventListener('click',()=>setWave(b.dataset.wave)));
+function connectRoute(){if(!audio)return;
+osc.forEach((o,i)=>{try{o.disconnect()}
+catch{}
+;
+if((i===0?routeA:routeB)==='filter')o.connect(filter);
+else o.connect(gains[i])}
+);
+filter.disconnect();
+filter.connect(audio.destination)}
+async function start(){audio=new AudioContext();
+if(audio.state==='suspended')await audio.resume();
+filter=audio.createBiquadFilter();
+filter.type='lowpass';
+filter.frequency.value=+cut.value;
+filter.Q.value=1.1;
+filter.connect(audio.destination);
+for(let i=0;
+i<2;
+i++){const o=audio.createOscillator(),g=audio.createGain();
+o.type=wave;
+o.frequency.value=+freq.value;
+o.detune.value=i?+det.value:0;
+g.gain.value=.045;
+o.connect(g);
+g.connect(audio.destination);
+o.start();
+osc.push(o);
+gains.push(g)}
+connectRoute();
+started=true;
+document.querySelector('#play').textContent='Stop oscillator'}
+async function stop(){osc.forEach(o=>{try{o.stop()}
+catch{}
+}
+);
+if(audio)await audio.close();
+audio=null;
+filter=null;
+osc=[];
+gains=[];
+started=false;
+document.querySelector('#play').textContent='Start oscillator'}
+document.querySelector('#play').addEventListener('click',()=>started?stop():start());
+document.querySelector('#strike').addEventListener('click',async()=>{if(!audio)await start();
+const now=audio.currentTime;
+gains.forEach(g=>{g.gain.cancelScheduledValues(now);
+g.gain.setValueAtTime(.001,now);
+g.gain.exponentialRampToValueAtTime(.075,now+.012);
+g.gain.exponentialRampToValueAtTime(.001,now+.48)}
+)}
+);
+
+const svg=document.querySelector('#patchSvg'),jacks=[...svg.querySelectorAll('.jack')];
+let drag=null;
+function point(e){const p=svg.createSVGPoint();
+p.x=e.clientX;
+p.y=e.clientY;
+return p.matrixTransform(svg.getScreenCTM().inverse())}
+function pathFor(which,target){const source=which==='a'?{x:90,y:42}
+:{x:90,y:128}
+;
+const dest={x:+target.getAttribute('cx'),y:+target.getAttribute('cy')}
+;
+document.querySelector('#route'+which.toUpperCase()).setAttribute('d',`M${source.x}
+ ${source.y}
+ C${source.x+80}
+ ${source.y}
+ ${dest.x-80}
+ ${dest.y}
+ ${dest.x}
+ ${dest.y}
+`);
+if(which==='a')routeA=target.dataset.port;
+else routeB=target.dataset.port;
+connectRoute();
+const names={filter:'VCF',out:'output',a:'VCO A',b:'VCO B'}
+;
+document.querySelector('#patchStatus').textContent='VCO '+which.toUpperCase()+' to '+names[target.dataset.port]+'.'}
+jacks.forEach(j=>j.addEventListener('pointerdown',e=>{if(j.dataset.port!=='a'&&j.dataset.port!=='b')return;
+drag=j;
+svg.setPointerCapture(e.pointerId)}
+));
+svg.addEventListener('pointerup',e=>{if(!drag)return;
+const p=point(e),target=jacks.find(j=>{const dx=+j.getAttribute('cx')-p.x,dy=+j.getAttribute('cy')-p.y;
+return Math.hypot(dx,dy)<22&&j!==drag}
+);
+if(target&&target.dataset.port!=='a'&&target.dataset.port!=='b')pathFor(drag.dataset.port,target);
+drag=null}
+);
+document.querySelector('#resetPatch').addEventListener('click',()=>{routeA='filter';
+routeB='out';
+document.querySelector('#routeA').setAttribute('d','M90 42 C165 42 235 42 310 42');
+document.querySelector('#routeB').setAttribute('d','M90 128 C165 128 235 128 310 128');
+connectRoute();
+document.querySelector('#patchStatus').textContent='VCO A to VCF, VCO B to output.'}
+);
+}
+)();
+
+</script>
+</body>
 </html>
