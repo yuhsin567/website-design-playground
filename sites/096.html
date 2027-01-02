@@ -1,409 +1,1083 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rooftop Reel | Summer film nights</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-
-:root{
---bg:#0c1526;
---surface:#162440;
---ink:#f5f7fa;
---muted:#9bb0ce;
---accent:#ffb703;
---line:#30405e}
-*{
-box-sizing:border-box}
-body{
-margin:0;
-background:var(--bg);
-color:var(--ink);
-font:14px 'DM Sans',Arial,sans-serif}
-a{
-color:inherit;
-text-decoration:none}
-header{
-height:68px;
-padding:0 5vw;
-display:flex;
-align-items:center;
-justify-content:space-between;
-border-bottom:1px solid #ffffff20}
-.brand{
-font:500 20px Oswald;
-letter-spacing:.015em}
-nav{
-display:flex;
-gap:24px;
-color:var(--muted);
-font-size:13px}
-.sky{
-position:relative;
-min-height:450px;
-overflow:hidden;
-padding:26px 5vw;
-background:linear-gradient(180deg,#182b4b 0%,#30466d 52%,#d18b67 100%)}
-.sky:after{
-content:'';
-position:absolute;
-inset:0;
-background:linear-gradient(90deg,#0c1526aa,transparent 68%);
-pointer-events:none}
-.sun{
-position:absolute;
-right:16%;
-bottom:99px;
-width:80px;
-height:80px;
-border-radius:50%;
-background:#ffcf8a;
-box-shadow:0 0 72px 31px #ffbd73a6}
-.rooftops{
-position:absolute;
-bottom:0;
-left:0;
-right:0;
-height:126px;
-background:linear-gradient(0deg,#101621,#1e2c40);
-clip-path:polygon(0 42%,12% 42%,12% 24%,20% 24%,20% 48%,33% 48%,33% 10%,38% 10%,38% 42%,54% 42%,54% 31%,64% 31%,64% 50%,74% 50%,74% 14%,82% 14%,82% 38%,92% 38%,92% 28%,100% 28%,100% 100%,0 100%)}
-.beam{
-position:absolute;
-width:300px;
-height:290px;
-left:45%;
-bottom:66px;
-background:linear-gradient(180deg,#ffe4ad40,#ffe4ad04);
-clip-path:polygon(47% 100%,53% 100%,100% 0,0 0);
-mix-blend-mode:screen;
-animation:sweep 11s ease-in-out infinite alternate}
-.projector{
-position:absolute;
-bottom:80px;
-left:46%;
-width:28px;
-height:18px;
-border-radius:4px;
-background:#e3d9c5;
-box-shadow:18px 1px 0 #968d7f}
-.heroText{
-position:relative;
-z-index:2;
-max-width:690px}
-.heroText h1{
-font:600 clamp(55px,9.4vw,115px)/.88 Oswald;
-letter-spacing:-.025em;
-text-transform:none;
-margin:22px 0 13px}
-.heroText p{
-margin:0;
-max-width:380px;
-line-height:1.55;
-color:#e4e8f0}
-.heroText button{
-background:var(--accent);
-border:0;
-color:#1b1a18;
-padding:12px 18px;
-margin-top:19px;
-font-weight:700}
-.sunset{
-position:absolute;
-z-index:2;
-right:5vw;
-top:30px;
-text-align:right;
-color:#e6e9ef;
-font-size:13px}
-.sunset strong{
-display:block;
-font:500 27px Oswald;
-color:var(--accent);
-font-variant-numeric:tabular-nums}
-.content{
-margin:0 5vw}
-.timeline{
-margin-top:27px;
-border:1px solid var(--line);
-background:#101c32;
-display:grid;
-grid-template-columns:repeat(4,1fr)}
-.time{
-padding:16px 19px;
-border-right:1px solid var(--line)}
-.time:last-child{
-border:0}
-.time small{
-color:var(--muted);
-display:block;
-font-size:13px}
-.time b{
-display:block;
-font:500 19px Oswald;
-margin:5px 0}
-.time span{
-font-size:13px;
-color:#d3dbe8}
-.split{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:30px;
-margin:39px 0}
-.block{
-border-top:1px solid var(--line);
-padding-top:14px}
-.block h2{
-font:500 24px Oswald;
-margin:0 0 12px}
-.block p{
-color:var(--muted);
-line-height:1.55}
-.seats{
-display:flex;
-gap:8px;
-flex-wrap:wrap;
-margin-top:15px}
-.seats button{
-background:transparent;
-border:1px solid #53647d;
-color:var(--ink);
-padding:9px 11px}
-.seats button[aria-pressed=true]{
-border-color:var(--accent);
-background:#ffb7031c;
-color:var(--accent)}
-.reservation{
-margin-top:12px;
-font-size:13px;
-color:var(--muted)}
-.films{
-display:flex;
-gap:8px;
-flex-wrap:wrap}
-.film{
-background:#1b2a46;
-border:1px solid #344667;
-color:white;
-padding:10px 12px}
-.film[aria-pressed=true]{
-background:var(--accent);
-color:#121a27;
-border-color:var(--accent)}
-.film span{
-display:block;
-font-size:13px;
-opacity:.75}
-.vote{
-font-size:13px;
-color:var(--muted);
-margin-top:12px}
-.vote strong{
-color:var(--accent);
-font-variant-numeric:tabular-nums}
-.craft{
-margin:0 5vw 28px;
-color:var(--muted);
-font-size:13px}
-.craft details{
-border-top:1px solid var(--line);
-padding-top:13px}
-.craft summary{
-cursor:pointer;
-color:var(--ink)}
-.craft p{
-max-width:690px;
-line-height:1.6}
-footer{
-margin:10px 5vw 20px;
-color:var(--muted);
-font-size:13px;
-display:flex;
-justify-content:space-between}
-@keyframes sweep{
-from{
-transform:translateX(-25px);
-opacity:.55}
-to{
-transform:translateX(36px);
-opacity:.9}
-}
-button{
-font:inherit;
-cursor:pointer}
-button:focus-visible,a:focus-visible{
-outline:2px solid var(--accent);
-outline-offset:3px}
-@media(max-width:700px){
-header{
-height:60px;
-padding:0 17px}
-nav{
-gap:11px;
-font-size:13px}
-.sky{
-min-height:420px;
-padding:24px 17px}
-.heroText h1{
-font-size:72px}
-.sunset{
-right:17px;
-top:20px}
-.beam{
-left:40%}
-.content{
-margin:0 15px}
-.timeline{
-grid-template-columns:1fr 1fr}
-.time:nth-child(2){
-border-right:0}
-.time:nth-child(-n+2){
-border-bottom:1px solid var(--line)}
-.split{
-grid-template-columns:1fr;
-gap:23px}
-.craft{
-margin:0 16px 20px}
-footer{
-margin:10px 16px 20px;
-display:block}
-footer span{
-display:block;
-margin-top:9px}
-}
-@media(prefers-reduced-motion:reduce){
-.beam{
-animation:none}
-}
-
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0C1526">
+  <title>Rooftop Reel | Summer Film Series</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#0C1526;
+      --surface:#162440;
+      --ink:#F5F7FA;
+      --muted:#9BB0CE;
+      --accent:#FFB703;
+      --line:rgba(155,176,206,.24);
+      --lamp-x:52%;
+      --lamp-y:28%;
+    }
+    * { box-sizing:border-box; }
+    html, body { overflow-x:clip; max-width:100%; }
+    body {
+      margin:0;
+      background:var(--bg);
+      color:var(--ink);
+      font:16px/1.55 'DM Sans',Arial,sans-serif;
+      font-variant-numeric:tabular-nums;
+    }
+    body.locked { overflow:hidden; }
+    a { color:inherit; text-decoration:none; }
+    button, input, select { font:inherit; }
+    button { cursor:pointer; }
+    img, canvas, svg { max-width:100%; }
+    h1, h2, h3, p { margin-top:0; }
+    h1, h2, h3, .display { font-family:Oswald,Impact,sans-serif; }
+    h1, h2, h3 { text-wrap:balance; }
+    .wrap { width:min(1120px,calc(100% - 48px)); margin-inline:auto; }
+    .button {
+      min-height:50px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      border:1px solid var(--accent);
+      background:var(--accent);
+      color:#0C1526;
+      padding:12px 18px;
+      font-weight:700;
+      transition:background-color .25s, color .25s, transform .25s cubic-bezier(.22,1,.36,1);
+    }
+    .button:hover { background:transparent; color:var(--accent); transform:translateY(-2px); }
+    .button.dark { background:transparent; color:var(--ink); border-color:var(--line); }
+    .button.dark:hover { border-color:var(--accent); color:var(--accent); }
+    .topbar {
+      height:76px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      border-bottom:1px solid var(--line);
+      position:absolute;
+      z-index:30;
+      left:24px;
+      right:24px;
+    }
+    .brand { display:flex; align-items:center; gap:12px; }
+    .brand-mark {
+      width:38px;
+      height:38px;
+      border:1px solid rgba(245,247,250,.5);
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+    }
+    .brand-mark:before {
+      content:'';
+      width:14px;
+      height:14px;
+      background:var(--accent);
+      clip-path:polygon(100% 50%,0 0,0 100%);
+    }
+    .brand-name { font:500 18px Oswald; letter-spacing:.04em; }
+    nav { display:flex; align-items:center; gap:24px; }
+    nav a { font-size:14px; color:#DCE5F2; }
+    nav a:hover { color:var(--accent); }
+    .menu { display:none; border:0; background:transparent; color:var(--ink); }
+    .hero {
+      min-height:690px;
+      position:relative;
+      overflow:hidden;
+      background:
+        radial-gradient(circle at 78% 58%,rgba(255,183,3,.12),transparent 12%),
+        linear-gradient(145deg,#1A2E52 0%,#101F38 48%,#0C1526 100%);
+      perspective:1200px;
+    }
+    #ambience {
+      position:absolute;
+      inset:76px 0 0;
+      width:100%;
+      height:calc(100% - 76px);
+      opacity:.96;
+      pointer-events:auto;
+    }
+    .sky-grid {
+      position:absolute;
+      inset:76px 0 0;
+      background-image:
+        linear-gradient(rgba(245,247,250,.035) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(245,247,250,.035) 1px,transparent 1px);
+      background-size:64px 64px;
+      mask-image:linear-gradient(to bottom,black,transparent 76%);
+    }
+    .beam {
+      position:absolute;
+      z-index:2;
+      left:var(--lamp-x);
+      top:var(--lamp-y);
+      width:520px;
+      height:620px;
+      transform-origin:top left;
+      transform:translate(-50%,0) rotate(-18deg);
+      background:linear-gradient(150deg,rgba(255,224,160,.35),rgba(255,183,3,.08) 50%,transparent 72%);
+      clip-path:polygon(48% 0,52% 0,100% 100%,0 100%);
+      mix-blend-mode:screen;
+      pointer-events:none;
+      transition:transform .12s linear;
+    }
+    .screen {
+      position:absolute;
+      z-index:4;
+      right:8%;
+      top:180px;
+      width:min(36vw,430px);
+      aspect-ratio:4/5;
+      border:1px solid rgba(245,247,250,.24);
+      background:linear-gradient(145deg,rgba(245,247,250,.12),rgba(245,247,250,.02));
+      box-shadow:
+        30px 38px 80px rgba(0,0,0,.32),
+        inset var(--screen-shadow,18px 12px 42px) rgba(255,183,3,.12);
+      transform:rotateY(-8deg) rotateX(3deg);
+      transform-style:preserve-3d;
+      transition:box-shadow .08s linear, transform .12s linear;
+    }
+    .screen:before {
+      content:'';
+      position:absolute;
+      inset:18px;
+      border:1px solid rgba(245,247,250,.13);
+    }
+    .poster-type {
+      position:absolute;
+      left:28px;
+      right:28px;
+      bottom:25px;
+      transform:translateZ(34px);
+    }
+    .poster-type span { display:block; color:var(--accent); font-size:14px; margin-bottom:8px; }
+    .poster-type strong { display:block; font:500 clamp(44px,6vw,82px)/.86 Oswald; letter-spacing:-.035em; }
+    .sun {
+      position:absolute;
+      z-index:3;
+      right:18%;
+      bottom:86px;
+      width:82px;
+      height:82px;
+      border-radius:50%;
+      background:#FFCF8A;
+      box-shadow:0 0 65px 28px rgba(255,183,3,.24);
+    }
+    .roofline {
+      position:absolute;
+      z-index:5;
+      left:0;
+      right:0;
+      bottom:0;
+      height:126px;
+      background:
+        linear-gradient(90deg,transparent 0 8%,#09101e 8% 17%,transparent 17% 26%,#09101e 26% 38%,transparent 38% 58%,#09101e 58% 68%,transparent 68% 78%,#09101e 78% 91%,transparent 91%);
+      clip-path:polygon(0 48%,8% 48%,8% 28%,17% 28%,17% 54%,26% 54%,26% 18%,38% 18%,38% 50%,58% 50%,58% 28%,68% 28%,68% 55%,78% 55%,78% 16%,91% 16%,91% 46%,100% 46%,100% 100%,0 100%);
+    }
+    .hero-copy {
+      position:absolute;
+      z-index:8;
+      left:max(24px,calc((100% - 1120px)/2));
+      top:210px;
+      width:min(560px,52%);
+    }
+    .eyebrow {
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin-bottom:16px;
+      color:#CAD6E8;
+      font-size:14px;
+    }
+    .eyebrow:before { content:''; width:42px; height:1px; background:var(--accent); }
+    .hero h1 {
+      margin:0 0 18px;
+      font-size:clamp(70px,9vw,128px);
+      line-height:.82;
+      letter-spacing:-.05em;
+      font-weight:500;
+    }
+    .hero h1 span { display:block; color:var(--accent); }
+    .hero-copy p { max-width:440px; color:#CAD6E8; margin-bottom:24px; }
+    .hero-actions { display:flex; gap:10px; flex-wrap:wrap; }
+    .section { padding:92px 0; }
+    .section-head {
+      display:flex;
+      align-items:end;
+      justify-content:space-between;
+      gap:24px;
+      margin-bottom:34px;
+    }
+    .section-head h2 { font-size:clamp(44px,6vw,72px); line-height:.9; margin:0; letter-spacing:-.035em; }
+    .section-head p { max-width:420px; color:var(--muted); margin:0; }
+    .schedule {
+      position:relative;
+      padding:54px 0 92px;
+      background:linear-gradient(180deg,var(--bg),#101C31);
+    }
+    .timeline-shell {
+      border:1px solid var(--line);
+      background:rgba(22,36,64,.72);
+      backdrop-filter:blur(12px);
+    }
+    .timeline {
+      display:grid;
+      grid-template-columns:repeat(5,minmax(0,1fr));
+      position:relative;
+    }
+    .timeline:before {
+      content:'';
+      position:absolute;
+      left:8%;
+      right:8%;
+      top:73px;
+      height:1px;
+      background:var(--line);
+    }
+    .time-button {
+      min-height:210px;
+      border:0;
+      border-right:1px solid var(--line);
+      background:transparent;
+      color:var(--ink);
+      padding:18px;
+      text-align:left;
+      position:relative;
+      transition:background-color .25s, color .25s;
+    }
+    .time-button:last-child { border-right:0; }
+    .time-button.active { background:rgba(255,183,3,.09); }
+    .time-button.active:after {
+      content:'';
+      position:absolute;
+      width:12px;
+      height:12px;
+      border-radius:50%;
+      background:var(--accent);
+      left:18px;
+      top:67px;
+      box-shadow:0 0 18px rgba(255,183,3,.7);
+    }
+    .time-button small { color:var(--muted); display:block; }
+    .time-button strong { display:block; font:500 28px Oswald; margin:70px 0 4px; }
+    .time-button span { color:var(--muted); font-size:14px; }
+    .screening-detail {
+      min-height:92px;
+      border-top:1px solid var(--line);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      padding:18px;
+    }
+    .screening-detail strong { font:500 24px Oswald; }
+    .screening-detail p { margin:4px 0 0; color:var(--muted); }
+    .screening-detail .status { color:var(--accent); font-size:14px; }
+    .lighting-section {
+      background:var(--surface);
+      overflow:hidden;
+    }
+    .lighting-layout {
+      display:grid;
+      grid-template-columns:minmax(360px,.8fr) minmax(420px,1.2fr);
+      gap:42px;
+      align-items:center;
+    }
+    .lighting-copy h2 { font-size:clamp(48px,6vw,78px); line-height:.88; letter-spacing:-.035em; margin:0 0 18px; }
+    .lighting-copy p { color:var(--muted); max-width:440px; }
+    .lighting-controls { margin-top:26px; }
+    .lighting-controls label { display:flex; justify-content:space-between; font-size:14px; margin-bottom:8px; }
+    .lighting-controls input { width:100%; accent-color:var(--accent); }
+    .hero-object {
+      min-height:500px;
+      position:relative;
+      perspective:900px;
+      display:grid;
+      place-items:center;
+    }
+    .projector-rig {
+      width:min(420px,78%);
+      aspect-ratio:1.25;
+      position:relative;
+      transform-style:preserve-3d;
+      transform:rotateX(8deg) rotateY(-18deg);
+      transition:transform .08s linear;
+    }
+    .projector-body {
+      position:absolute;
+      left:12%;
+      right:12%;
+      top:24%;
+      height:52%;
+      background:
+        linear-gradient(135deg,rgba(255,255,255,.12),transparent 24%),
+        linear-gradient(145deg,#263B60,#101B2D);
+      border:1px solid rgba(245,247,250,.32);
+      border-radius:18px;
+      box-shadow:
+        var(--rig-x,24px) var(--rig-y,28px) 48px rgba(0,0,0,.5),
+        inset var(--shine-x,12px) var(--shine-y,8px) 32px rgba(255,183,3,.12);
+      transform:translateZ(44px);
+    }
+    .lens {
+      position:absolute;
+      z-index:2;
+      right:-2%;
+      top:18%;
+      width:38%;
+      aspect-ratio:1;
+      border-radius:50%;
+      background:
+        radial-gradient(circle at 38% 34%,#FFF4C7 0 8%,#D5A84A 9% 20%,#18253A 21% 46%,#080D16 47% 70%);
+      border:8px solid #263958;
+      box-shadow:12px 14px 24px rgba(0,0,0,.38);
+      transform:translateZ(70px);
+    }
+    .lens:after {
+      content:'';
+      position:absolute;
+      width:28px;
+      height:28px;
+      left:26%;
+      top:22%;
+      border-radius:50%;
+      background:rgba(255,255,255,.7);
+      filter:blur(3px);
+    }
+    .projector-foot {
+      position:absolute;
+      width:62%;
+      height:34px;
+      left:19%;
+      bottom:8%;
+      background:#09101E;
+      border:1px solid rgba(245,247,250,.22);
+      transform:rotateX(70deg) translateZ(-18px);
+    }
+    .light-beam-product {
+      position:absolute;
+      z-index:-1;
+      left:76%;
+      top:42%;
+      width:70%;
+      height:38%;
+      background:linear-gradient(90deg,rgba(255,183,3,.25),transparent);
+      clip-path:polygon(0 38%,100% 0,100% 100%,0 62%);
+      mix-blend-mode:screen;
+    }
+    .blueprint-section { position:relative; }
+    .blueprint-layout {
+      display:grid;
+      grid-template-columns:minmax(0,.65fr) minmax(420px,1.35fr);
+      gap:38px;
+      align-items:center;
+    }
+    .blueprint-copy h2 { font-size:clamp(44px,5vw,68px); line-height:.92; margin:0 0 18px; }
+    .blueprint-copy p { color:var(--muted); }
+    .blueprint {
+      position:relative;
+      min-height:430px;
+      background:
+        linear-gradient(rgba(155,176,206,.08) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(155,176,206,.08) 1px,transparent 1px),
+        var(--surface);
+      background-size:32px 32px;
+      border:1px solid var(--line);
+    }
+    .blueprint svg { position:absolute; inset:20px; width:calc(100% - 40px); height:calc(100% - 40px); }
+    .blueprint path {
+      fill:none;
+      stroke:var(--accent);
+      stroke-width:3;
+      stroke-linecap:round;
+      stroke-linejoin:round;
+      stroke-dasharray:1800;
+      stroke-dashoffset:1800;
+    }
+    .reservation-section { background:#101C31; }
+    .reservation-layout {
+      display:grid;
+      grid-template-columns:minmax(0,.75fr) minmax(420px,1.25fr);
+      gap:42px;
+    }
+    .reservation-copy h2 { font-size:clamp(44px,5vw,68px); line-height:.92; margin:0 0 18px; }
+    .reservation-copy p { color:var(--muted); }
+    .reservation-card {
+      background:var(--bg);
+      border:1px solid var(--line);
+      padding:24px;
+    }
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .field { min-width:0; }
+    .field label { display:block; color:var(--muted); font-size:14px; margin-bottom:6px; }
+    .field input, .field select {
+      width:100%;
+      min-height:48px;
+      border:1px solid var(--line);
+      background:var(--surface);
+      color:var(--ink);
+      padding:10px 12px;
+    }
+    .plan-picker { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:14px 0; }
+    .plan-picker button {
+      min-height:74px;
+      border:1px solid var(--line);
+      background:var(--surface);
+      color:var(--ink);
+      padding:8px;
+    }
+    .plan-picker button.active { border-color:var(--accent); background:rgba(255,183,3,.09); }
+    .plan-picker strong { display:block; }
+    .plan-picker span { display:block; color:var(--muted); font-size:13px; }
+    .seat-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+    .seat-row button {
+      min-height:44px;
+      border:1px solid var(--line);
+      background:transparent;
+      color:var(--ink);
+      padding:8px 10px;
+    }
+    .seat-row button.active { background:var(--accent); color:#0C1526; border-color:var(--accent); }
+    .reservation-total {
+      display:flex;
+      align-items:end;
+      justify-content:space-between;
+      gap:16px;
+      border-top:1px solid var(--line);
+      margin-top:16px;
+      padding-top:16px;
+    }
+    .reservation-total span { color:var(--muted); font-size:14px; }
+    .reservation-total strong { display:block; font:500 36px Oswald; }
+    .confirmation {
+      display:none;
+      margin-top:14px;
+      border:1px solid var(--line);
+      background:var(--surface);
+      padding:16px;
+    }
+    .confirmation.show { display:block; }
+    .vote-section { border-block:1px solid var(--line); }
+    .vote-layout {
+      display:grid;
+      grid-template-columns:minmax(0,.8fr) minmax(420px,1.2fr);
+      gap:38px;
+      align-items:start;
+    }
+    .vote-copy h2 { font-size:clamp(44px,5vw,68px); line-height:.92; margin:0 0 18px; }
+    .vote-copy p { color:var(--muted); }
+    .poll { display:grid; gap:8px; }
+    .poll button {
+      min-height:72px;
+      border:1px solid var(--line);
+      background:var(--surface);
+      color:var(--ink);
+      display:grid;
+      grid-template-columns:1fr auto;
+      align-items:center;
+      text-align:left;
+      padding:12px 16px;
+      position:relative;
+      overflow:hidden;
+    }
+    .poll button:before {
+      content:'';
+      position:absolute;
+      inset:0 auto 0 0;
+      width:var(--vote,0%);
+      background:rgba(255,183,3,.09);
+      transition:width .6s cubic-bezier(.22,1,.36,1);
+    }
+    .poll button > * { position:relative; z-index:2; }
+    .poll strong { font:500 20px Oswald; }
+    .poll span { color:var(--accent); }
+    .reviews-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .review {
+      min-height:250px;
+      border-right:1px solid var(--line);
+      padding:26px 28px 26px 0;
+    }
+    .review + .review { padding-left:28px; }
+    .review:last-child { border-right:0; }
+    .review blockquote { margin:0 0 24px; font:500 24px/1.25 Oswald; }
+    .review cite { color:var(--muted); font-style:normal; font-size:14px; }
+    .faq-address {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:42px;
+    }
+    .faq details { border-top:1px solid var(--line); padding:16px 0; }
+    .faq details:last-child { border-bottom:1px solid var(--line); }
+    .faq summary { cursor:pointer; font-weight:700; }
+    .faq p { color:var(--muted); margin:12px 0 0; }
+    .address { border-left:1px solid var(--line); padding-left:42px; }
+    .address h2 { font-size:44px; line-height:.92; }
+    .address dl { display:grid; grid-template-columns:100px 1fr; gap:8px 12px; }
+    .address dt { color:var(--muted); }
+    .address dd { margin:0; }
+    footer { border-top:1px solid var(--line); padding:28px 0 38px; }
+    .footer-row { display:flex; justify-content:space-between; gap:20px; align-items:start; }
+    .footer-row details { max-width:420px; color:var(--muted); }
+    .footer-row summary { cursor:pointer; color:var(--ink); }
+    :focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+    @media (max-width:900px) {
+      .wrap { width:min(100% - 32px,1120px); }
+      .topbar { left:16px; right:16px; }
+      nav { display:none; }
+      .menu { display:block; }
+      nav.open {
+        display:grid;
+        position:absolute;
+        top:76px;
+        left:-16px;
+        right:-16px;
+        padding:18px 16px;
+        background:var(--bg);
+        border-bottom:1px solid var(--line);
+      }
+      .hero { min-height:760px; }
+      .hero-copy { width:calc(100% - 32px); left:16px; top:145px; }
+      .hero h1 { font-size:clamp(64px,18vw,96px); }
+      .screen { right:4%; top:420px; width:44vw; height:280px; aspect-ratio:auto; }
+      .beam { width:380px; height:520px; }
+      .section { padding:64px 0; }
+      .section-head { align-items:start; flex-direction:column; }
+      .timeline { grid-template-columns:1fr 1fr; }
+      .timeline:before { display:none; }
+      .time-button { border-bottom:1px solid var(--line); }
+      .time-button:nth-child(even) { border-right:0; }
+      .time-button.active:after { top:68px; }
+      .lighting-layout, .blueprint-layout, .reservation-layout, .vote-layout { grid-template-columns:1fr; }
+      .hero-object { min-height:430px; }
+      .reviews-grid { grid-template-columns:1fr; }
+      .review, .review + .review { border-right:0; border-bottom:1px solid var(--line); padding:24px 0; min-height:210px; }
+      .review:last-child { border-bottom:0; }
+      .faq-address { grid-template-columns:1fr; }
+      .address { border-left:0; border-top:1px solid var(--line); padding:28px 0 0; }
+    }
+    @media (max-width:520px) {
+      .topbar { height:68px; }
+      nav.open { top:68px; }
+      .hero { min-height:720px; }
+      .hero-copy { top:118px; }
+      .hero h1 { font-size:64px; }
+      .hero-copy p { max-width:320px; }
+      .screen { top:415px; right:3%; width:57vw; height:250px; }
+      .poster-type strong { font-size:44px; }
+      .sun { right:10%; bottom:50px; }
+      .timeline { grid-template-columns:1fr; }
+      .time-button { min-height:150px; border-right:0; }
+      .time-button strong { margin-top:36px; }
+      .time-button.active:after { top:49px; }
+      .screening-detail { align-items:start; flex-direction:column; }
+      .form-grid { grid-template-columns:1fr; }
+      .plan-picker { grid-template-columns:1fr; }
+      .address dl { grid-template-columns:92px 1fr; }
+      .footer-row { flex-direction:column; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:.01ms !important; }
+    }
+  </style>
 </head>
 <body>
-<header>
-<a class="brand" href="#top">Rooftop Reel</a>
-<nav>
-<a href="#tonight">Tonight</a>
-<a href="#vote">Choose a film</a>
-<a href="../index.html">← Playground</a>
-</nav>
-</header>
-<main id="top">
-<section class="sky">
-<div class="sunset">Gates open<strong id="sunset">7:18 PM</strong>
-</div>
-<div class="sun">
-</div>
-<div class="beam">
-</div>
-<div class="projector">
-</div>
-<div class="rooftops">
-</div>
-<div class="heroText">
-<h1>Films above<br>the city.</h1>
-<p>Warm evenings, borrowed blankets, and a big old screen under the open sky.</p>
-<button onclick="document.querySelector('#tonight').scrollIntoView({behavior:'smooth'})">Find your seat</button>
-</div>
-</section>
-<div class="content">
-<section class="timeline" id="tonight">
-<div class="time">
-<small>Doors</small>
-<b>7:18 pm</b>
-<span>Sunset, settle in</span>
-</div>
-<div class="time">
-<small>Short film</small>
-<b>8:02 pm</b>
-<span>Local filmmaker showcase</span>
-</div>
-<div class="time">
-<small>Feature</small>
-<b>8:30 pm</b>
-<span>Tonight's rooftop pick</span>
-</div>
-<div class="time">
-<small>Rain plan</small>
-<b>9:00 pm</b>
-<span>Covered hall downstairs</span>
-</div>
-</section>
-<section class="split">
-<article class="block">
-<h2>Choose your place</h2>
-<p>Bring a blanket or borrow one at the door. Headphones are available for clear sound in the city breeze.</p>
-<div class="seats" role="group" aria-label="Seat reservation">
-<button aria-pressed="false" data-seat="Blanket lawn">Blanket lawn</button>
-<button aria-pressed="false" data-seat="Chair row">Chair row</button>
-<button aria-pressed="false" data-seat="Quiet edge">Quiet edge</button>
-<button aria-pressed="false" data-seat="Headphone set">Headphone set</button>
-</div>
-<div class="reservation" id="reserve" aria-live="polite">No seat selected yet.</div>
-</article>
-<article class="block" id="vote">
-<h2>Vote for next month</h2>
-<p>One local vote in this browser. We tally suggestions at the end of the season and carry the most requested titles into the next month.</p>
-<div class="films">
-<button class="film" data-film="Moonrise Kingdom">Moonrise Kingdom<span>Adventure · 2012</span>
-</button>
-<button class="film" data-film="The Red Balloon">The Red Balloon<span>Fantasy · 1956</span>
-</button>
-<button class="film" data-film="Chungking Express">Chungking Express<span>Romance · 1994</span>
-</button>
-</div>
-<div class="vote" id="votes">Moonrise Kingdom 24 · The Red Balloon 18 · Chungking Express 31</div>
-</article>
-</section>
-</div>
-<section class="split" aria-label="What to bring">
-<article class="block">
-<h2>Settle in for the evening</h2>
-<p>Doors open as the sun drops behind the west side. Check in at the stairwell, grab a blanket, and follow the small amber lights to the screen. There is a water station and a few cushions available to borrow.</p>
-<p>Our screenings are designed for a shared rooftop, so please keep phone screens dim and leave space for neighbors to pass.</p>
-</article>
-<article class="block">
-<h2>Weather stays part of the plan</h2>
-<p>A light breeze is part of the fun. If rain or high wind makes the roof unsuitable, we move to the covered hall downstairs and keep the same start time. The rain plan is decided by 5 pm on screening day.</p>
-<p>Headphones help keep the sound clear without carrying into nearby homes. Our volunteers check the seats, screen, and access route before doors open, then keep a quiet path clear through the center of the roof. The film begins after the last of the sunset, with a short local work to settle into the night before the feature. We welcome conversation before the show and a little quiet once the projector starts. If you need an accessible seat or extra time on the stairs, let the door team know when you arrive. The chair row is closest to the clear walking route, and the quiet edge has a little more room between blankets.</p>
-</article>
-</section>
-</main>
-<footer>
-<a href="../index.html">← Playground</a>
-<span>Meet us on the roof when the light turns gold.</span>
-</footer>
-<aside class="craft">
-<details>
-<summary>Craft notes</summary>
-<p>The evening gradient, skyline silhouette, and projector beam make the schedule feel tied to the hour. A seat picker and film poll respond locally, while the timeline gives guests a useful plan for a rooftop screening that includes a rain fallback.</p>
-</details>
-</aside>
-<script>
+  <header class="wrap topbar">
+    <a class="brand" href="#top" aria-label="Rooftop Reel home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">Rooftop Reel</span>
+    </a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button>
+    <nav id="mainnav" aria-label="Primary navigation">
+      <a href="#schedule">Schedule</a>
+      <a href="#lighting">Screen</a>
+      <a href="#map">Venue</a>
+      <a href="#reserve">Seats</a>
+      <a href="#vote">Vote</a>
+    </nav>
+  </header>
 
-let seat='';
-document.querySelectorAll('.seats button').forEach(b=>b.onclick=()=>{
-document.querySelectorAll('.seats button').forEach(x=>x.setAttribute('aria-pressed','false'));
-b.setAttribute('aria-pressed','true');
-seat=b.dataset.seat;
-document.querySelector('#reserve').textContent=seat+' selected · 2 places held in this preview'}
-);
-let tally={
-'Moonrise Kingdom':24,'The Red Balloon':18,'Chungking Express':31}
-,voted=false;
-document.querySelectorAll('.film').forEach(b=>b.onclick=()=>{
-if(voted){
-document.querySelector('#votes').textContent='Your local vote is already counted for '+document.querySelector('.film[aria-pressed=true]')?.dataset.film;
-return}
-voted=true;
-tally[b.dataset.film]++;
-document.querySelectorAll('.film').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-document.querySelector('#votes').textContent=Object.entries(tally).map(([n,v])=>n+' '+v).join(' · ')+' · vote recorded here'}
-);
-const now=new Date();
-document.querySelector('#sunset').textContent=now.getHours()<19?'7:18 PM':'Doors open · 7:18 PM';
+  <main id="top">
+    <section class="hero" id="lighting" aria-labelledby="hero-title">
+      <canvas id="ambience" aria-label="Interactive particle field"></canvas>
+      <div class="sky-grid" aria-hidden="true"></div>
+      <div class="beam" id="heroBeam" aria-hidden="true"></div>
+      <div class="sun" aria-hidden="true"></div>
+      <div class="roofline" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <div class="eyebrow">Summer on 8th, Los Angeles</div>
+        <h1 id="hero-title">Movies <span>after dark.</span></h1>
+        <p>A season of classics above the city. Sunset starts, warm headphones, and one projector under an open sky.</p>
+        <div class="hero-actions">
+          <a class="button" href="#schedule">See the lineup</a>
+          <a class="button dark" href="#reserve">Reserve seats</a>
+        </div>
+      </div>
+      <div class="screen" id="heroScreen" aria-label="Tonight's featured screening poster">
+        <div class="poster-type">
+          <span>Friday · 8:40 pm</span>
+          <strong>SUMMER<br>HEAT</strong>
+        </div>
+      </div>
+    </section>
 
-</script>
+    <section class="schedule" id="schedule" aria-labelledby="schedule-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="schedule-title">Sunset to<br>screening.</h2>
+          <p>Doors open 90 minutes before showtime. Arrive early for drinks, skyline views, and a clear seat.</p>
+        </div>
+        <div class="timeline-shell">
+          <div class="timeline" role="tablist" aria-label="Tonight's rooftop timeline">
+            <button class="time-button active" type="button" data-time="6:30 pm" data-name="Doors open" data-detail="Blankets, headphones, and the first sunset pour." role="tab" aria-selected="true">
+              <small>Arrival</small><strong>6:30</strong><span>Doors open</span>
+            </button>
+            <button class="time-button" type="button" data-time="7:15 pm" data-name="Golden hour" data-detail="Settle in as the skyline turns amber." role="tab" aria-selected="false">
+              <small>Sunset</small><strong>7:15</strong><span>Golden hour</span>
+            </button>
+            <button class="time-button" type="button" data-time="8:10 pm" data-name="Film trivia" data-detail="A short round before the first frame." role="tab" aria-selected="false">
+              <small>Before the film</small><strong>8:10</strong><span>Trivia</span>
+            </button>
+            <button class="time-button" type="button" data-time="8:40 pm" data-name="Summer Heat" data-detail="Screening begins. Runtime 2 hours 1 minute." role="tab" aria-selected="false">
+              <small>Feature</small><strong>8:40</strong><span>Summer Heat</span>
+            </button>
+            <button class="time-button" type="button" data-time="10:45 pm" data-name="Rooftop close" data-detail="Headphones return and city lights remain." role="tab" aria-selected="false">
+              <small>Closing</small><strong>10:45</strong><span>Rooftop close</span>
+            </button>
+          </div>
+          <div class="screening-detail" id="timelineDetail" aria-live="polite">
+            <div>
+              <strong id="detailName">Doors open</strong>
+              <p id="detailText">Blankets, headphones, and the first sunset pour.</p>
+            </div>
+            <span class="status" id="detailTime">6:30 pm</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section lighting-section" aria-labelledby="lighting-title">
+      <div class="wrap lighting-layout">
+        <div class="lighting-copy">
+          <div class="eyebrow">Live projection rig</div>
+          <h2 id="lighting-title">Turn the<br>projector dial.</h2>
+          <p>Move the sun dial to change the rig's angle, shadow, and warm reflection. The same lighting system is used across every rooftop screening.</p>
+          <div class="lighting-controls">
+            <label for="lightDial"><span>Light angle</span><output id="dialOutput">52°</output></label>
+            <input id="lightDial" type="range" min="18" max="82" value="52" aria-label="Projector light angle">
+          </div>
+        </div>
+        <div class="hero-object" id="heroObject">
+          <div class="projector-rig" id="projectorRig">
+            <div class="light-beam-product"></div>
+            <div class="projector-foot"></div>
+            <div class="projector-body">
+              <div class="lens"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section blueprint-section" id="map" aria-labelledby="map-title">
+      <div class="wrap blueprint-layout">
+        <div class="blueprint-copy">
+          <div class="eyebrow">Venue blueprint</div>
+          <h2 id="map-title">Know your<br>view.</h2>
+          <p>The eighth-floor terrace has four viewing zones, an ADA lift, a covered rain aisle, and a clear screen path from every reserved seat.</p>
+        </div>
+        <div class="blueprint" id="blueprint" aria-label="Scroll-drawing rooftop seating blueprint">
+          <svg viewBox="0 0 700 430" role="img" aria-label="Rooftop seating plan">
+            <path d="M70 360 L620 360 L620 90 L510 90 L510 44 L350 44 L350 90 L70 90 Z"/>
+            <path d="M70 90 L70 360 M620 90 L620 360"/>
+            <path d="M140 300 L550 300 L550 180 L140 180 Z"/>
+            <path d="M210 300 L210 180 M280 300 L280 180 M350 300 L350 180 M420 300 L420 180 M490 300 L490 180"/>
+            <path d="M140 240 L550 240"/>
+            <path d="M300 360 L300 408 L390 408 L390 360"/>
+            <path d="M380 44 L380 90 L460 90 L460 44"/>
+            <path d="M76 352 C86 330 102 326 124 352"/>
+            <path d="M566 352 C576 330 592 326 614 352"/>
+            <circle cx="345" cy="225" r="28"/>
+            <circle cx="345" cy="225" r="10"/>
+            <path d="M345 197 L345 253 M317 225 L373 225"/>
+            <path d="M118 116 L118 156 M602 116 L602 156"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="reservation-section section" id="reserve" aria-labelledby="reserve-title">
+      <div class="wrap reservation-layout">
+        <div class="reservation-copy">
+          <div class="eyebrow">Seat reservation</div>
+          <h2 id="reserve-title">Plan for<br>the forecast.</h2>
+          <p>Rain does not cancel the season. Choose the covered plan, keep the blanket and headset package, and confirm instantly.</p>
+        </div>
+        <div class="reservation-card">
+          <div class="form-grid">
+            <div class="field">
+              <label for="showDate">Screening</label>
+              <select id="showDate">
+                <option value="Friday · July 18">Friday · July 18</option>
+                <option value="Saturday · July 19">Saturday · July 19</option>
+                <option value="Wednesday · July 23">Wednesday · July 23</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="partySize">Party size</label>
+              <select id="partySize">
+                <option value="1">1 guest</option>
+                <option value="2">2 guests</option>
+                <option value="3">3 guests</option>
+                <option value="4">4 guests</option>
+                <option value="6">6 guests</option>
+              </select>
+            </div>
+          </div>
+          <div class="plan-picker" id="planPicker" aria-label="Reservation plan">
+            <button type="button" class="active" data-plan="Open deck" data-price="24">
+              <strong>Open deck</strong><span>$24 per guest</span>
+            </button>
+            <button type="button" data-plan="Rain cover" data-price="29">
+              <strong>Rain cover</strong><span>$29 per guest</span>
+            </button>
+            <button type="button" data-plan="Private cabana" data-price="48">
+              <strong>Private cabana</strong><span>$48 per guest</span>
+            </button>
+          </div>
+          <div class="field">
+            <label>Comfort kit</label>
+            <div class="seat-row" id="comfortPicker">
+              <button type="button" class="active" data-price="0">No extras</button>
+              <button type="button" data-price="8">Blanket · $8</button>
+              <button type="button" data-price="12">Blanket + headphones · $12</button>
+            </div>
+          </div>
+          <div class="reservation-total">
+            <div><span>Local reservation total</span><strong id="reservationTotal">$24</strong></div>
+            <button class="button" id="confirmSeat" type="button">Confirm seats</button>
+          </div>
+          <div class="confirmation" id="seatConfirmation" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section vote-section" id="vote" aria-labelledby="vote-title">
+      <div class="wrap vote-layout">
+        <div class="vote-copy">
+          <div class="eyebrow">August vote</div>
+          <h2 id="vote-title">Choose next<br>month's classic.</h2>
+          <p>One vote per visitor in this local poll. The winning film will screen at sunset on the final Friday of August.</p>
+        </div>
+        <div class="poll" id="poll" aria-label="Classic film vote">
+          <button type="button" data-votes="84"><strong>The Princess Bride</strong><span>84 votes</span></button>
+          <button type="button" data-votes="71"><strong>Do the Right Thing</strong><span>71 votes</span></button>
+          <button type="button" data-votes="63"><strong>Before Sunrise</strong><span>63 votes</span></button>
+          <button type="button" data-votes="46"><strong>Point Break</strong><span>46 votes</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="review-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="review-title">From the rooftop</h2>
+          <p>Seats for 120 guests, timed service, clear policies, and a local crew who stays until the credits roll.</p>
+        </div>
+        <div class="reviews-grid">
+          <article class="review">
+            <blockquote>“The skyline, the headphones, the warm night. It felt designed without feeling staged.”</blockquote>
+            <cite>Alana · Open deck · Week 3</cite>
+          </article>
+          <article class="review">
+            <blockquote>“Rain cover was private and dry. We still saw the whole sunset before the first frame.”</blockquote>
+            <cite>Marcus · Rain cover · Week 1</cite>
+          </article>
+          <article class="review">
+            <blockquote>“Booking six seats took a minute. The confirmation made the exact package clear.”</blockquote>
+            <cite>Priya · Private cabana · Week 5</cite>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap faq-address" aria-label="Venue information">
+      <div class="faq">
+        <div class="eyebrow">Questions</div>
+        <details>
+          <summary>What happens if it rains?</summary>
+          <p>The rain-cover and cabana plans remain under a full canopy. Light rain events continue; severe weather moves screenings to the indoor lounge.</p>
+        </details>
+        <details>
+          <summary>Can I bring a blanket?</summary>
+          <p>Small personal blankets are welcome. Our comfort kit includes a clean wool blend blanket and a pair of headphones.</p>
+        </details>
+        <details>
+          <summary>Is the venue accessible?</summary>
+          <p>Yes. The elevator reaches level eight, and step-free seating is available beside every rain aisle.</p>
+        </details>
+        <details>
+          <summary>Are outside drinks allowed?</summary>
+          <p>No. The rooftop bar serves sparkling water, canned cocktails, wine, beer, and a changing snack menu.</p>
+        </details>
+        <details>
+          <summary>What is the cancellation policy?</summary>
+          <p>Reservations may be moved to another screening up to 24 hours before doors open. Weather substitutions remain valid for 30 days.</p>
+        </details>
+      </div>
+      <aside class="address">
+        <div class="eyebrow">Venue details</div>
+        <h2>8th Street<br>Rooftop</h2>
+        <dl>
+          <dt>Address</dt><dd>800 S Hill Street, Level 8</dd>
+          <dt>Doors</dt><dd>90 minutes before showtime</dd>
+          <dt>Season</dt><dd>June 14 to August 30</dd>
+          <dt>Friday</dt><dd>Doors 6:30 pm</dd>
+          <dt>Saturday</dt><dd>Doors 6:15 pm</dd>
+          <dt>Weather</dt><dd>Updates at 3:00 pm</dd>
+        </dl>
+        <a class="button" href="#reserve" style="margin-top:20px">Reserve a seat</a>
+      </aside>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <div>
+        <a href="../index.html">← Playground</a>
+        <p style="margin:8px 0 0;color:var(--muted)">© 2027 Rooftop Reel</p>
+      </div>
+      <details>
+        <summary>Craft notes</summary>
+        <p>Scroll-scrubbed architectural drawing, live projection rig, particle canvas, staggered reveals, timeline, reservation, and vote interactions are native and local.</p>
+      </details>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.time-button').forEach(function(button) {
+      button.addEventListener('click', function() {
+        document.querySelectorAll('.time-button').forEach(function(item) {
+          item.classList.remove('active');
+          item.setAttribute('aria-selected','false');
+        });
+        button.classList.add('active');
+        button.setAttribute('aria-selected','true');
+        document.getElementById('detailName').textContent = button.dataset.name;
+        document.getElementById('detailText').textContent = button.dataset.detail;
+        document.getElementById('detailTime').textContent = button.dataset.time;
+      });
+    });
+
+    const dial = document.getElementById('lightDial');
+    const dialOutput = document.getElementById('dialOutput');
+    const rig = document.getElementById('projectorRig');
+    const heroBeam = document.getElementById('heroBeam');
+    const heroScreen = document.getElementById('heroScreen');
+    function updateDial() {
+      const angle = Number(dial.value);
+      const percent = (angle - 18) / 64;
+      dialOutput.textContent = angle + '°';
+      document.documentElement.style.setProperty('--lamp-x',(40 + percent * 25) + '%');
+      document.documentElement.style.setProperty('--lamp-y',(18 + percent * 12) + '%');
+      rig.style.transform = 'rotateX(' + (14 - percent * 12) + 'deg) rotateY(' + (-28 + percent * 52) + 'deg)';
+      rig.style.setProperty('--rig-x',(24 - percent * 36) + 'px');
+      rig.style.setProperty('--rig-y',(28 - percent * 12) + 'px');
+      rig.style.setProperty('--shine-x',(18 - percent * 26) + 'px');
+      rig.style.setProperty('--shine-y',(10 - percent * 10) + 'px');
+      heroBeam.style.transform = 'translate(-50%,0) rotate(' + (-34 + percent * 58) + 'deg)';
+      heroScreen.style.boxShadow = (24 - percent * 40) + 'px 38px 80px rgba(0,0,0,.32), inset ' + (18 - percent * 28) + 'px 12px 42px rgba(255,183,3,.12)';
+    }
+    dial.addEventListener('input', updateDial);
+    updateDial();
+
+    const blueprint = document.getElementById('blueprint');
+    const blueprintPaths = Array.from(document.querySelectorAll('.blueprint path'));
+    function updateBlueprint() {
+      const rect = blueprint.getBoundingClientRect();
+      const progress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / (window.innerHeight + rect.height)));
+      blueprintPaths.forEach(function(path) {
+        path.style.strokeDashoffset = String(1800 - 1800 * progress);
+      });
+    }
+    window.addEventListener('scroll', updateBlueprint, {passive:true});
+    updateBlueprint();
+
+    let selectedPlan = 24;
+    let comfortPrice = 0;
+    document.querySelectorAll('#planPicker button').forEach(function(button) {
+      button.addEventListener('click', function() {
+        document.querySelectorAll('#planPicker button').forEach(function(item) { item.classList.remove('active'); });
+        button.classList.add('active');
+        selectedPlan = Number(button.dataset.price);
+        updateReservation();
+      });
+    });
+    document.querySelectorAll('#comfortPicker button').forEach(function(button) {
+      button.addEventListener('click', function() {
+        document.querySelectorAll('#comfortPicker button').forEach(function(item) { item.classList.remove('active'); });
+        button.classList.add('active');
+        comfortPrice = Number(button.dataset.price);
+        updateReservation();
+      });
+    });
+    const partySize = document.getElementById('partySize');
+    partySize.addEventListener('change', updateReservation);
+    function updateReservation() {
+      const party = Number(partySize.value);
+      const total = (selectedPlan + comfortPrice) * party;
+      document.getElementById('reservationTotal').textContent = '$' + total;
+    }
+    updateReservation();
+    document.getElementById('confirmSeat').addEventListener('click', function() {
+      const plan = document.querySelector('#planPicker button.active').dataset.plan;
+      const party = partySize.value;
+      const date = document.getElementById('showDate').value;
+      const confirmation = document.getElementById('seatConfirmation');
+      confirmation.classList.add('show');
+      confirmation.textContent = party + ' seats held for ' + date + ' under ' + plan + '. Total ' + document.getElementById('reservationTotal').textContent + '.';
+    });
+
+    const poll = document.getElementById('poll');
+    const pollButtons = Array.from(poll.querySelectorAll('button'));
+    let pollVotes = pollButtons.map(function(button) { return Number(button.dataset.votes); });
+    let voted = false;
+    function renderPoll() {
+      const max = Math.max.apply(null,pollVotes);
+      pollButtons.forEach(function(button,index) {
+        button.style.setProperty('--vote',(pollVotes[index] / max * 100) + '%');
+        button.querySelector('span').textContent = pollVotes[index] + ' votes';
+      });
+    }
+    pollButtons.forEach(function(button,index) {
+      button.addEventListener('click', function() {
+        if (voted) return;
+        pollVotes[index] += 1;
+        voted = true;
+        pollButtons.forEach(function(item) { item.disabled = true; });
+        renderPoll();
+      });
+    });
+    renderPoll();
+
+    const canvas = document.getElementById('ambience');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let pointer = {x:-1000,y:-1000,vx:0,vy:0};
+    let previousPointer = {x:-1000,y:-1000};
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      const ratio = Math.min(window.devicePixelRatio || 1,2);
+      canvas.width = Math.round(rect.width * ratio);
+      canvas.height = Math.round(rect.height * ratio);
+      ctx.setTransform(ratio,0,0,ratio,0,0);
+      particles = [];
+      for (let i=0;i<90;i++) {
+        particles.push({
+          x:Math.random()*rect.width,
+          y:rect.height*.25+Math.random()*rect.height*.7,
+          vx:(Math.random()-.5)*.18,
+          vy:(Math.random()-.5)*.12,
+          r:Math.random()*1.8+.5,
+          a:Math.random()*.55+.15
+        });
+      }
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+    canvas.addEventListener('pointermove', function(event) {
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = event.clientX - rect.left;
+      pointer.y = event.clientY - rect.top;
+      pointer.vx = pointer.x - previousPointer.x;
+      pointer.vy = pointer.y - previousPointer.y;
+      previousPointer.x = pointer.x;
+      previousPointer.y = pointer.y;
+    });
+    canvas.addEventListener('pointerleave', function() {
+      pointer.x = -1000;
+      pointer.y = -1000;
+    });
+    canvas.addEventListener('pointerdown', function(event) {
+      const rect = canvas.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      particles.forEach(function(p) {
+        const dx = p.x-x;
+        const dy = p.y-y;
+        const distance = Math.sqrt(dx*dx+dy*dy);
+        if (distance < 130) {
+          p.vx += dx/distance*2.2;
+          p.vy += dy/distance*2.2;
+        }
+      });
+    });
+    function particleLoop() {
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0,0,rect.width,rect.height);
+      particles.forEach(function(p) {
+        const dx = p.x-pointer.x;
+        const dy = p.y-pointer.y;
+        const distance = Math.sqrt(dx*dx+dy*dy);
+        if (distance < 115) {
+          p.vx += pointer.vx*.018*(1-distance/115);
+          p.vy += pointer.vy*.018*(1-distance/115);
+        }
+        p.vx *= .985;
+        p.vy *= .985;
+        p.x += p.vx+.12;
+        p.y += p.vy;
+        if (p.x>rect.width+10) p.x=-10;
+        if (p.x<-10) p.x=rect.width+10;
+        if (p.y<rect.height*.18) p.y=rect.height*.85;
+        if (p.y>rect.height*.92) p.y=rect.height*.25;
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fillStyle='rgba(255,183,3,'+p.a+')';
+        ctx.fill();
+      });
+      pointer.vx *= .82;
+      pointer.vy *= .82;
+      requestAnimationFrame(particleLoop);
+    }
+    particleLoop();
+
+    const heroObject = document.getElementById('heroObject');
+    heroObject.addEventListener('pointermove', function(event) {
+      const rect = heroObject.getBoundingClientRect();
+      const x = (event.clientX-rect.left)/rect.width-.5;
+      const y = (event.clientY-rect.top)/rect.height-.5;
+      rig.style.transform='rotateX('+((-y*16)+8)+'deg) rotateY('+(-18+x*28)+'deg)';
+    });
+    heroObject.addEventListener('pointerleave', updateDial);
+
+    document.querySelector('.menu').addEventListener('click', function() {
+      const nav = document.getElementById('mainnav');
+      const open = nav.classList.toggle('open');
+      this.setAttribute('aria-expanded',String(open));
+    });
+    document.querySelectorAll('nav a').forEach(function(link) {
+      link.addEventListener('click', function() {
+        document.getElementById('mainnav').classList.remove('open');
+        document.querySelector('.menu').setAttribute('aria-expanded','false');
+      });
+    });
+
+    const reveals = document.querySelectorAll('.section-head,.timeline-shell,.lighting-copy,.hero-object,.blueprint-copy,.blueprint,.reservation-card,.poll,.review');
+    reveals.forEach(function(element,index) {
+      element.animate([
+        {transform:'translateY(22px)',opacity:.7},
+        {transform:'translateY(0)',opacity:1}
+      ],{
+        duration:700,
+        delay:(index%8)*70,
+        easing:'cubic-bezier(.22,1,.36,1)',
+        fill:'both'
+      });
+    });
+  </script>
 </body>
 </html>
