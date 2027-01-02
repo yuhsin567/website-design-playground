@@ -1,5 +1,533 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Monolith Type Foundry</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><style>
-:root{--bg:#fff;--surface:#f2f2f0;--ink:#0d0d0d;--muted:#595959;--accent:#e63900;--rule:#b8b8b4}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,sans-serif}a{color:inherit;text-decoration:none}header{height:58px;padding:0 3vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule);font-size:13px}.logo{font:700 18px Syne;letter-spacing:-.04em}.headnav{display:flex;gap:24px}.back{color:var(--muted)}.workbench{min-height:calc(100svh - 58px);display:grid;grid-template-columns:220px 1fr 270px;grid-template-rows:1fr 84px}.rail{border-right:1px solid var(--rule);padding:22px 18px;grid-row:1/3}.rail h2,.inspector h2{font:600 12px Inter;margin:0 0 18px}.control{margin:22px 0}.control label{display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px}.control output{font-variant-numeric:tabular-nums;color:var(--accent)}input{width:100%;accent-color:var(--accent)}.specimen{padding:3vh 4vw 2vh;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}.coordinates{font-size:12px;color:var(--muted);display:flex;justify-content:space-between}.type-stage{display:grid;place-items:center;min-height:400px}.type-sample{font-family:Syne;font-weight:600;font-size:clamp(110px,22vw,300px);letter-spacing:-.08em;line-height:.8;outline:0;cursor:text}.type-sample:focus{color:var(--accent)}.stage-caption{border-top:1px solid var(--rule);padding-top:12px;display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.inspector{border-left:1px solid var(--rule);padding:22px 18px;grid-column:3;grid-row:1}.inspect-word{font:700 38px Syne;letter-spacing:-.05em;margin:30px 0}.inspect-word span{cursor:pointer}.inspect-word span:hover{color:var(--accent)}.anatomy{width:100%;height:auto}.anatomy circle,.anatomy line{stroke:var(--accent);stroke-width:2;fill:none}.anatomy text{font:11px Inter;fill:var(--muted)}.inspector p{font-size:12px;line-height:1.6;color:var(--muted)}.marquee{grid-column:2/4;grid-row:2;overflow:hidden;border-top:1px solid var(--rule);display:flex;align-items:center}.marquee span{font:600 27px Syne;white-space:nowrap;letter-spacing:-.04em;animation:roll 24s linear infinite}@keyframes roll{to{transform:translateX(-50%)}}.lower{padding:80px 8vw;background:var(--surface);display:grid;grid-template-columns:1fr 1fr;gap:6vw}.lower h2{font:600 clamp(42px,7vw,90px)/.9 Syne;letter-spacing:-.05em;margin:0}.lower p{color:var(--muted);line-height:1.7;max-width:540px}.estimate{border-top:1px solid var(--ink);padding-top:20px;margin-top:28px}.estimate strong{font:600 36px Syne;font-variant-numeric:tabular-nums;color:var(--accent)}.button{border:1px solid var(--ink);background:transparent;padding:12px 16px;font:500 13px Inter;cursor:pointer}.button:hover{background:var(--ink);color:white}footer{padding:32px 5vw;display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}details summary{cursor:pointer;color:var(--ink)}.craft{max-width:500px;margin-top:10px;line-height:1.6}button:focus-visible,input:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}@media(max-width:800px){.workbench{grid-template-columns:1fr 210px;grid-template-rows:auto auto auto}.rail{grid-column:1/3;grid-row:2;display:grid;grid-template-columns:repeat(3,1fr);gap:15px;border:0;border-bottom:1px solid var(--rule);padding:14px 5vw}.rail h2{grid-column:1/4}.control{margin:0}.specimen{grid-column:1/3;grid-row:1;padding:20px 5vw}.type-stage{min-height:44svh}.inspector{grid-column:1/3;grid-row:3;display:grid;grid-template-columns:1fr 1fr;gap:18px;border:0;padding:28px 5vw}.inspector h2,.inspector p{grid-column:1/3}.inspect-word{margin:4px}.anatomy{max-height:110px}.marquee{grid-column:1/3;grid-row:4}.lower{grid-template-columns:1fr;padding:60px 7vw}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
-</style></head><body><header><a class="logo" href="#">MONOLITH / TYPE</a><nav class="headnav"><a href="#specimen">Specimen 04</a><a href="#license">Licensing</a><a class="back" href="../index.html">← Playground</a></nav></header><main><section class="workbench" id="specimen"><aside class="rail"><h2>Variable axes</h2><div class="control"><label for="weight">Weight <output id="wv">600</output></label><input id="weight" type="range" min="400" max="800" value="600"></div><div class="control"><label for="track">Tracking <output id="tv">−0.08em</output></label><input id="track" type="range" min="-12" max="0" value="-8"></div><div class="control"><label for="size">Scale <output id="sv">22vw</output></label><input id="size" type="range" min="90" max="330" value="300"></div></aside><div class="specimen"><div class="coordinates"><span>Display family / MNL-04</span><span>Latin extended · 2026</span></div><div class="type-stage"><div class="type-sample" id="sample" contenteditable="true" spellcheck="false" aria-label="Editable type specimen">Ag</div></div><div class="stage-caption"><span>Set your own specimen</span><span>Click to edit</span></div></div><aside class="inspector"><h2>Glyph inspection</h2><div class="inspect-word" aria-label="Select a glyph">A<span>g</span></div><svg class="anatomy" viewBox="0 0 220 110" role="img" aria-label="Glyph anatomy diagram"><path d="M28 92 L76 12 L124 92 M47 61h58 M143 50c34-24 46 2 40 25-8 30-40 21-40-2V17" fill="none" stroke="#0d0d0d" stroke-width="8"/><circle cx="76" cy="12" r="5"/><circle cx="47" cy="61" r="4"/><line x1="76" y1="12" x2="150" y2="12"/><text x="154" y="16">apex</text><line x1="47" y1="61" x2="5" y2="61"/><text x="2" y="54">crossbar</text></svg><p id="glyph-note">Choose a letter to see its construction notes and optical landmarks.</p></aside><div class="marquee"><span>OPTICAL SIZE / SPACING / COUNTERFORM / MONOLITH TYPE / OPTICAL SIZE / SPACING / COUNTERFORM / MONOLITH TYPE / </span></div></section><section class="lower" id="license"><div><h2>Made for<br>clear ideas.</h2><p>Monolith is a compact family for posters, interfaces and sharp editorial systems. Its broad apertures hold at small sizes; its dense weights keep a calm edge when enlarged.</p></div><div><h2>Build a<br>license.</h2><p>Choose a team size to estimate a one-time desktop and web license. Your estimate updates immediately and remains local to this page.</p><div class="estimate"><div class="control"><label for="team">Team seats <output id="seat-label">5</output></label><input id="team" type="range" min="1" max="50" value="5"></div><strong id="price">$420</strong><span> / year estimate</span><p>Includes the complete family, variable files and test access.</p><button class="button" id="copy">Copy estimate</button></div></div></section></main><footer><details><summary>Craft notes</summary><div class="craft">The opening is a working variable type specimen. Weight, tracking and scale bind directly to the type sample; selecting a glyph updates its anatomy callout. The scrolling strip and seat based license estimate complete the foundry workbench.</div></details><a href="../index.html">← Return to playground</a></footer><script>
-const sample=document.querySelector('#sample');document.querySelector('#weight').oninput=e=>{sample.style.fontWeight=e.target.value;document.querySelector('#wv').textContent=e.target.value};document.querySelector('#track').oninput=e=>{let n=e.target.value/100;sample.style.letterSpacing=n+'em';document.querySelector('#tv').textContent=n.toFixed(2)+'em'};document.querySelector('#size').oninput=e=>{sample.style.fontSize='clamp(90px,'+e.target.value+'px,330px)';document.querySelector('#sv').textContent=e.target.value+'px'};document.querySelectorAll('.inspect-word span,.inspect-word').forEach(el=>el.onclick=()=>{let g=el.textContent.trim()[0].toUpperCase();document.querySelector('#glyph-note').textContent=`${g} / Inspect the joins, counter and terminal. This drawing balances compact spacing with a generous open silhouette.`});document.querySelector('#team').oninput=e=>{let n=+e.target.value;document.querySelector('#seat-label').textContent=n;document.querySelector('#price').textContent='$'+(180+n*48).toLocaleString()};document.querySelector('#copy').onclick=async()=>{try{await navigator.clipboard.writeText('Monolith Type annual estimate: '+document.querySelector('#price').textContent);document.querySelector('#copy').textContent='Estimate copied'}catch{document.querySelector('#copy').textContent='Select the estimate above'}};
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Monolith is an independent Swiss type foundry. Test the MNL variable family, inspect glyphs and build a precise license estimate.">
+  <title>Monolith Type Foundry | Variable type, made tangible</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@400..800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #FFFFFF;
+      --surface: #F2F2F0;
+      --ink: #0D0D0D;
+      --muted: #595959;
+      --accent: #E63900;
+      --line: #C9C9C5;
+      --line-dark: #777773;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      font-variant-numeric: tabular-nums;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; max-width: 100%; }
+    body {
+      margin: 0;
+      max-width: 100%;
+      overflow-x: clip;
+      background: var(--bg);
+      color: var(--ink);
+      font: 14px/1.5 Inter, Arial, sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    button { color: inherit; }
+    select { min-height: 42px; padding: 0 10px; border: 1px solid var(--line-dark); border-radius: 0; background: var(--bg); color: var(--ink); }
+    button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible,
+    [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .site-header {
+      height: 64px;
+      padding: 0 4.2vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+      position: relative;
+      z-index: 5;
+    }
+    .brand { flex: 0 0 auto; font: 700 18px/1 Syne, Arial, sans-serif; letter-spacing: -.045em; }
+    .brand span { color: var(--accent); }
+    .site-nav { min-width: 0; display: flex; align-items: center; gap: clamp(12px, 2.1vw, 32px); color: var(--muted); font-size: 13px; }
+    .site-nav a { transition: color .22s var(--ease); }
+    .site-nav a:hover { color: var(--accent); }
+    .site-nav .return { color: var(--ink); }
+    .workbench {
+      min-height: calc(100svh - 64px);
+      display: grid;
+      grid-template-columns: minmax(190px, 230px) minmax(0, 1fr) minmax(220px, 280px);
+      grid-template-rows: minmax(440px, 1fr) 74px;
+      border-bottom: 1px solid var(--ink);
+    }
+    .axis-rail {
+      min-width: 0;
+      grid-row: 1 / 3;
+      padding: 25px 20px;
+      border-right: 1px solid var(--line);
+    }
+    .panel-kicker { margin: 0; color: var(--muted); font-size: 12px; }
+    .rail-title { margin: 8px 0 31px; font: 600 21px/1.05 Syne, Arial, sans-serif; letter-spacing: -.035em; }
+    .axis-control { padding: 15px 0 18px; border-top: 1px solid var(--line); }
+    .axis-control label, .estimate-control label {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 9px;
+      font-size: 13px;
+    }
+    output { color: var(--accent); font-variant-numeric: tabular-nums; }
+    input[type="range"] { width: 100%; margin: 0; accent-color: var(--accent); cursor: ew-resize; }
+    .axis-help { color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .specimen-stage {
+      min-width: 0;
+      min-height: 0;
+      padding: 25px clamp(20px, 3.1vw, 48px) 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      background-color: var(--bg);
+      background-image: linear-gradient(to right, transparent calc(25% - .5px), var(--line) 25%, transparent calc(25% + .5px)), linear-gradient(to right, transparent calc(50% - .5px), var(--line) 50%, transparent calc(50% + .5px)), linear-gradient(to right, transparent calc(75% - .5px), var(--line) 75%, transparent calc(75% + .5px)), linear-gradient(to bottom, transparent calc(50% - .5px), var(--line) 50%, transparent calc(50% + .5px));
+      background-size: 100% 100%;
+    }
+    .stage-meta, .stage-foot { display: flex; align-items: center; justify-content: space-between; gap: 14px; color: var(--muted); font-size: 12px; }
+    .stage-meta strong { color: var(--ink); font-weight: 500; }
+    .type-area { min-width: 0; display: grid; place-items: center; position: relative; }
+    .type-sample {
+      width: 100%;
+      max-width: 100%;
+      color: var(--ink);
+      font: 600 clamp(110px, 20vw, 300px)/.79 Syne, Arial, sans-serif;
+      letter-spacing: -.075em;
+      text-align: center;
+      overflow-wrap: anywhere;
+      outline: 0;
+      cursor: text;
+      transition: color .25s var(--ease);
+    }
+    .type-sample:focus { color: var(--accent); }
+    .stage-foot { padding-top: 13px; border-top: 1px solid var(--line-dark); }
+    .stage-foot span:last-child { color: var(--ink); }
+    .glyph-panel {
+      min-width: 0;
+      grid-column: 3;
+      grid-row: 1;
+      padding: 25px 19px;
+      border-left: 1px solid var(--line);
+      background: #fafaf9;
+    }
+    .glyph-panel h2 { margin: 8px 0 20px; font: 600 21px/1.05 Syne, Arial, sans-serif; letter-spacing: -.035em; }
+    .glyph-picker { display: flex; gap: 9px; margin-bottom: 15px; }
+    .glyph-button { width: 48px; height: 54px; display: grid; place-items: center; border: 1px solid var(--line-dark); background: transparent; font: 600 32px Syne, Arial, sans-serif; cursor: pointer; transition: background-color .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease); }
+    .glyph-button:hover, .glyph-button[aria-pressed="true"] { color: white; border-color: var(--ink); background: var(--ink); }
+    .glyph-drawing { width: 100%; display: block; border: 1px solid var(--line); background: white; }
+    .glyph-drawing text { font: 11px Inter, Arial, sans-serif; fill: var(--muted); }
+    .glyph-drawing .guide { fill: none; stroke: #c7c7c3; stroke-width: 1; stroke-dasharray: 3 4; }
+    .glyph-drawing .form { fill: none; stroke: var(--ink); stroke-width: 8; stroke-linecap: square; stroke-linejoin: round; }
+    .glyph-drawing .callout { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+    .glyph-note { margin: 13px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .optical-marquee {
+      grid-column: 2 / 4;
+      grid-row: 2;
+      min-width: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      border-top: 1px solid var(--ink);
+      background: var(--surface);
+    }
+    .marquee-track { width: max-content; display: flex; align-items: center; animation: optical-roll 26s linear infinite; }
+    .marquee-track span { padding-right: 38px; white-space: nowrap; font: 600 24px/1 Syne, Arial, sans-serif; letter-spacing: -.045em; }
+    .marquee-track i { color: var(--accent); font-style: normal; }
+    @keyframes optical-roll { to { transform: translateX(-50%); } }
+    .section { padding: 100px 7vw; border-bottom: 1px solid var(--line); }
+    .section-heading { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(260px, .55fr); align-items: end; gap: 44px; margin-bottom: 52px; }
+    h2 { margin: 0; font: 600 clamp(42px, 6.4vw, 84px)/.91 Syne, Arial, sans-serif; letter-spacing: -.055em; }
+    .section-copy { max-width: 440px; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
+    .family-section { background: var(--surface); }
+    .family-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(240px, .65fr); gap: 30px; }
+    .family-proof { min-width: 0; padding: 24px; border: 1px solid var(--line); background: var(--bg); }
+    .proof-row { min-width: 0; padding: 19px 0; display: grid; grid-template-columns: 95px minmax(0, 1fr); align-items: baseline; gap: 18px; border-top: 1px solid var(--line); }
+    .proof-row:first-child { border-top: 0; padding-top: 0; }
+    .proof-label { color: var(--muted); font-size: 12px; }
+    .proof-sample { min-width: 0; overflow-wrap: anywhere; font-family: Syne, Arial, sans-serif; letter-spacing: -.045em; line-height: 1; }
+    .proof-sample.light { font-weight: 400; font-size: clamp(25px, 4vw, 56px); }
+    .proof-sample.medium { font-weight: 600; font-size: clamp(25px, 4vw, 56px); }
+    .proof-sample.black { font-weight: 800; font-size: clamp(25px, 4vw, 56px); }
+    .family-specs { padding: 24px; background: var(--ink); color: white; }
+    .family-specs h3 { margin: 0 0 24px; font: 600 24px Syne, Arial, sans-serif; letter-spacing: -.04em; }
+    .spec-list { margin: 0; }
+    .spec-list div { display: grid; grid-template-columns: 1fr auto; gap: 14px; padding: 12px 0; border-top: 1px solid #ffffff3b; }
+    .spec-list dt { color: #c4c4c1; }
+    .spec-list dd { margin: 0; text-align: right; }
+    .spec-note { margin: 24px 0 0; color: #c4c4c1; font-size: 12px; line-height: 1.65; }
+    .foundry-section { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1fr); gap: 8vw; align-items: center; }
+    .foundry-section h2 { max-width: 680px; }
+    .foundry-copy { max-width: 570px; }
+    .foundry-copy p { color: var(--muted); font-size: 15px; line-height: 1.75; }
+    .foundry-copy p:first-child { color: var(--ink); font-size: 20px; line-height: 1.5; }
+    .foundry-mark { aspect-ratio: 1.1; max-height: 400px; display: grid; place-items: center; overflow: hidden; position: relative; border: 1px solid var(--line); background: repeating-linear-gradient(0deg, transparent 0 31px, #0d0d0d12 32px), repeating-linear-gradient(90deg, transparent 0 31px, #0d0d0d12 32px), var(--surface); }
+    .foundry-mark::before { content: ''; width: 58%; aspect-ratio: 1; position: absolute; border: 1px solid var(--line-dark); border-radius: 50%; }
+    .foundry-mark::after { content: ''; width: 72%; height: 1px; position: absolute; background: var(--accent); transform: rotate(-35deg); }
+    .mark-letter { position: relative; z-index: 1; font: 800 clamp(160px, 23vw, 300px)/.8 Syne, Arial, sans-serif; letter-spacing: -.11em; }
+    .mark-coord { position: absolute; color: var(--muted); font-size: 12px; }
+    .mark-coord.top { top: 16px; left: 18px; }
+    .mark-coord.bottom { right: 18px; bottom: 16px; }
+    .license-section { background: var(--surface); }
+    .license-layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(320px, 1.1fr); gap: 8vw; align-items: start; }
+    .license-intro p { max-width: 430px; color: var(--muted); font-size: 15px; line-height: 1.75; }
+    .license-intro h2 { margin-bottom: 26px; }
+    .license-card { padding: clamp(22px, 3vw, 40px); border: 1px solid var(--ink); background: var(--bg); }
+    .license-card h3 { margin: 0 0 9px; font: 600 24px Syne, Arial, sans-serif; letter-spacing: -.035em; }
+    .license-card > p { margin: 0 0 28px; color: var(--muted); }
+    .license-control { padding: 17px 0; border-top: 1px solid var(--line); }
+    .license-control label { display: flex; justify-content: space-between; gap: 18px; font-size: 13px; }
+    .license-control input { width: 100%; margin-top: 15px; accent-color: var(--accent); }
+    .license-total { margin-top: 22px; padding-top: 20px; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; border-top: 1px solid var(--ink); }
+    .license-total span { color: var(--muted); }
+    .license-total strong { color: var(--accent); font: 600 clamp(36px, 5vw, 58px)/1 Syne, Arial, sans-serif; letter-spacing: -.05em; }
+    .license-lines { margin: 22px 0; }
+    .license-lines div { display: flex; justify-content: space-between; gap: 14px; padding: 8px 0; color: var(--muted); font-size: 13px; }
+    .license-lines b { color: var(--ink); font-weight: 500; }
+    .button { min-height: 46px; padding: 0 18px; border: 1px solid var(--ink); background: var(--ink); color: white; cursor: pointer; transition: background-color .22s var(--ease), color .22s var(--ease); }
+    .button:hover { background: transparent; color: var(--ink); }
+    .license-status { min-height: 20px; margin: 13px 0 0; color: var(--muted); font-size: 12px; }
+    .process-section { padding-bottom: 110px; }
+    .process-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+    .process-card { min-width: 0; padding: 24px 25px 28px 0; }
+    .process-card + .process-card { padding-left: 25px; border-left: 1px solid var(--line); }
+    .process-card h3 { margin: 12px 0 10px; font: 600 22px Syne, Arial, sans-serif; letter-spacing: -.035em; }
+    .process-card p { max-width: 330px; margin: 0; color: var(--muted); line-height: 1.65; }
+    .process-number { color: var(--accent); font-size: 12px; }
+    .site-footer { padding: 28px 4.2vw; display: grid; grid-template-columns: 1fr auto; gap: 22px; align-items: start; color: var(--muted); font-size: 12px; }
+    .site-footer details { max-width: 640px; }
+    .site-footer summary { color: var(--ink); cursor: pointer; }
+    .craft-copy { margin-top: 11px; line-height: 1.65; }
+    .footer-return { color: var(--ink); }
+    @media (max-width: 900px) {
+      .workbench { grid-template-columns: 190px minmax(0, 1fr); grid-template-rows: minmax(430px, 1fr) 70px auto; }
+      .axis-rail { grid-column: 1; grid-row: 1 / 3; }
+      .specimen-stage { grid-column: 2; grid-row: 1; }
+      .glyph-panel { grid-column: 2; grid-row: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; border-top: 1px solid var(--line); border-left: 0; }
+      .glyph-panel h2, .glyph-panel .panel-kicker { grid-column: 1 / -1; }
+      .glyph-panel h2 { margin: -8px 0 0; }
+      .glyph-picker { margin: 0; }
+      .glyph-drawing { grid-row: 3 / 5; grid-column: 2; }
+      .glyph-note { grid-column: 1; }
+      .optical-marquee { grid-column: 1 / -1; grid-row: 3; }
+      .foundry-section { gap: 5vw; }
+    }
+    @media (max-width: 720px) {
+      .site-header { height: auto; min-height: 62px; padding: 13px 5vw; flex-wrap: wrap; gap: 10px 18px; }
+      .site-nav { width: 100%; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 12px; }
+      .workbench { display: flex; flex-direction: column; min-height: auto; }
+      .specimen-stage { min-height: 53svh; order: 1; padding: 18px 5vw; }
+      .type-sample { font-size: clamp(110px, 34vw, 220px); }
+      .axis-rail { order: 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 14px; padding: 18px 5vw; border-right: 0; border-top: 1px solid var(--line); }
+      .axis-rail .panel-kicker, .axis-rail .rail-title, .axis-help { grid-column: 1 / -1; }
+      .rail-title { margin: -5px 0 2px; }
+      .axis-control { padding: 11px 0 4px; }
+      .axis-control label { display: grid; gap: 3px; font-size: 12px; }
+      .glyph-panel { order: 3; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 22px 5vw; border-top: 1px solid var(--line); }
+      .glyph-panel h2 { margin: -7px 0 0; }
+      .glyph-drawing { grid-row: auto; grid-column: 2; }
+      .glyph-note { grid-column: 1; }
+      .optical-marquee { order: 4; min-height: 62px; }
+      .section { padding: 70px 6vw; }
+      .section-heading, .family-grid, .foundry-section, .license-layout { grid-template-columns: 1fr; gap: 26px; }
+      .section-heading { margin-bottom: 34px; }
+      .foundry-mark { max-height: 300px; }
+      .process-grid { grid-template-columns: 1fr; }
+      .process-card, .process-card + .process-card { padding: 20px 0; border-left: 0; }
+      .process-card + .process-card { border-top: 1px solid var(--line); }
+      .site-footer { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 430px) {
+      .axis-rail { grid-template-columns: 1fr; }
+      .axis-rail .panel-kicker, .axis-rail .rail-title, .axis-help { grid-column: 1; }
+      .axis-control label { display: flex; }
+      .stage-meta, .stage-foot { font-size: 11px; }
+      .glyph-panel { grid-template-columns: minmax(0, 1fr); }
+      .glyph-panel h2, .glyph-panel .panel-kicker, .glyph-note { grid-column: 1; }
+      .glyph-drawing { grid-row: auto; grid-column: 1; max-height: 180px; }
+      .proof-row { grid-template-columns: 66px minmax(0, 1fr); gap: 10px; }
+      .license-total { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Monolith Type Foundry home">MONOLITH<span>.</span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#family">The family</a>
+      <a href="#foundry">Foundry</a>
+      <a href="#license">Licensing</a>
+      <a class="return" href="../index.html">← Playground</a>
+    </nav>
+  </header>
+  <main id="top">
+    <section class="workbench" id="specimen" aria-label="Interactive Monolith type specimen workbench">
+      <aside class="axis-rail" aria-label="Variable font controls">
+        <p class="panel-kicker">MNL / Variable family</p>
+        <h1 class="rail-title">Shape the voice</h1>
+        <div class="axis-control">
+          <label for="weight">Weight <output id="weight-value">600</output></label>
+          <input id="weight" type="range" min="400" max="800" value="600" aria-label="Specimen weight">
+        </div>
+        <div class="axis-control">
+          <label for="tracking">Tracking <output id="tracking-value">−0.075 em</output></label>
+          <input id="tracking" type="range" min="-120" max="20" value="-75" aria-label="Specimen tracking">
+        </div>
+        <div class="axis-control">
+          <label for="size">Size <output id="size-value">220 px</output></label>
+          <input id="size" type="range" min="90" max="300" value="220" aria-label="Specimen size">
+        </div>
+        <p class="axis-help">Drag the axes or replace the letters directly. The specimen remains editable at every scale.</p>
+      </aside>
+      <div class="specimen-stage">
+        <div class="stage-meta"><strong>MNL / Display 04</strong><span>Basel · 2026</span></div>
+        <div class="type-area">
+          <div class="type-sample" id="sample" contenteditable="true" spellcheck="false" aria-label="Editable type specimen">Ag</div>
+        </div>
+        <div class="stage-foot"><span>Variable specimen / Latin plus</span><span>Click letters to edit</span></div>
+      </div>
+      <aside class="glyph-panel" aria-labelledby="glyph-title">
+        <p class="panel-kicker">Construction view</p>
+        <h2 id="glyph-title">Glyph anatomy</h2>
+        <div class="glyph-picker" role="group" aria-label="Choose a glyph to inspect">
+          <button class="glyph-button" type="button" data-glyph="A" aria-pressed="true">A</button>
+          <button class="glyph-button" type="button" data-glyph="g" aria-pressed="false">g</button>
+          <button class="glyph-button" type="button" data-glyph="R" aria-pressed="false">R</button>
+        </div>
+        <svg class="glyph-drawing" id="glyph-drawing" viewBox="0 0 250 170" role="img" aria-label="Diagram of the capital A with apex and crossbar callouts">
+          <path class="guide" d="M26 130H224M30 38H220M124 22V148" />
+          <path class="form" d="M57 132L123 30L190 132M81 94H165" />
+          <path class="callout" d="M123 30L176 18H220M102 94L51 78H20" />
+          <text x="179" y="15">apex</text><text x="6" y="74">crossbar</text>
+        </svg>
+        <p class="glyph-note" id="glyph-note">A has a high apex and a raised crossbar. Tension in the diagonals keeps the counter open at display sizes.</p>
+      </aside>
+      <div class="optical-marquee" aria-label="Optical size specimen strip">
+        <div class="marquee-track" aria-hidden="true">
+          <span>Optical size <i>·</i> Counterform <i>·</i> Spacing <i>·</i> Monolith type <i>·</i> Optical size <i>·</i> Counterform <i>·</i> Spacing <i>·</i> Monolith type <i>·</i> </span>
+          <span>Optical size <i>·</i> Counterform <i>·</i> Spacing <i>·</i> Monolith type <i>·</i> Optical size <i>·</i> Counterform <i>·</i> Spacing <i>·</i> Monolith type <i>·</i> </span>
+        </div>
+      </div>
+    </section>
+    <section class="section family-section" id="family">
+      <div class="section-heading">
+        <h2>One family.<br>Many registers.</h2>
+        <p class="section-copy">MNL is a variable display family drawn to move between quiet editorial texture and a decisive poster voice. Its geometry is measured, then softened where reading asks for it.</p>
+      </div>
+      <div class="family-grid">
+        <div class="family-proof" aria-label="Weight range specimen">
+          <div class="proof-row"><span class="proof-label">Regular / 400</span><span class="proof-sample light">A clear voice.</span></div>
+          <div class="proof-row"><span class="proof-label">Semibold / 600</span><span class="proof-sample medium">A clear voice.</span></div>
+          <div class="proof-row"><span class="proof-label">Extrabold / 800</span><span class="proof-sample black">A clear voice.</span></div>
+          <div class="proof-row"><span class="proof-label">Small text</span><span class="proof-sample" style="font-size:16px;font-weight:500;letter-spacing:-.01em;line-height:1.45">Hamburgefontsiv 0123456789. Designed for crisp interface copy and dense captions.</span></div>
+        </div>
+        <aside class="family-specs">
+          <h3>Family specification</h3>
+          <dl class="spec-list">
+            <div><dt>Styles</dt><dd>1 variable file</dd></div>
+            <div><dt>Weight axis</dt><dd>400–800</dd></div>
+            <div><dt>Optical range</dt><dd>12–72 pt</dd></div>
+            <div><dt>Character set</dt><dd>Latin + accents</dd></div>
+            <div><dt>Formats</dt><dd>OTF, WOFF2</dd></div>
+            <div><dt>Release</dt><dd>Foundry cut 1.4</dd></div>
+          </dl>
+          <p class="spec-note">The family includes proportional and tabular figures, standard ligatures, localized forms and language support for Western and Central European Latin.</p>
+        </aside>
+      </div>
+    </section>
+    <section class="section foundry-section" id="foundry">
+      <div>
+        <p class="panel-kicker">Independent by design</p>
+        <h2>Letters with room to breathe.</h2>
+      </div>
+      <div class="foundry-copy">
+        <p>Monolith is a small type studio in Basel, working at the seam between Swiss order and human rhythm.</p>
+        <p>We draw families slowly, testing each outline in the places it will live: on paper, on screen and in the awkward middle sizes where proportions reveal their habits. MNL began with a simple question: how much structure can a letter carry before it stops feeling generous?</p>
+        <p>Our release process pairs optical proofing with practical language coverage. Each update ships with documented changes, clear versioning and files that work in a real production pipeline.</p>
+      </div>
+      <div class="foundry-mark" aria-label="Abstract typographic construction diagram">
+        <span class="mark-coord top">47°33′ N / 7°35′ E</span>
+        <span class="mark-letter">M</span>
+        <span class="mark-coord bottom">Outline study · MNL 04</span>
+      </div>
+      <div class="foundry-copy">
+        <p>Built for the full working day.</p>
+        <p>The variable file replaces a stack of static cuts with one responsive tool. Design teams can tune hierarchy without breaking the family resemblance, while developers can set a dependable axis range and let responsive layouts do their work.</p>
+        <p>Licenses are direct, perpetual for desktop use and priced against the scale of the work. If your project sits outside the estimator, write to the studio and we will make the scope legible before you buy.</p>
+      </div>
+    </section>
+    <section class="section license-section" id="license">
+      <div class="license-layout">
+        <div class="license-intro">
+          <p class="panel-kicker">Straightforward usage</p>
+          <h2>A license that fits the work.</h2>
+          <p>Build a local estimate for one team. Desktop covers installed applications and exported artwork. Web covers one production domain with a traffic band sized for a growing site.</p>
+          <p>Every license is a one-time purchase with perpetual use for the selected scope. Updates to the current major release are included.</p>
+        </div>
+        <div class="license-card">
+          <h3>Estimate your license</h3>
+          <p>Choose your team size and primary use.</p>
+          <div class="license-control">
+            <label for="seats"><span>People using the font</span><output id="seat-value">5 people</output></label>
+            <input id="seats" type="range" min="1" max="50" value="5">
+          </div>
+          <div class="license-control">
+            <label for="use"><span>Primary use</span><output id="use-value">Desktop + web</output></label>
+            <select id="use" aria-label="Primary license use">
+              <option value="both">Desktop + web</option>
+              <option value="desktop">Desktop only</option>
+              <option value="web">Web only</option>
+            </select>
+          </div>
+          <div class="license-lines" aria-live="polite">
+            <div><span>Desktop team license</span><b id="desktop-line">$420</b></div>
+            <div><span>Web domain license</span><b id="web-line">$280</b></div>
+            <div><span>Scope</span><b id="scope-line">One team / one domain</b></div>
+          </div>
+          <div class="license-total"><span>Estimated total</span><strong id="total">$700</strong></div>
+          <button class="button" id="copy-estimate" type="button">Copy estimate</button>
+          <p class="license-status" id="license-status" aria-live="polite">Prices shown in USD. No data leaves this page.</p>
+        </div>
+      </div>
+    </section>
+    <section class="section process-section">
+      <div class="section-heading">
+        <h2>From outline to use.</h2>
+        <p class="section-copy">A considered type system should stay easy to evaluate, purchase and put into production. Here is how the studio works with a release.</p>
+      </div>
+      <div class="process-grid">
+        <article class="process-card">
+          <span class="process-number">01 / Proof</span>
+          <h3>Test in context</h3>
+          <p>Set a phrase, push the range and inspect the forms before choosing a cut. The workbench is designed for real words, not a fixed specimen image.</p>
+        </article>
+        <article class="process-card">
+          <span class="process-number">02 / Scope</span>
+          <h3>Choose a license</h3>
+          <p>Estimate the desktop seats and web use that match your team. The summary can be copied into a project brief for internal review.</p>
+        </article>
+        <article class="process-card">
+          <span class="process-number">03 / Build</span>
+          <h3>Ship with confidence</h3>
+          <p>Receive a versioned family, practical installation notes and a clear record of what the license covers. No account or tracking is needed here.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <details>
+      <summary>Craft notes</summary>
+      <p class="craft-copy">The opening view is a working variable specimen with live weight, size and tracking controls. Glyph buttons redraw an annotated construction study. Below, the page includes family specifications, foundry practice, local license pricing and a project workflow, all drawn with CSS and inline SVG.</p>
+    </details>
+    <a class="footer-return" href="../index.html">← Playground</a>
+  </footer>
+  <script>
+    const sample = document.querySelector('#sample');
+    const weight = document.querySelector('#weight');
+    const tracking = document.querySelector('#tracking');
+    const size = document.querySelector('#size');
+    const weightValue = document.querySelector('#weight-value');
+    const trackingValue = document.querySelector('#tracking-value');
+    const sizeValue = document.querySelector('#size-value');
+    weight.addEventListener('input', () => {
+      sample.style.fontWeight = weight.value;
+      weightValue.textContent = weight.value;
+    });
+    tracking.addEventListener('input', () => {
+      const value = Number(tracking.value) / 1000;
+      sample.style.letterSpacing = `${value}em`;
+      trackingValue.textContent = `${value.toFixed(3)} em`;
+    });
+    size.addEventListener('input', () => {
+      sample.style.fontSize = `${size.value}px`;
+      sizeValue.textContent = `${size.value} px`;
+    });
+    const glyphs = {
+      A: {
+        label: 'Diagram of the capital A with apex and crossbar callouts',
+        path: 'M57 132L123 30L190 132M81 94H165',
+        callout: 'M123 30L176 18H220M102 94L51 78H20',
+        labels: '<text x="179" y="15">apex</text><text x="6" y="74">crossbar</text>',
+        note: 'A has a high apex and a raised crossbar. Tension in the diagonals keeps the counter open at display sizes.'
+      },
+      g: {
+        label: 'Diagram of the lowercase g with bowl and ear callouts',
+        path: 'M164 67C164 39 144 26 119 26C90 26 71 48 71 79C71 110 90 130 117 130C145 130 164 109 164 80V30M164 88C164 120 167 145 145 153C127 160 105 155 91 145',
+        callout: 'M115 27L45 18H15M151 143L199 154H230',
+        labels: '<text x="3" y="15">ear</text><text x="186" y="166">link</text>',
+        note: 'The single-storey g pairs a broad bowl with a compact link. Its open aperture helps it stay distinct in dense text.'
+      },
+      R: {
+        label: 'Diagram of the capital R with bowl and leg callouts',
+        path: 'M62 132V30H128C157 30 174 46 174 69C174 91 157 105 128 105H62M126 105L190 132',
+        callout: 'M160 50L207 30H236M146 111L191 151H230',
+        labels: '<text x="190" y="25">bowl</text><text x="194" y="164">leg</text>',
+        note: 'The R keeps a controlled bowl and decisive leg. The join is tuned to avoid a dark knot in heavy settings.'
+      }
+    };
+    const glyphDrawing = document.querySelector('#glyph-drawing');
+    const glyphNote = document.querySelector('#glyph-note');
+    document.querySelectorAll('.glyph-button').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('.glyph-button').forEach(item => item.setAttribute('aria-pressed', 'false'));
+        button.setAttribute('aria-pressed', 'true');
+        const glyph = glyphs[button.dataset.glyph];
+        glyphDrawing.setAttribute('aria-label', glyph.label);
+        glyphDrawing.innerHTML = `<path class="guide" d="M26 130H224M30 38H220M124 22V148"/><path class="form" d="${glyph.path}"/><path class="callout" d="${glyph.callout}"/>${glyph.labels}`;
+        glyphNote.textContent = glyph.note;
+      });
+    });
+    const seats = document.querySelector('#seats');
+    const use = document.querySelector('#use');
+    const seatValue = document.querySelector('#seat-value');
+    const useValue = document.querySelector('#use-value');
+    const desktopLine = document.querySelector('#desktop-line');
+    const webLine = document.querySelector('#web-line');
+    const scopeLine = document.querySelector('#scope-line');
+    const total = document.querySelector('#total');
+    const licenseStatus = document.querySelector('#license-status');
+    const money = value => `$${value.toLocaleString('en-US')}`;
+    function updateEstimate() {
+      const count = Number(seats.value);
+      const desktop = 180 + count * 48;
+      const web = 280 + Math.ceil(count / 5) * 35;
+      const mode = use.value;
+      const desktopCost = mode === 'web' ? 0 : desktop;
+      const webCost = mode === 'desktop' ? 0 : web;
+      const totalCost = desktopCost + webCost;
+      seatValue.textContent = `${count} ${count === 1 ? 'person' : 'people'}`;
+      useValue.textContent = mode === 'both' ? 'Desktop + web' : mode === 'desktop' ? 'Desktop only' : 'Web only';
+      desktopLine.textContent = desktopCost ? money(desktopCost) : 'Not selected';
+      webLine.textContent = webCost ? money(webCost) : 'Not selected';
+      scopeLine.textContent = mode === 'both' ? 'One team / one domain' : mode === 'desktop' ? 'One team / desktop use' : 'One domain / web use';
+      total.textContent = money(totalCost);
+      licenseStatus.textContent = 'Prices shown in USD. No data leaves this page.';
+    }
+    seats.addEventListener('input', updateEstimate);
+    use.addEventListener('change', updateEstimate);
+    document.querySelector('#copy-estimate').addEventListener('click', async event => {
+      const summary = `Monolith MNL license estimate: ${total.textContent}; ${seatValue.textContent}; ${useValue.textContent}.`;
+      try {
+        await navigator.clipboard.writeText(summary);
+        licenseStatus.textContent = 'Estimate copied to clipboard.';
+      } catch {
+        licenseStatus.textContent = summary;
+      }
+      event.currentTarget.textContent = 'Estimate copied';
+    });
+  </script>
+</body>
+</html>
