@@ -1,5 +1,977 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ShipLog | Product updates</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.gstatic.com" rel="preconnect" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
-:root{--bg:#FFFFFF;--surface:#F4F5F7;--ink:#0F172A;--muted:#475569;--accent:#059669;--line:#E2E6EB;--mono:'IBM Plex Mono',monospace}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 Inter,sans-serif}a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}.nav{height:62px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:0 max(calc((100vw - 1120px)/2),5vw)}.logo{font-weight:700;letter-spacing:-.05em}.logo i{font-style:normal;color:var(--accent);font-family:var(--mono)}.navright{font:12px var(--mono);color:var(--muted)}.wrap{max-width:900px;margin:auto;padding:40px 25px 90px}.intro{display:flex;justify-content:space-between;align-items:end;margin:0 0 35px}.intro h1{font-size:34px;letter-spacing:-.06em;margin:0}.intro p{margin:7px 0 0;color:var(--muted)}.feed{display:grid;grid-template-columns:176px 1fr;gap:48px}.side{position:sticky;top:25px;align-self:start}.search{width:100%;padding:11px 12px;border:1px solid #cdd4de;border-radius:4px;font:12px var(--mono);outline-color:var(--accent)}.filters{display:flex;flex-direction:column;gap:4px;margin-top:15px}.filters button{text-align:left;border:0;background:transparent;color:#4d5a6c;padding:8px 10px;font-size:12px}.filters button.on{background:#e7f5ef;color:#066243}.key{font:11px var(--mono);color:#768294;margin-top:26px;line-height:2}.key kbd{padding:2px 5px;border:1px solid #d6dce4;border-radius:3px;background:#fafbfc}.feedcol{position:relative}.feedcol:before{content:"";position:absolute;left:11px;top:16px;bottom:0;width:1px;background:#dfe5eb}.release{position:relative;padding:0 0 34px 40px}.dot{position:absolute;left:5px;top:7px;width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--accent);z-index:1}.releasehead{display:flex;justify-content:space-between;align-items:center;gap:12px}.version{font:500 14px var(--mono)}.date{font:11px var(--mono);color:#687589}.release h2{font-size:21px;letter-spacing:-.04em;margin:10px 0 5px}.release p{color:#455267;margin:0 0 11px;max-width:580px}.label{display:inline-block;color:#06724e;background:#e6f5ee;padding:3px 7px;font:10px var(--mono);margin-right:6px}.label.fix{color:#3659a5;background:#edf1fa}.label.break{color:#a24720;background:#fff1e6}.release[hidden]{display:none}.actions{display:flex;gap:8px}.actions button{padding:7px 10px;background:white;border:1px solid #cfd6df;color:#253349;font-size:11px}.diff{display:none;margin-top:13px;border:1px solid #dce2e9;background:#f8f9fb;font:12px/1.7 var(--mono);overflow:hidden}.diff.open{display:block}.diffbar{padding:8px 12px;border-bottom:1px solid #dce2e9;display:flex;justify-content:space-between;color:#526075}.diffbar button{font:11px var(--mono);border:0;background:none;color:#05664a}.code{padding:12px;overflow:auto}.minus{display:block;color:#9f3944;background:#fff0f0}.plus{display:block;color:#08734f;background:#e9f8f0}.neutral{display:block;color:#526075}.empty{display:none;padding:35px;background:var(--surface);color:var(--muted)}.foot{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:12px}.foot details{margin:9px 0}summary{cursor:pointer;color:var(--ink)}@media(max-width:680px){.nav{padding:0 5vw}.wrap{padding:30px 5vw 65px}.intro{display:block}.feed{grid-template-columns:1fr;gap:20px}.side{position:static}.filters{flex-direction:row;flex-wrap:wrap}.filters button{padding:7px 9px}.key{display:none}.feedcol:before{left:7px}.release{padding-left:29px}.dot{left:1px}.releasehead{align-items:start;flex-direction:column;gap:3px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
-</style></head><body><header class="nav"><a class="logo" href="#top">ShipLog <i>/</i> release notes</a><span class="navright">PRODUCT / CHANGELOG</span></header><main class="wrap" id="top"><div class="intro"><div><h1>Changes worth knowing.</h1><p>Clear notes on what shipped, what improved, and what changed shape.</p></div><a href="../index.html" style="font-size:12px;color:#475569">← Playground</a></div><div class="feed"><aside class="side"><input class="search" id="search" type="search" placeholder="Search releases…" aria-label="Search releases"><div class="filters" role="group" aria-label="Filter release categories"><button class="on" data-kind="all">All updates</button><button data-kind="feature">Features</button><button data-kind="fix">Fixes</button><button data-kind="breaking">Breaking changes</button></div><div class="key"><kbd>/</kbd> focus search<br><kbd>j</kbd> next release<br><kbd>k</kbd> previous release</div></aside><section class="feedcol" id="releases"><article class="release" data-category="feature" data-version="v4.8"><span class="dot"></span><div class="releasehead"><span class="version">v4.8.0</span><time class="date">2025.04.08</time></div><h2>Saved views for your team</h2><p>Pin a useful combination of filters and date ranges, then share the view with colleagues. Saved views keep the setup close to the question you are asking.</p><span class="label">FEATURE</span><div class="actions"><button class="diffbtn">Inspect code diff</button></div><div class="diff"><div class="diffbar"><span>views/saved-view.ts</span><button class="copy">Copy diff</button></div><div class="code"><span class="neutral">export function createSavedView(input: ViewInput) {</span><span class="minus">-  return db.views.insert(input)</span><span class="plus">+  return localViews.save(normalize(input))</span><span class="plus">+  return { ...input, shared: input.teamVisible }</span><span class="neutral">}</span></div></div></article><article class="release" data-category="fix" data-version="v4.7"><span class="dot"></span><div class="releasehead"><span class="version">v4.7.3</span><time class="date">2025.03.26</time></div><h2>Charts stay legible at small widths</h2><p>Axis labels now keep their spacing on narrow screens. Exported reports preserve the selected date range and use a clearer unit label.</p><span class="label fix">FIX</span><div class="actions"><button class="diffbtn">Inspect code diff</button></div><div class="diff"><div class="diffbar"><span>charts/axis-layout.ts</span><button class="copy">Copy diff</button></div><div class="code"><span class="minus">-  const tickGap = width / ticks.length</span><span class="plus">+  const tickGap = Math.max(48, width / ticks.length)</span><span class="plus">+  return ticks.filter((_, i) =&gt; i % labelEvery === 0)</span></div></div></article><article class="release" data-category="breaking" data-version="v4.7"><span class="dot"></span><div class="releasehead"><span class="version">v4.7.0</span><time class="date">2025.03.12</time></div><h2>API keys now have explicit scopes</h2><p>Existing keys retain their current permissions until rotation. New keys require one or more named scopes so access can be reviewed at creation.</p><span class="label break">BREAKING</span><div class="actions"><button class="diffbtn">Inspect code diff</button></div><div class="diff"><div class="diffbar"><span>auth/key-policy.ts</span><button class="copy">Copy diff</button></div><div class="code"><span class="minus">-  createKey({ name })</span><span class="plus">+  createKey({ name, scopes: ['read:reports'] })</span><span class="neutral">// Rotate older keys when convenient.</span></div></div></article><article class="release" data-category="feature" data-version="v4.6"><span class="dot"></span><div class="releasehead"><span class="version">v4.6.2</span><time class="date">2025.02.20</time></div><h2>Weekly digest, on your schedule</h2><p>Choose the weekday and delivery hour for your summary. A preview now shows the exact range included before you save your preference.</p><span class="label">FEATURE</span><div class="actions"><button class="diffbtn">Inspect code diff</button></div><div class="diff"><div class="diffbar"><span>digest/schedule.ts</span><button class="copy">Copy diff</button></div><div class="code"><span class="plus">+  const nextRun = schedule.nextOccurrence(timezone)</span><span class="plus">+  return digest.preview({ from: nextRun.minus({ days: 7 }) })</span></div></div></article><article class="release" data-category="fix" data-version="v4.5"><span class="dot"></span><div class="releasehead"><span class="version">v4.5.1</span><time class="date">2025.01.31</time></div><h2>Keyboard focus follows the menu</h2><p>Opening a nested settings menu now moves focus to its first option, and Escape returns focus to the control that opened it.</p><span class="label fix">FIX</span><div class="actions"><button class="diffbtn">Inspect code diff</button></div><div class="diff"><div class="diffbar"><span>menus/focus.ts</span><button class="copy">Copy diff</button></div><div class="code"><span class="plus">+  onOpen: () =&gt; firstItem.focus()</span><span class="plus">+  onEscape: () =&gt; trigger.focus()</span></div></div></article><div class="empty" id="empty">No releases match that search.</div></section></div><footer class="foot">ShipLog · A product record you can actually read <details><summary>Craft notes</summary><p>This changelog works as a local release feed with category and text filtering, expandable diffs with copy controls, and j/k keyboard navigation. Slash focuses search.</p></details></footer></main><script>
-let kind='all',active=0;const items=[...document.querySelectorAll('.release')],search=document.querySelector('#search');function filter(){let q=search.value.toLowerCase(),shown=0;items.forEach(r=>{let ok=(kind==='all'||r.dataset.category===kind)&&r.textContent.toLowerCase().includes(q);r.hidden=!ok;if(ok)shown++});document.querySelector('#empty').style.display=shown?'none':'block';active=Math.min(active,Math.max(0,shown-1))}document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{kind=b.dataset.kind;document.querySelectorAll('[data-kind]').forEach(x=>x.classList.toggle('on',x===b));filter()});search.oninput=filter;document.querySelectorAll('.diffbtn').forEach(b=>b.onclick=()=>{let d=b.closest('.release').querySelector('.diff');d.classList.toggle('open');b.textContent=d.classList.contains('open')?'Close code diff':'Inspect code diff'});document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{let d=b.closest('.diff').querySelector('.code').innerText;try{await navigator.clipboard.writeText(d);b.textContent='Copied'}catch{b.textContent='Select code to copy'}});document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==search){e.preventDefault();search.focus()}if(document.activeElement===search)return;if(e.key==='j'||e.key==='k'){let shown=items.filter(x=>!x.hidden);if(!shown.length)return;active=(active+(e.key==='j'?1:-1)+shown.length)%shown.length;shown[active].scrollIntoView({behavior:'smooth',block:'center'});shown[active].querySelector('.diffbtn').focus()}});
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>ShipLog: Product releases, clearly shipped</title>
+<meta name="description" content="A precise release log for the tools that move your team forward. Search versions, inspect changes, and copy implementation notes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;450;500;600&family=Inter:wght@400;500;600;650;700;750&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fff;
+--surface:#f4f5f7;
+--line:#dce1e7;
+--line-dark:#b8c0cb;
+--ink:#0f172a;
+--muted:#475569;
+--quiet:#718096;
+--green:#059669;
+--green-dark:#087b5c;
+--green-pale:#e5f6ef;
+--red:#c2414b;
+--amber:#a16207;
+--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+--sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+--ease:cubic-bezier(.22,1,.36,1);
+font-synthesis:none;
+color-scheme:light}
+*{box-sizing:border-box}
+html,body{overflow-x:clip;
+max-width:100%;
+margin:0}
+html{scroll-behavior:smooth;
+scroll-padding-top:90px}
+body{background:var(--paper);
+color:var(--ink);
+font-family:var(--sans);
+font-size:15px;
+line-height:1.55;
+-webkit-font-smoothing:antialiased}
+button,input{font:inherit;
+color:inherit}
+button{cursor:pointer}
+a{color:inherit;
+text-decoration:none}
+::selection{background:#b8f0d6;
+color:#062b20}
+.wrap{width:min(1240px,calc(100% - 64px));
+margin-inline:auto}
+.mono,.version,.date,.metric,.key,.diff-code,.rail-meta,.table-mono{font-family:var(--mono);
+font-variant-numeric:tabular-nums}
+.topbar{height:70px;
+border-bottom:1px solid var(--line);
+display:flex;
+align-items:center;
+position:relative;
+z-index:5;
+background:rgba(255,255,255,.94)}
+.topbar-inner{display:flex;
+align-items:center;
+justify-content:space-between;
+gap:28px;
+min-width:0}
+.brand{display:flex;
+align-items:center;
+gap:12px;
+font-weight:700;
+letter-spacing:-.04em;
+font-size:19px}
+.brand-mark{width:29px;
+height:29px;
+border:1px solid var(--green);
+display:grid;
+place-items:center;
+color:var(--green);
+position:relative;
+overflow:hidden;
+background:#fff}
+.brand-mark:before{content:"";
+width:13px;
+height:8px;
+border-left:2px solid currentColor;
+border-bottom:2px solid currentColor;
+transform:rotate(-45deg) translate(1px,-1px)}
+.brand-sub{font:12px var(--mono);
+color:var(--muted);
+letter-spacing:0;
+font-weight:400;
+padding-left:13px;
+border-left:1px solid var(--line)}
+.topnav{display:flex;
+align-items:center;
+gap:27px;
+font-size:13px;
+color:var(--muted)}
+.topnav a{transition:color .25s var(--ease)}.topnav a:hover{color:var(--green)}
+.top-actions{display:flex;
+align-items:center;
+gap:12px}
+.status{display:flex;
+align-items:center;
+gap:8px;
+font:12px var(--mono);
+color:var(--muted)}
+.status i{width:7px;
+height:7px;
+border-radius:50%;
+background:var(--green);
+box-shadow:0 0 0 3px var(--green-pale)}
+.playground{font:12px var(--mono);
+padding:9px 12px;
+border:1px solid var(--line);
+transition:border-color .25s var(--ease),color .25s var(--ease)}
+.playground:hover{border-color:var(--green);
+color:var(--green)}
+.intro{padding:39px 0 27px;
+border-bottom:1px solid var(--line)}
+.intro-top{display:flex;
+justify-content:space-between;
+align-items:flex-start;
+gap:24px}
+.intro h1{font-size:clamp(29px,4vw,43px);
+line-height:1.08;
+letter-spacing:-.045em;
+margin:0 0 10px;
+font-weight:650}
+.intro p{margin:0;
+color:var(--muted);
+font-size:14px;
+max-width:600px}
+.release-summary{display:flex;
+gap:24px;
+align-items:flex-start;
+font:12px var(--mono);
+color:var(--muted);
+padding-top:5px}
+.summary-item{display:grid;
+gap:4px}.summary-item strong{font:600 19px var(--mono);
+color:var(--ink);
+font-variant-numeric:tabular-nums;
+letter-spacing:-.04em}
+.summary-item small{font:11px var(--sans);
+color:var(--quiet)}
+.toolrow{display:grid;
+grid-template-columns:minmax(230px,1fr) auto auto;
+align-items:center;
+gap:11px;
+margin-top:25px}
+.searchbox{height:44px;
+border:1px solid var(--line-dark);
+display:flex;
+align-items:center;
+gap:11px;
+padding:0 12px;
+background:#fff;
+min-width:0;
+transition:border-color .2s var(--ease),box-shadow .2s var(--ease)}
+.searchbox:focus-within{border-color:var(--green);
+box-shadow:0 0 0 3px rgba(5,150,105,.09)}
+.search-icon{width:15px;
+height:15px;
+border:1.5px solid var(--muted);
+border-radius:50%;
+position:relative;
+flex:none}
+.search-icon:after{content:"";
+position:absolute;
+width:6px;
+height:1.5px;
+background:var(--muted);
+right:-5px;
+bottom:-2px;
+transform:rotate(48deg)}
+.searchbox input{border:0;
+outline:0;
+min-width:0;
+width:100%;
+font:13px var(--mono);
+background:transparent}
+.searchbox input::placeholder{color:#8792a1}
+.slashkey{border:1px solid var(--line);
+background:var(--surface);
+padding:2px 6px;
+color:var(--muted);
+font:11px var(--mono);
+flex:none}
+.segments{height:44px;
+display:flex;
+align-items:stretch;
+border:1px solid var(--line);
+padding:3px;
+background:var(--surface);
+gap:2px}
+.segments button{border:0;
+background:transparent;
+padding:0 12px;
+color:var(--muted);
+font-size:12px;
+transition:background .2s var(--ease),color .2s var(--ease)}
+.segments button[aria-pressed="true"]{background:#fff;
+color:var(--ink);
+box-shadow:0 1px 3px #0f172a16}
+.segments button:hover{color:var(--green)}
+.feed-layout{display:grid;
+grid-template-columns:minmax(0,1fr) 246px;
+gap:42px;
+padding:30px 0 77px;
+align-items:start}
+.feed-head{display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:15px}
+.feed-head h2{font-size:14px;
+letter-spacing:-.01em;
+margin:0;
+font-weight:600}
+.feed-count{font:12px var(--mono);
+color:var(--muted);
+font-variant-numeric:tabular-nums}
+.release{border:1px solid var(--line);
+margin-bottom:12px;
+background:#fff;
+transition:border-color .25s var(--ease),box-shadow .25s var(--ease)}
+.release:hover{border-color:#b8c7c1;
+box-shadow:0 7px 22px #0f172a08}
+.release.selected{border-color:#96c8b3}
+.release-head{min-height:72px;
+display:grid;
+grid-template-columns:92px minmax(0,1fr) auto;
+align-items:center;
+gap:14px;
+padding:14px 18px}
+.version{font-size:15px;
+letter-spacing:-.04em;
+font-weight:600;
+color:var(--green-dark)}
+.release-title{font-size:15px;
+letter-spacing:-.025em;
+font-weight:600;
+margin:0}
+.release-desc{font-size:12px;
+color:var(--muted);
+margin:3px 0 0}
+.release-date{display:flex;
+align-items:center;
+gap:11px;
+color:var(--quiet);
+font:11px var(--mono);
+font-variant-numeric:tabular-nums}
+.change-total{padding:5px 8px;
+background:var(--surface);
+border:1px solid var(--line);
+color:var(--muted)}
+.kind{display:inline-flex;
+align-items:center;
+gap:6px;
+font:11px var(--mono);
+color:var(--muted)}
+.kind:before{content:"";
+width:6px;
+height:6px;
+background:var(--green);
+border-radius:1px}
+.kind.fix:before{background:#4f76bf}.kind.breaking:before{background:#c64f57}.kind.security:before{background:#b77819}
+.release-body{border-top:1px solid var(--line);
+padding:15px 18px 17px}
+.change-list{display:grid;
+gap:11px;
+margin:0;
+padding:0;
+list-style:none}
+.change-list li{display:grid;
+grid-template-columns:78px minmax(0,1fr);
+gap:12px;
+align-items:start}
+.change-list p{margin:0;
+font-size:12px;
+color:#344256;
+line-height:1.6}
+.change-list strong{font-weight:600;
+color:var(--ink)}
+.change-list code{font:11px var(--mono);
+background:#f1f3f6;
+padding:2px 4px;
+color:#1f493d}
+.release-actions{display:flex;
+align-items:center;
+gap:15px;
+margin-top:16px;
+padding-top:13px;
+border-top:1px solid #edf0f3}
+.text-button{border:0;
+background:none;
+padding:0;
+color:var(--green-dark);
+font:12px var(--mono);
+display:inline-flex;
+align-items:center;
+gap:7px}
+.text-button:hover{text-decoration:underline;
+text-underline-offset:3px}
+.text-button .arrow{transition:transform .2s var(--ease)}.text-button:hover .arrow{transform:translateX(3px)}
+.empty-state{display:none;
+border:1px dashed var(--line-dark);
+padding:40px;
+text-align:center;
+color:var(--muted)}
+.empty-state strong{display:block;
+color:var(--ink);
+font-size:14px;
+margin-bottom:6px}
+.sidebar{position:sticky;
+top:24px;
+border:1px solid var(--line);
+background:#fff}
+.side-section{padding:17px 17px 18px;
+border-bottom:1px solid var(--line)}.side-section:last-child{border-bottom:0}
+.side-title{font-size:12px;
+font-weight:600;
+margin:0 0 13px;
+letter-spacing:-.01em}
+.side-project{display:flex;
+align-items:center;
+gap:10px;
+font-size:12px;
+color:var(--muted)}
+.project-icon{width:29px;
+height:29px;
+background:#10221d;
+color:#a7f3ce;
+display:grid;
+place-items:center;
+font:11px var(--mono)}
+.side-project b{color:var(--ink);
+display:block;
+font-weight:600}.side-project small{font:11px var(--mono);
+color:var(--quiet)}
+.side-link{display:flex;
+justify-content:space-between;
+gap:10px;
+padding:7px 0;
+color:var(--muted);
+font-size:12px;
+border-bottom:1px solid #edf0f3}
+.side-link:last-child{border:0;
+padding-bottom:0}.side-link:hover{color:var(--green)}
+.side-link code{font:11px var(--mono);
+color:var(--quiet)}
+.api-snippet{background:#101a1c;
+padding:12px 12px 13px;
+color:#d1e6df;
+font:10px/1.8 var(--mono);
+overflow:auto}
+.api-snippet .dim{color:#819a91}.api-snippet .green{color:#80e0b3}
+.side-footnote{font-size:11px;
+color:var(--quiet);
+margin:9px 0 0;
+line-height:1.55}
+.mechanism{background:#f7f8fa;
+border-block:1px solid var(--line);
+padding:71px 0 76px;
+overflow:hidden}
+.section-heading{display:flex;
+justify-content:space-between;
+align-items:end;
+gap:25px;
+margin-bottom:31px}
+.section-heading h2{font-size:clamp(26px,3vw,36px);
+letter-spacing:-.045em;
+line-height:1.1;
+margin:0;
+font-weight:600}
+.section-heading p{font-size:13px;
+color:var(--muted);
+max-width:430px;
+margin:0}
+.mechanism-grid{display:grid;
+grid-template-columns:minmax(0,1.06fr) minmax(280px,.94fr);
+gap:54px;
+align-items:center}
+.console-wrap{min-width:0;
+perspective:900px;
+min-height:340px;
+display:grid;
+place-items:center}
+.console{width:min(100%,510px);
+height:280px;
+position:relative;
+transform-style:preserve-3d;
+transform:rotateX(var(--rx,5deg)) rotateY(var(--ry,-11deg));
+transition:transform .18s ease-out;
+will-change:transform}
+.console-base{position:absolute;
+inset:28px 20px 25px 26px;
+border:1px solid #aeb8c3;
+background:linear-gradient(135deg,#fff 0%,#e8ebef 47%,#f9fafb 48%,#e2e6eb 100%);
+box-shadow:18px 22px 0 #d6dbe1,20px 24px 0 #aab2bb,0 30px 50px #18233618;
+transform:translateZ(0);
+overflow:hidden}
+.console-base:before{content:"";
+position:absolute;
+inset:0;
+background:repeating-linear-gradient(0deg,transparent 0 8px,#fff8 8px 9px);
+opacity:.65}
+.console-top{position:absolute;
+left:50px;
+right:50px;
+top:52px;
+height:147px;
+border:1px solid #9ba8b3;
+background:linear-gradient(145deg,#172522,#0b1717 70%);
+box-shadow:0 8px 14px #101b1e3d,inset 0 0 0 5px #243532;
+transform:translateZ(34px);
+padding:22px 22px;
+color:#d7e7df}
+.console-label{font:10px var(--mono);
+color:#8faaa0;
+display:flex;
+justify-content:space-between;
+border-bottom:1px solid #496058;
+padding-bottom:9px}
+.console-output{font:12px/1.85 var(--mono);
+padding-top:13px;
+color:#d4e3dc}.console-output b{color:#83dfb3;
+font-weight:500}.console-output i{color:#80938b;
+font-style:normal}
+.console-rail{position:absolute;
+left:70px;
+right:70px;
+bottom:47px;
+height:14px;
+border:1px solid #a3adb8;
+background:linear-gradient(#edf0f3,#bdc5ce);
+transform:translateZ(23px);
+box-shadow:0 3px 5px #27334422}
+.console-rail:after{content:"";
+position:absolute;
+left:13px;
+top:5px;
+width:62%;
+height:2px;
+background:linear-gradient(90deg,#059669 0 39%,#bbc5ce 39%)}
+.console-screw{position:absolute;
+width:9px;
+height:9px;
+border-radius:50%;
+background:radial-gradient(circle at 35% 30%,#fff,#909ba7 60%,#697582);
+box-shadow:0 1px 2px #293849;
+transform:translateZ(25px)}
+.console-screw.a{left:40px;
+top:42px}.console-screw.b{right:37px;
+top:42px}.console-screw.c{left:40px;
+bottom:38px}.console-screw.d{right:37px;
+bottom:38px}
+.console-side{position:absolute;
+right:0;
+top:45px;
+bottom:42px;
+width:22px;
+background:repeating-linear-gradient(0deg,#c5cbd2 0 3px,#9fa9b4 3px 5px);
+transform:rotateY(90deg) translateZ(16px);
+transform-origin:right center}
+.console-caption{position:absolute;
+left:3px;
+bottom:-1px;
+color:#697789;
+font:10px var(--mono);
+letter-spacing:.02em}
+.mechanism-copy h3{font-size:20px;
+letter-spacing:-.035em;
+margin:0 0 9px}.mechanism-copy>p{font-size:13px;
+color:var(--muted);
+margin:0 0 21px;
+max-width:450px}
+.metric-grid{display:grid;
+grid-template-columns:repeat(3,1fr);
+border:1px solid var(--line);
+background:#fff}
+.metric-cell{padding:13px;
+border-right:1px solid var(--line)}.metric-cell:last-child{border-right:0}
+.metric{font-size:20px;
+letter-spacing:-.05em;
+font-weight:500;
+display:block}.metric-label{font-size:10px;
+color:var(--quiet);
+display:block;
+margin-top:3px}
+.mechanism-note{font:11px/1.65 var(--mono);
+color:var(--muted);
+margin-top:14px;
+border-left:2px solid var(--green);
+padding-left:11px}
+.rail-section{min-height:155vh;position:relative;padding:74px 0 88px;
+overflow:hidden}
+.rail-section .section-heading{margin-bottom:27px}
+.rail-controls{display:flex;
+align-items:center;
+gap:12px;
+font:11px var(--mono);
+color:var(--muted)}
+.rail-button{width:34px;
+height:34px;
+border:1px solid var(--line-dark);
+background:#fff;
+display:grid;
+place-items:center;
+transition:background .2s var(--ease),border-color .2s var(--ease)}
+.rail-button:hover{background:var(--green-pale);
+border-color:var(--green)}
+.rail-button svg{width:14px;
+height:14px}
+.rail-viewport{position:sticky;top:26vh;overflow:hidden;
+border-block:1px solid var(--line);
+cursor:grab;
+touch-action:pan-y}
+.rail-viewport:active{cursor:grabbing}
+.rail-track{display:flex;
+width:max-content;
+transform:translate3d(var(--rail-x,0px),0,0);
+transition:transform .7s var(--ease);
+will-change:transform}
+.rail-card{width:min(61vw,670px);
+min-width:340px;
+height:265px;
+padding:23px 25px;
+border-right:1px solid var(--line);
+background:linear-gradient(135deg,#f5f7f8,#fff 62%);
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+position:relative;
+overflow:hidden}
+.rail-card:after{content:"";
+position:absolute;
+right:-35px;
+top:26px;
+width:180px;
+height:180px;
+border:1px solid #dce3e6;
+border-radius:50%;
+box-shadow:0 0 0 17px #fff0,0 0 0 18px #e8edef,0 0 0 43px #fff0,0 0 0 44px #ebeff2;
+pointer-events:none}
+.rail-card:nth-child(2){background:linear-gradient(135deg,#eef7f3,#fff 64%)}.rail-card:nth-child(3){background:linear-gradient(135deg,#f3f5fb,#fff 64%)}.rail-card:nth-child(4){background:linear-gradient(135deg,#faf5f1,#fff 64%)}
+.rail-card>*{position:relative;
+z-index:1}
+.rail-meta{font-size:11px;
+color:var(--muted);
+display:flex;
+align-items:center;
+gap:10px}.rail-meta i{height:1px;
+width:25px;
+background:var(--green)}
+.rail-card h3{font-size:25px;
+letter-spacing:-.045em;
+line-height:1.18;
+max-width:370px;
+margin:0;
+font-weight:600}
+.rail-card p{font-size:12px;
+color:var(--muted);
+max-width:380px;
+margin:9px 0 0}
+.rail-end{display:flex;
+justify-content:space-between;
+align-items:end}.rail-end span{font:11px var(--mono);
+color:var(--green-dark)}
+.rail-progress{height:2px;
+background:#e8ebee;
+position:relative}.rail-progress span{display:block;
+height:100%;
+width:var(--progress,0%);
+background:var(--green);
+transition:width .2s linear}
+.kinetic{background:#0e1917;
+color:#dcebe4;
+overflow:hidden;
+border-block:1px solid #273b35;
+padding:16px 0;
+font:12px var(--mono);
+letter-spacing:.02em;
+white-space:nowrap}
+.kinetic-track{display:flex;
+width:max-content;
+gap:32px;
+transform:translateX(var(--marquee-x,0px));
+will-change:transform}
+.kinetic-item{display:flex;
+align-items:center;
+gap:12px}.kinetic-item b{color:#82ddb0;
+font-weight:500}.kinetic-dot{width:5px;
+height:5px;
+background:#059669;
+transform:rotate(45deg)}
+.guide{padding:72px 0 80px;
+background:#fff}
+.guide-grid{display:grid;
+grid-template-columns:.8fr 1.2fr;
+gap:70px}
+.guide-intro h2{font-size:clamp(27px,3vw,37px);
+line-height:1.12;
+letter-spacing:-.045em;
+margin:0 0 14px;
+font-weight:600}
+.guide-intro p{font-size:13px;
+color:var(--muted);
+margin:0 0 22px;
+max-width:360px}
+.guide-link{font:12px var(--mono);
+color:var(--green-dark);
+border-bottom:1px solid #8bcbb1;
+padding-bottom:4px}
+.guide-list{border-top:1px solid var(--line)}
+.guide-row{display:grid;
+grid-template-columns:43px 1fr 25px;
+gap:14px;
+padding:16px 0;
+border-bottom:1px solid var(--line);
+align-items:start}
+.guide-index{font:11px var(--mono);
+color:var(--green)}.guide-row h3{margin:0 0 4px;
+font-size:14px;
+letter-spacing:-.015em}.guide-row p{margin:0;
+font-size:12px;
+color:var(--muted);
+max-width:560px}.guide-symbol{color:#80908e;
+font:16px var(--mono);
+text-align:right}
+.subscribe{background:var(--surface);
+border-block:1px solid var(--line);
+padding:40px 0}
+.subscribe-inner{display:flex;
+justify-content:space-between;
+align-items:center;
+gap:28px}
+.subscribe-copy h2{font-size:18px;
+letter-spacing:-.03em;
+margin:0 0 4px}.subscribe-copy p{font-size:12px;
+color:var(--muted);
+margin:0}
+.subscribe-form{display:flex;
+gap:8px;
+width:min(470px,100%)}.subscribe-form input{height:43px;
+border:1px solid var(--line-dark);
+background:#fff;
+padding:0 12px;
+min-width:0;
+flex:1;
+font:12px var(--mono)}
+.subscribe-form button{height:43px;
+border:1px solid #067c5a;
+background:#067c5a;
+color:#fff;
+padding:0 16px;
+font-size:12px;
+transition:background .2s var(--ease)}.subscribe-form button:hover{background:#056b4e}
+.form-message{font:11px var(--mono);
+color:var(--green-dark);
+min-height:16px;
+margin-top:5px}
+.footer{padding:27px 0 35px}.footer-top{display:flex;
+justify-content:space-between;
+align-items:center;
+gap:20px;
+border-bottom:1px solid var(--line);
+padding-bottom:22px}
+.footer-brand{display:flex;
+align-items:center;
+gap:10px;
+font-weight:650;
+letter-spacing:-.04em}.footer-brand .brand-mark{width:25px;
+height:25px}
+.footer-links{display:flex;
+gap:19px;
+font:11px var(--mono);
+color:var(--muted)}.footer-links a:hover{color:var(--green)}
+.footer-bottom{padding-top:16px;
+display:flex;
+justify-content:space-between;
+align-items:start;
+gap:24px;
+color:var(--quiet);
+font:10px/1.6 var(--mono)}
+.craft{max-width:390px}.craft summary{cursor:pointer;
+color:var(--muted);
+list-style:none}.craft summary::-webkit-details-marker{display:none}.craft summary:after{content:" +";
+color:var(--green)}.craft[open] summary:after{content:" −"}.craft p{margin:6px 0 0;
+font:11px/1.6 var(--sans);
+color:var(--muted)}
+.diff-modal{position:fixed;
+inset:0;
+background:#0b121dcc;
+z-index:20;
+display:none;
+align-items:center;
+justify-content:center;
+padding:24px}.diff-modal.open{display:flex}
+.diff-panel{background:#fff;
+width:min(1020px,100%);
+max-height:min(780px,92vh);
+display:flex;
+flex-direction:column;
+box-shadow:0 30px 90px #0006;
+border:1px solid #bfc7d0}
+.diff-head{padding:17px 20px;
+border-bottom:1px solid var(--line);
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px}.diff-head h2{font-size:15px;
+margin:0;
+letter-spacing:-.02em}.diff-head p{font:11px var(--mono);
+color:var(--muted);
+margin:4px 0 0}.diff-tools{display:flex;
+gap:8px;
+align-items:center}
+.diff-toggle,.copy-button,.close-button{border:1px solid var(--line-dark);
+background:#fff;
+padding:8px 11px;
+font:11px var(--mono);
+transition:background .2s var(--ease),border-color .2s var(--ease)}.diff-toggle:hover,.copy-button:hover,.close-button:hover{background:var(--surface);
+border-color:#8693a1}
+.diff-mode[aria-pressed="true"]{background:#e7f6ef;
+border-color:#9acdb8;
+color:#087b5c}
+.diff-body.unified{grid-template-columns:1fr!important}
+.diff-body{display:grid;
+grid-template-columns:1fr 1fr;
+overflow:auto;
+min-height:0}.diff-column{min-width:0;
+border-right:1px solid var(--line)}.diff-column:last-child{border:0}.diff-column h3{font:11px var(--mono);
+margin:0;
+padding:10px 14px;
+background:var(--surface);
+border-bottom:1px solid var(--line);
+color:var(--muted)}
+.diff-code{font-size:11px;
+line-height:1.8;
+white-space:pre;
+overflow:auto;
+padding:13px 0;
+color:#304154}.diff-line{display:block;
+padding:0 14px;
+min-height:20px}.diff-line.removed{background:#fff0f0;
+color:#9f3340}.diff-line.added{background:#eaf8f1;
+color:#087b5c}.diff-line.dimmed{display:none}.diff-footer{padding:12px 18px;
+border-top:1px solid var(--line);
+display:flex;
+justify-content:space-between;
+align-items:center;
+font:11px var(--mono);
+color:var(--muted)}.diff-footer strong{color:var(--green-dark);
+font-weight:500}
+.toast{position:fixed;
+bottom:24px;
+left:50%;
+transform:translate(-50%,15px);
+opacity:0;
+z-index:30;
+background:#10221d;
+color:#e5f6ef;
+border:1px solid #33594b;
+padding:11px 15px;
+font:11px var(--mono);
+pointer-events:none;
+transition:opacity .25s var(--ease),transform .25s var(--ease)}.toast.show{opacity:1;
+transform:translate(-50%,0)}
+.sr-only{position:absolute;
+width:1px;
+height:1px;
+padding:0;
+margin:-1px;
+overflow:hidden;
+clip:rect(0,0,0,0);
+white-space:nowrap;
+border:0}
+@media(max-width:960px){.wrap{width:min(100% - 40px,1240px)}.topnav{gap:16px}.feed-layout{grid-template-columns:minmax(0,1fr) 220px;
+gap:24px}.mechanism-grid{gap:30px}.guide-grid{gap:38px}}
+@media(max-width:720px){html{scroll-padding-top:72px}.wrap{width:calc(100% - 32px)}.topbar{height:auto;
+min-height:62px;
+padding:11px 0}.topbar-inner{flex-wrap:wrap;
+gap:10px 14px}.brand{font-size:17px}.brand-sub{font-size:10px;
+padding-left:9px}.topnav{order:3;
+width:100%;
+padding:6px 0 2px;
+border-top:1px solid var(--line);
+justify-content:space-between;
+gap:8px;
+font-size:12px}.top-actions{margin-left:auto}.status{font-size:10px}.playground{font-size:10px;
+padding:7px 8px}.intro{padding:28px 0 20px}.intro-top{display:block}.intro h1{font-size:31px}.intro p{font-size:13px;
+max-width:500px}.release-summary{margin-top:18px;
+gap:20px}.summary-item strong{font-size:17px}.toolrow{grid-template-columns:1fr;
+gap:8px;
+margin-top:18px}.searchbox{height:42px}.segments{height:42px;
+justify-content:space-between}.segments button{flex:1;
+padding:0 5px;
+font-size:11px}.feed-layout{display:flex;
+flex-direction:column;
+gap:20px;
+padding:23px 0 52px}.feed-main,.sidebar{width:100%;
+min-width:0}.sidebar{position:static;
+display:grid;
+grid-template-columns:1fr 1fr}.side-section:nth-child(2){border-right:0}.side-section:last-child{grid-column:1/-1}.release-head{grid-template-columns:65px minmax(0,1fr);
+gap:9px;
+padding:12px}.release-date{grid-column:2;
+justify-content:space-between}.release-title{font-size:14px}.release-desc{font-size:11px}.change-list li{grid-template-columns:68px 1fr;
+gap:8px}.change-list p{font-size:11px}.release-body{padding:13px 12px}.mechanism{padding:52px 0 57px}.section-heading{display:block}.section-heading p{margin-top:10px}.mechanism-grid{grid-template-columns:1fr;
+gap:22px}.console-wrap{min-height:275px}.console{height:235px;
+transform:rotateX(var(--rx,4deg)) rotateY(var(--ry,-7deg)) scale(.9)}.console-top{left:34px;
+right:34px;
+top:43px;
+height:128px;
+padding:16px}.console-base{inset:20px 14px 20px 18px}.console-rail{left:50px;
+right:50px;
+bottom:37px}.console-caption{left:0}.mechanism-copy h3{font-size:18px}.rail-section{padding:53px 0 65px}.rail-section .section-heading{display:flex;
+align-items:end}.rail-controls{gap:7px}.rail-card{width:82vw;
+min-width:285px;
+height:245px;
+padding:18px}.rail-card h3{font-size:22px;
+max-width:270px}.rail-card p{max-width:280px}.kinetic{padding:13px 0;
+font-size:11px}.guide{padding:53px 0}.guide-grid{grid-template-columns:1fr;
+gap:26px}.guide-intro h2{font-size:29px}.subscribe{padding:28px 0}.subscribe-inner{display:block}.subscribe-form{margin-top:17px}.footer-top{align-items:flex-start;
+flex-direction:column}.footer-links{flex-wrap:wrap;
+gap:10px 15px}.footer-bottom{flex-direction:column}.diff-modal{padding:12px}.diff-head{padding:13px;
+align-items:flex-start}.diff-head h2{font-size:13px}.diff-tools{flex-wrap:wrap;
+justify-content:flex-end}.diff-toggle,.copy-button,.close-button{font-size:10px;
+padding:7px}.diff-body{grid-template-columns:1fr}.diff-column{border-right:0;
+border-bottom:1px solid var(--line)}.diff-column:last-child{border:0}.diff-code{font-size:10px}}
+@media(max-width:390px){.wrap{width:calc(100% - 26px)}.brand-sub{display:none}.release-summary{gap:14px}.summary-item strong{font-size:15px}.summary-item small{font-size:10px}.side-section{padding:13px}.sidebar{grid-template-columns:1fr}.side-section:last-child{grid-column:auto}.side-section:nth-child(2){border-right:0}.segments button{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;
+animation-duration:.01ms!important;
+animation-iteration-count:1!important;
+transition-duration:.01ms!important}.console{transform:none!important}.rail-track{transition:none}.kinetic-track{transform:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top" aria-label="ShipLog home"><span class="brand-mark" aria-hidden="true"></span><span>shiplog</span><span class="brand-sub">release index</span></a>
+    <nav class="topnav" aria-label="Main navigation"><a href="#releases">Releases</a><a href="#engineering">Engineering</a><a href="#roadmap">Roadmap</a><a href="#subscribe">Subscribe</a></nav>
+    <div class="top-actions"><span class="status"><i aria-hidden="true"></i>All systems normal</span><a class="playground" href="../index.html">← Playground</a></div>
+  </div>
+</header>
+<main id="top">
+  <section class="intro" id="releases">
+    <div class="wrap">
+      <div class="intro-top">
+        <div><h1>What changed, shipped.</h1><p>Release notes for ShipLog, the delivery layer for teams that build and operate software.</p></div>
+        <div class="release-summary" aria-label="Release statistics"><span class="summary-item"><strong>4.8.0</strong><small>Current version</small></span><span class="summary-item"><strong>12</strong><small>Releases this year</small></span><span class="summary-item"><strong>99.98%</strong><small>API availability</small></span></div>
+      </div>
+      <div class="toolrow">
+        <label class="searchbox"><span class="search-icon" aria-hidden="true"></span><span class="sr-only">Search releases</span><input id="release-search" type="search" autocomplete="off" placeholder="Search versions, changes, or services…"><kbd class="slashkey">/</kbd></label>
+        <div class="segments" role="group" aria-label="Filter release categories"><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="feature" aria-pressed="false">Features</button><button type="button" data-filter="fix" aria-pressed="false">Fixes</button><button type="button" data-filter="breaking" aria-pressed="false">Breaking</button></div>
+        <span class="feed-count" id="result-count" aria-live="polite">6 releases</span>
+      </div>
+    </div>
+  </section>
+  <section class="wrap feed-layout" aria-label="Release feed">
+    <div class="feed-main">
+      <div class="feed-head"><h2>Latest releases</h2><span class="feed-count">Updated 18 Jun 2025</span></div>
+      <div id="release-list">
+        <article class="release selected" data-version="4.8.0" data-category="feature fix" data-search="4.8.0 delivery windows webhook replay idempotency deployment pipeline features fixes api">
+          <div class="release-head"><span class="version">v4.8.0</span><div><h3 class="release-title">Delivery windows and webhook replay</h3><p class="release-desc">Schedule a safe deploy window, then recover missed events from the same delivery trace.</p></div><div class="release-date"><time datetime="2025-06-18">18 Jun 2025</time><span class="change-total">8 changes</span></div></div>
+          <div class="release-body"><ul class="change-list"><li><span class="kind">Feature</span><p><strong>Deployment windows</strong> now support timezone-aware recurring schedules and a 15-minute emergency override. API: <code>deployments.window</code>.</p></li><li><span class="kind">Feature</span><p><strong>Replay from trace</strong> resends a webhook with the original event ID and a fresh attempt ID. Replays retain the source delivery in audit history.</p></li><li><span class="kind fix">Fix</span><p><strong>Retry backoff</strong> now honors each endpoint's configured maximum. Previously, a long <code>Retry-After</code> header could exceed the workspace ceiling.</p></li></ul><div class="release-actions"><button class="text-button diff-open" type="button" data-release="4.8.0">Inspect code diff <span class="arrow">→</span></button><button class="text-button copy-summary" type="button">Copy release summary <span class="arrow">↗</span></button></div></div>
+        </article>
+        <article class="release" data-version="4.7.2" data-category="fix" data-search="4.7.2 fix queue latency export pagination audit log timeout">
+          <div class="release-head"><span class="version">v4.7.2</span><div><h3 class="release-title">Queue latency and export reliability</h3><p class="release-desc">A focused maintenance release for large workspaces and event-heavy projects.</p></div><div class="release-date"><time datetime="2025-05-29">29 May 2025</time><span class="change-total">4 changes</span></div></div>
+          <div class="release-body"><ul class="change-list"><li><span class="kind fix">Fix</span><p>Reduced p95 queue handoff from <strong>184 ms to 71 ms</strong> for projects with more than 250 active endpoints.</p></li><li><span class="kind fix">Fix</span><p>CSV exports now keep stable cursor ordering when an audit stream is receiving new records during export.</p></li><li><span class="kind fix">Fix</span><p>Resolved a timeout in the project activity view when an actor has more than 100 saved filters.</p></li></ul><div class="release-actions"><button class="text-button diff-open" type="button" data-release="4.7.2">Inspect code diff <span class="arrow">→</span></button><button class="text-button copy-summary" type="button">Copy release summary <span class="arrow">↗</span></button></div></div>
+        </article>
+        <article class="release" data-version="4.7.0" data-category="feature" data-search="4.7.0 feature deployment map service dependency graph observability">
+          <div class="release-head"><span class="version">v4.7.0</span><div><h3 class="release-title">A deployment map built from real signals</h3><p class="release-desc">Trace a release across services without maintaining a second source of truth.</p></div><div class="release-date"><time datetime="2025-05-06">06 May 2025</time><span class="change-total">6 changes</span></div></div>
+          <div class="release-body"><ul class="change-list"><li><span class="kind">Feature</span><p>Service edges are inferred from deployment manifests and request traces, then grouped by environment.</p></li><li><span class="kind">Feature</span><p>Click any node to compare the active revision with its last healthy release and view the linked run.</p></li><li><span class="kind">Feature</span><p>Map snapshots are available through <code>GET /v1/projects/:id/map</code>, including a versioned ETag.</p></li></ul><div class="release-actions"><button class="text-button diff-open" type="button" data-release="4.7.0">Inspect code diff <span class="arrow">→</span></button><button class="text-button copy-summary" type="button">Copy release summary <span class="arrow">↗</span></button></div></div>
+        </article>
+        <article class="release" data-version="4.6.4" data-category="fix security" data-search="4.6.4 security fix token rotation secrets webhook signing">
+          <div class="release-head"><span class="version">v4.6.4</span><div><h3 class="release-title">Webhook signing key rotation</h3><p class="release-desc">Rotate endpoint secrets with a short overlap period and no delivery interruption.</p></div><div class="release-date"><time datetime="2025-04-16">16 Apr 2025</time><span class="change-total">3 changes</span></div></div>
+          <div class="release-body"><ul class="change-list"><li><span class="kind security">Security</span><p>Signature validation accepts the current and previous secret for a configurable <strong>10-minute overlap</strong>.</p></li><li><span class="kind fix">Fix</span><p>Secret values no longer appear in copied endpoint configuration or browser history state.</p></li></ul><div class="release-actions"><button class="text-button diff-open" type="button" data-release="4.6.4">Inspect code diff <span class="arrow">→</span></button><button class="text-button copy-summary" type="button">Copy release summary <span class="arrow">↗</span></button></div></div>
+        </article>
+        <article class="release" data-version="4.6.0" data-category="feature breaking" data-search="4.6.0 breaking feature api v2 pagination cursor change tokens">
+          <div class="release-head"><span class="version">v4.6.0</span><div><h3 class="release-title">Cursor pagination for API v2</h3><p class="release-desc">Predictable traversal for changing collections, with a migration window for offset clients.</p></div><div class="release-date"><time datetime="2025-03-20">20 Mar 2025</time><span class="change-total">5 changes</span></div></div>
+          <div class="release-body"><ul class="change-list"><li><span class="kind">Feature</span><p>List endpoints accept an opaque <code>after</code> cursor and return a signed <code>next_cursor</code> value.</p></li><li><span class="kind breaking">Breaking</span><p>API v2 caps <code>limit</code> at 100. Requests above the cap now return a validation error instead of silently truncating.</p></li><li><span class="kind">Feature</span><p>Offset pagination remains supported through 30 September 2025. Migration lint reports affected SDK calls.</p></li></ul><div class="release-actions"><button class="text-button diff-open" type="button" data-release="4.6.0">Inspect code diff <span class="arrow">→</span></button><button class="text-button copy-summary" type="button">Copy release summary <span class="arrow">↗</span></button></div></div>
+        </article>
+        <article class="release" data-version="4.5.3" data-category="fix" data-search="4.5.3 fix dashboard time range daylight saving timezone">
+          <div class="release-head"><span class="version">v4.5.3</span><div><h3 class="release-title">Correct time boundaries across DST</h3><p class="release-desc">Local-day charts now align to the requested timezone on both clock transitions.</p></div><div class="release-date"><time datetime="2025-02-27">27 Feb 2025</time><span class="change-total">2 changes</span></div></div>
+          <div class="release-body"><ul class="change-list"><li><span class="kind fix">Fix</span><p>Daily delivery charts use zoned calendar boundaries rather than subtracting a fixed 24-hour interval.</p></li><li><span class="kind fix">Fix</span><p>CSV timestamps now include the requested offset and remain unambiguous during the autumn transition.</p></li></ul><div class="release-actions"><button class="text-button diff-open" type="button" data-release="4.5.3">Inspect code diff <span class="arrow">→</span></button><button class="text-button copy-summary" type="button">Copy release summary <span class="arrow">↗</span></button></div></div>
+        </article>
+      </div>
+      <div class="empty-state" id="empty-state"><strong>No releases match that search.</strong>Try another version, service, or change type.</div>
+    </div>
+    <aside class="sidebar" aria-label="Project details">
+      <section class="side-section"><h2 class="side-title">Project</h2><div class="side-project"><span class="project-icon">SL</span><span><b>ShipLog platform</b><small>Production · us-east-1</small></span></div></section>
+      <section class="side-section"><h2 class="side-title">Recent tags</h2><a class="side-link" href="#releases"><span>Current stable</span><code>v4.8.0</code></a><a class="side-link" href="#releases"><span>SDK for TypeScript</span><code>2.14.1</code></a><a class="side-link" href="#releases"><span>CLI</span><code>1.22.0</code></a></section>
+      <section class="side-section"><h2 class="side-title">Subscribe to the feed</h2><div class="api-snippet"><span class="dim">$ curl -I</span> shiplog.dev/changelog.xml<br><span class="green">HTTP/2 200</span><br>content-type: application/atom+xml<br>cache-control: max-age=300</div><p class="side-footnote">Atom feed includes release timestamps, category terms, and canonical links.</p></section>
+    </aside>
+  </section>
+  <section class="mechanism" id="engineering">
+    <div class="wrap">
+      <div class="section-heading"><h2>Under the release surface</h2><p>ShipLog turns a deploy event into a traceable record. The same identifiers travel from commit to delivery receipt.</p></div>
+      <div class="mechanism-grid">
+        <div class="console-wrap" id="console-wrap" aria-label="Interactive three dimensional delivery console. Drag or move pointer to inspect.">
+          <div class="console" id="console" role="img" aria-label="Layered machined ShipLog release console">
+            <div class="console-base"></div><div class="console-side"></div>
+            <div class="console-top"><div class="console-label"><span>SHIPLOG / EDGE 04</span><span>TRACE 8F2C</span></div><div class="console-output"><i>release</i> <b>v4.8.0</b><br><i>event_id</i> evt_2db18f<br><i>status</i> <b>delivered · 71 ms</b></div></div>
+            <div class="console-rail"></div><span class="console-screw a"></span><span class="console-screw b"></span><span class="console-screw c"></span><span class="console-screw d"></span><span class="console-caption">Machined edge / release telemetry assembly</span>
+          </div>
+        </div>
+        <div class="mechanism-copy"><h3>One trace, from commit to receipt.</h3><p>Every deployment opens a durable event record. Delivery attempts, signatures, and replay lineage remain attached to its source release.</p>
+          <div class="metric-grid"><div class="metric-cell"><span class="metric">71<span>ms</span></span><span class="metric-label">p95 handoff</span></div><div class="metric-cell"><span class="metric">99.98<span>%</span></span><span class="metric-label">30-day API</span></div><div class="metric-cell"><span class="metric">4.2<span>m</span></span><span class="metric-label">median recovery</span></div></div>
+          <p class="mechanism-note">Latency measured at the edge from accepted deployment event to first delivery attempt. Excludes customer endpoint processing time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="rail-section" id="roadmap">
+    <div class="wrap section-heading"><div><h2>What is moving through the pipeline</h2><p>Recent work, reviewed in sequence. Use the controls or drag across the rail.</p></div><div class="rail-controls"><span id="rail-label">1 of 4</span><button class="rail-button" id="rail-prev" aria-label="Previous roadmap card" type="button"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.8 4.5 7.3 10l5.5 5.5" stroke="currentColor" stroke-width="1.6"/></svg></button><button class="rail-button" id="rail-next" aria-label="Next roadmap card" type="button"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m7.2 4.5 5.5 5.5-5.5 5.5" stroke="currentColor" stroke-width="1.6"/></svg></button></div></div>
+    <div class="rail-viewport" id="rail-viewport" aria-label="Horizontal roadmap exhibition rail"><div class="rail-track" id="rail-track">
+      <article class="rail-card"><div class="rail-meta"><i></i> In review · 21 Jun 2025</div><div><h3>Scoped deploy approvals</h3><p>Let release owners approve a service slice without granting workspace-wide deploy rights.</p></div><div class="rail-end"><span>Access control</span><span class="rail-meta">RFC 018</span></div></article>
+      <article class="rail-card"><div class="rail-meta"><i></i> Building · 03 Jul 2025</div><div><h3>Diff-aware webhook filters</h3><p>Route only the changed resource fields to downstream consumers, with schema validation before delivery.</p></div><div class="rail-end"><span>Event routing</span><span class="rail-meta">RFC 021</span></div></article>
+      <article class="rail-card"><div class="rail-meta"><i></i> Planned · 17 Jul 2025</div><div><h3>Regional receipt archive</h3><p>Set an archive region per workspace and export signed delivery evidence on a predictable schedule.</p></div><div class="rail-end"><span>Data controls</span><span class="rail-meta">RFC 024</span></div></article>
+      <article class="rail-card"><div class="rail-meta"><i></i> Research · 08 Aug 2025</div><div><h3>Replay safety policies</h3><p>Define endpoint-level replay windows, payload retention, and a required reviewer for high-risk events.</p></div><div class="rail-end"><span>Reliability</span><span class="rail-meta">Discovery</span></div></article>
+    </div></div><div class="rail-progress wrap"><span id="rail-progress"></span></div>
+  </section>
+  <div class="kinetic" aria-label="ShipLog engineering principles"><div class="kinetic-track" id="kinetic-track"><span class="kinetic-item"><b>Traceable by default</b><i class="kinetic-dot"></i>Replay with lineage</span><span class="kinetic-item"><b>Traceable by default</b><i class="kinetic-dot"></i>Replay with lineage</span><span class="kinetic-item"><b>Traceable by default</b><i class="kinetic-dot"></i>Replay with lineage</span><span class="kinetic-item"><b>Traceable by default</b><i class="kinetic-dot"></i>Replay with lineage</span><span class="kinetic-item"><b>Traceable by default</b><i class="kinetic-dot"></i>Replay with lineage</span></div></div>
+  <section class="guide">
+    <div class="wrap guide-grid"><div class="guide-intro"><h2>Release notes that answer the next question.</h2><p>Every entry includes the affected surface, the rollout behavior, and a path to verify it in your own environment.</p><a href="#subscribe" class="guide-link">Get release updates <span>→</span></a></div><div class="guide-list">
+      <article class="guide-row"><span class="guide-index">A</span><div><h3>Rollout state stays visible</h3><p>Canary, regional expansion, and rollback decisions appear beside the version that triggered them.</p></div><span class="guide-symbol">↗</span></article>
+      <article class="guide-row"><span class="guide-index">B</span><div><h3>Breaking changes include a migration path</h3><p>Deprecation dates, affected SDK calls, and a before-and-after example ship together.</p></div><span class="guide-symbol">↗</span></article>
+      <article class="guide-row"><span class="guide-index">C</span><div><h3>Operational fixes get measured</h3><p>Where possible, we publish a baseline and a post-release measurement with the conditions used.</p></div><span class="guide-symbol">↗</span></article>
+      <article class="guide-row"><span class="guide-index">D</span><div><h3>One canonical feed for every client</h3><p>Stable release URLs and an Atom endpoint keep internal dashboards and reader apps in sync.</p></div><span class="guide-symbol">↗</span></article>
+    </div></div>
+  </section>
+  <section class="subscribe" id="subscribe"><div class="wrap subscribe-inner"><div class="subscribe-copy"><h2>Ship notes to your inbox.</h2><p>One concise email when a production release is available.</p></div><form class="subscribe-form" id="subscribe-form"><label class="sr-only" for="email">Work email</label><input id="email" type="email" placeholder="you@company.com" required><button type="submit">Subscribe</button></form><div class="form-message" id="form-message" aria-live="polite"></div></div></section>
+</main>
+<footer class="footer"><div class="wrap"><div class="footer-top"><a class="footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>shiplog</a><nav class="footer-links" aria-label="Footer navigation"><a href="#releases">Release feed</a><a href="#engineering">Engineering</a><a href="../index.html">← Playground</a></nav></div><div class="footer-bottom"><span>© 2025 ShipLog Systems. Built for dependable delivery.</span><details class="craft"><summary>Craft notes</summary><p>The release console is a pointer-reactive CSS depth study. All feed search, category filtering, keyboard navigation, diff inspection, and rail controls run locally in this page.</p></details></div></div></footer>
+<div class="diff-modal" id="diff-modal" role="dialog" aria-modal="true" aria-labelledby="diff-title"><section class="diff-panel"><header class="diff-head"><div><h2 id="diff-title">Release diff · v4.8.0</h2><p id="diff-path">packages/webhooks/src/replay.ts</p></div><div class="diff-tools"><button class="diff-toggle" id="side-by-side" type="button" aria-pressed="true">Side by side</button><button class="diff-toggle diff-mode" id="unified-mode" type="button" aria-pressed="false">Unified view</button><button class="copy-button" id="copy-diff" type="button">Copy diff</button><button class="close-button" id="close-diff" type="button" aria-label="Close diff">Close</button></div></header><div class="diff-body" id="diff-body"></div><footer class="diff-footer"><span><strong>+12</strong> additions <span aria-hidden="true">·</span> <span style="color:#9f3340">−4</span> removals</span><span>Commit <code>8f2c1a7</code> · signed</span></footer></section></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const releases=[...document.querySelectorAll('.release')];
+const search=document.getElementById('release-search');
+const filterButtons=[...document.querySelectorAll('.segments button')];
+const resultCount=document.getElementById('result-count');
+const emptyState=document.getElementById('empty-state');
+let activeFilter='all';
+function filterReleases(){const query=search.value.trim().toLowerCase();let shown=0;for(const card of releases){const category=card.dataset.category.split(' ');const matchesText=!query||`${card.dataset.search} ${card.innerText}`.toLowerCase().includes(query);const matchesCategory=activeFilter==='all'||category.includes(activeFilter);const visible=matchesText&&matchesCategory;card.hidden=!visible;if(visible)shown++;}resultCount.textContent=`${shown} ${shown===1?'release':'releases'}`;emptyState.style.display=shown?'none':'block';}
+search.addEventListener('input',filterReleases);
+filterButtons.forEach(button=>button.addEventListener('click',()=>{activeFilter=button.dataset.filter;filterButtons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));filterReleases();}));
+function visibleCards(){return releases.filter(card=>!card.hidden)}
+function selectRelease(index){const cards=visibleCards();if(!cards.length)return;const current=cards.findIndex(card=>card.classList.contains('selected'));const next=(current+index+cards.length)%cards.length;releases.forEach(card=>card.classList.remove('selected'));cards[next].classList.add('selected');cards[next].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});}
+document.addEventListener('keydown',event=>{if(event.key==='/'&&!event.metaKey&&!event.ctrlKey&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){event.preventDefault();search.focus();}else if(event.key.toLowerCase()==='j'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){event.preventDefault();selectRelease(1);}else if(event.key.toLowerCase()==='k'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){event.preventDefault();selectRelease(-1);}else if(event.key==='Escape'){closeDiff();}});
+const diffData={
+ '4.8.0':{path:'packages/webhooks/src/replay.ts',old:['export async function replay(delivery) {','  const endpoint = await getEndpoint(delivery.endpointId);','  return send(endpoint.url, delivery.payload);','}'],next:['export async function replay(delivery, options = {}) {','  const endpoint = await getEndpoint(delivery.endpointId);','  const sourceId = delivery.eventId;','  const attemptId = createAttemptId();','  await auditReplay({ sourceId, attemptId, actor: options.actor });','  return send(endpoint.url, delivery.payload, {','    eventId: sourceId,','    attemptId,','    signature: sign(endpoint.secret, delivery.payload)','  });','}']},
+ '4.7.2':{path:'packages/queue/src/backoff.ts',old:['const delay = Math.max(retryAfter, exponential);','return schedule(attempt, delay);'],next:['const requested = Math.max(retryAfter, exponential);','const delay = Math.min(requested, endpoint.maxRetryDelay);','return schedule(attempt, delay);']},
+ '4.7.0':{path:'packages/map/src/graph.ts',old:['const graph = await loadManifest(project);','return graph;'],next:['const manifest = await loadManifest(project);','const traces = await recentServiceEdges(project, env);','const graph = mergeObservedEdges(manifest, traces);','return withRevisionEtag(graph);']},
+ '4.6.4':{path:'packages/security/src/signature.ts',old:['return verify(payload, currentSecret, signature);'],next:['const current = verify(payload, currentSecret, signature);','if (current) return { valid: true, key: "current" };','const previous = await overlapSecret(endpointId);','return previous && verify(payload, previous.value, signature)','  ? { valid: true, key: "previous" } : { valid: false };']},
+ '4.6.0':{path:'packages/api-v2/src/pagination.ts',old:['const limit = Number(req.query.limit) || 50;','const rows = await db.list({ offset, limit });'],next:['const limit = Number(req.query.limit) || 50;','if (limit > 100) throw badRequest("limit must be 100 or less");','const cursor = decodeCursor(req.query.after);','const rows = await db.listAfter({ cursor, limit });','return { data: rows, next_cursor: signCursor(rows.at(-1)) };']},
+ '4.5.3':{path:'packages/metrics/src/calendar.ts',old:['const start = Date.now() - 24 * 60 * 60 * 1000;','return query({ start, end: Date.now() });'],next:['const start = zonedStartOfDay(date, requestedZone);','const end = zonedStartOfNextDay(date, requestedZone);','return query({ start: start.toISOString(), end: end.toISOString() });']}
+};
+const modal=document.getElementById('diff-modal');const diffBody=document.getElementById('diff-body');const diffTitle=document.getElementById('diff-title');const diffPath=document.getElementById('diff-path');let openedVersion='4.8.0';
+function createDiffColumn(title,lines,side){const col=document.createElement('section');col.className='diff-column';const heading=document.createElement('h3');heading.textContent=title;col.append(heading);const code=document.createElement('div');code.className='diff-code';lines.forEach((line,i)=>{const row=document.createElement('span');row.className='diff-line '+(side==='old'?'removed':'added');row.textContent=`${String(i+1).padStart(2,'0')}  ${line}`;code.append(row)});col.append(code);return col;}
+function renderDiff(unified=false){const d=diffData[openedVersion]||diffData['4.8.0'];diffBody.classList.toggle('unified',unified);if(!unified){diffBody.replaceChildren(createDiffColumn('Previous revision',d.old,'old'),createDiffColumn('Shipped revision',d.next,'new'));return;}const column=document.createElement('section');column.className='diff-column';const heading=document.createElement('h3');heading.textContent='Unified patch';column.append(heading);const code=document.createElement('div');code.className='diff-code';const rows=[...d.old.map(line=>['removed',`− ${line}`]),...d.next.map(line=>['added',`+ ${line}`])];rows.forEach(([kind,line],i)=>{const row=document.createElement('span');row.className=`diff-line ${kind}`;row.textContent=`${String(i+1).padStart(2,'0')}  ${line}`;code.append(row)});column.append(code);diffBody.replaceChildren(column);}
+function openDiff(version){openedVersion=version;const d=diffData[version]||diffData['4.8.0'];diffTitle.textContent=`Release diff · v${version}`;diffPath.textContent=d.path;document.getElementById('unified-mode').setAttribute('aria-pressed','false');document.getElementById('side-by-side').setAttribute('aria-pressed','true');renderDiff(false);modal.classList.add('open');document.body.style.overflow='hidden';document.getElementById('close-diff').focus();}
+function closeDiff(){if(!modal.classList.contains('open'))return;modal.classList.remove('open');document.body.style.overflow='';}
+document.querySelectorAll('.diff-open').forEach(button=>button.addEventListener('click',()=>openDiff(button.dataset.release)));
+document.getElementById('close-diff').addEventListener('click',closeDiff);
+modal.addEventListener('click',event=>{if(event.target===modal)closeDiff()});
+document.getElementById('unified-mode').addEventListener('click',event=>{const unified=event.currentTarget.getAttribute('aria-pressed')!=='true';event.currentTarget.setAttribute('aria-pressed',String(unified));document.getElementById('side-by-side').setAttribute('aria-pressed',String(!unified));renderDiff(unified);});
+document.getElementById('side-by-side').addEventListener('click',()=>{document.getElementById('unified-mode').setAttribute('aria-pressed','false');document.getElementById('side-by-side').setAttribute('aria-pressed','true');renderDiff(false);});
+const toast=document.getElementById('toast');let toastTimer;function announce(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),1900)}
+document.querySelectorAll('.copy-summary').forEach(button=>button.addEventListener('click',async()=>{const card=button.closest('.release');const text=`ShipLog ${card.dataset.version}: ${card.querySelector('.release-title').textContent}. ${[...card.querySelectorAll('.change-list p')].map(p=>p.innerText).join(' ')}`;try{await navigator.clipboard.writeText(text);announce(`Release ${card.dataset.version} copied`)}catch{announce('Clipboard permission unavailable')}}));
+document.getElementById('copy-diff').addEventListener('click',async()=>{const d=diffData[openedVersion];const content=`--- ${d.path}\n+++ ${d.path}\n${d.old.map(line=>`-${line}`).join('\n')}\n${d.next.map(line=>`+${line}`).join('\n')}`;try{await navigator.clipboard.writeText(content);announce('Code diff copied')}catch{announce('Clipboard permission unavailable')}});
+const form=document.getElementById('subscribe-form');form.addEventListener('submit',event=>{event.preventDefault();document.getElementById('form-message').textContent=`Release updates are ready for ${document.getElementById('email').value}.`;form.reset()});
+const consoleStage=document.getElementById('console-wrap');const consoleModel=document.getElementById('console');let dragging=false;let pointer={x:0,y:0};function tiltFromPoint(x,y){const box=consoleStage.getBoundingClientRect();const px=(x-box.left)/box.width-.5;const py=(y-box.top)/box.height-.5;consoleModel.style.setProperty('--ry',`${px*18-8}deg`);consoleModel.style.setProperty('--rx',`${-py*12+4}deg`)}consoleStage.addEventListener('pointermove',event=>{pointer={x:event.clientX,y:event.clientY};if(!matchMedia('(prefers-reduced-motion: reduce)').matches)tiltFromPoint(pointer.x,pointer.y)});consoleStage.addEventListener('pointerdown',event=>{dragging=true;consoleStage.setPointerCapture(event.pointerId)});consoleStage.addEventListener('pointerup',()=>dragging=false);consoleStage.addEventListener('pointerleave',()=>{if(!dragging){consoleModel.style.setProperty('--rx','5deg');consoleModel.style.setProperty('--ry','-11deg')}});
+const rail=document.getElementById('rail-viewport');const railTrack=document.getElementById('rail-track');const railCards=[...railTrack.children];const railLabel=document.getElementById('rail-label');const railProgress=document.getElementById('rail-progress');let railIndex=0;let railStart=0;let railPointerStart=0;let draggingRail=false;function maxRail(){return Math.max(0,railTrack.scrollWidth-rail.clientWidth)}function railStep(){return railCards[0].getBoundingClientRect().width}function goRail(index){railIndex=Math.max(0,Math.min(railCards.length-1,index));const max=maxRail();const x=Math.min(railIndex*railStep(),max);railTrack.style.setProperty('--rail-x',`${-x}px`);railLabel.textContent=`${railIndex+1} of ${railCards.length}`;railProgress.style.setProperty('--progress',`${max?x/max*100:100}%`)}document.getElementById('rail-prev').addEventListener('click',()=>goRail(railIndex-1));document.getElementById('rail-next').addEventListener('click',()=>goRail(railIndex+1));rail.addEventListener('pointerdown',event=>{draggingRail=true;railPointerStart=event.clientX;railStart=railIndex*railStep();rail.setPointerCapture(event.pointerId);railTrack.style.transition='none'});rail.addEventListener('pointermove',event=>{if(!draggingRail)return;const x=Math.max(0,Math.min(maxRail(),railStart-(event.clientX-railPointerStart)));railTrack.style.setProperty('--rail-x',`${-x}px`);railProgress.style.setProperty('--progress',`${maxRail()?x/maxRail()*100:100}%`)});rail.addEventListener('pointerup',event=>{if(!draggingRail)return;draggingRail=false;railTrack.style.transition='';const moved=railPointerStart-event.clientX;goRail(railIndex+(Math.abs(moved)>35?(moved>0?1:-1):0))});window.addEventListener('resize',()=>goRail(railIndex));
+let lastScroll=window.scrollY;let velocity=0;let marqueeX=0;let framePending=false;const marquee=document.getElementById('kinetic-track');function tickScroll(){const now=window.scrollY;velocity=Math.max(-14,Math.min(14,(now-lastScroll)*.3));lastScroll=now;marqueeX-=velocity;marquee.style.setProperty('--marquee-x',`${marqueeX}px`);framePending=false}window.addEventListener('scroll',()=>{if(!framePending){framePending=true;requestAnimationFrame(tickScroll)}},{passive:true});
+const railSection=document.querySelector('.rail-section');let railScrollQueued=false;function updateRailFromScroll(){if(matchMedia('(prefers-reduced-motion: reduce)').matches){railScrollQueued=false;return}const sectionRect=railSection.getBoundingClientRect();const travel=Math.max(1,railSection.offsetHeight-window.innerHeight);const progress=Math.max(0,Math.min(1,-sectionRect.top/travel));const x=maxRail()*progress;railTrack.style.setProperty('--rail-x',`${-x}px`);railProgress.style.setProperty('--progress',`${progress*100}%`);railIndex=Math.max(0,Math.min(railCards.length-1,Math.round(progress*(railCards.length-1))));railLabel.textContent=`${railIndex+1} of ${railCards.length}`;railScrollQueued=false}window.addEventListener('scroll',()=>{if(!railScrollQueued){railScrollQueued=true;requestAnimationFrame(updateRailFromScroll)}},{passive:true});
+</script>
+</body>
+</html>
