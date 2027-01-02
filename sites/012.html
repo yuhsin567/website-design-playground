@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Darkroom 35 | Silver, slowly</title>
+    <meta name="theme-color" content="#0c0908" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #0c0908;
+        --surface: #1b1310;
+        --ink: #f8e8d4;
+        --muted: #b89b7c;
+        --accent: #ff9100;
+        color: var(--ink);
+        background: var(--bg);
+        font:
+          15px "DM Sans",
+          sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: radial-gradient(ellipse at 50% -20%, #51210c 0, transparent 55%), var(--bg);
+      }
+      a {
+        color: inherit;
+      }
+      button,
+      input {
+        font: inherit;
+      }
+      .head {
+        padding: 20px 4vw;
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 1px solid #493025;
+      }
+      .brand {
+        font: 20px Oswald;
+        letter-spacing: 0.02em;
+      }
+      .head nav {
+        display: flex;
+        gap: 28px;
+        font-size: 13px;
+      }
+      .head a {
+        text-decoration: none;
+      }
+      .head .return {
+        color: var(--muted);
+      }
+      .bench {
+        padding: 34px 4vw 56px;
+      }
+      .titleline {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        margin-bottom: 26px;
+      }
+      .titleline h1 {
+        font: clamp(40px, 8vw, 94px) / 0.9 Oswald;
+        margin: 0;
+        letter-spacing: -0.035em;
+      }
+      .titleline p {
+        max-width: 260px;
+        color: var(--muted);
+        line-height: 1.5;
+        margin: 0 0 4px;
+      }
+      .film-window {
+        background: #2c1509;
+        border: 1px solid #61320e;
+        padding: 18px 0;
+        box-shadow: 0 0 70px #ff610c1b;
+        overflow: hidden;
+      }
+      .strip {
+        display: flex;
+        gap: 13px;
+        width: max-content;
+        padding: 0 18px;
+        animation: travel 36s linear infinite;
+      }
+      .strip:hover {
+        animation-play-state: paused;
+      }
+      @keyframes travel {
+        to {
+          transform: translateX(-45%);
+        }
+      }
+      .frame {
+        width: clamp(180px, 24vw, 310px);
+        height: clamp(135px, 18vw, 225px);
+        background: #d78832;
+        position: relative;
+        overflow: hidden;
+        border: 7px solid #100d0b;
+        border-radius: 3px;
+        cursor: crosshair;
+      }
+      .frame svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .frame:nth-child(2n) svg {
+        filter: hue-rotate(35deg) saturate(0.7);
+      }
+      .frame:nth-child(3n) svg {
+        filter: sepia(0.5) contrast(1.1);
+      }
+      .frame::after {
+        content: attr(data-frame);
+        position: absolute;
+        bottom: 5px;
+        left: 8px;
+        color: #fff6;
+        font: 12px Oswald;
+      }
+      .loupe {
+        position: fixed;
+        z-index: 5;
+        width: 150px;
+        height: 150px;
+        border: 3px solid var(--accent);
+        border-radius: 50%;
+        pointer-events: none;
+        display: none;
+        background-size: 300% 300%;
+        box-shadow: 0 8px 40px #000b;
+      }
+      .controls {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 1px;
+        background: #503121;
+        margin-top: 22px;
+      }
+      .control {
+        padding: 18px;
+        background: #17110e;
+      }
+      .control label,
+      .control legend {
+        display: block;
+        color: var(--muted);
+        font-size: 13px;
+        margin-bottom: 12px;
+      }
+      .control select,
+      .control input {
+        width: 100%;
+        accent-color: var(--accent);
+        background: #241a15;
+        color: var(--ink);
+        border: 1px solid #59402f;
+        padding: 9px;
+      }
+      .readout {
+        font-variant-numeric: tabular-nums;
+        font: 22px Oswald;
+        color: var(--accent);
+        margin-top: 12px;
+      }
+      .grain-zone {
+        padding: 70px 4vw;
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 35px;
+        align-items: center;
+      }
+      .grain-zone canvas {
+        width: 100%;
+        height: 340px;
+        display: block;
+        background: #21150e;
+        border: 1px solid #57391f;
+      }
+      .copy h2 {
+        font: clamp(35px, 5vw, 68px) / 0.95 Oswald;
+        margin: 0 0 18px;
+      }
+      .copy p {
+        line-height: 1.7;
+        color: var(--muted);
+        max-width: 420px;
+      }
+      .copy button,
+      .timer button {
+        background: var(--accent);
+        border: 0;
+        color: #160e08;
+        padding: 12px 18px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      .timer {
+        margin: 0 4vw 90px;
+        background: var(--surface);
+        padding: 30px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+      }
+      .timer h2 {
+        font: 38px Oswald;
+        margin: 0 0 8px;
+      }
+      .timer p {
+        color: var(--muted);
+        line-height: 1.6;
+      }
+      .timer output {
+        display: block;
+        font: clamp(42px, 7vw, 82px) Oswald;
+        font-variant-numeric: tabular-nums;
+        color: var(--accent);
+        margin: 14px 0;
+      }
+      .timer select {
+        padding: 12px;
+        background: #261a14;
+        color: var(--ink);
+        border: 1px solid #77502e;
+      }
+      .timer .actions {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      details {
+        margin: 0 4vw 40px;
+        border-top: 1px solid #493025;
+        padding-top: 16px;
+        color: var(--muted);
+      }
+      summary {
+        cursor: pointer;
+      }
+      details p {
+        max-width: 650px;
+        line-height: 1.6;
+      }
+      footer {
+        padding: 22px 4vw;
+        border-top: 1px solid #493025;
+        display: flex;
+        justify-content: space-between;
+        color: var(--muted);
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 4px;
+      }
+      @media (max-width: 680px) {
+        .head nav {
+          gap: 12px;
+        }
+        .head nav a:nth-child(2) {
+          display: none;
+        }
+        .titleline {
+          display: block;
+        }
+        .titleline p {
+          margin-top: 18px;
+        }
+        .controls {
+          grid-template-columns: 1fr;
+        }
+        .grain-zone,
+        .timer {
+          grid-template-columns: 1fr;
+        }
+        .grain-zone canvas {
+          height: 260px;
+        }
+        .frame {
+          width: 230px;
+          height: 165px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *:before,
+        *:after {
+          animation: none !important;
+          scroll-behavior: auto !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="head">
+      <a class="brand" href="#top">DARKROOM 35</a>
+      <nav><a href="#contact">The lab</a><a href="#process">Process</a><a class="return" href="../index.html">← Playground</a></nav>
+    </header>
+    <main id="top">
+      <section class="bench">
+        <div class="titleline">
+          <h1>Silver,<br />slowly.</h1>
+          <p>Thirty six frames, three patient baths, and a little room for surprise.</p>
+        </div>
+        <div class="film-window">
+          <div class="strip" id="strip" aria-label="Film contact strip"></div>
+        </div>
+        <div class="controls">
+          <div class="control">
+            <label for="stock">Film stock</label
+            ><select id="stock">
+              <option value="portra">Warm color negative</option>
+              <option value="chrome">Slide transparency</option>
+              <option value="mono">Silver gelatin</option>
+            </select>
+            <div class="readout" id="stockname">Portra 400</div>
+          </div>
+          <div class="control">
+            <label for="exposure">Exposure</label><input id="exposure" type="range" min="-2" max="2" step=".1" value="0" />
+            <div class="readout"><output id="ev">0.0</output> EV</div>
+          </div>
+          <div class="control">
+            <label for="grain">Grain structure</label><input id="grain" type="range" min="0" max="100" value="42" />
+            <div class="readout"><output id="grainout">42</output>%</div>
+          </div>
+        </div>
+      </section>
+      <section class="grain-zone" id="process">
+        <canvas id="grainCanvas" width="960" height="420" aria-label="Live film grain simulation"></canvas>
+        <div class="copy">
+          <h2>Every frame<br />has a weather.</h2>
+          <p>Choose a stock, then adjust exposure and grain. Our proofing preview redraws a small silver sky with the character of your selected emulsion.</p>
+          <button id="refresh">Re-draw the proof</button>
+        </div>
+      </section>
+      <section class="timer" id="contact">
+        <div>
+          <h2>Development clock</h2>
+          <p>Set your film and push value. The lab timer includes a gentle agitation interval and a final rinse reminder.</p>
+          <label for="push">Process recipe</label
+          ><select id="push">
+            <option value="8">Tri-X 400 · normal · 8 min</option>
+            <option value="10">HP5 · +1 push · 10 min</option>
+            <option value="6">Portra 400 · C-41 · 6 min</option>
+            <option value="12">Delta 3200 · +2 push · 12 min</option>
+          </select>
+        </div>
+        <div>
+          <output id="clock">08:00</output>
+          <div class="actions"><button id="start">Start timer</button><button id="reset">Reset</button><span id="timerstate" aria-live="polite">Ready for the tank</span></div>
+        </div>
+      </section>
+      <details>
+        <summary>Craft notes</summary>
+        <p>
+          A moving contact strip gives the page its darkroom rhythm. The pointer loupe follows individual frames; the grain proof is a real canvas; the process clock calculates from the recipe
+          selection.
+        </p>
+      </details>
+    </main>
+    <footer><span>Darkroom 35 · Develop with care</span><a href="../index.html">← Playground</a></footer>
+    <div class="loupe" id="loupe"></div>
+    <script>
+      const strip = document.querySelector("#strip");
+      for (let i = 1; i <= 18; i++) {
+        const f = document.createElement("div");
+        f.className = "frame";
+        f.dataset.frame = String(i).padStart(2, "0");
+        f.innerHTML = `<svg viewBox="0 0 300 210" aria-hidden="true"><rect width="300" height="210" fill="#${["bd7138", "a76a3d", "d18b42", "81502e"][i % 4]}"/><circle cx="${35 + ((i * 11) % 240)}" cy="${48 + ((i * 9) % 90)}" r="${22 + (i % 28)}" fill="#f1c677" opacity=".68"/><path d="M0 170 Q55 ${95 + (i % 40)} 105 156T205 128T300 155V210H0Z" fill="#29251e"/><path d="M0 188L100 110l48 55 52-89 100 102v32H0Z" fill="#4b3928"/><path d="M0 185h300" stroke="#f4d7a1" opacity=".38"/></svg>`;
+        strip.append(f);
+      }
+      const loupe = document.querySelector("#loupe");
+      document.querySelectorAll(".frame").forEach((f) => {
+        f.addEventListener("pointermove", (e) => {
+          loupe.style.display = "block";
+          loupe.style.left = e.clientX + 18 + "px";
+          loupe.style.top = e.clientY + 18 + "px";
+          loupe.style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(f.querySelector("svg").outerHTML)}")`;
+          loupe.style.backgroundPosition = `${(e.offsetX / f.clientWidth) * 100}% ${(e.offsetY / f.clientHeight) * 100}%`;
+        });
+        f.addEventListener("pointerleave", () => (loupe.style.display = "none"));
+      });
+      const stock = document.querySelector("#stock"),
+        exp = document.querySelector("#exposure"),
+        grain = document.querySelector("#grain"),
+        names = {
+          portra: "Portra 400",
+          chrome: "Ektachrome E100",
+          mono: "Tri-X 400",
+        };
+      function tune() {
+        document.querySelector("#stockname").textContent = names[stock.value];
+        document.querySelector("#ev").value = Number(exp.value).toFixed(1);
+        document.querySelector("#grainout").value = grain.value;
+        draw();
+      }
+      [stock, exp, grain].forEach((el) => el.addEventListener("input", tune));
+      const canvas = document.querySelector("#grainCanvas"),
+        ctx = canvas.getContext("2d");
+      function draw() {
+        const w = canvas.width,
+          h = canvas.height;
+        let base = stock.value === "mono" ? [48, 43, 37] : stock.value === "chrome" ? [82, 66, 43] : [103, 61, 31],
+          ev = Number(exp.value);
+        ctx.fillStyle = `rgb(${base.map((v) => Math.max(0, Math.min(255, v + ev * 34))).join(",")})`;
+        ctx.fillRect(0, 0, w, h);
+        let g = ctx.createLinearGradient(0, 0, w, h);
+        g.addColorStop(0, "#e2ad66");
+        g.addColorStop(0.5, "#7c6048");
+        g.addColorStop(1, "#171a17");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.moveTo(0, h * 0.62);
+        for (let x = 0; x <= w; x += 20) ctx.lineTo(x, h * 0.52 + Math.sin(x * 0.012) * 40);
+        ctx.lineTo(w, h);
+        ctx.lineTo(0, h);
+        ctx.fill();
+        for (let i = 0; i < Number(grain.value) * 30; i++) {
+          let x = Math.random() * w,
+            y = Math.random() * h;
+          ctx.fillStyle = `rgba(255,235,205,${Math.random() * 0.25})`;
+          ctx.fillRect(x, y, Math.random() * 2 + 1, 1);
+        }
+        ctx.fillStyle = "#10100d";
+        ctx.fillRect(w * 0.68, h * 0.28, 90, h * 0.38);
+      }
+      draw();
+      document.querySelector("#refresh").addEventListener("click", draw);
+      let remain = 480,
+        handle = null;
+      const clock = document.querySelector("#clock");
+      function paint() {
+        clock.value = `${String(Math.floor(remain / 60)).padStart(2, "0")}:${String(remain % 60).padStart(2, "0")}`;
+      }
+      document.querySelector("#push").addEventListener("change", (e) => {
+        remain = Number(e.target.value) * 60;
+        paint();
+      });
+      document.querySelector("#start").addEventListener("click", () => {
+        if (handle) return;
+        document.querySelector("#timerstate").textContent = "Agitate gently each minute";
+        handle = setInterval(() => {
+          remain = Math.max(0, remain - 1);
+          paint();
+          if (!remain) {
+            clearInterval(handle);
+            handle = null;
+            document.querySelector("#timerstate").textContent = "Bath complete. Rinse the film.";
+          }
+        }, 1000);
+      });
+      document.querySelector("#reset").addEventListener("click", () => {
+        clearInterval(handle);
+        handle = null;
+        remain = Number(document.querySelector("#push").value) * 60;
+        paint();
+        document.querySelector("#timerstate").textContent = "Ready for the tank";
+      });
+      paint();
+    </script>
+  </body>
+</html>
