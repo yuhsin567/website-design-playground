@@ -14,6 +14,8 @@
         --ink: #ebf8fa;
         --muted: #8bb7c4;
         --accent: #2ceaa3;
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        font-variant-numeric: tabular-nums;
         color: var(--ink);
         background: var(--bg);
         font:
@@ -27,6 +29,7 @@
         margin: 0;
         background: radial-gradient(ellipse at 63% 0, #153b47 0, transparent 55%), var(--bg);
       }
+      html, body { overflow-x: clip; max-width: 100%; }
       a {
         color: inherit;
       }
@@ -54,7 +57,7 @@
         text-decoration: none;
       }
       .bar nav a {
-        font-size: 12px;
+        font-size: 13px;
         color: var(--muted);
       }
       .bar nav a:last-child {
@@ -96,7 +99,7 @@
         justify-content: space-between;
         align-items: center;
         color: var(--muted);
-        font-size: 12px;
+        font-size: 13px;
       }
       .charthead strong {
         font: 15px "Space Grotesk";
@@ -317,6 +320,40 @@
         max-width: 650px;
         line-height: 1.6;
       }
+      .section { margin-top: 66px; padding-top: 34px; border-top: 1px solid #285160; }
+      .section-title { display:flex; align-items:end; justify-content:space-between; gap:24px; margin-bottom:22px; }
+      .section-title h2 { max-width:680px; margin:0; font: clamp(30px,4.5vw,52px)/.98 "Space Grotesk",sans-serif; letter-spacing:-.045em; }
+      .section-title p { max-width:340px; margin:0; color:var(--muted); line-height:1.6; }
+      .station-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1px; background:#285160; border:1px solid #285160; }
+      .station { min-width:0; padding:20px; background:#0c2731; }
+      .station h3 { margin:0 0 8px; font:20px "Space Grotesk",sans-serif; letter-spacing:-.03em; }
+      .station p { min-height:50px; margin:0; color:var(--muted); font-size:13px; line-height:1.55; }
+      .station-data { display:flex; justify-content:space-between; gap:10px; padding-top:15px; margin-top:14px; border-top:1px solid #ffffff16; }
+      .station-data span { color:var(--muted); font-size:12px; }
+      .station-data strong { font-variant-numeric:tabular-nums; font-weight:500; }
+      .field-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(250px,.58fr); gap:16px; }
+      .field-panel { padding:24px; background:linear-gradient(145deg,#10313b,#0b252f); border:1px solid #285160; }
+      .field-panel h3 { margin:0 0 8px; font:22px "Space Grotesk",sans-serif; }
+      .field-panel > p { color:var(--muted); line-height:1.65; }
+      .wind-rows { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:22px; }
+      .wind-rows div { padding:13px; background:#071e27; }
+      .wind-rows span,.wind-rows strong { display:block; }
+      .wind-rows span { margin-bottom:5px; color:var(--muted); font-size:12px; }
+      .wind-rows strong { font:16px "Space Grotesk",sans-serif; font-variant-numeric:tabular-nums; }
+      .tide-table { width:100%; border-collapse:collapse; background:#0b2631; }
+      .tide-table th,.tide-table td { padding:14px 12px; border-bottom:1px solid #ffffff12; text-align:left; }
+      .tide-table th { color:var(--muted); font-weight:400; font-size:12px; }
+      .tide-table td { font-variant-numeric:tabular-nums; }
+      .tide-table tr:last-child td { border:0; }
+      .tide-table .high { color:var(--accent); }
+      .data-note { margin:12px 0 0; color:var(--muted); font-size:12px; }
+      .protocol-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+      .protocol { min-width:0; padding:20px; border:1px solid #285160; background:#0c2731; }
+      .protocol h3 { margin:0 0 8px; font:19px "Space Grotesk",sans-serif; }
+      .protocol p { margin:0; color:var(--muted); font-size:13px; line-height:1.6; }
+      .protocol strong { display:block; margin-top:16px; color:var(--accent); font:16px "Space Grotesk",sans-serif; font-variant-numeric:tabular-nums; }
+      .text-link { display:inline-flex; padding:10px 0; color:var(--accent); border-bottom:1px solid #2ceaa366; }
+      .score button,.filters button,.text-link { transition:color .25s var(--ease),background-color .25s var(--ease),border-color .25s var(--ease); }
       footer {
         padding: 22px 3.5vw;
         border-top: 1px solid #285160;
@@ -329,6 +366,12 @@
         outline-offset: 3px;
       }
       @media (max-width: 740px) {
+        .bar { height:auto; min-height:64px; padding-top:9px; padding-bottom:9px; flex-wrap:wrap; gap:8px 14px; }
+        .station-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+        .field-layout { grid-template-columns:1fr; }
+        .protocol-grid { grid-template-columns:1fr; }
+        .section-title { display:block; }
+        .section-title p { margin-top:12px; }
         .bar nav {
           gap: 10px;
         }
@@ -415,7 +458,7 @@
           <div class="wind">
             <div class="compass">N<span class="needle" id="needle"></span></div>
             <div>
-              <div class="metric"><span>Wind</span><strong>ENE · 12 km/h</strong></div>
+              <div class="metric"><span>Wind</span><strong id="windread">ENE · 12 km/h</strong></div>
               <div class="metric"><span>Gust</span><strong>18 km/h</strong></div>
             </div>
           </div>
@@ -460,12 +503,42 @@
           <p id="boardcopy">A little glide for the easy shoulder at Shoal Point.</p>
         </div>
       </section>
-      <details class="craft">
-        <summary>Craft notes</summary>
-        <p>Scrub the 24-hour tide curve to inspect the water level. Filter surf breaks by size, open a board recommendation, and watch the animated wind heading respond on the compass.</p>
-      </details>
+      <section class="section" id="stations">
+        <div class="section-title"><h2>Four breaks, one moving coastline.</h2><p>Read the exposure, bottom and tidal window together. A clean forecast still depends on local currents and the day’s actual shape.</p></div>
+        <div class="station-grid">
+          <article class="station"><h3>Shoal Point</h3><p>Open beach and a sandbar left that favors a rising tide. Walk north to avoid the channel mouth.</p><div class="station-data"><span>Exposure</span><strong>W / NW</strong></div><div class="station-data"><span>Window</span><strong>08:20–11:40</strong></div></article>
+          <article class="station"><h3>Glass Cove</h3><p>Granite pocket with a sheltered takeoff. Best for a smaller pulse and a patient paddle.</p><div class="station-data"><span>Exposure</span><strong>SW</strong></div><div class="station-data"><span>Window</span><strong>11:10–14:30</strong></div></article>
+          <article class="station"><h3>North Shelf</h3><p>Shallow outside reef with a fast inside section. Keep clear of the exposed ledge at low water.</p><div class="station-data"><span>Exposure</span><strong>N / NW</strong></div><div class="station-data"><span>Window</span><strong>06:50–09:15</strong></div></article>
+          <article class="station"><h3>Driftwood Bay</h3><p>Long sandy corner with room to spread out. Cross-shore wind builds after mid-afternoon.</p><div class="station-data"><span>Exposure</span><strong>W</strong></div><div class="station-data"><span>Window</span><strong>13:00–16:20</strong></div></article>
+        </div>
+      </section>
+      <section class="section" id="field-log">
+        <div class="section-title"><h2>Wind writes across the water.</h2><p>Small changes in direction can clean up one corner while roughening the next. Use the compass alongside the swell period.</p></div>
+        <div class="field-layout">
+          <article class="field-panel"><h3>Morning field log</h3><p>A low pressure ridge is easing east. The outer buoy holds a modest northwest groundswell, with a longer secondary pulse arriving just after the afternoon turn.</p><div class="wind-rows"><div><span>Primary swell</span><strong>NW · 301°</strong></div><div><span>Peak period</span><strong>9.4 s</strong></div><div><span>Sea surface</span><strong>16.2°C</strong></div></div></article>
+          <article class="field-panel"><h3>Reading the vector</h3><p>The compass arrow points toward the direction the wind is traveling. A land breeze moving offshore can groom the face; a cross-shore flow makes the shoulder uneven.</p><a class="text-link" href="#chart">Return to the tide curve ↑</a></article>
+        </div>
+      </section>
+      <section class="section" id="tide-window">
+        <div class="section-title"><h2>Today at Harbor datum.</h2><p>Predicted astronomical levels in metres. Local weather setup and atmospheric pressure can shift observed water from these values.</p></div>
+        <table class="tide-table"><thead><tr><th>Event</th><th>Time</th><th>Height</th><th>Reading</th></tr></thead><tbody><tr><td>Low water</td><td>02:18</td><td>0.42 m</td><td>Exposed reef shelf</td></tr><tr><td class="high">High water</td><td>08:34</td><td>2.16 m</td><td>Long beach access</td></tr><tr><td>Low water</td><td>14:47</td><td>0.58 m</td><td>Fast inside sections</td></tr><tr><td class="high">High water</td><td>20:56</td><td>2.04 m</td><td>Evening shorebreak</td></tr></tbody></table><p class="data-note">Illustrative planning values for the North Shore station. Confirm current marine advisories before entering the water.</p>
+      </section>
+      <section class="section" id="shore-notes">
+        <div class="section-title"><h2>Make the call from shore.</h2><p>Conditions are a moving picture, not a guarantee. Read the water before committing to a peak.</p></div>
+        <div class="protocol-grid"><article class="protocol"><h3>Check the exit</h3><p>Find a safe way out before entering. A rip that helps you paddle out can carry you beyond the takeoff zone.</p><strong>Scan for 10 minutes</strong></article><article class="protocol"><h3>Read the set rhythm</h3><p>Watch multiple sets from dry land and note the current line, exposed rocks and the interval between larger waves.</p><strong>Watch before paddling</strong></article><article class="protocol"><h3>Match equipment</h3><p>Choose enough volume to catch the wave at the observed size. A shorter board will not make a weak swell more powerful.</p><strong>Fit the board to the day</strong></article></div>
+      </section>
+      <section class="section" id="buoy-report">
+        <div class="section-title"><h2>Outer buoy report.</h2><p>A compact station log puts the wave face in context. The buoy sits beyond the break and describes incoming energy, not the exact shape at shore.</p></div>
+        <table class="tide-table"><thead><tr><th>Observation</th><th>06:00</th><th>09:00</th><th>12:00</th><th>15:00</th></tr></thead><tbody><tr><td>Significant swell</td><td>1.0 m</td><td>1.2 m</td><td>1.3 m</td><td>1.5 m</td></tr><tr><td>Dominant period</td><td>8.8 s</td><td>9.4 s</td><td>9.7 s</td><td>10.1 s</td></tr><tr><td>Peak direction</td><td>NW</td><td>NW</td><td>WNW</td><td>WNW</td></tr><tr><td>Wind trend</td><td>ENE 8 km/h</td><td>ENE 12 km/h</td><td>E 15 km/h</td><td>SE 18 km/h</td></tr></tbody></table>
+        <p class="data-note">The significant wave height is the average of the highest third of waves measured at the buoy. Individual waves can be considerably larger. Use the trend for context and judge the break from shore.</p>
+      </section>
+      <section class="section" id="reading-the-coast">
+        <div class="section-title"><h2>What the numbers cannot tell you.</h2><p>Use the model as a starting point. Sandbars migrate, swell wraps around headlands and a single set can change the water at a break.</p></div>
+        <div class="field-layout"><article class="field-panel"><h3>Before you paddle out</h3><p>Look for a guarded access and identify a landmark on shore so you can spot drift. Take time to watch the break through several sets before deciding where to enter. If the current is pulling faster than expected, choose another location.</p><div class="wind-rows"><div><span>First read</span><strong>Watch sets</strong></div><div><span>Second read</span><strong>Check drift</strong></div><div><span>Final read</span><strong>Pick an exit</strong></div></div></article><article class="field-panel"><h3>Station method</h3><p>The tide curve combines two tidal components into a smooth planning trace. The buoy log records a separate offshore measurement. The nearshore display blends height and direction for quick comparison across the day.</p><div class="route-stat"><span>Datum</span><strong>Harbor chart datum</strong></div><div class="route-stat"><span>Wave measure</span><strong>Significant height</strong></div><div class="route-stat"><span>Update interval</span><strong>Hourly model</strong></div></article></div>
+        <p class="data-note">All readings on this concept page are sample data for interface demonstration. Confirm forecasts and local warnings with the relevant marine authority.</p>
+      </section>
     </main>
-    <footer><span>Swell &amp; Shoal · North shore</span><a href="../index.html">← Playground</a></footer>
+    <footer><span>Swell &amp; Shoal · North shore</span><a href="../index.html">← Playground</a><details class="craft"><summary>Craft notes</summary><p>Scrub the 24-hour tide curve to inspect the water level. Filter surf breaks by size, open a board recommendation, and watch the animated wind heading respond on the compass.</p></details></footer>
     <script>
       const surf = document.querySelector("#surfCanvas"),
         sctx = surf.getContext("2d");
@@ -474,23 +547,32 @@
         let w = surf.width,
           h = surf.height;
         sctx.clearRect(0, 0, w, h);
-        sctx.strokeStyle = "#2ceaa3";
-        sctx.lineWidth = 2;
-        sctx.beginPath();
-        for (let x = 0; x < w; x += 5) {
-          let y = h * 0.52 + Math.sin(x * 0.022 + phase) * 13 + Math.sin(x * 0.044 - phase * 0.6) * 5;
-          x ? sctx.lineTo(x, y) : sctx.moveTo(x, y);
-        }
-        sctx.stroke();
+        const wave = (offset, amplitude, frequency, speed, color, weight) => {
+          sctx.beginPath();
+          for (let x = 0; x < w; x += 3) {
+            const y = h * 0.58 + Math.sin(x * frequency + phase * speed + offset) * amplitude + Math.sin(x * frequency * 1.83 - phase * speed * .7) * amplitude * .24;
+            x ? sctx.lineTo(x, y) : sctx.moveTo(x, y);
+          }
+          sctx.strokeStyle = color; sctx.lineWidth = weight; sctx.stroke();
+        };
+        wave(.4,18,.018,1,"#2ceaa3",2.4); wave(1.8,11,.027,-.7,"#76c9ba99",1.3); wave(3,7,.043,.45,"#8bb7c477",1);
+        sctx.strokeStyle="#8bb7c466"; sctx.lineWidth=1;
+        for(let x=0;x<w;x+=w/12){sctx.beginPath();sctx.moveTo(x,h*.82);sctx.lineTo(x+22,h*.82);sctx.stroke();}
+        sctx.save(); sctx.translate(w-74,h*.55); sctx.rotate(Math.PI*.72); sctx.fillStyle="#2ceaa3"; sctx.beginPath(); sctx.moveTo(0,-20); sctx.lineTo(7,5); sctx.lineTo(0,1); sctx.lineTo(-7,5); sctx.closePath(); sctx.fill(); sctx.restore();
         sctx.fillStyle = "#8bb7c4";
         sctx.font = "14px sans-serif";
-        sctx.fillText("SWELL", 12, 18);
-        sctx.fillText("ENE wind", w - 100, 18);
+        sctx.fillText("NORTHWEST SWELL", 12, 18);
+        sctx.fillText("WIND VECTOR", w - 124, 18);
         phase += 0.035;
         requestAnimationFrame(swell);
       }
       swell();
       const hour = document.querySelector("#hour");
+      const tideLevel = (t) => 1.2 + 0.75 * Math.sin(((t - 3) * Math.PI) / 6) + 0.18 * Math.sin((t * Math.PI) / 3);
+      const curvePath = document.querySelector("#curve"), fillPath = document.querySelector("#fill");
+      const points = Array.from({length:24},(_,t)=>[30+(t/23)*850,160-(tideLevel(t)-1.2)*85]);
+      const pathData = points.map(([x,y],i)=>`${i?'L':'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' ');
+      curvePath.setAttribute('d',pathData); fillPath.setAttribute('d',`${pathData}L880 286H30Z`);
       function tide() {
         let t = Number(hour.value),
           x = 30 + (t / 23) * 850,
@@ -505,6 +587,7 @@
         document.querySelector("#scrubout").textContent = `${String(t).padStart(2, "0")}:00 · ${level.toFixed(1)} m`;
         document.querySelector("#waveheight").textContent = `${(1 + Math.sin(t * 0.4) * 0.5).toFixed(1)} m`;
         document.querySelector("#needle").style.transform = `rotate(${35 + Math.sin(t / 4) * 28}deg)`;
+        document.querySelector("#windread").textContent = `${Math.round(8+Math.sin(t/5)*4)} km/h`;
       }
       hour.addEventListener("input", tide);
       tide();
@@ -525,7 +608,7 @@
           document.querySelector("#boardrec").textContent = name;
           document.querySelector("#boardcopy").textContent = copy;
           let scale = b.dataset.board === "small" ? 1.1 : b.dataset.board === "large" ? 0.8 : 1;
-          document.querySelector("#board").style.transform = "scaleX(" + scale + ")";
+          document.querySelector("#boardrec").style.transform = "scale(" + scale + ", 1)";
         }),
       );
     </script>

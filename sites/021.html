@@ -18,13 +18,15 @@
         --muted: #555e68;
         --accent: #d90429;
         --line: #cbd0d5;
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        font-variant-numeric: tabular-nums;
         --display: Archivo, Arial, sans-serif;
         --body: "IBM Plex Sans", Arial, sans-serif;
       }
       * {
         box-sizing: border-box;
       }
-      html, body { overflow-x: clip; }
+      html, body { overflow-x: clip; max-width: 100%; }
       body {
         margin: 0;
         background: var(--bg);
@@ -108,6 +110,10 @@
       }
       .dep .flip {
         display: inline-block;
+        padding: 2px 4px;
+        color: #f7f8f9;
+        background: linear-gradient(#25282b 0 48%,#090a0b 49% 51%,#191b1e 52%);
+        box-shadow: inset 0 0 0 1px #ffffff12, 0 1px 2px #0008;
         animation: flap 0.6s ease-out;
       }
       @keyframes flap {
@@ -281,7 +287,47 @@
         font-size: 13px;
         color: var(--muted);
       }
+      .section { padding:56px 0; border-top:1px solid var(--line); }
+      .section-title { display:flex; justify-content:space-between; align-items:end; gap:24px; margin-bottom:22px; }
+      .section-title h2 { max-width:650px; margin:0; font:600 clamp(29px,4vw,48px)/1 var(--display); letter-spacing:-.045em; }
+      .section-title p { max-width:350px; margin:0; color:var(--muted); line-height:1.6; }
+      .route-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+      .route-card { min-width:0; padding:21px; background:#fff; border:1px solid var(--line); }
+      .route-card h3 { margin:0 0 8px; font:600 21px var(--display); letter-spacing:-.03em; }
+      .route-card p { min-height:72px; margin:0; color:var(--muted); font-size:14px; }
+      .route-stat { display:flex; justify-content:space-between; gap:12px; padding-top:12px; margin-top:12px; border-top:1px solid var(--line); }
+      .route-stat span { color:var(--muted); }
+      .travel-layout { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr); gap:14px; }
+      .travel-panel { padding:24px; background:#fff; border:1px solid var(--line); }
+      .travel-panel h3 { font:600 23px var(--display); letter-spacing:-.035em; }
+      .travel-panel p { color:var(--muted); line-height:1.65; }
+      .route-stops { display:grid; gap:0; margin-top:22px; }
+      .route-stop { display:grid; grid-template-columns:52px 1fr auto; align-items:center; gap:12px; padding:12px 0; border-top:1px solid var(--line); }
+      .route-stop time { font-weight:600; color:var(--accent); }
+      .route-stop strong { font-weight:500; }
+      .route-stop span { color:var(--muted); font-size:13px; }
+      .fare-table { width:100%; border-collapse:collapse; background:white; }
+      .fare-table th,.fare-table td { padding:14px 12px; border-bottom:1px solid var(--line); text-align:left; }
+      .fare-table th { color:var(--muted); font-size:13px; font-weight:500; }
+      .fare-table td:not(:first-child) { font-variant-numeric:tabular-nums; }
+      .fare-table tr:last-child td { border-bottom:0; }
+      .fare-note { margin:12px 0 0; color:var(--muted); font-size:13px; }
+      .booking-actions { display:flex; flex-wrap:wrap; gap:9px; margin-top:20px; }
+      .booking-actions button { min-height:42px; padding:0 14px; border:1px solid var(--line); background:white; transition:border-color .25s var(--ease),background-color .25s var(--ease); }
+      .booking-actions button:hover { border-color:var(--accent); }
+      .board-caption { margin:12px 0 0; color:var(--muted); font-size:13px; }
+      .planner-note { padding:18px 20px; margin-top:14px; background:#fff; border-left:3px solid var(--accent); color:var(--muted); line-height:1.6; }
+      .planner-note strong { color:var(--ink); }
+      .route-meta { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:16px; }
+      .route-meta div { padding:13px; background:var(--bg); }
+      .route-meta span,.route-meta strong { display:block; }
+      .route-meta span { margin-bottom:4px; color:var(--muted); font-size:12px; }
+      .route-meta strong { font-weight:600; }
       @media (max-width: 720px) {
+        .route-meta { grid-template-columns:1fr; }
+        .route-cards,.travel-layout { grid-template-columns:1fr; }
+        .section-title { align-items:start; flex-direction:column; }
+        .top { height:auto; min-height:58px; padding-top:10px; padding-bottom:10px; flex-wrap:wrap; gap:8px 16px; }
         .departures {
           grid-template-columns: 1fr 1fr;
         }
@@ -319,12 +365,8 @@
       }
     </style>
   </head>
-  <body>
-    <header class="top">
-      <a class="brand" href="../index.html">Alpen Express</a
-      ><span>Swiss rail, opened up</span
-      ><a href="../index.html">← Playground</a>
-    </header>
+  <body id="top">
+    <header class="top"><a class="brand" href="#top">Alpen Express</a><nav><a href="#top">Plan a route</a><a href="#lines">Mountain lines</a><a href="../index.html">&#8592; Playground</a></nav></header>
     <section class="board" aria-label="Departures">
       <div class="board-head">
         <h1>Choose your<br />mountain line.</h1>
@@ -489,24 +531,57 @@
           </p>
         </div>
       </section>
-      <details>
-        <summary>Craft notes</summary>
-        <p>
-          Swiss departure board, route elevation scrubber, and stop-aware fare
-          calculator.
-        </p>
-      </details>
+      <section class="section" id="lines">
+        <div class="section-title"><h2>Three ways across the high country.</h2><p>Choose a scenic corridor first, then tune the stops in your pass. Times are planning examples based on regular connections.</p></div>
+        <div class="route-cards">
+          <article class="route-card"><h3>Bernina line</h3><p>From the Rhine valley to the Italian side of the Alps, the railway climbs through the Albula tunnel and over open high terrain.</p><div class="route-stat"><span>Chur to Tirano</span><strong>4 h 12 min</strong></div><div class="route-stat"><span>Highest point</span><strong>2,253 m</strong></div></article>
+          <article class="route-card"><h3>Glacier route</h3><p>A slow cross-country passage with broad windows, deep valleys and the Oberalp summit between Andermatt and Disentis.</p><div class="route-stat"><span>Zermatt to St. Moritz</span><strong>7 h 45 min</strong></div><div class="route-stat"><span>Connections</span><strong>3 trains</strong></div></article>
+          <article class="route-card"><h3>GoldenPass</h3><p>Lake Geneva meets the Bernese Oberland on a sequence of valley and lakeside railways with an easy transfer at Interlaken.</p><div class="route-stat"><span>Montreux to Interlaken</span><strong>3 h 15 min</strong></div><div class="route-stat"><span>Scenic sections</span><strong>2 included</strong></div></article>
+        </div>
+      </section>
+      <section class="section" id="itinerary">
+        <div class="section-title"><h2>Keep the day moving at your pace.</h2><p>Build a route around daylight and transfers. Add a stop when a valley deserves more than a platform change.</p></div>
+        <div class="travel-layout">
+          <article class="travel-panel"><h3>Sample Bernina day</h3><p>Regional connections from Zürich to the Engadin, then south through the Albula and Bernina landscapes.</p><div class="route-stops"><div class="route-stop"><time>07:38</time><strong>Zürich HB</strong><span>IC to Chur</span></div><div class="route-stop"><time>09:52</time><strong>Chur</strong><span>Change · 18 min</span></div><div class="route-stop"><time>10:10</time><strong>St. Moritz</strong><span>RhB regional</span></div><div class="route-stop"><time>12:40</time><strong>Ospizio Bernina</strong><span>Summit stop · 2,253 m</span></div><div class="route-stop"><time>15:02</time><strong>Tirano</strong><span>Arrival · Italy</span></div></div></article>
+          <article class="travel-panel"><h3>Before you board</h3><p>Keep a connection buffer at Chur for platform changes. A day pass covers eligible rail segments, while panoramic seat reservations may be separate.</p><div class="route-stat"><span>Suggested buffer</span><strong>15–20 min</strong></div><div class="route-stat"><span>Panorama reservation</span><strong>Check operator</strong></div><div class="route-stat"><span>Cross-border endpoint</span><strong>Tirano, Italy</strong></div></article>
+        </div>
+      </section>
+      <section class="section" id="fares">
+        <div class="section-title"><h2>Pass pricing at a glance.</h2><p>Illustrative second-class fares in Swiss francs for route planning. Exact fares, validity and reservation rules depend on operator and travel date.</p></div>
+        <table class="fare-table"><thead><tr><th>Pass length</th><th>Adult</th><th>Youth</th><th>Good for</th></tr></thead><tbody><tr><td>1 travel day</td><td>CHF 86</td><td>CHF 43</td><td>One long crossing</td></tr><tr><td>2 travel days</td><td>CHF 148</td><td>CHF 74</td><td>Weekend loop</td></tr><tr><td>3 travel days</td><td>CHF 198</td><td>CHF 99</td><td>Two scenic corridors</td></tr><tr><td>4 travel days</td><td>CHF 238</td><td>CHF 119</td><td>Valley stays between rides</td></tr></tbody></table>
+        <p class="fare-note">Children under six travel free when accompanied. Seat reservations and special panoramic supplements are not included in these planning figures.</p>
+        <div class="planner-note"><strong>Fare logic:</strong> the route builder estimates a day pass by destination distance and chosen mountain stops. Changing either endpoint or adding a stop updates the journey time and price summary above.</div>
+      </section>
+      <section class="section" id="field-guide">
+        <div class="section-title"><h2>Small details make a better crossing.</h2><p>Mountain rail is part of the route, but so are transfers, light and the space you need for a full day outdoors.</p></div>
+        <div class="route-cards">
+          <article class="route-card"><h3>Protect the connection</h3><p>Use a longer transfer when changing platforms in a large station or carrying bulky luggage. Alpine services run through narrow valleys where a missed train can cost an hour.</p><div class="route-meta"><div><span>Comfortable change</span><strong>15–20 min</strong></div></div></article>
+          <article class="route-card"><h3>Watch the daylight</h3><p>Summit stations can be exposed and cold even when the valley is warm. Keep a light layer accessible and check the final return departure before leaving town.</p><div class="route-meta"><div><span>Summit stop</span><strong>2,253 m</strong></div></div></article>
+          <article class="route-card"><h3>Reserve when it matters</h3><p>Regional trains usually allow flexible boarding. Popular panorama services can require a separate seat reservation, especially during school holidays and summer weekends.</p><div class="route-meta"><div><span>Seat supplement</span><strong>May apply</strong></div></div></article>
+        </div>
+        <div class="planner-note"><strong>Accessibility:</strong> step-free boarding varies by station and rolling stock. Confirm assistance and platform access with the train operator before travel.</div>
+      </section>
+      <section class="section" id="stations-guide">
+        <div class="section-title"><h2>Know the stations on the climb.</h2><p>Altitude changes quickly on the Bernina corridor. Use the profile scrubber to inspect the terrain, then compare the stop sequence here.</p></div>
+        <table class="fare-table"><thead><tr><th>Station</th><th>Altitude</th><th>From Chur</th><th>What changes</th></tr></thead><tbody><tr><td>Chur</td><td>585 m</td><td>0 min</td><td>Rhine valley junction</td></tr><tr><td>Thusis</td><td>697 m</td><td>35 min</td><td>Albula approach</td></tr><tr><td>Bergün</td><td>1,367 m</td><td>1 h 20 min</td><td>Spiral tunnels begin</td></tr><tr><td>St. Moritz</td><td>1,775 m</td><td>2 h 05 min</td><td>Engadin lake basin</td></tr><tr><td>Ospizio Bernina</td><td>2,253 m</td><td>3 h 15 min</td><td>Alpine watershed</td></tr><tr><td>Tirano</td><td>429 m</td><td>4 h 12 min</td><td>Valtellina arrival</td></tr></tbody></table>
+        <p class="fare-note">Times are illustrative regional journey durations from Chur and may vary by service. The line crosses a high mountain pass without a rack railway on this section.</p>
+      </section>
+      <section class="section" id="pass-notes">
+        <div class="section-title"><h2>Build a pass that fits the trip.</h2><p>Estimate the journey first, then check which operator pass actually covers the route and date you plan to travel.</p></div>
+        <div class="travel-layout"><article class="travel-panel"><h3>How the estimate works</h3><p>The calculator starts with a corridor baseline, adds time for each mountain stop and applies an illustrative distance supplement to the destination. It is designed for comparing route shapes, not issuing a ticket.</p><div class="route-stat"><span>Base day fare</span><strong>CHF 58</strong></div><div class="route-stat"><span>Per added stop</span><strong>CHF 8</strong></div><div class="route-stat"><span>Time allowance</span><strong>7 min / stop</strong></div></article><article class="travel-panel"><h3>Reservation checklist</h3><p>Check the service operator before departure. Some scenic trains require a seat supplement even when the rail pass covers the journey itself.</p><div class="route-stat"><span>Regional service</span><strong>Usually flexible</strong></div><div class="route-stat"><span>Panorama carriage</span><strong>Reserve ahead</strong></div><div class="route-stat"><span>International segment</span><strong>Check validity</strong></div></article></div>
+      </section>
+      <section class="section" id="operator-guide">
+        <div class="section-title"><h2>Follow the line beyond the timetable.</h2><p>Transfer points, traction and altitude shape the experience as much as the destination. Keep these practical details with the plan.</p></div>
+        <div class="travel-layout"><article class="travel-panel"><h3>Route conditions</h3><p>The Bernina line is meter gauge and climbs through a sequence of tight curves, viaducts and spiral tunnels. Weather at Ospizio Bernina can change quickly while the lower Valtellina is warm.</p><div class="route-meta"><div><span>Gauge</span><strong>1,000 mm</strong></div><div><span>Summit</span><strong>2,253 m</strong></div><div><span>Cross-border</span><strong>Switzerland / Italy</strong></div></div></article><article class="travel-panel"><h3>Passenger notes</h3><p>Large luggage should stay clear of doorways and vestibules. Keep a day bag handy for short summit stops, and use marked platforms when walking between carriages.</p><div class="route-stat"><span>Platform time</span><strong>Check display</strong></div><div class="route-stat"><span>Weather layer</span><strong>Keep accessible</strong></div><div class="route-stat"><span>Last return train</span><strong>Verify by date</strong></div></article></div>
+      </section>
     </main>
-    <footer>
-      <span>Alpen Express · Rail for the long way round</span
-      ><span>Routes shown for planning</span>
-    </footer>
+    <footer><span>Alpen Express &#183; Scenic rail, planned clearly</span><a href="../index.html">&#8592; Playground</a><details><summary>Craft notes</summary><p>Departure board choreography, elevation scrubber and a route-aware pass estimator.</p></details></footer>
     <script>
       const stops = document.querySelector("#stops"),
-        to = document.querySelector("#to");
+        to = document.querySelector("#to"), from = document.querySelector("#from");
       function calculate() {
         let n = +stops.value,
-          base = to.selectedIndex;
+          base = to.selectedIndex + from.selectedIndex;
         document.querySelector("#time").textContent =
           `${3 + base + n} h ${20 + n * 7} min`;
         document.querySelector("#fare").textContent =
@@ -515,6 +590,7 @@
       }
       stops.oninput = calculate;
       to.onchange = calculate;
+      from.onchange = calculate;
       document.querySelector("#reserve").onclick = () =>
         (document.querySelector("#saved").textContent =
           "Route saved to this browser session.");
@@ -524,9 +600,14 @@
         stations = [...document.querySelectorAll(".stations button")];
       range.oninput = () => {
         let x = +range.value * 9;
+        const routePoints = [[0,165],[60,154],[130,145],[190,151],[250,121],[305,135],[370,80],[430,98],[485,38],[545,59],[605,91],[670,48],[735,74],[800,28],[900,42]];
+        let segment = 0; while(segment < routePoints.length - 2 && routePoints[segment + 1][0] < x) segment++;
+        const ratio = (x-routePoints[segment][0])/(routePoints[segment+1][0]-routePoints[segment][0]);
+        const y = routePoints[segment][1] + ratio * (routePoints[segment+1][1]-routePoints[segment][1]);
         line.setAttribute("x1", x);
         line.setAttribute("x2", x);
         dot.setAttribute("cx", x);
+        dot.setAttribute("cy", y);
         let i = Math.min(4, Math.floor(+range.value / 20));
         document.querySelector("#elevation").textContent =
           stations[i].dataset.name;
