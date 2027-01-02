@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#FFFFFF">
-  <meta name="description" content="An atlas of 100 independent websites, each made for a distinct place, practice, and interaction.">
+  <meta name="description" content="An exhibition atlas of one hundred independent websites, made for distinct places, practices, and interactions.">
   <title>Fieldwork | Independent website atlas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,28 +17,40 @@
   <a class="skip-link" href="#catalog">Skip to catalog</a>
   <header class="masthead">
     <a class="wordmark" href="index.html" aria-label="Fieldwork home">Fieldwork<span aria-hidden="true">/</span></a>
-    <p class="masthead-note">A directory of independent digital places</p>
+    <p class="masthead-note">An atlas of independent digital places</p>
     <a class="source-link" href="https://github.com/yuhsin567/website-design-playground" target="_blank" rel="noreferrer">Source <span aria-hidden="true">↗</span></a>
   </header>
   <main id="catalog">
     <section class="catalog-head" aria-labelledby="catalog-title">
       <div class="title-row">
-        <h1 id="catalog-title">A hundred ways to make a website.</h1>
-        <p class="catalog-count"><span id="result-count">100</span><span>sites</span></p>
+        <div><p class="catalog-kicker">An exhibition in 100 parts</p><h1 id="catalog-title">Websites, in their element.</h1></div>
+        <p class="catalog-count" aria-live="polite"><span id="result-count">100 of 100 sites</span></p>
       </div>
       <div class="control-bar">
-        <label class="search-control"><span class="search-icon" aria-hidden="true">⌕</span><span class="sr-only">Search name, scene, style, or techniques</span><input id="search" type="search" placeholder="Search name, scene, style, or craft" autocomplete="off"></label>
-        <label class="select-control"><span>Mood</span><select id="mood-filter" aria-label="Filter by mood"><option value="all">All moods</option><option value="dark">Dark</option><option value="light">Light</option><option value="chromatic">Chromatic</option></select></label>
-        <label class="select-control craft-select"><span>Interactive craft</span><select id="craft-filter" aria-label="Filter by interactive craft"><option value="all">All craft</option><option value="canvas-3d">Canvas &amp; 3D</option><option value="audio">Web Audio</option><option value="configurator">Configurator</option><option value="data">Calculator &amp; Data</option><option value="editorial">Editorial &amp; Type</option></select></label>
+        <label class="search-control"><span class="search-icon" aria-hidden="true">⌕</span><span class="sr-only">Search name, scene, style, summary, or techniques</span><input id="search" type="search" placeholder="Search the atlas" autocomplete="off"><button id="clear-search" class="clear-search" type="button" aria-label="Clear search" hidden>×</button><kbd aria-hidden="true">/</kbd></label>
+        <div class="segmented" role="group" aria-label="Browse mode"><button type="button" data-mode="bento" aria-pressed="true">Bento</button><button type="button" data-mode="grid" aria-pressed="false">Grid</button><button type="button" data-mode="index" aria-pressed="false">Index</button></div>
+        <label class="filter-control"><span class="sr-only">Mood</span><select id="mood-filter" aria-label="Filter by mood"><option value="all">All moods</option><option value="dark">Dark</option><option value="light">Light</option><option value="chromatic">Chromatic</option></select></label>
+        <label class="filter-control craft-filter"><span class="sr-only">Interactive craft</span><select id="craft-filter" aria-label="Filter by interactive craft"><option value="all">All craft</option><option value="canvas-3d">Canvas &amp; 3D</option><option value="audio">Web Audio</option><option value="configurator">Configurator</option><option value="data">Calculator &amp; Data</option><option value="editorial">Editorial &amp; Type</option></select></label>
         <div class="surface-control" role="group" aria-label="Gallery surface"><button type="button" data-surface="light" aria-pressed="true">Light</button><button type="button" data-surface="dark" aria-pressed="false">Obsidian</button></div>
         <button class="surprise-button" id="surprise" type="button">Surprise me <span aria-hidden="true">↗</span></button>
       </div>
     </section>
-    <section aria-label="Website catalog">
+    <section class="exhibition" aria-label="Website exhibition">
       <div class="site-grid" id="cards"></div>
+      <div class="index-view" id="index-view" hidden></div>
       <p class="empty-state" id="empty-state" hidden>No sites match those filters.</p>
     </section>
   </main>
-  <footer class="page-footer"><span>Fieldwork / Independent website atlas</span><span>100 standalone sites <span aria-hidden="true">·</span> 2027</span></footer>
+  <footer class="page-footer"><span>Fieldwork / Independent website atlas</span><span>100 standalone sites · 2027</span></footer>
+  <dialog class="peek-dialog" id="peek-dialog" aria-labelledby="peek-title">
+    <div class="peek-shell">
+      <header class="peek-header">
+        <div class="peek-heading"><h2 id="peek-title"></h2><p id="peek-meta"></p></div>
+        <div class="peek-actions"><div class="viewport-switch" role="group" aria-label="Preview viewport"><button type="button" data-viewport="desktop" aria-pressed="true">Desktop <span>100%</span></button><button type="button" data-viewport="mobile" aria-pressed="false">Mobile <span>390px</span></button></div><button type="button" class="step-button" id="prev-site">← Prev</button><button type="button" class="step-button" id="next-site">Next →</button><a class="full-link" id="full-link" target="_blank" rel="noreferrer">Open full screen ↗</a><button type="button" class="close-dialog" id="close-dialog" aria-label="Close preview">×</button></div>
+      </header>
+      <div class="frame-wrap"><iframe id="site-frame" title="Interactive website preview" loading="lazy"></iframe></div>
+      <footer class="peek-footer"><p id="peek-techniques"></p><div class="swatches" id="peek-swatches" aria-label="Site palette, select a color to copy"></div></footer>
+    </div>
+  </dialog>
 </body>
 </html>
